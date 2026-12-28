@@ -150,6 +150,8 @@ class CoachData
 		double share;
 		/** True when it is handy, but can be done without. */
 		boolean optional;
+		/** Pattern for weapons in lower case that cannot be used well here, for example because of their range, or null. */
+		String avoid;
 		/** True when a special attack in another style is a bad idea here. */
 		boolean noSpecial;
 	}

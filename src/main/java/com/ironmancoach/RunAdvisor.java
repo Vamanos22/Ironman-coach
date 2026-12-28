@@ -41,6 +41,14 @@ class RunAdvisor
 		/** The best the player owns for just this fight, and what it is with the items that come along. */
 		GearAdvisor.Setup full;
 		GearAdvisor.Setup now;
+
+		/** The best setup from these items, without the weapons that do not suit this fight unless there is nothing else. */
+		GearAdvisor.Setup best(Collection<Equip> items)
+		{
+			final GearAdvisor.Setup setup = fight.avoid == null ? null
+				: gear.best(items.stream().filter(item -> !item.key.matches(fight.avoid)).collect(Collectors.toList()));
+			return setup == null ? gear.best(items) : setup;
+		}
 	}
 
 	final List<Part> parts = new ArrayList<>();
@@ -64,7 +72,7 @@ class RunAdvisor
 		{
 			return;
 		}
-		final int room = room(source.kit) - SPECIALS;
+		final int room = room(data, state, source.kit) - (source.run.stream().allMatch(fight -> fight.noSpecial) ? 0 : SPECIALS);
 		bag.addAll(GearAdvisor.worn(Collections.max(parts, Comparator.comparingDouble(part -> part.fight.share)).full));
 		update();
 		addWeapons();
@@ -101,7 +109,7 @@ class RunAdvisor
 				part.place = data.place(fight.place);
 				part.choice = GearAdvisor.Choice.valueOf(style);
 				part.gear = new GearAdvisor(state, part.place, part.choice);
-				part.full = part.gear.best(state.gear);
+				part.full = part.best(state.gear);
 				final double value = part.full == null ? 0 : part.full.dps * (needed.contains(style) ? NEEDED_ANYWAY : 1);
 				if (value > most)
 				{
@@ -121,9 +129,12 @@ class RunAdvisor
 	}
 
 	/** Slots for switches and special attacks, after everything else that has to come along. */
-	private static int room(CoachData.Kit kit)
+	private static int room(CoachData data, PlayerState state, CoachData.Kit kit)
 	{
-		final int items = kit.items.stream().mapToInt(item -> item.count).sum();
+		// Something handy that the player does not have takes no space.
+		final int items = kit.items.stream()
+			.filter(item -> !item.optional || data.supplies.get(item.supply).stream().anyMatch(kind -> state.owns(kind.ids)))
+			.mapToInt(item -> item.count).sum();
 		// Other styles get one potion of their own, and thralls or spells need a book and runes.
 		return Math.max(4, InventoryAdvisor.SIZE - items - (kit.boost > 0 ? kit.boost + 1 : 0) - kit.prayer - kit.brew - kit.karambwan
 			- Math.min(FOOD, kit.food) - (kit.thralls ? 2 : 0));
@@ -134,7 +145,7 @@ class RunAdvisor
 	{
 		for (Part part : parts)
 		{
-			part.now = part.gear.best(bag);
+			part.now = part.best(bag);
 		}
 	}
 
@@ -160,8 +171,8 @@ class RunAdvisor
 				final List<Equip> weapon = weapon(other.full);
 				final Set<Equip> with = new LinkedHashSet<>(bag);
 				with.addAll(weapon);
-				final double value = same.stream().mapToDouble(p -> done(p, p.gear.best(with))).sum();
-				if (value > most && part.gear.best(with) != null)
+				final double value = same.stream().mapToDouble(p -> done(p, p.best(with))).sum();
+				if (value > most && part.best(with) != null)
 				{
 					most = value;
 					best = weapon;
@@ -269,7 +280,7 @@ class RunAdvisor
 		{
 			final boolean loses = part.now != null && part.now.worn[out.slot] == out;
 			final boolean wins = GearAdvisor.worn(part.full).stream().anyMatch(extra::contains);
-			final GearAdvisor.Setup setup = loses || wins ? part.gear.best(with) : part.now;
+			final GearAdvisor.Setup setup = loses || wins ? part.best(with) : part.now;
 			if (setup == null && !part.fight.optional)
 			{
 				return 0;
@@ -352,7 +363,7 @@ class RunAdvisor
 			{
 				final Set<Equip> with = new LinkedHashSet<>(bag);
 				with.addAll(extra);
-				setup = part.gear.best(with);
+				setup = part.best(with);
 			}
 			else
 			{

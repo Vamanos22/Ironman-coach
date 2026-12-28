@@ -1855,7 +1855,7 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Which rooms you get is different every time. Leave the switches for rooms you do not have.",
+    "note": "Which rooms you get is different every time, so leave the switches for rooms you do not have. The Guardians only take damage from a pickaxe. For the Ice demon a demonbane weapon or fire spells are much better than anything else. The Zamorak godsword freezes the big Muttadile, so that it cannot heal.",
     "hp": 800,
     "floor": 0,
     "demonbane": 100,
@@ -1886,7 +1886,17 @@
     "food": 2,
     "items": [
      {
-      "supply": "pickaxe",
+      "supply": "minepick",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "stamina",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "freeze",
       "count": 1,
       "optional": true
      }
@@ -1921,17 +1931,18 @@
      "styles": [
       "MELEE"
      ],
-     "share": 8
+     "share": 15
     },
     {
      "name": "Ice demon",
      "place": "ice-demon",
      "styles": [
+      "MELEE",
+      "RANGED",
       "MAGIC"
      ],
-     "share": 3,
-     "optional": true,
-     "noSpecial": true
+     "share": 7,
+     "optional": true
     },
     {
      "name": "Melee vanguard",
@@ -1939,7 +1950,7 @@
      "styles": [
       "MAGIC"
      ],
-     "share": 4,
+     "share": 9,
      "noSpecial": true
     },
     {
@@ -1948,16 +1959,17 @@
      "styles": [
       "MELEE"
      ],
-     "share": 4,
+     "share": 9,
      "noSpecial": true
     },
     {
      "name": "Magic vanguard",
      "place": "vanguard-magic",
      "styles": [
-      "RANGED"
+      "RANGED",
+      "MAGIC"
      ],
-     "share": 4,
+     "share": 9,
      "noSpecial": true
     },
     {
@@ -1966,33 +1978,67 @@
      "styles": [
       "RANGED"
      ],
-     "share": 6
+     "share": 15,
+     "noSpecial": true
     },
     {
      "name": "Vasa's crystals",
-     "place": "vasa",
+     "place": "vasa-crystal",
      "styles": [
       "MELEE"
      ],
-     "share": 4
+     "share": 18,
+     "noSpecial": true
     },
     {
-     "name": "Vespula",
-     "place": "vespula",
+     "name": "Mystics",
+     "place": "mystic",
      "styles": [
       "RANGED",
       "MAGIC"
      ],
-     "share": 5
+     "share": 24,
+     "noSpecial": true
     },
     {
-     "name": "Muttadiles",
+     "name": "Shamans",
+     "place": "cox-shaman",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 28,
+     "noSpecial": true,
+     "avoid": ".*blowpipe.*"
+    },
+    {
+     "name": "Vespula's portal",
+     "place": "vespula-portal",
+     "styles": [
+      "MAGIC",
+      "RANGED"
+     ],
+     "share": 12,
+     "noSpecial": true,
+     "avoid": ".*blowpipe.*"
+    },
+    {
+     "name": "Small Muttadile",
+     "place": "muttadile-small",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 12,
+     "noSpecial": true
+    },
+    {
+     "name": "Big Muttadile",
      "place": "muttadile-big",
      "styles": [
-      "RANGED",
-      "MAGIC"
+      "RANGED"
      ],
-     "share": 8
+     "share": 12,
+     "noSpecial": true
     },
     {
      "name": "Olm's right hand",
@@ -2000,7 +2046,7 @@
      "styles": [
       "MAGIC"
      ],
-     "share": 16,
+     "share": 120,
      "noSpecial": true
     },
     {
@@ -2009,7 +2055,7 @@
      "styles": [
       "MELEE"
      ],
-     "share": 16
+     "share": 120
     },
     {
      "name": "Olm's head",
@@ -2017,7 +2063,7 @@
      "styles": [
       "RANGED"
      ],
-     "share": 22
+     "share": 60
     }
    ]
   },
@@ -2111,7 +2157,7 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "The Nylocas boss heals from the wrong style, so match its colour.",
+    "note": "Drop the salve amulet after Bloat. The Nylocas boss heals from the wrong style, so match its form. In phase 1 of Verzik you use the Dawnbringer from the room.",
     "hp": 3500,
     "floor": 150,
     "demonbane": 100,
@@ -2133,7 +2179,13 @@
     "brew": 4,
     "karambwan": 0,
     "food": 2,
-    "items": [],
+    "items": [
+     {
+      "supply": "stamina",
+      "count": 1,
+      "optional": false
+     }
+    ],
     "swaps": [
      {
       "place": "xarpus",
@@ -2148,7 +2200,7 @@
     ],
     "restore": true,
     "wild": false,
-    "thralls": true,
+    "thralls": false,
     "solo": false
    },
    "achievements": "theatre of blood",
@@ -2160,7 +2212,7 @@
       "MELEE",
       "RANGED"
      ],
-     "share": 15
+     "share": 35
     },
     {
      "name": "Maiden's nylocas",
@@ -2168,7 +2220,7 @@
      "styles": [
       "BARRAGE"
      ],
-     "share": 3,
+     "share": 6,
      "optional": true
     },
     {
@@ -2177,33 +2229,41 @@
      "styles": [
       "MELEE"
      ],
-     "share": 10
+     "share": 20
     },
     {
-     "name": "Melee nylocas",
+     "name": "Nylocas waves",
+     "place": "nylocas",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 20,
+     "noSpecial": true
+    },
+    {
+     "name": "Nylocas boss, melee form",
      "place": "vasilias",
      "styles": [
       "MELEE"
      ],
-     "share": 6,
-     "noSpecial": true
+     "share": 8
     },
     {
-     "name": "Ranged nylocas",
+     "name": "Nylocas boss, ranged form",
      "place": "vasilias",
      "styles": [
       "RANGED"
      ],
-     "share": 6,
+     "share": 8,
      "noSpecial": true
     },
     {
-     "name": "Magic nylocas",
+     "name": "Nylocas boss, magic form",
      "place": "vasilias",
      "styles": [
       "MAGIC"
      ],
-     "share": 6,
+     "share": 8,
      "noSpecial": true
     },
     {
@@ -2212,7 +2272,7 @@
      "styles": [
       "MELEE"
      ],
-     "share": 14
+     "share": 40
     },
     {
      "name": "Xarpus",
@@ -2220,15 +2280,23 @@
      "styles": [
       "MELEE"
      ],
-     "share": 14
+     "share": 50
     },
     {
-     "name": "Verzik",
+     "name": "Verzik, phase 2",
+     "place": "verzik-2",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 35
+    },
+    {
+     "name": "Verzik, phase 3",
      "place": "tob",
      "styles": [
       "MELEE"
      ],
-     "share": 26
+     "share": 35
     }
    ]
   },
@@ -2332,7 +2400,7 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Akkha blocks one style at a time. Keep melee for his last part.",
+    "note": "Akkha blocks one style at a time, so keep melee for his last part. Every melee hit on the core is your highest, so a fast weapon is best. Drink an antipoison before Kephri.",
     "hp": 880,
     "floor": 120,
     "demonbane": 100,
@@ -2398,7 +2466,17 @@
      "styles": [
       "MELEE"
      ],
-     "share": 11
+     "share": 30
+    },
+    {
+     "name": "Kephri's swarms",
+     "place": "toa-swarm",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 4,
+     "optional": true,
+     "noSpecial": true
     },
     {
      "name": "Zebak",
@@ -2407,7 +2485,7 @@
       "RANGED",
       "MAGIC"
      ],
-     "share": 15
+     "share": 58
     },
     {
      "name": "Akkha",
@@ -2416,7 +2494,7 @@
       "RANGED",
       "MAGIC"
      ],
-     "share": 9,
+     "share": 28,
      "noSpecial": true
     },
     {
@@ -2425,7 +2503,7 @@
      "styles": [
       "MELEE"
      ],
-     "share": 7,
+     "share": 12,
      "noSpecial": true
     },
     {
@@ -2435,15 +2513,24 @@
       "MELEE",
       "RANGED"
      ],
-     "share": 12
+     "share": 38
     },
     {
-     "name": "Wardens' core and siphons",
-     "place": "toa",
+     "name": "Obelisk",
+     "place": "toa-obelisk",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 26
+    },
+    {
+     "name": "Wardens' core",
+     "place": "toa-core",
      "styles": [
       "MELEE"
      ],
-     "share": 10
+     "share": 25
     },
     {
      "name": "Wardens' last phase",
@@ -2452,7 +2539,7 @@
       "RANGED",
       "MAGIC"
      ],
-     "share": 36
+     "share": 88
     }
    ]
   },
@@ -3103,7 +3190,8 @@
      }
     },
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "note": "The twisted bow is best against Ket-Zek and Jad, and the blowpipe against the smaller monsters."
    },
    "group": "Waves",
    "kit": {
@@ -3122,12 +3210,21 @@
    "achievements": "tztok-jad",
    "run": [
     {
-     "name": "Waves",
-     "place": "caves",
+     "name": "Tok-Xil and Yt-MejKot",
+     "place": "tok-xil",
      "styles": [
       "RANGED"
      ],
-     "share": 60,
+     "share": 40,
+     "noSpecial": true
+    },
+    {
+     "name": "Ket-Zek",
+     "place": "ket-zek",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 56,
      "noSpecial": true
     },
     {
@@ -3136,7 +3233,7 @@
      "styles": [
       "RANGED"
      ],
-     "share": 40,
+     "share": 15,
      "noSpecial": true
     }
    ]
@@ -3220,7 +3317,7 @@
     "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Kill the mager first when you can, because it revives others. Zuk is immune to melee.",
+    "note": "Freeze the nibblers with Ice Barrage at the start of a wave. Kill the mager first when you can, because it revives others. Zuk is immune to melee.",
     "hp": 1200,
     "floor": 0,
     "demonbane": 100,
@@ -3267,12 +3364,22 @@
    "achievements": "tzkal-zuk",
    "run": [
     {
+     "name": "Nibblers and healing",
+     "place": "jal-nib",
+     "styles": [
+      "BARRAGE"
+     ],
+     "share": 15,
+     "noSpecial": true
+    },
+    {
      "name": "Rangers",
      "place": "jal-xil",
      "styles": [
       "RANGED"
      ],
-     "share": 10
+     "share": 25,
+     "noSpecial": true
     },
     {
      "name": "Meleers",
@@ -3280,7 +3387,8 @@
      "styles": [
       "RANGED"
      ],
-     "share": 8
+     "share": 19,
+     "noSpecial": true
     },
     {
      "name": "Blobs",
@@ -3288,16 +3396,8 @@
      "styles": [
       "RANGED"
      ],
-     "share": 8
-    },
-    {
-     "name": "Small monsters and healing",
-     "place": "jal-ak",
-     "styles": [
-      "BARRAGE"
-     ],
-     "share": 8,
-     "optional": true
+     "share": 30,
+     "noSpecial": true
     },
     {
      "name": "Magers",
@@ -3305,7 +3405,8 @@
      "styles": [
       "RANGED"
      ],
-     "share": 20
+     "share": 40,
+     "noSpecial": true
     },
     {
      "name": "Jads",
@@ -3313,7 +3414,8 @@
      "styles": [
       "RANGED"
      ],
-     "share": 14
+     "share": 18,
+     "noSpecial": true
     },
     {
      "name": "Zuk",
@@ -3321,7 +3423,17 @@
      "styles": [
       "RANGED"
      ],
-     "share": 32
+     "share": 20,
+     "noSpecial": true
+    },
+    {
+     "name": "Zuk's healers",
+     "place": "jal-mejjak",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 4,
+     "noSpecial": true
     }
    ]
   },
@@ -3384,7 +3496,7 @@
     "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Keep Dragon claws or another strong special for the last 10% of Sol Heredit.",
+    "note": "Keep the claws for the last 10% of Sol Heredit. A dragon warhammer or Elder maul is not advised for a first quiver.",
     "hp": 1500,
     "floor": 0,
     "demonbane": 100,
@@ -3411,7 +3523,18 @@
     "brew": 6,
     "karambwan": 0,
     "food": 0,
-    "items": [],
+    "items": [
+     {
+      "supply": "finisher",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "healspec",
+      "count": 1,
+      "optional": true
+     }
+    ],
     "swaps": [
      {
       "place": "col-serpent-shaman",
@@ -3435,17 +3558,21 @@
      "name": "Serpent shaman",
      "place": "col-serpent-shaman",
      "styles": [
-      "RANGED"
+      "RANGED",
+      "MAGIC"
      ],
-     "share": 8
+     "share": 10,
+     "noSpecial": true
     },
     {
      "name": "Jaguar warriors",
      "place": "col-jaguar-warrior",
      "styles": [
-      "MELEE"
+      "RANGED",
+      "MAGIC"
      ],
-     "share": 10
+     "share": 8,
+     "noSpecial": true
     },
     {
      "name": "Javelin Colossus",
@@ -3454,7 +3581,8 @@
       "RANGED",
       "MAGIC"
      ],
-     "share": 14
+     "share": 22,
+     "noSpecial": true
     },
     {
      "name": "Manticore",
@@ -3463,7 +3591,8 @@
       "RANGED",
       "MAGIC"
      ],
-     "share": 16
+     "share": 22,
+     "noSpecial": true
     },
     {
      "name": "Shockwave Colossus",
@@ -3472,7 +3601,8 @@
       "RANGED",
       "MAGIC"
      ],
-     "share": 12
+     "share": 9,
+     "noSpecial": true
     },
     {
      "name": "Minotaur",
@@ -3481,7 +3611,7 @@
       "RANGED",
       "MAGIC"
      ],
-     "share": 10,
+     "share": 13,
      "noSpecial": true
     },
     {
@@ -3490,7 +3620,8 @@
      "styles": [
       "MELEE"
      ],
-     "share": 30
+     "share": 30,
+     "noSpecial": true
     }
    ]
   },
@@ -21547,6 +21678,434 @@
     "thralls": true,
     "solo": false
    }
+  },
+  {
+   "id": "vasa-crystal",
+   "name": "CoX: Vasa's crystals",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "xerician"
+    ],
+    "defence": 100,
+    "magic": 100,
+    "magicAttack": 0,
+    "hp": 120,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": -5,
+    "slash": 180,
+    "crush": 180,
+    "magicBonus": 0,
+    "light": 0,
+    "standard": 0,
+    "heavy": 0,
+    "size": 4,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "Immune.",
+      "blocked": true
+     },
+     "MAGIC": {
+      "text": "A third of the damage.",
+      "avoid": true,
+      "factor": 0.34
+     }
+    }
+   }
+  },
+  {
+   "id": "mystic",
+   "name": "CoX: Skeletal Mystics",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "undead",
+     "xerician"
+    ],
+    "defence": 187,
+    "magic": 140,
+    "magicAttack": 40,
+    "hp": 160,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 155,
+    "slash": 155,
+    "crush": 75,
+    "magicBonus": 140,
+    "light": 115,
+    "standard": 115,
+    "heavy": 75,
+    "size": 2,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {}
+   }
+  },
+  {
+   "id": "cox-shaman",
+   "name": "CoX: Lizardman shamans",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "xerician"
+    ],
+    "defence": 210,
+    "magic": 130,
+    "magicAttack": 0,
+    "hp": 190,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 102,
+    "slash": 160,
+    "crush": 150,
+    "magicBonus": 160,
+    "light": -10,
+    "standard": 0,
+    "heavy": 0,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {}
+   }
+  },
+  {
+   "id": "vespula-portal",
+   "name": "CoX: Vespula's portal",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "xerician"
+    ],
+    "defence": 176,
+    "magic": 176,
+    "magicAttack": 0,
+    "hp": 250,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 60,
+    "light": 140,
+    "standard": 140,
+    "heavy": 110,
+    "size": 4,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "element": "fire",
+    "severity": 50
+   }
+  },
+  {
+   "id": "toa-obelisk",
+   "name": "ToA: Obelisk",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 100,
+    "magic": 100,
+    "magicAttack": 0,
+    "hp": 260,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 70,
+    "slash": 70,
+    "crush": 70,
+    "magicBonus": 50,
+    "light": 60,
+    "standard": 20,
+    "heavy": 60,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "tombs": true
+   }
+  },
+  {
+   "id": "toa-core",
+   "name": "ToA: Wardens' core",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 1,
+    "magic": 190,
+    "magicAttack": 225,
+    "hp": 4500,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": -60,
+    "slash": -60,
+    "crush": -60,
+    "magicBonus": -30,
+    "light": 70,
+    "standard": 70,
+    "heavy": 70,
+    "size": 5,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "tombs": true,
+    "element": "earth",
+    "severity": 50
+   }
+  },
+  {
+   "id": "toa-swarm",
+   "name": "ToA: Scarab swarms",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 0,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 10,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": -100,
+    "slash": -100,
+    "crush": -100,
+    "magicBonus": -100,
+    "light": -100,
+    "standard": -100,
+    "heavy": -100,
+    "size": 1,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "tombs": true,
+    "element": "fire",
+    "severity": 40
+   }
+  },
+  {
+   "id": "nylocas",
+   "name": "ToB: Nylocas waves",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 20,
+    "magic": 20,
+    "magicAttack": 500,
+    "hp": 22,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 0,
+    "standard": 0,
+    "heavy": 0,
+    "size": 2,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "element": "fire",
+    "severity": 15
+   }
+  },
+  {
+   "id": "verzik-2",
+   "name": "ToB: Verzik, phase 2",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 200,
+    "magic": 400,
+    "magicAttack": 80,
+    "hp": 3500,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 100,
+    "slash": 60,
+    "crush": 100,
+    "magicBonus": 70,
+    "light": 250,
+    "standard": 250,
+    "heavy": 250,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {}
+   }
+  },
+  {
+   "id": "jal-nib",
+   "name": "Inferno: Nibblers",
+   "group": "Waves",
+   "perHour": 0.3,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 15,
+    "magic": 15,
+    "magicAttack": 0,
+    "hp": 10,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": -20,
+    "slash": -20,
+    "crush": -20,
+    "magicBonus": -20,
+    "light": -20,
+    "standard": -20,
+    "heavy": -20,
+    "size": 1,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "element": "water",
+    "severity": 40
+   }
+  },
+  {
+   "id": "jal-mejjak",
+   "name": "Inferno: Zuk's healers",
+   "group": "Waves",
+   "perHour": 0.3,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 100,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 75,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 0,
+    "standard": 0,
+    "heavy": 0,
+    "size": 1,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "element": "water",
+    "severity": 40
+   }
+  },
+  {
+   "id": "tok-xil",
+   "name": "Fight Caves: small monsters",
+   "group": "Waves",
+   "perHour": 1,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 120,
+    "magic": 120,
+    "magicAttack": 0,
+    "hp": 80,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 0,
+    "standard": 0,
+    "heavy": 0,
+    "size": 4,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "element": "water",
+    "severity": 40
+   }
+  },
+  {
+   "id": "ket-zek",
+   "name": "Fight Caves: Ket-Zek",
+   "group": "Waves",
+   "perHour": 1,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 240,
+    "magic": 240,
+    "magicAttack": 60,
+    "hp": 160,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 0,
+    "standard": 0,
+    "heavy": 0,
+    "size": 5,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "element": "water",
+    "severity": 40
+   }
   }
  ],
  "supplies": {
@@ -23397,6 +23956,41 @@
     "name": "Staff of air",
     "ids": [
      1381
+    ]
+   }
+  ],
+  "freeze": [
+   {
+    "name": "Zamorak godsword",
+    "ids": [
+     11808,
+     20374
+    ]
+   }
+  ],
+  "healspec": [
+   {
+    "name": "Saradomin godsword",
+    "ids": [
+     11806,
+     20372
+    ]
+   }
+  ],
+  "finisher": [
+   {
+    "name": "Dragon claws",
+    "ids": [
+     13652,
+     26708,
+     28039
+    ],
+    "usual": true
+   },
+   {
+    "name": "Burning claws",
+    "ids": [
+     29577
     ]
    }
   ]
