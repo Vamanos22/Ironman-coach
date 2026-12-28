@@ -1,89 +1,89 @@
 {
  "COOKS_ASSISTANT": {
   "name": "Cook's Assistant",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "COOKING": 300
   }
  },
  "SHEEP_SHEARER": {
   "name": "Sheep Shearer",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "CRAFTING": 150
   }
  },
  "THE_RESTLESS_GHOST": {
   "name": "The Restless Ghost",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "PRAYER": 1125
   }
  },
  "MISTHALIN_MYSTERY": {
   "name": "Misthalin Mystery",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "CRAFTING": 600
   }
  },
  "X_MARKS_THE_SPOT": {
   "name": "X Marks the Spot",
-  "hours": 0.5
+  "hours": 0.25
  },
  "WITCHS_POTION": {
   "name": "Witch's Potion",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "MAGIC": 325
   }
  },
  "CLIENT_OF_KOUREND": {
   "name": "Client of Kourend",
-  "hours": 0.5,
+  "hours": 0.75,
   "quests": [
    "X_MARKS_THE_SPOT"
   ]
  },
  "PANDEMONIUM": {
   "name": "Pandemonium",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "SAILING": 300
   }
  },
  "CHILDREN_OF_THE_SUN": {
   "name": "Children of the Sun",
-  "hours": 0.5
+  "hours": 0.25
  },
  "GERTRUDES_CAT": {
   "name": "Gertrude's Cat",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "COOKING": 1525
   }
  },
  "DADDYS_HOME": {
   "name": "Daddy's Home",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "CONSTRUCTION": 400
   }
  },
  "DEMON_SLAYER": {
   "name": "Demon Slayer",
-  "hours": 0.5
+  "hours": 0.75
  },
  "RUNE_MYSTERIES": {
   "name": "Rune Mysteries",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "RUNECRAFT": 500
   }
  },
  "TREE_GNOME_VILLAGE": {
   "name": "Tree Gnome Village",
-  "hours": 1,
+  "hours": 0.75,
   "xp": {
    "ATTACK": 11450
   },
@@ -91,35 +91,35 @@
  },
  "HAZEEL_CULT": {
   "name": "Hazeel Cult",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "THIEVING": 1500
   }
  },
  "CLOCK_TOWER": {
   "name": "Clock Tower",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "FIREMAKING": 1000
   }
  },
  "MONKS_FRIEND": {
   "name": "Monk's Friend",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "WOODCUTTING": 2000
   }
  },
  "PLAGUE_CITY": {
   "name": "Plague City",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "MINING": 2425
   }
  },
  "BIOHAZARD": {
   "name": "Biohazard",
-  "hours": 0.5,
+  "hours": 0.75,
   "quests": [
    "PLAGUE_CITY"
   ],
@@ -129,7 +129,7 @@
  },
  "ENTER_THE_ABYSS": {
   "name": "Enter the Abyss",
-  "hours": 0.5,
+  "hours": 0.25,
   "quests": [
    "RUNE_MYSTERIES"
   ],
@@ -139,7 +139,7 @@
  },
  "TEMPLE_OF_THE_EYE": {
   "name": "Temple of the Eye",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "RUNECRAFT": 10
   },
@@ -152,7 +152,7 @@
  },
  "FIGHT_ARENA": {
   "name": "Fight Arena",
-  "hours": 1,
+  "hours": 0.75,
   "xp": {
    "ATTACK": 12175,
    "THIEVING": 2175
@@ -161,7 +161,7 @@
  },
  "TRIBAL_TOTEM": {
   "name": "Tribal Totem",
-  "hours": 1,
+  "hours": 0.25,
   "skills": {
    "THIEVING": 21
   },
@@ -171,14 +171,14 @@
  },
  "SHEEP_HERDER": {
   "name": "Sheep Herder",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "HUNTER": 1000
   }
  },
  "WATERFALL_QUEST": {
   "name": "Waterfall Quest",
-  "hours": 1,
+  "hours": 0.75,
   "xp": {
    "STRENGTH": 13750,
    "ATTACK": 13750
@@ -187,28 +187,28 @@
  },
  "MURDER_MYSTERY": {
   "name": "Murder Mystery",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "CRAFTING": 1406
   }
  },
  "DORICS_QUEST": {
   "name": "Doric's Quest",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "MINING": 1300
   }
  },
  "DRUIDIC_RITUAL": {
   "name": "Druidic Ritual",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "HERBLORE": 250
   }
  },
  "WITCHS_HOUSE": {
   "name": "Witch's House",
-  "hours": 1,
+  "hours": 0.25,
   "xp": {
    "HITPOINTS": 6325
   },
@@ -216,21 +216,21 @@
  },
  "DWARF_CANNON": {
   "name": "Dwarf Cannon",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "CRAFTING": 750
   }
  },
  "MERLINS_CRYSTAL": {
   "name": "Merlin's Crystal",
-  "hours": 1,
+  "hours": 0.75,
   "xp": {
    "FIREMAKING": 1000
   }
  },
  "HOLY_GRAIL": {
   "name": "Holy Grail",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "ATTACK": 20
   },
@@ -244,7 +244,7 @@
  },
  "VAMPYRE_SLAYER": {
   "name": "Vampyre Slayer",
-  "hours": 1,
+  "hours": 0.25,
   "xp": {
    "ATTACK": 4825
   },
@@ -252,16 +252,16 @@
  },
  "THE_IDES_OF_MILK": {
   "name": "The Ides of Milk",
-  "hours": 0.5,
+  "hours": 0.75,
   "combat": 15
  },
  "MUDFOOTS_BIG_ADVENTURE": {
   "name": "Mudfoot's Big Adventure",
-  "hours": 0.5
+  "hours": 0.25
  },
  "BELOW_ICE_MOUNTAIN": {
   "name": "Below Ice Mountain",
-  "hours": 0.5,
+  "hours": 0.75,
   "points": 16,
   "xp": {
    "MINING": 1200
@@ -269,30 +269,30 @@
  },
  "BLACK_KNIGHTS_FORTRESS": {
   "name": "Black Knights' Fortress",
-  "hours": 1,
+  "hours": 0.25,
   "points": 12
  },
  "PIRATES_TREASURE": {
   "name": "Pirate's Treasure",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "COOKING": 800
   }
  },
  "OBSERVATORY_QUEST": {
   "name": "Observatory Quest",
-  "hours": 1,
+  "hours": 0.75,
   "xp": {
    "CRAFTING": 2250
   }
  },
  "ROMEO__JULIET": {
   "name": "Romeo & Juliet",
-  "hours": 0.5
+  "hours": 0.75
  },
  "PRIEST_IN_PERIL": {
   "name": "Priest in Peril",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "PRAYER": 1406
   },
@@ -300,7 +300,7 @@
  },
  "NATURE_SPIRIT": {
   "name": "Nature Spirit",
-  "hours": 1,
+  "hours": 0.75,
   "quests": [
    "THE_RESTLESS_GHOST",
    "PRIEST_IN_PERIL"
@@ -313,7 +313,7 @@
  },
  "RECRUITMENT_DRIVE": {
   "name": "Recruitment Drive",
-  "hours": 0.5,
+  "hours": 0.75,
   "quests": [
    "BLACK_KNIGHTS_FORTRESS",
    "DRUIDIC_RITUAL"
@@ -326,11 +326,11 @@
  },
  "ALFRED_GRIMHANDS_BARCRAWL": {
   "name": "Alfred Grimhand's Barcrawl",
-  "hours": 0.5
+  "hours": 1.5
  },
  "SCORPION_CATCHER": {
   "name": "Scorpion Catcher",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "PRAYER": 31
   },
@@ -343,7 +343,7 @@
  },
  "JUNGLE_POTION": {
   "name": "Jungle Potion",
-  "hours": 0.5,
+  "hours": 0.75,
   "skills": {
    "HERBLORE": 3
   },
@@ -356,14 +356,14 @@
  },
  "A_PORCINE_OF_INTEREST": {
   "name": "A Porcine of Interest",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "SLAYER": 1000
   }
  },
  "RAG_AND_BONE_MAN_I": {
   "name": "Rag and Bone Man I",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "COOKING": 500,
    "PRAYER": 500
@@ -371,14 +371,14 @@
  },
  "DEATH_PLATEAU": {
   "name": "Death Plateau",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "ATTACK": 3000
   }
  },
  "THE_QUEEN_OF_THIEVES": {
   "name": "The Queen of Thieves",
-  "hours": 1,
+  "hours": 0.25,
   "skills": {
    "THIEVING": 20
   },
@@ -392,7 +392,7 @@
  },
  "THE_FORSAKEN_TOWER": {
   "name": "The Forsaken Tower",
-  "hours": 1,
+  "hours": 0.75,
   "quests": [
    "X_MARKS_THE_SPOT",
    "CLIENT_OF_KOUREND"
@@ -404,7 +404,7 @@
  },
  "THE_DEPTHS_OF_DESPAIR": {
   "name": "The Depths of Despair",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 18
   },
@@ -418,7 +418,7 @@
  },
  "TALE_OF_THE_RIGHTEOUS": {
   "name": "Tale of the Righteous",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "STRENGTH": 16,
    "MINING": 10
@@ -433,7 +433,7 @@
  },
  "THE_ASCENT_OF_ARCEUUS": {
   "name": "The Ascent of Arceuus",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "HUNTER": 12
   },
@@ -448,7 +448,7 @@
  },
  "THE_WRITINGS_ON_THE_WALL": {
   "name": "The Writing's on the Wall",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 22,
    "THIEVING": 20
@@ -460,7 +460,7 @@
  },
  "THE_GRAND_TREE": {
   "name": "The Grand Tree",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 25
   },
@@ -473,7 +473,7 @@
  },
  "MOUNTAIN_DAUGHTER": {
   "name": "Mountain Daughter",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 20
   },
@@ -484,11 +484,11 @@
  },
  "SHIELD_OF_ARRAV": {
   "name": "Shield of Arrav",
-  "hours": 0.5
+  "hours": 0.75
  },
  "THE_DIG_SITE": {
   "name": "The Dig Site",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 10,
    "HERBLORE": 10,
@@ -501,7 +501,7 @@
  },
  "THE_GOLEM": {
   "name": "The Golem",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "CRAFTING": 20,
    "THIEVING": 25
@@ -513,7 +513,7 @@
  },
  "ETHICALLY_ACQUIRED_ANTIQUITIES": {
   "name": "Ethically Acquired Antiquities",
-  "hours": 0.5,
+  "hours": 0.75,
   "skills": {
    "THIEVING": 25
   },
@@ -527,7 +527,7 @@
  },
  "TWILIGHTS_PROMISE": {
   "name": "Twilight's Promise",
-  "hours": 1,
+  "hours": 0.75,
   "quests": [
    "CHILDREN_OF_THE_SUN"
   ],
@@ -537,7 +537,7 @@
  },
  "DEATH_ON_THE_ISLE": {
   "name": "Death on the Isle",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "THIEVING": 34,
    "AGILITY": 32
@@ -553,14 +553,14 @@
  },
  "GOBLIN_DIPLOMACY": {
   "name": "Goblin Diplomacy",
-  "hours": 0.5,
+  "hours": 0.25,
   "xp": {
    "CRAFTING": 200
   }
  },
  "THE_LOST_TRIBE": {
   "name": "The Lost Tribe",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 13,
    "THIEVING": 13,
@@ -576,7 +576,7 @@
  },
  "DEATH_TO_THE_DORGESHUUN": {
   "name": "Death to the Dorgeshuun",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 23,
    "THIEVING": 23
@@ -591,7 +591,7 @@
  },
  "THE_KNIGHTS_SWORD": {
   "name": "The Knight's Sword",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "MINING": 10
   },
@@ -601,7 +601,7 @@
  },
  "PRINCE_ALI_RESCUE": {
   "name": "Prince Ali Rescue",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "SMITHING": 500,
    "CRAFTING": 500
@@ -609,7 +609,7 @@
  },
  "THE_FEUD": {
   "name": "The Feud",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "THIEVING": 30
   },
@@ -619,18 +619,18 @@
  },
  "THE_CORSAIR_CURSE": {
   "name": "The Corsair Curse",
-  "hours": 1,
+  "hours": 0.75,
   "xp": {
    "FIREMAKING": 1200
   }
  },
  "IN_SEARCH_OF_KNOWLEDGE": {
   "name": "In Search of Knowledge",
-  "hours": 0.5
+  "hours": 1.5
  },
  "ICTHLARINS_LITTLE_HELPER": {
   "name": "Icthlarin's Little Helper",
-  "hours": 1,
+  "hours": 1.5,
   "quests": [
    "GERTRUDES_CAT"
   ],
@@ -642,7 +642,7 @@
  },
  "SHADOW_OF_THE_STORM": {
   "name": "Shadow of the Storm",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 30
   },
@@ -653,7 +653,7 @@
  },
  "SEA_SLUG": {
   "name": "Sea Slug",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "FIREMAKING": 30
   },
@@ -663,7 +663,7 @@
  },
  "FISHING_CONTEST": {
   "name": "Fishing Contest",
-  "hours": 0.5,
+  "hours": 0.25,
   "skills": {
    "FISHING": 10
   },
@@ -673,7 +673,7 @@
  },
  "THE_RIBBITING_TALE_OF_A_LILY_PAD_LABOUR_DISPUTE": {
   "name": "The Ribbiting Tale of a Lily Pad Labour Dispute",
-  "hours": 0.5,
+  "hours": 0.25,
   "skills": {
    "WOODCUTTING": 15
   },
@@ -686,7 +686,7 @@
  },
  "LOST_CITY": {
   "name": "Lost City",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "CRAFTING": 31,
    "WOODCUTTING": 36
@@ -698,7 +698,7 @@
  },
  "FAIRYTALE_I__GROWING_PAINS": {
   "name": "Fairytale I - Growing Pains",
-  "hours": 1,
+  "hours": 1.5,
   "quests": [
    "LOST_CITY",
    "NATURE_SPIRIT"
@@ -711,7 +711,7 @@
  },
  "RATCATCHERS": {
   "name": "Ratcatchers",
-  "hours": 1,
+  "hours": 1.5,
   "quests": [
    "ICTHLARINS_LITTLE_HELPER"
   ],
@@ -721,7 +721,7 @@
  },
  "GHOSTS_AHOY": {
   "name": "Ghosts Ahoy",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 25,
    "COOKING": 20
@@ -736,7 +736,7 @@
  },
  "CREATURE_OF_FENKENSTRAIN": {
   "name": "Creature of Fenkenstrain",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 20,
    "THIEVING": 25
@@ -751,7 +751,7 @@
  },
  "SHADES_OF_MORTTON": {
   "name": "Shades of Mort'ton",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "CRAFTING": 20,
    "HERBLORE": 15,
@@ -767,7 +767,7 @@
  },
  "MAKING_HISTORY": {
   "name": "Making History",
-  "hours": 1,
+  "hours": 0.75,
   "quests": [
    "PRIEST_IN_PERIL"
   ],
@@ -778,7 +778,7 @@
  },
  "TEMPLE_OF_IKOV": {
   "name": "Temple of Ikov",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "THIEVING": 42,
    "RANGED": 40
@@ -790,7 +790,7 @@
  },
  "THE_BIRDS_AND_THE_WASPS": {
   "name": "The Birds and the Wasps",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "HUNTER": 1000,
    "FLETCHING": 250
@@ -798,14 +798,14 @@
  },
  "BONE_VOYAGE": {
   "name": "Bone Voyage",
-  "hours": 1,
+  "hours": 0.75,
   "quests": [
    "THE_DIG_SITE"
   ]
  },
  "THE_TOURIST_TRAP": {
   "name": "The Tourist Trap",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "FLETCHING": 10,
    "SMITHING": 20
@@ -813,7 +813,7 @@
  },
  "WANTED": {
   "name": "Wanted!",
-  "hours": 1,
+  "hours": 1.5,
   "quests": [
    "ENTER_THE_ABYSS",
    "RECRUITMENT_DRIVE",
@@ -827,11 +827,11 @@
  },
  "ERNEST_THE_CHICKEN": {
   "name": "Ernest the Chicken",
-  "hours": 0.5
+  "hours": 0.25
  },
  "ANIMAL_MAGNETISM": {
   "name": "Animal Magnetism",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "SLAYER": 18,
    "CRAFTING": 19,
@@ -852,14 +852,14 @@
  },
  "IMP_CATCHER": {
   "name": "Imp Catcher",
-  "hours": 0.5,
+  "hours": 0.75,
   "xp": {
    "MAGIC": 875
   }
  },
  "WATCHTOWER": {
   "name": "Watchtower",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "MAGIC": 15,
    "THIEVING": 15,
@@ -873,7 +873,7 @@
  },
  "THE_GIANT_DWARF": {
   "name": "The Giant Dwarf",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 12,
    "FIREMAKING": 16,
@@ -891,7 +891,7 @@
  },
  "FORGETTABLE_TALE": {
   "name": "Forgettable Tale...",
-  "hours": 1,
+  "hours": 2.5,
   "skills": {
    "COOKING": 22,
    "FARMING": 17
@@ -907,7 +907,7 @@
  },
  "BIG_CHOMPY_BIRD_HUNTING": {
   "name": "Big Chompy Bird Hunting",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "RANGED": 30,
    "COOKING": 30,
@@ -921,7 +921,7 @@
  },
  "ZOGRE_FLESH_EATERS": {
   "name": "Zogre Flesh Eaters",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "SMITHING": 4,
    "HERBLORE": 8,
@@ -939,7 +939,7 @@
  },
  "ANOTHER_SLICE_OF_HAM": {
   "name": "Another Slice of H.A.M.",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "ATTACK": 15,
    "PRAYER": 25
@@ -956,7 +956,7 @@
  },
  "SPIRITS_OF_THE_ELID": {
   "name": "Spirits of the Elid",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "MAGIC": 33,
    "RANGED": 37,
@@ -971,7 +971,7 @@
  },
  "DRAGON_SLAYER_I": {
   "name": "Dragon Slayer I",
-  "hours": 2,
+  "hours": 1.5,
   "points": 32,
   "combat": 45,
   "xp": {
@@ -981,7 +981,7 @@
  },
  "HORROR_FROM_THE_DEEP": {
   "name": "Horror from the Deep",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 35
   },
@@ -996,7 +996,7 @@
  },
  "THE_GARDEN_OF_DEATH": {
   "name": "The Garden of Death",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "FARMING": 20
   },
@@ -1006,7 +1006,7 @@
  },
  "ENLIGHTENED_JOURNEY": {
   "name": "Enlightened Journey",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "FIREMAKING": 20,
    "FARMING": 30,
@@ -1023,7 +1023,7 @@
  },
  "GARDEN_OF_TRANQUILLITY": {
   "name": "Garden of Tranquillity",
-  "hours": 1,
+  "hours": 2.5,
   "skills": {
    "FARMING": 25
   },
@@ -1037,7 +1037,7 @@
  },
  "IN_SEARCH_OF_THE_MYREQUE": {
   "name": "In Search of the Myreque",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 25
   },
@@ -1055,7 +1055,7 @@
  },
  "IN_AID_OF_THE_MYREQUE": {
   "name": "In Aid of the Myreque",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 25,
    "MINING": 15,
@@ -1074,7 +1074,7 @@
  },
  "DARKNESS_OF_HALLOWVALE": {
   "name": "Darkness of Hallowvale",
-  "hours": 2,
+  "hours": 2.5,
   "skills": {
    "CONSTRUCTION": 5,
    "MINING": 20,
@@ -1096,7 +1096,7 @@
  },
  "A_TAIL_OF_TWO_CATS": {
   "name": "A Tail of Two Cats",
-  "hours": 1,
+  "hours": 1.5,
   "quests": [
    "ICTHLARINS_LITTLE_HELPER"
   ],
@@ -1104,7 +1104,7 @@
  },
  "TOWER_OF_LIFE": {
   "name": "Tower of Life",
-  "hours": 0.5,
+  "hours": 1.5,
   "skills": {
    "CONSTRUCTION": 10
   },
@@ -1116,7 +1116,7 @@
  },
  "TAI_BWO_WANNAI_TRIO": {
   "name": "Tai Bwo Wannai Trio",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "FIREMAKING": 30,
    "AGILITY": 15,
@@ -1136,7 +1136,7 @@
  },
  "TROLL_STRONGHOLD": {
   "name": "Troll Stronghold",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 15
   },
@@ -1150,7 +1150,7 @@
  },
  "EADGARS_RUSE": {
   "name": "Eadgar's Ruse",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "HERBLORE": 31
   },
@@ -1165,7 +1165,7 @@
  },
  "MY_ARMS_BIG_ADVENTURE": {
   "name": "My Arm's Big Adventure",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "WOODCUTTING": 10,
    "FARMING": 29
@@ -1183,7 +1183,7 @@
  },
  "THE_FREMENNIK_TRIALS": {
   "name": "The Fremennik Trials",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "FLETCHING": 25,
    "WOODCUTTING": 40,
@@ -1205,7 +1205,7 @@
  },
  "SHILO_VILLAGE": {
   "name": "Shilo Village",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 20,
    "AGILITY": 32
@@ -1220,7 +1220,7 @@
  },
  "TROLL_ROMANCE": {
   "name": "Troll Romance",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 28
   },
@@ -1235,7 +1235,7 @@
  },
  "THE_EYES_OF_GLOUPHRIE": {
   "name": "The Eyes of Glouphrie",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "CONSTRUCTION": 5,
    "MAGIC": 46
@@ -1253,7 +1253,7 @@
  },
  "ELEMENTAL_WORKSHOP_I": {
   "name": "Elemental Workshop I",
-  "hours": 0.5,
+  "hours": 0.25,
   "skills": {
    "MINING": 20,
    "SMITHING": 20,
@@ -1266,7 +1266,7 @@
  },
  "ELEMENTAL_WORKSHOP_II": {
   "name": "Elemental Workshop II",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "MAGIC": 20,
    "SMITHING": 30
@@ -1282,7 +1282,7 @@
  },
  "PRYING_TIMES": {
   "name": "Prying Times",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "SAILING": 12,
    "SMITHING": 30
@@ -1299,7 +1299,7 @@
  },
  "SLEEPING_GIANTS": {
   "name": "Sleeping Giants",
-  "hours": 1,
+  "hours": 0.25,
   "skills": {
    "SMITHING": 15
   },
@@ -1310,7 +1310,7 @@
  },
  "A_SHELL_OF_A_FRIEND": {
   "name": "A Shell of a Friend",
-  "hours": 1,
+  "hours": 0.25,
   "skills": {
    "HERBLORE": 16,
    "CONSTRUCTION": 15
@@ -1327,7 +1327,7 @@
  },
  "THE_FREMENNIK_ISLES": {
   "name": "The Fremennik Isles",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 40,
    "CONSTRUCTION": 20,
@@ -1346,7 +1346,7 @@
  },
  "GETTING_AHEAD": {
   "name": "Getting Ahead",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "CRAFTING": 30,
    "CONSTRUCTION": 26
@@ -1359,7 +1359,7 @@
  },
  "MEAT_AND_GREET": {
   "name": "Meat and Greet",
-  "hours": 2,
+  "hours": 0.75,
   "quests": [
    "CHILDREN_OF_THE_SUN"
   ],
@@ -1370,7 +1370,7 @@
  },
  "HAUNTED_MINE": {
   "name": "Haunted Mine",
-  "hours": 2,
+  "hours": 0.75,
   "skills": {
    "CRAFTING": 35
   },
@@ -1384,7 +1384,7 @@
  },
  "CONTACT": {
   "name": "Contact!",
-  "hours": 2,
+  "hours": 0.75,
   "quests": [
    "PRINCE_ALI_RESCUE",
    "ICTHLARINS_LITTLE_HELPER"
@@ -1396,7 +1396,7 @@
  },
  "MONKEY_MADNESS_I": {
   "name": "Monkey Madness I",
-  "hours": 3,
+  "hours": 2.5,
   "quests": [
    "THE_GRAND_TREE",
    "TREE_GNOME_VILLAGE"
@@ -1405,7 +1405,7 @@
  },
  "OLAFS_QUEST": {
   "name": "Olaf's Quest",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "FIREMAKING": 40,
    "WOODCUTTING": 50
@@ -1420,7 +1420,7 @@
  },
  "TEARS_OF_GUTHIX": {
   "name": "Tears of Guthix",
-  "hours": 1,
+  "hours": 0.25,
   "skills": {
    "FIREMAKING": 49,
    "CRAFTING": 20,
@@ -1434,7 +1434,7 @@
  },
  "ONE_SMALL_FAVOUR": {
   "name": "One Small Favour",
-  "hours": 2,
+  "hours": 2.5,
   "skills": {
    "AGILITY": 36,
    "CRAFTING": 25,
@@ -1450,7 +1450,7 @@
  },
  "THE_SLUG_MENACE": {
   "name": "The Slug Menace",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 30,
    "RUNECRAFT": 30,
@@ -1470,7 +1470,7 @@
  },
  "BETWEEN_A_ROCK": {
   "name": "Between a Rock...",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "DEFENCE": 30,
    "MINING": 40,
@@ -1489,7 +1489,7 @@
  },
  "COLD_WAR": {
   "name": "Cold War",
-  "hours": 1,
+  "hours": 1.5,
   "skills": {
    "HUNTER": 10,
    "AGILITY": 30,
@@ -1507,7 +1507,7 @@
  },
  "UNDERGROUND_PASS": {
   "name": "Underground Pass",
-  "hours": 2,
+  "hours": 2.5,
   "skills": {
    "RANGED": 25
   },
@@ -1522,14 +1522,14 @@
  },
  "SKIPPY_AND_THE_MOGRES": {
   "name": "Skippy and the Mogres",
-  "hours": 0.5,
+  "hours": 0.25,
   "skills": {
    "COOKING": 20
   }
  },
  "RAG_AND_BONE_MAN_II": {
   "name": "Rag and Bone Man II",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "SLAYER": 40,
    "DEFENCE": 20
@@ -1545,7 +1545,7 @@
  },
  "LAIR_OF_TARN_RAZORLOR": {
   "name": "Lair of Tarn Razorlor",
-  "hours": 0.5,
+  "hours": 1.5,
   "skills": {
    "SLAYER": 40
   },
@@ -1558,7 +1558,7 @@
  },
  "CURRENT_AFFAIRS": {
   "name": "Current Affairs",
-  "hours": 0.5,
+  "hours": 0.75,
   "skills": {
    "SAILING": 22,
    "FISHING": 10
@@ -1573,7 +1573,7 @@
  },
  "CRAB_QUEST": {
   "name": "Crab Quest",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "FISHING": 30,
    "SAILING": 40
@@ -1586,7 +1586,7 @@
  },
  "RUM_DEAL": {
   "name": "Rum Deal",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 42,
    "FISHING": 50,
@@ -1607,7 +1607,7 @@
  },
  "CABIN_FEVER": {
   "name": "Cabin Fever",
-  "hours": 2,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 42,
    "CRAFTING": 45,
@@ -1628,7 +1628,7 @@
  },
  "HIS_FAITHFUL_SERVANTS": {
   "name": "His Faithful Servants",
-  "hours": 0.5,
+  "hours": 0.25,
   "quests": [
    "PRIEST_IN_PERIL"
   ],
@@ -1639,7 +1639,7 @@
  },
  "THE_GREAT_BRAIN_ROBBERY": {
   "name": "The Great Brain Robbery",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 16,
    "CONSTRUCTION": 30,
@@ -1659,7 +1659,7 @@
  },
  "SCRAMBLED": {
   "name": "Scrambled!",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "CONSTRUCTION": 38,
    "COOKING": 36,
@@ -1677,7 +1677,7 @@
  },
  "THE_HAND_IN_THE_SAND": {
   "name": "The Hand in the Sand",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "THIEVING": 17,
    "CRAFTING": 49
@@ -1690,7 +1690,7 @@
  },
  "ENAKHRAS_LAMENT": {
   "name": "Enakhra's Lament",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 50,
    "FIREMAKING": 45,
@@ -1707,7 +1707,7 @@
  },
  "HEROES_QUEST": {
   "name": "Heroes' Quest",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "COOKING": 53,
    "FISHING": 53,
@@ -1739,7 +1739,7 @@
  },
  "THRONE_OF_MISCELLANIA": {
   "name": "Throne of Miscellania",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "WOODCUTTING": 45,
    "FARMING": 10,
@@ -1760,7 +1760,7 @@
  },
  "ROYAL_TROUBLE": {
   "name": "Royal Trouble",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 40,
    "SLAYER": 40
@@ -1777,7 +1777,7 @@
  },
  "DESERT_TREASURE_I": {
   "name": "Desert Treasure I",
-  "hours": 3,
+  "hours": 2.5,
   "skills": {
    "THIEVING": 53,
    "MAGIC": 50,
@@ -1799,7 +1799,7 @@
  },
  "A_TASTE_OF_HOPE": {
   "name": "A Taste of Hope",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 48,
    "AGILITY": 45,
@@ -1814,7 +1814,7 @@
  },
  "FAMILY_CREST": {
   "name": "Family Crest",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "MINING": 40,
    "SMITHING": 40,
@@ -1830,7 +1830,7 @@
  },
  "LEGENDS_QUEST": {
   "name": "Legends' Quest",
-  "hours": 3,
+  "hours": 2.5,
   "skills": {
    "AGILITY": 50,
    "CRAFTING": 50,
@@ -1855,11 +1855,11 @@
  },
  "CURSE_OF_THE_EMPTY_LORD": {
   "name": "Curse of the Empty Lord",
-  "hours": 0.5
+  "hours": 1.5
  },
  "THE_GENERALS_SHADOW": {
   "name": "The General's Shadow",
-  "hours": 0.5,
+  "hours": 1.5,
   "quests": [
    "CURSE_OF_THE_EMPTY_LORD",
    "FIGHT_ARENA"
@@ -1870,7 +1870,7 @@
  },
  "A_NEW_LEAF": {
   "name": "A New Leaf",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "FARMING": 45,
    "COOKING": 35,
@@ -1888,7 +1888,7 @@
  },
  "A_SOULS_BANE": {
   "name": "A Soul's Bane",
-  "hours": 1,
+  "hours": 0.75,
   "combat": 30,
   "xp": {
    "DEFENCE": 500,
@@ -1897,7 +1897,7 @@
  },
  "LAND_OF_THE_GOBLINS": {
   "name": "Land of the Goblins",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 38,
    "FISHING": 40,
@@ -1918,7 +1918,7 @@
  },
  "FAIRYTALE_II__CURE_A_QUEEN": {
   "name": "Fairytale II - Cure a Queen",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "THIEVING": 40,
    "FARMING": 49,
@@ -1935,7 +1935,7 @@
  },
  "A_KINGDOM_DIVIDED": {
   "name": "A Kingdom Divided",
-  "hours": 2,
+  "hours": 2.5,
   "skills": {
    "AGILITY": 54,
    "THIEVING": 52,
@@ -1957,7 +1957,7 @@
  },
  "THE_HEART_OF_DARKNESS": {
   "name": "The Heart of Darkness",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "MINING": 55,
    "THIEVING": 48,
@@ -1977,7 +1977,7 @@
  },
  "PERILOUS_MOONS": {
   "name": "Perilous Moons",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "SLAYER": 48,
    "HUNTER": 20,
@@ -1998,7 +1998,7 @@
  },
  "REGICIDE": {
   "name": "Regicide",
-  "hours": 2,
+  "hours": 2.5,
   "skills": {
    "CRAFTING": 10,
    "AGILITY": 56
@@ -2013,7 +2013,7 @@
  },
  "ROVING_ELVES": {
   "name": "Roving Elves",
-  "hours": 2,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 56
   },
@@ -2028,7 +2028,7 @@
  },
  "MOURNINGS_END_PART_I": {
   "name": "Mourning's End Part I",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "RANGED": 60,
    "THIEVING": 50
@@ -2046,7 +2046,7 @@
  },
  "MOURNINGS_END_PART_II": {
   "name": "Mourning's End Part II",
-  "hours": 3,
+  "hours": 2.5,
   "quests": [
    "MOURNINGS_END_PART_I"
   ],
@@ -2057,7 +2057,7 @@
  },
  "LUNAR_DIPLOMACY": {
   "name": "Lunar Diplomacy",
-  "hours": 2,
+  "hours": 2.5,
   "skills": {
    "HERBLORE": 5,
    "CRAFTING": 61,
@@ -2081,7 +2081,7 @@
  },
  "WHAT_LIES_BELOW": {
   "name": "What Lies Below",
-  "hours": 1,
+  "hours": 0.75,
   "skills": {
    "RUNECRAFT": 35
   },
@@ -2096,7 +2096,7 @@
  },
  "KINGS_RANSOM": {
   "name": "King's Ransom",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "MAGIC": 45,
    "DEFENCE": 65
@@ -2115,7 +2115,7 @@
  },
  "SWAN_SONG": {
   "name": "Swan Song",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "MAGIC": 66,
    "COOKING": 62,
@@ -2138,7 +2138,7 @@
  },
  "GRIM_TALES": {
   "name": "Grim Tales",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "FARMING": 45,
    "HERBLORE": 52,
@@ -2161,7 +2161,7 @@
  },
  "DREAM_MENTOR": {
   "name": "Dream Mentor",
-  "hours": 3,
+  "hours": 1.5,
   "quests": [
    "LUNAR_DIPLOMACY",
    "EADGARS_RUSE"
@@ -2174,7 +2174,7 @@
  },
  "EAGLES_PEAK": {
   "name": "Eagles' Peak",
-  "hours": 0.5,
+  "hours": 0.75,
   "skills": {
    "HUNTER": 27
   },
@@ -2184,7 +2184,7 @@
  },
  "AT_FIRST_LIGHT": {
   "name": "At First Light",
-  "hours": 0.5,
+  "hours": 0.75,
   "skills": {
    "HUNTER": 46,
    "HERBLORE": 30,
@@ -2202,7 +2202,7 @@
  },
  "DEFENDER_OF_VARROCK": {
   "name": "Defender of Varrock",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "SMITHING": 55,
    "HUNTER": 52
@@ -2225,7 +2225,7 @@
  },
  "DEVIOUS_MINDS": {
   "name": "Devious Minds",
-  "hours": 2,
+  "hours": 0.75,
   "skills": {
    "SMITHING": 65,
    "RUNECRAFT": 50,
@@ -2246,7 +2246,7 @@
  },
  "THE_FINAL_DAWN": {
   "name": "The Final Dawn",
-  "hours": 3,
+  "hours": 2.5,
   "skills": {
    "THIEVING": 66,
    "FLETCHING": 52,
@@ -2265,7 +2265,7 @@
  },
  "TROUBLED_TORTUGANS": {
   "name": "Troubled Tortugans",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "SAILING": 45,
    "SLAYER": 51,
@@ -2282,7 +2282,7 @@
  },
  "THE_RED_REEF": {
   "name": "The Red Reef",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "SAILING": 52,
    "SMITHING": 48
@@ -2298,7 +2298,7 @@
  },
  "FALLEN_FROM_GRACE": {
   "name": "Fallen From Grace",
-  "hours": 2,
+  "hours": 0.75,
   "skills": {
    "SAILING": 62,
    "CRAFTING": 60,
@@ -2318,7 +2318,7 @@
  },
  "SHADOWS_OF_CUSTODIA": {
   "name": "Shadows of Custodia",
-  "hours": 2,
+  "hours": 0.75,
   "skills": {
    "SLAYER": 54,
    "FISHING": 45,
@@ -2338,7 +2338,7 @@
  },
  "THE_PATH_OF_GLOUPHRIE": {
   "name": "The Path of Glouphrie",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "STRENGTH": 60,
    "SLAYER": 56,
@@ -2361,7 +2361,7 @@
  },
  "RAG_AND_BONE_MAN_III": {
   "name": "Rag and Bone Man III",
-  "hours": 2,
+  "hours": 1.5,
   "skills": {
    "SLAYER": 58
   },
@@ -2381,7 +2381,7 @@
  },
  "THE_FREMENNIK_EXILES": {
   "name": "The Fremennik Exiles",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 65,
    "SLAYER": 60,
@@ -2405,7 +2405,7 @@
  },
  "THE_GRAVEYARD": {
   "name": "The Graveyard",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "SAILING": 65,
    "AGILITY": 65,
@@ -2427,7 +2427,7 @@
  },
  "SINS_OF_THE_FATHER": {
   "name": "Sins of the Father",
-  "hours": 3,
+  "hours": 2.5,
   "skills": {
    "WOODCUTTING": 62,
    "FLETCHING": 60,
@@ -2445,7 +2445,7 @@
  },
  "BENEATH_CURSED_SANDS": {
   "name": "Beneath Cursed Sands",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 62,
    "CRAFTING": 55,
@@ -2461,7 +2461,7 @@
  },
  "THE_CURSE_OF_ARRAV": {
   "name": "The Curse of Arrav",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "MINING": 64,
    "RANGED": 62,
@@ -2483,7 +2483,7 @@
  },
  "MAKING_FRIENDS_WITH_MY_ARM": {
   "name": "Making Friends with My Arm",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "FIREMAKING": 66,
    "MINING": 72,
@@ -2532,7 +2532,7 @@
  },
  "A_NIGHT_AT_THE_THEATRE": {
   "name": "A Night at the Theatre",
-  "hours": 3,
+  "hours": 1.5,
   "quests": [
    "A_TASTE_OF_HOPE"
   ],
@@ -2571,7 +2571,7 @@
  },
  "SECRETS_OF_THE_NORTH": {
   "name": "Secrets of the North",
-  "hours": 3,
+  "hours": 1.5,
   "skills": {
    "AGILITY": 69,
    "THIEVING": 64,
@@ -2657,7 +2657,7 @@
  },
  "HOPESPEARS_WILL": {
   "name": "Hopespear's Will",
-  "hours": 0.5,
+  "hours": 0.75,
   "skills": {
    "PRAYER": 50
   },
@@ -2744,14 +2744,14 @@
  },
  "THE_FRACTURED_ARCHIVE": {
   "name": "The Fractured Archive",
-  "hours": 0.5,
+  "hours": 1.5,
   "quests": [
    "WHILE_GUTHIX_SLEEPS"
   ]
  },
  "VALE_TOTEMS": {
   "name": "Vale Totems",
-  "hours": 0.5,
+  "hours": 0.25,
   "skills": {
    "FLETCHING": 20
   },
@@ -2761,7 +2761,7 @@
  },
  "BARBARIAN_TRAINING": {
   "name": "Barbarian Training",
-  "hours": 0.5,
+  "hours": 1.5,
   "skills": {
    "CRAFTING": 11,
    "FISHING": 55,
@@ -2777,32 +2777,32 @@
  },
  "BEAR_YOUR_SOUL": {
   "name": "Bear Your Soul",
-  "hours": 0.5
+  "hours": 0.75
  },
  "THE_ENCHANTED_KEY": {
   "name": "The Enchanted Key",
-  "hours": 0.5,
+  "hours": 1.5,
   "quests": [
    "MAKING_HISTORY"
   ]
  },
  "FAMILY_PEST": {
   "name": "Family Pest",
-  "hours": 0.5,
+  "hours": 0.75,
   "quests": [
    "FAMILY_CREST"
   ]
  },
  "MAGE_ARENA_I": {
   "name": "Mage Arena I",
-  "hours": 0.5,
+  "hours": 0.75,
   "skills": {
    "MAGIC": 60
   }
  },
  "MAGE_ARENA_II": {
   "name": "Mage Arena II",
-  "hours": 0.5,
+  "hours": 1.5,
   "skills": {
    "MAGIC": 75
   },
@@ -2813,7 +2813,7 @@
  },
  "THE_FROZEN_DOOR": {
   "name": "The Frozen Door",
-  "hours": 3,
+  "hours": 0.75,
   "skills": {
    "AGILITY": 70,
    "HITPOINTS": 70,
@@ -2824,5 +2824,15 @@
    "TROLL_STRONGHOLD"
   ],
   "combat": 100
+ },
+ "A_RUFF_SITUATION": {
+  "name": "A Ruff Situation",
+  "hours": 0.75,
+  "skills": {
+   "CRAFTING": 15
+  },
+  "xp": {
+   "CRAFTING": 1000
+  }
  }
 }

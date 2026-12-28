@@ -665,7 +665,7 @@
   {
    "id": "gorillas",
    "name": "Demonic gorillas",
-   "perHour": 35,
+   "perHour": 50,
    "mode": "ACTIVE",
    "taskOnly": false,
    "npc": "demonic gorilla",
@@ -6795,7 +6795,7 @@
      "items": [
       21034
      ],
-     "rate": 186
+     "rate": 124
     }
    ],
    "skills": {
@@ -6804,7 +6804,7 @@
    "varbits": [
     5451
    ],
-   "tip": "If you already have the scroll, just read it."
+   "tip": "If you already have the scroll, just read it. Chance based on 30,000 points per raid."
   },
   {
    "id": "augury",
@@ -6820,7 +6820,7 @@
      "items": [
       21079
      ],
-     "rate": 186
+     "rate": 124
     }
    ],
    "skills": {
@@ -6828,7 +6828,8 @@
    },
    "varbits": [
     5452
-   ]
+   ],
+   "tip": "Chance based on 30,000 points per raid."
   },
   {
    "id": "tbow",
@@ -6844,12 +6845,13 @@
      "items": [
       20997
      ],
-     "rate": 1304
+     "rate": 868
     }
    ],
    "wear": {
     "RANGED": 85
-   }
+   },
+   "tip": "Chance based on 30,000 points per raid."
   },
   {
    "id": "ancestral",
@@ -6867,7 +6869,7 @@
       24664,
       25518
      ],
-     "rate": 870
+     "rate": 434
     },
     {
      "items": [
@@ -6875,7 +6877,7 @@
       24666,
       27193
      ],
-     "rate": 652
+     "rate": 434
     },
     {
      "items": [
@@ -6883,13 +6885,14 @@
       24668,
       27194
      ],
-     "rate": 652
+     "rate": 434
     }
    ],
    "wear": {
     "DEFENCE": 65,
     "MAGIC": 75
-   }
+   },
+   "tip": "Chance based on 30,000 points per raid."
   },
   {
    "id": "avernic",
@@ -11685,7 +11688,7 @@
        ],
        "amount": 1,
        "where": "chop maples",
-       "perHour": 600
+       "perHour": 450
       }
      ]
     },
@@ -11704,7 +11707,7 @@
        ],
        "amount": 1,
        "where": "chop maples",
-       "perHour": 600
+       "perHour": 450
       }
      ]
     },
@@ -11724,7 +11727,7 @@
         1517
        ],
        "where": "chop maples",
-       "perHour": 600
+       "perHour": 450
       }
      ],
      "map": [
@@ -11804,7 +11807,7 @@
         19669
        ],
        "where": "chop redwoods in the Woodcutting Guild",
-       "perHour": 220,
+       "perHour": 150,
        "map": [
         1575,
         3479
@@ -12749,7 +12752,7 @@
        ],
        "amount": 1,
        "where": "chop maple trees",
-       "perHour": 600
+       "perHour": 450
       }
      ]
     },
@@ -12864,7 +12867,7 @@
         19669
        ],
        "where": "chop redwoods in the Woodcutting Guild",
-       "perHour": 220,
+       "perHour": 150,
        "map": [
         1575,
         3479
@@ -14638,8 +14641,8 @@
    "name": "Abyssal demons",
    "match": "abyssal demon",
    "level": 85,
-   "verdict": "SKIP",
-   "why": "Only worth it for the whip. After that the task is long, with poor drops.",
+   "verdict": "FINE",
+   "why": "Good for money and the whip, and reasonable XP with barrage. Slow with melee.",
    "barrage": true
   },
   {
@@ -14647,7 +14650,7 @@
    "match": "greater demon",
    "level": 1,
    "verdict": "SKIP",
-   "why": "Poor drops."
+   "why": "Only when you kill tormented demons or K'ril Tsutsaroth: they count too."
   },
   {
    "name": "Black dragons",
@@ -14660,8 +14663,8 @@
    "name": "Metal dragons",
    "match": "metal dragon",
    "level": 1,
-   "verdict": "BLOCK",
-   "why": "Poor loot and slow. Only do it with a dragon hunter weapon."
+   "verdict": "FINE",
+   "why": "Good drops with a dragon hunter weapon, but slow XP. Block it when you only want XP."
   },
   {
    "name": "Smoke devils",
@@ -14676,7 +14679,7 @@
    "match": "blue dragon",
    "level": 1,
    "verdict": "DO",
-   "why": "Vorkath counts for this task."
+   "why": "Vorkath counts for this task. Without Vorkath, skip it."
   },
   {
    "name": "Black demons",
@@ -14755,7 +14758,7 @@
    "match": "spiritual",
    "level": 63,
    "verdict": "SKIP",
-   "why": "Slow for what it gives."
+   "why": "Slow XP. Only worth it when you have too few points to skip."
   },
   {
    "name": "Hellhounds",
@@ -14782,8 +14785,8 @@
    "name": "Kalphites",
    "match": "kalphite",
    "level": 1,
-   "verdict": "BLOCK",
-   "why": "Little reward, but workers are quick, so block this one last."
+   "verdict": "DO",
+   "why": "Fast XP with a cannon on the workers. Poor drops."
   },
   {
    "name": "Mutated zygomites",
@@ -14810,8 +14813,8 @@
    "name": "Cave kraken",
    "match": "kraken",
    "level": 87,
-   "verdict": "SKIP",
-   "why": "Little reward once you have the trident and tentacle."
+   "verdict": "BLOCK",
+   "why": "Slow, and little reward once you have the trident and tentacle."
   },
   {
    "name": "Kurask",
@@ -14861,8 +14864,8 @@
    "name": "Trolls",
    "match": "troll",
    "level": 1,
-   "verdict": "SKIP",
-   "why": "Poor drops."
+   "verdict": "FINE",
+   "why": "Decent XP with a cannon on ice trolls or mountain trolls. Poor drops."
   },
   {
    "name": "Elves",
@@ -14875,15 +14878,15 @@
    "name": "Suqahs",
    "match": "suqah",
    "level": 1,
-   "verdict": "BLOCK",
-   "why": "Slow, with poor drops."
+   "verdict": "FINE",
+   "why": "Decent XP with a cannon, and quickly done. Poor drops. You need good defence and Protect from Magic."
   },
   {
    "name": "Wyrms",
    "match": "wyrm",
    "level": 62,
    "verdict": "SKIP",
-   "why": "Only for Prayer XP or the dragon harpoon."
+   "why": "Only for the dragon harpoon, or with a cannon in Wyrmscraig Cavern."
   },
   {
    "name": "Jellies",
@@ -14906,6 +14909,41 @@
    "level": 1,
    "verdict": "DO",
    "why": "Good drops: dragon metal sheets and bones for Prayer. You need 87 Sailing to get there."
+  },
+  {
+   "name": "Aviansies",
+   "match": "aviansie",
+   "level": 1,
+   "verdict": "SKIP",
+   "why": "Very slow XP."
+  },
+  {
+   "name": "Lizardmen",
+   "match": "lizardm",
+   "level": 1,
+   "verdict": "FINE",
+   "why": "Decent XP with a cannon, and shamans count: they drop the dragon warhammer."
+  },
+  {
+   "name": "Basilisks",
+   "match": "basilisk",
+   "level": 40,
+   "verdict": "SKIP",
+   "why": "Slow XP. Only for the basilisk jaw, from basilisk knights."
+  },
+  {
+   "name": "Vampyres",
+   "match": "vampyre",
+   "level": 1,
+   "verdict": "SKIP",
+   "why": "Not for XP, only for blood shards. You need special weapons to hurt vyrewatch sentinels."
+  },
+  {
+   "name": "Warped creatures",
+   "match": "warped creature",
+   "level": 56,
+   "verdict": "FINE",
+   "why": "Decent XP with a cannon, slow without one."
   }
  ],
  "effects": [
