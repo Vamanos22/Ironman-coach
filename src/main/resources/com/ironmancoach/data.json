@@ -3634,7 +3634,7 @@
    "id": "pest",
    "name": "Pest Control",
    "group": "Minigames",
-   "perHour": 65,
+   "perHour": 24,
    "unit": "commendation points",
    "mode": "ACTIVE",
    "taskOnly": false,
@@ -3688,7 +3688,27 @@
     "thralls": false,
     "solo": false,
     "note": "Your Hitpoints, Prayer and special attack are restored after every game."
-   }
+   },
+   "levels": [
+    {
+     "name": "Novice lander",
+     "combat": 40,
+     "points": 3,
+     "mostExtra": 3
+    },
+    {
+     "name": "Intermediate lander",
+     "combat": 70,
+     "points": 4,
+     "mostExtra": 3
+    },
+    {
+     "name": "Veteran lander",
+     "combat": 100,
+     "points": 5,
+     "mostExtra": 3
+    }
+   ]
   },
   {
    "id": "wintertodt",

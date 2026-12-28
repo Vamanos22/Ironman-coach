@@ -101,11 +101,35 @@ class CoachData
 		List<Fight> run;
 		/** What the goals here are counted in, or null for kills. */
 		String unit;
+		/** Levels of a minigame that pay different points, the easiest first; then perHour is the number of games. Null elsewhere. */
+		List<Level> levels;
+
+		/** The hardest level this player can join, or null when there are no levels. */
+		Level level(PlayerState state)
+		{
+			return levels == null ? null : levels.stream().filter(level -> level.combat <= state.combatLevel()).reduce((a, b) -> b).orElse(levels.get(0));
+		}
+
+		/** Points for one win, with the extra ones from Combat Achievements. */
+		int pointsPerWin(PlayerState state)
+		{
+			final Level level = level(state);
+			return level == null ? 1 : level.points + Math.min(state.achievementTiers, level.mostExtra);
+		}
 
 		String label()
 		{
 			return gearName == null || run != null ? name : gearName;
 		}
+	}
+
+	static class Level
+	{
+		String name;
+		int combat;
+		int points;
+		/** Every tier of Combat Achievements gives one more point, up to this many. */
+		int mostExtra;
 	}
 
 	/** An inventory, as numbers of slots. */

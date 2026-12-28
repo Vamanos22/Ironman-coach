@@ -461,9 +461,16 @@ class Advisor
 			s.ownPace = own != null;
 			if (kills > 0)
 			{
-				s.hours += kills / (own != null ? own : source.perHour);
+				final int points = source.pointsPerWin(state);
+				s.hours += kills / (own != null ? own : source.perHour * points);
 				final Integer kc = state.killCounts.get(source.id);
 				s.kills = "About " + number(kills) + " " + (source.unit == null ? "kills" : source.unit) + (goal.inOrder && source.unit != null ? " to go" : " on average") + (kc == null ? "" : " (your count: " + number(kc) + ")") + luck(goal, left, kc);
+				final CoachData.Level level = source.level(state);
+				if (level != null)
+				{
+					s.kills += ": " + number(Math.ceil(kills / points)) + " wins on the " + level.name + ", " + points + " points each"
+						+ (points > level.points ? " with your Combat Achievements" : "");
+				}
 			}
 			factor = checkAdvice(goal, source, state, s) * checkTask(source, state, s);
 		}

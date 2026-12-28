@@ -45,6 +45,8 @@ class PlayerState
 	/** Every Combat Achievement, and the ids of those that are done. */
 	List<Achievement> achievements = new ArrayList<>();
 	final Set<Integer> achieved = new HashSet<>();
+	/** Number of Combat Achievement tiers with the rewards unlocked, from easy up. */
+	int achievementTiers;
 	/** The account at the start of this week, or null. */
 	Week week;
 

@@ -102,6 +102,9 @@ public class IronmanCoachPlugin extends Plugin
 	private static final int ACHIEVEMENT_NAME = 1308;
 	private static final int ACHIEVEMENT_DESCRIPTION = 1309;
 	private static final int ACHIEVEMENT_MONSTER = 1312;
+	/** From easy up; 2 means that the rewards are unlocked. */
+	private static final int[] ACHIEVEMENT_TIERS = {VarbitID.CA_TIER_STATUS_EASY, VarbitID.CA_TIER_STATUS_MEDIUM, VarbitID.CA_TIER_STATUS_HARD,
+		VarbitID.CA_TIER_STATUS_ELITE, VarbitID.CA_TIER_STATUS_MASTER, VarbitID.CA_TIER_STATUS_GRANDMASTER};
 	/** Each of these holds 32 achievements. */
 	private static final int[] ACHIEVED = {
 		VarPlayerID.CA_TASK_COMPLETED_0, VarPlayerID.CA_TASK_COMPLETED_1, VarPlayerID.CA_TASK_COMPLETED_2,
@@ -872,6 +875,10 @@ public class IronmanCoachPlugin extends Plugin
 					achievements.add(achievement);
 				}
 			}
+		}
+		while (state.achievementTiers < ACHIEVEMENT_TIERS.length && client.getVarbitValue(ACHIEVEMENT_TIERS[state.achievementTiers]) == 2)
+		{
+			state.achievementTiers++;
 		}
 		state.achievements = List.copyOf(achievements);
 		for (Achievement task : achievements)
