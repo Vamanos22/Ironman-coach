@@ -8616,7 +8616,7 @@
    "name": "Broader Fletching",
    "icon": 4160,
    "value": 45,
-   "why": "Lets you make broad arrows and bolts: the fastest Fletching you can do from the shop, and good ammunition.",
+   "why": "Lets you make broad arrows and broad bolts: the fastest Fletching you can do from a shop, and good ammunition.",
    "hours": 0,
    "inOrder": false,
    "training": "FLETCHING",
@@ -8627,7 +8627,7 @@
    "bought": 3208,
    "mode": "ACTIVE",
    "where": "Buy it from any Slayer master.",
-   "tip": "You can make broad arrows from 52 Fletching and shoot them from 55 Slayer and 50 Ranged.",
+   "tip": "Arrows: 52 Fletching to make; 55 Slayer, 50 Ranged and a magic bow or better, or the bone shortbow, to fire. Bolts: 55 Fletching to make; 55 Slayer, 61 Ranged and a rune crossbow or better to fire.",
    "skills": {
     "FLETCHING": 52
    },
@@ -8657,6 +8657,36 @@
     "STRENGTH": 40,
     "DEFENCE": 40,
     "SLAYER": 50
+   }
+  },
+  {
+   "id": "broad-bolts",
+   "name": "Broad bolts",
+   "icon": 11875,
+   "value": 40,
+   "why": "Strong bolts that are easy to get, for a rune crossbow or better. They also hurt turoth and kurask.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      11875,
+      21316
+     ],
+     "rate": 0
+    }
+   ],
+   "points": 35,
+   "mode": "ACTIVE",
+   "where": "250 of them cost 35 points with any Slayer master. With Broader Fletching and 55 Fletching you make them from unfinished broad bolts (55 coins each) and feathers.",
+   "wear": {
+    "RANGED": 61,
+    "SLAYER": 55
+   },
+   "adviceSkills": {
+    "ATTACK": 40,
+    "STRENGTH": 40,
+    "DEFENCE": 40
    }
   }
  ],
@@ -11241,7 +11271,70 @@
        "shop": "a fishing shop (feathers) and the Ranging Guild (shafts)"
       }
      ],
+     "unlock": "broader-fletching",
+     "until": 54
+    },
+    {
+     "level": 55,
+     "name": "Broad arrows; broad bolts give 90k XP per hour",
+     "xph": 450000,
+     "mode": "AFK",
+     "xp": 10,
+     "unit": "arrows",
+     "materials": [
+      {
+       "name": "broad arrowheads",
+       "amount": 1,
+       "items": [
+        11874
+       ],
+       "perHour": 0,
+       "price": 55,
+       "shop": "any Slayer master"
+      },
+      {
+       "name": "headless arrows",
+       "amount": 1,
+       "items": [
+        53
+       ],
+       "perHour": 0,
+       "price": 8,
+       "shop": "a fishing shop (feathers) and the Ranging Guild (shafts)"
+      }
+     ],
      "unlock": "broader-fletching"
+    },
+    {
+     "level": 55,
+     "name": "Broad bolts",
+     "xph": 90000,
+     "mode": "AFK",
+     "xp": 3,
+     "unit": "bolts",
+     "unlock": "broader-fletching",
+     "materials": [
+      {
+       "name": "unfinished broad bolts",
+       "amount": 1,
+       "items": [
+        11876
+       ],
+       "perHour": 0,
+       "price": 55,
+       "shop": "any Slayer master"
+      },
+      {
+       "name": "feathers",
+       "amount": 1,
+       "items": [
+        314
+       ],
+       "perHour": 0,
+       "price": 2,
+       "shop": "a fishing shop"
+      }
+     ]
     }
    ],
    "milestones": [
@@ -28177,5 +28270,162 @@
    "554": 7,
    "565": 1
   }
- }
+ },
+ "masters": [
+  {
+   "id": 1,
+   "name": "Turael",
+   "where": "Burthorpe",
+   "points": 0,
+   "combat": 0,
+   "block": 40,
+   "map": [
+    2931,
+    3536
+   ],
+   "noPoints": 4,
+   "laterName": "Aya",
+   "laterQuest": "WHILE_GUTHIX_SLEEPS",
+   "note": "quick tasks that still count for your row; swapping a task here starts the row again"
+  },
+  {
+   "id": 9,
+   "name": "Spria",
+   "where": "Draynor Village",
+   "points": 0,
+   "combat": 0,
+   "block": 40,
+   "map": [
+    3091,
+    3267
+   ],
+   "noPoints": 4,
+   "quest": "A_PORCINE_OF_INTEREST",
+   "superior": true,
+   "note": "the same tasks as Turael, and sourhogs"
+  },
+  {
+   "id": 2,
+   "name": "Mazchna",
+   "where": "Canifis",
+   "points": 6,
+   "combat": 20,
+   "block": 50,
+   "map": [
+    3513,
+    3510
+   ],
+   "noPoints": 4,
+   "quest": "PRIEST_IN_PERIL"
+  },
+  {
+   "id": 3,
+   "name": "Vannaka",
+   "where": "Edgeville Dungeon",
+   "points": 8,
+   "combat": 40,
+   "block": 60,
+   "map": [
+    3146,
+    9913
+   ],
+   "noPoints": 4
+  },
+  {
+   "id": 4,
+   "name": "Chaeldar",
+   "where": "Zanaris",
+   "points": 10,
+   "combat": 70,
+   "block": 70,
+   "map": [
+    2446,
+    4430
+   ],
+   "noPoints": 4,
+   "quest": "LOST_CITY"
+  },
+  {
+   "id": 8,
+   "name": "Konar",
+   "where": "Mount Karuulm",
+   "points": 18,
+   "combat": 75,
+   "block": 80,
+   "map": [
+    1308,
+    3786
+   ],
+   "noPoints": 4,
+   "elitePoints": 20,
+   "eliteVarbit": 7928,
+   "places": true,
+   "sensible": 75,
+   "note": "but she picks the place"
+  },
+  {
+   "id": 6,
+   "name": "Nieve",
+   "where": "Tree Gnome Stronghold",
+   "points": 12,
+   "combat": 85,
+   "block": 90,
+   "map": [
+    2432,
+    3424
+   ],
+   "noPoints": 4,
+   "elitePoints": 15,
+   "eliteVarbit": 4474,
+   "laterName": "Steve",
+   "laterQuest": "MONKEY_MADNESS_II"
+  },
+  {
+   "id": 5,
+   "name": "Duradel",
+   "where": "Shilo Village",
+   "points": 15,
+   "combat": 100,
+   "block": 100,
+   "map": [
+    2869,
+    2982
+   ],
+   "noPoints": 4,
+   "slayer": 50,
+   "quest": "SHILO_VILLAGE",
+   "laterName": "Kuradal",
+   "laterQuest": "WHILE_GUTHIX_SLEEPS"
+  },
+  {
+   "id": 7,
+   "name": "Krystilia",
+   "where": "Edgeville",
+   "points": 25,
+   "combat": 0,
+   "block": 100,
+   "map": [
+    3109,
+    3514
+   ],
+   "noPoints": 5,
+   "wilderness": true,
+   "sensible": 60,
+   "note": "but only in the Wilderness, where other players can attack you"
+  },
+  {
+   "id": 10,
+   "name": "Mortimer",
+   "where": "Wyrmscraig Cavern",
+   "points": 0,
+   "combat": 100,
+   "block": 120,
+   "map": null,
+   "noPoints": 4,
+   "slayer": 70,
+   "quest": "FALLEN_FROM_GRACE",
+   "superior": true,
+   "note": "only superior monsters, and points only with some tasks"
+  }
+ ]
 }

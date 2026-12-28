@@ -1,97 +1,93 @@
 package com.ironmancoach;
 
-import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
-/** How many Slayer tasks it takes to earn points, for this account. */
+/** Which Slayer masters this account can use, and how many tasks it takes to earn points with them. */
 class SlayerPoints
 {
-	/** The first tasks of a streak give nothing. */
-	private static final int NO_POINTS = 4;
 	private static final int MOST_TASKS = 1000;
 	/** A rough time for one task, with banking. */
 	private static final double HOURS_PER_TASK = 0.75;
 
-	private static final List<Master> MASTERS = Arrays.asList(
-		new Master("Mazchna", 6, 20, 1, "PRIEST_IN_PERIL"),
-		new Master("Vannaka", 8, 40, 1, null),
-		new Master("Chaeldar", 10, 70, 1, "LOST_CITY"),
-		new Master("Nieve", 12, 85, 1, null),
-		new Master("Duradel", 15, 100, 50, "SHILO_VILLAGE"));
-	/** Gives the most points, so worth a visit for the tasks that count more; the others are easier. */
-	private static final Master KONAR = new Master("Konar", 18, 75, 1, null);
-
-	private static class Master
-	{
-		final String name;
-		final int points;
-		final int combat;
-		final int slayer;
-		final String quest;
-
-		Master(String name, int points, int combat, int slayer, String quest)
-		{
-			this.name = name;
-			this.points = points;
-			this.combat = combat;
-			this.slayer = slayer;
-			this.quest = quest;
-		}
-
-		boolean open(PlayerState state)
-		{
-			return state.combatLevel() >= combat && state.level("SLAYER") >= slayer && (quest == null || state.finishedQuests.contains(quest));
-		}
-	}
-
+	private final CoachData data;
 	private final PlayerState state;
-	private final Master master;
+	/** The best master for normal tasks. */
+	private final CoachData.Master master;
+	/** The one that gives the most for the tasks that count more. */
+	private final CoachData.Master most;
 
-	SlayerPoints(PlayerState state)
+	SlayerPoints(CoachData data, PlayerState state)
 	{
+		this.data = data;
 		this.state = state;
-		this.master = MASTERS.stream().filter(m -> m.open(state)).reduce((a, b) -> b).orElse(null);
+		final List<CoachData.Master> open = data.masters.stream().filter(m -> missing(m).isEmpty() && !m.wilderness).collect(Collectors.toList());
+		this.master = open.stream().filter(m -> !m.places && !m.superior).reduce((a, b) -> b).orElse(data.masters.get(0));
+		this.most = open.stream().reduce(master, (a, b) -> points(b) > points(a) ? b : a);
 	}
 
-	/** The best master this account can use for normal tasks. */
-	String master()
+	CoachData.Master master()
 	{
-		return master == null ? "Turael" : master.name;
+		return master;
 	}
 
-	/** Tasks until there are this many points, or 0 when no master gives points yet. */
-	int tasks(int points)
+	/** Some masters are followed up by another one after a quest. */
+	String name(CoachData.Master of)
 	{
-		if (master == null)
+		return of.laterName != null && state.finishedQuests.contains(of.laterQuest) ? of.laterName : of.name;
+	}
+
+	int points(CoachData.Master of)
+	{
+		return of.elitePoints > 0 && state.varbits.contains(of.eliteVarbit) ? of.elitePoints : of.points;
+	}
+
+	/** What the player still needs for this master, or an empty text. */
+	String missing(CoachData.Master of)
+	{
+		if (of.quest != null && !state.finishedQuests.contains(of.quest))
+		{
+			return Advisor.questName(of.quest);
+		}
+		if (state.level("SLAYER") < of.slayer)
+		{
+			return of.slayer + " Slayer";
+		}
+		// With 99 Slayer the combat level no longer matters.
+		return state.combatLevel() < of.combat && state.level("SLAYER") < 99 ? "combat level " + of.combat + " (you have " + state.combatLevel() + ")" : "";
+	}
+
+	/** Tasks from this master until there are this many points, or 0 when that does not work. */
+	private int tasks(int points, CoachData.Master from, CoachData.Master forRound)
+	{
+		if (points(from) == 0)
 		{
 			return 0;
 		}
+		final int streak = from.wilderness ? state.wildernessStreak : state.slayerStreak;
 		int have = state.slayerPoints;
 		int tasks = 0;
 		while (have < points && tasks < MOST_TASKS)
 		{
 			tasks++;
-			have += points(state.slayerStreak + tasks);
+			final int times = times(streak + tasks, from.noPoints);
+			have += times * points(times > 1 ? forRound : from);
 		}
 		return tasks;
 	}
 
-	private int points(int task)
+	double hours(int points)
 	{
-		if (task <= NO_POINTS)
-		{
-			return 0;
-		}
-		final int times = task % 1000 == 0 ? 50 : task % 250 == 0 ? 35 : task % 100 == 0 ? 25 : task % 50 == 0 ? 15 : task % 10 == 0 ? 5 : 1;
-		return times * (times > 1 && KONAR.open(state) ? Math.max(KONAR.points, master.points) : master.points);
+		return tasks(points, master, most) * HOURS_PER_TASK;
 	}
 
-	static double hours(int tasks)
+	/** How many times the normal points this task in a row gives. */
+	private static int times(int task, int without)
 	{
-		return tasks * HOURS_PER_TASK;
+		return task <= without ? 0 : task % 1000 == 0 ? 50 : task % 250 == 0 ? 35 : task % 100 == 0 ? 25 : task % 50 == 0 ? 15 : task % 10 == 0 ? 5 : 1;
 	}
 
-	/** What is left to do for something that costs this many points. */
+	/** What is left to do for something that costs this many points, with every kind of master. */
 	String text(int points)
 	{
 		final String have = number(points) + " Slayer points; you have " + number(state.slayerPoints);
@@ -99,13 +95,57 @@ class SlayerPoints
 		{
 			return have + ", enough to buy it now";
 		}
-		if (master == null)
+		final StringBuilder text = new StringBuilder(have);
+		final int tasks = tasks(points, master, most);
+		if (tasks == 0)
 		{
-			return have + ". Points start with Mazchna at combat level 20 after Priest in Peril, or Vannaka at 40";
+			text.append(". Points start with Mazchna at combat level 20 after Priest in Peril, or Vannaka at 40");
 		}
-		final int tasks = tasks(points);
-		return have + ". About " + tasks + (tasks == 1 ? " more task" : " more tasks") + " from " + master.name
-			+ (KONAR.open(state) && KONAR.points > master.points && tasks >= 10 - state.slayerStreak % 10 ? ", with every tenth one from Konar for more points" : "");
+		else
+		{
+			text.append(". About ").append(count(tasks)).append(" from ").append(name(master));
+			if (most != master && tasks >= 10 - state.slayerStreak % 10)
+			{
+				text.append(", with every tenth one from ").append(name(most));
+			}
+		}
+		for (CoachData.Master other : data.masters)
+		{
+			if ((other.places || other.wilderness) && missing(other).isEmpty() && state.combatLevel() >= other.sensible)
+			{
+				text.append(". Or ").append(count(tasks(points, other, other))).append(" from ").append(name(other)).append(", ").append(other.note);
+			}
+		}
+		return text.toString();
+	}
+
+	/** Where to get the next task. */
+	String next()
+	{
+		final int task = state.slayerStreak + 1;
+		final int times = times(task, master.noPoints);
+		if (points(master) == 0)
+		{
+			return "Next task: " + name(master) + ". He gives no points yet.";
+		}
+		if (times == 0)
+		{
+			return "Next task: " + name(master) + ". The first " + master.noPoints + " tasks in a row give no points; this is number " + task + ".";
+		}
+		return times > 1 ? "Your next task is number " + task + " in a row: it gives " + times + " times the points. Take it from " + name(most) + " for " + times * points(most) + " points!"
+			: "Next task: " + name(master) + ", for " + points(master) + " points. After " + (10 - task % 10) + " more there is one with 5 times the points.";
+	}
+
+	/** What one master gives, for the list. */
+	String describe(CoachData.Master of)
+	{
+		final int points = points(of);
+		return of.where + ". " + (points == 0 ? "No points" : points + " points a task, " + 5 * points + " for every tenth") + (of.note == null ? "" : ", " + of.note) + ".";
+	}
+
+	private static String count(int tasks)
+	{
+		return tasks + (tasks == 1 ? " more task" : " more tasks");
 	}
 
 	private static String number(int value)

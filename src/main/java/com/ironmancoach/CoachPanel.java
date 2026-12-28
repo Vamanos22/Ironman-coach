@@ -1344,12 +1344,32 @@ class CoachPanel extends PluginPanel
 				content.add(button("Gear: " + place, "Your best setup for this", () -> showGear(place.source.id)));
 			}
 		}
+		addMasters();
 		addTasks("BEST FOR YOUR GOALS", slayer.with(SlayerAdvisor.Verdict.DO), GOOD, "Do it, for");
 		addTasks("WORTH BLOCKING", slayer.with(SlayerAdvisor.Verdict.BLOCK), BAD, "");
 		addTasks("WORTH SKIPPING", slayer.with(SlayerAdvisor.Verdict.SKIP), WARN, "");
 		addTasks("ALSO GOOD", slayer.with(SlayerAdvisor.Verdict.DO).stream()
 			.filter(advice -> !advice.text.startsWith("Do it, for")).collect(Collectors.toList()), GOOD, "");
 		content.add(text("The list changes with your open goals.", ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+	}
+
+	private void addMasters()
+	{
+		final SlayerPoints points = new SlayerPoints(data, state);
+		content.add(header("SLAYER MASTERS"));
+		final JPanel list = box();
+		list.add(text(points.next(), GOOD, FULL_TEXT - 10));
+		for (CoachData.Master master : data.masters)
+		{
+			final String missing = points.missing(master);
+			list.add(text(points.name(master) + (master == points.master() ? " (best for you now)" : ""), missing.isEmpty() ? Color.WHITE : SOFT, FULL_TEXT - 10));
+			list.add(text(points.describe(master) + (missing.isEmpty() ? "" : " Needs " + missing + "."), SOFT, FULL_TEXT - 10));
+		}
+		content.add(list);
+		final Suggestion place = new Suggestion();
+		place.title = points.name(points.master());
+		place.map = points.master().map;
+		content.add(button("Route to " + place.title, "Show or hide it on the world map, with a route when you have the Shortest Path plugin", () -> actions.showOnMap(place)));
 	}
 
 	private void addTasks(String name, List<SlayerAdvisor.Advice> all, Color color, String start)

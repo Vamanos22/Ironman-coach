@@ -12,6 +12,7 @@ class CoachData
 	List<Source> sources;
 	List<Goal> goals;
 	List<SkillPlan> skills;
+	List<Master> masters;
 	List<Task> tasks;
 	/** More bosses and monsters that gear can be chosen for. */
 	List<Source> places;
@@ -422,6 +423,37 @@ class CoachData
 		String skill;
 		List<Method> methods;
 		List<Milestone> milestones;
+	}
+
+	static class Master
+	{
+		/** The number the game uses for this master. */
+		int id;
+		String name;
+		/** Who takes over after a quest, or null. */
+		String laterName;
+		String laterQuest;
+		String where;
+		int points;
+		/** More points after an elite diary, which this varbit tells. */
+		int elitePoints;
+		int eliteVarbit;
+		/** The first tasks in a row that give no points. */
+		int noPoints;
+		int combat;
+		int slayer;
+		String quest;
+		/** Points to block a task. */
+		int block;
+		/** True when tasks have to be done in one given place. */
+		boolean places;
+		boolean wilderness;
+		/** True when only superior monsters count. */
+		boolean superior;
+		/** Combat level from which this is worth advising. */
+		int sensible;
+		String note;
+		List<Integer> map;
 	}
 
 	static class Method

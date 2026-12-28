@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 class SlayerAdvisor
 {
 	private static final int SKIP_POINTS = 30;
-	private static final int BLOCK_POINTS = 100;
 
 	enum Verdict
 	{
@@ -59,8 +58,9 @@ class SlayerAdvisor
 	{
 		if (verdict == Verdict.BLOCK)
 		{
-			return state.slayerPoints >= BLOCK_POINTS ? " Blocking costs about " + BLOCK_POINTS + " points; you have " + state.slayerPoints + "."
-				: " You need about " + BLOCK_POINTS + " points to block it.";
+			final CoachData.Master master = data.masters.stream().filter(m -> m.id == state.slayerMaster).findFirst().orElse(new SlayerPoints(data, state).master());
+			return state.slayerPoints >= master.block ? " Blocking costs " + master.block + " points with " + new SlayerPoints(data, state).name(master) + "; you have " + state.slayerPoints + "."
+				: " You need " + master.block + " points to block it.";
 		}
 		if (verdict == Verdict.SKIP)
 		{

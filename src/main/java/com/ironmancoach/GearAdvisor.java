@@ -563,10 +563,10 @@ class GearAdvisor
 			{
 				return weapon.key.startsWith("ascension") && ammo.key.contains("ascension");
 			}
-			final boolean strong = weapon.matches("(dragon|dragon hunter|armadyl|zaryte) crossbow.*");
 			return weapon.key.startsWith("karil") ? ammo.key.contains("bolt rack")
 				: weapon.key.startsWith("hunters'") ? ammo.key.contains("antler") || ammo.key.contains("kebbit")
-				: ammo.key.contains("bolt") && !ammo.matches(".*(rack|antler|kebbit).*") && (strong || !ammo.key.contains("dragon b"));
+				: ammo.key.contains("bolt") && !ammo.matches(".*(rack|antler|kebbit).*")
+					&& (!ammo.key.startsWith("bone ") || weapon.key.startsWith("dorgeshuun")) && metal(ammo) <= metal(weapon);
 		}
 		if (weapon.key.contains("ballista"))
 		{
@@ -582,9 +582,37 @@ class GearAdvisor
 		}
 		if (ammo.key.contains("dragon arrow"))
 		{
-			return weapon.matches("(twisted bow|dark bow|3rd age bow|venator bow|scorching bow).*");
+			return weapon.matches("(twisted bow|dark bow|3rd age bow|(echo )?venator bow|scorching bow).*");
 		}
-		return !ammo.key.contains("amethyst") || weapon.matches("(twisted bow|dark bow|3rd age bow|venator bow|scorching bow|magic ).*");
+		if (ammo.key.contains("broad") && weapon.key.startsWith("bone shortbow"))
+		{
+			return true;
+		}
+		return metal(ammo) <= wood(weapon);
+	}
+
+	/** How strong the metal of bolts, arrows or a crossbow is; weaker crossbows and bows cannot fire stronger ammo. */
+	private static int metal(Equip item)
+	{
+		return item.matches(".*dragon bolts.*|(dragon|dragon hunter|armadyl|zaryte) crossbow.*") ? 8
+			: item.matches("(seeking )?(broad|amethyst) arrows?.*") ? 8
+			: item.matches("(seeking |amethyst )?(rune|runite|broad|amethyst|onyx|dragonstone) .*") ? 7
+			: item.matches("(seeking )?(adamant|ruby|diamond) .*") ? 6
+			: item.matches("(seeking )?(mithril|sapphire|emerald) .*") ? 5
+			: item.matches("(seeking )?(steel|topaz|ice) .*") ? 4
+			: item.matches("(seeking )?(iron|pearl|silver|dorgeshuun) .*") ? 3
+			: item.matches("(blurite|jade) .*") ? 2 : 1;
+	}
+
+	/** The strongest arrows a bow can fire, counted like the metals. */
+	private static int wood(Equip bow)
+	{
+		return bow.matches("(longbow|shortbow|training|painted|starter|rain|cursed goblin).*") ? 3
+			: bow.key.contains("ogre") ? 0
+			: bow.key.contains("oak") ? 4
+			: bow.key.startsWith("willow") ? 5
+			: bow.key.startsWith("maple") ? 6
+			: bow.matches("(yew|bone) .*") ? 7 : 8;
 	}
 
 	private static int bonus(Equip item, Style style)

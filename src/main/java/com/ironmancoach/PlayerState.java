@@ -40,6 +40,10 @@ class PlayerState
 	int slayerPoints;
 	/** Tasks done in a row; round numbers give extra points. */
 	int slayerStreak;
+	/** The same for Krystilia, who has her own count. */
+	int wildernessStreak;
+	/** The game's number for the master of the current task. */
+	int slayerMaster;
 	/** Everything the player can wear. */
 	final List<Equip> gear = new ArrayList<>();
 	/** The item behind every open goal that can be worn, by goal id. */

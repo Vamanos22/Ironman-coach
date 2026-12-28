@@ -278,9 +278,9 @@ class Advisor
 		s.map = source == null ? goal.map : source.map;
 		s.source = goal.source;
 		s.missing.addAll(missing);
-		if (goal.points > 0 && !state.varbits.contains(goal.bought))
+		if (costsPoints(goal, state))
 		{
-			s.kills = new SlayerPoints(state).text(goal.points);
+			s.kills = new SlayerPoints(data, state).text(goal.points);
 		}
 		s.checked = true;
 		// Closest first: fewer things missing beats more value.
@@ -460,11 +460,12 @@ class Advisor
 		s.map = source == null ? goal.map : source.map;
 		s.source = goal.source;
 		s.hours = goal.hours;
-		if (goal.points > 0 && !state.varbits.contains(goal.bought))
+		if (costsPoints(goal, state))
 		{
-			final SlayerPoints points = new SlayerPoints(state);
+			final SlayerPoints points = new SlayerPoints(data, state);
 			s.kills = points.text(goal.points);
-			s.hours += SlayerPoints.hours(points.tasks(goal.points));
+			s.hours += points.hours(goal.points);
+			s.map = points.master().map;
 		}
 
 		double factor = 1;
@@ -744,7 +745,7 @@ class Advisor
 				+ (needed.isEmpty() ? "" : ": " + String.join(", ", needed)));
 		}
 		s.wiki = skillName(plan.skill) + " training";
-		s.map = locked ? null : best.map;
+		s.map = locked ? null : best.name.contains("{master}") ? new SlayerPoints(data, state).master().map : best.map;
 		s.source = best.source;
 		s.hours = hours(best, xpLeft, state);
 		if (!locked)
@@ -761,9 +762,20 @@ class Advisor
 		return s;
 	}
 
-	private static String name(CoachData.Method method, PlayerState state)
+	/** True when Slayer points still have to be spent for this. */
+	private static boolean costsPoints(CoachData.Goal goal, PlayerState state)
 	{
-		return method.name.replace("{master}", new SlayerPoints(state).master());
+		return goal.points > 0 && (goal.bought == 0 || !state.varbits.contains(goal.bought));
+	}
+
+	private String name(CoachData.Method method, PlayerState state)
+	{
+		if (!method.name.contains("{master}"))
+		{
+			return method.name;
+		}
+		final SlayerPoints points = new SlayerPoints(data, state);
+		return method.name.replace("{master}", points.name(points.master()));
 	}
 
 	/** The goal that opens this method, or null when it is reached or there is none. */
