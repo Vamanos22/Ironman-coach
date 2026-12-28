@@ -2,6 +2,7 @@ package com.ironmancoach;
 
 import java.util.Collections;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 /** An item that can be worn, with the bonuses that matter for choosing it. */
@@ -19,6 +20,8 @@ class Equip
 	static final int RING = 12;
 	static final int AMMO = 13;
 	static final int SLOTS = 14;
+
+	private final transient Map<String, Boolean> matched = new ConcurrentHashMap<>();
 
 	int id;
 	String name;
@@ -59,6 +62,12 @@ class Equip
 	/** Broken and empty items cannot be used as they are. */
 	boolean usable()
 	{
-		return !key.matches(".*(\\(uncharged\\)|\\(inactive\\)|\\(broken\\)|\\(empty\\)|\\(damaged\\)| 0$).*");
+		return !matches(".*(\\(uncharged\\)|\\(inactive\\)|\\(broken\\)|\\(empty\\)|\\(damaged\\)| 0$).*");
+	}
+
+	/** Whether the whole key fits this pattern. The answers are kept, because the same questions come back all the time. */
+	boolean matches(String pattern)
+	{
+		return matched.computeIfAbsent(pattern, p -> key.matches(p));
 	}
 }

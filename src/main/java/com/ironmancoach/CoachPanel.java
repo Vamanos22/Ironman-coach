@@ -754,7 +754,7 @@ class CoachPanel extends PluginPanel
 		final List<Object> reasons = reasons(source.id, Collections.emptySet());
 		if (!reasons.equals(lastRunFor))
 		{
-			lastRun = new RunAdvisor(data, state, source, effects);
+			lastRun = RunAdvisor.of(data, state, source, effects);
 			lastRunFor = reasons;
 		}
 		return lastRun;

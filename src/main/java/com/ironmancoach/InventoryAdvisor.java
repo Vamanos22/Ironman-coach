@@ -107,7 +107,7 @@ class InventoryAdvisor
 		// One is enough for a Slayer task, and in the Wilderness it is only more to lose.
 		if (!kit.wild && choice != GearAdvisor.Choice.BARRAGE)
 		{
-			specials.stream().limit("Slayer".equals(source.group) ? 1 : 2).forEach(item -> pack(item, "Special attack"));
+			specials.stream().limit(run != null ? specials.size() : "Slayer".equals(source.group) ? 1 : 2).forEach(item -> pack(item, "Special attack"));
 		}
 
 		// Things this place asks for.

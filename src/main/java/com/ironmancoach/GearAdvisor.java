@@ -138,7 +138,7 @@ class GearAdvisor
 
 		boolean suits(Equip item, Style used)
 		{
-			return item.key.matches(weapon) && (style == null || style == used || style == Style.SLASH && used.melee());
+			return item.matches(weapon) && (style == null || style == used || style == Style.SLASH && used.melee());
 		}
 	}
 
@@ -417,7 +417,7 @@ class GearAdvisor
 	/** Elite Void first, since that is the better one. */
 	private static Equip find(List<List<Equip>> bySlot, int slot, String name)
 	{
-		return bySlot.get(slot).stream().filter(item -> item.key.matches(name))
+		return bySlot.get(slot).stream().filter(item -> item.matches(name))
 			.max(Comparator.comparing((Equip item) -> item.key.startsWith("elite"))).orElse(null);
 	}
 
@@ -503,7 +503,7 @@ class GearAdvisor
 		{
 			return false;
 		}
-		if (!target.is("rat") && weapon.key.matches("bone (mace|shortbow|staff)"))
+		if (!target.is("rat") && weapon.matches("bone (mace|shortbow|staff)"))
 		{
 			return false;
 		}
@@ -511,11 +511,11 @@ class GearAdvisor
 		{
 			if (target.is("leafy"))
 			{
-				return !spells.isEmpty() && weapon.key.matches(MAGIC_DART);
+				return !spells.isEmpty() && weapon.matches(MAGIC_DART);
 			}
 			if (choice == Choice.BARRAGE)
 			{
-				return !spells.isEmpty() && weapon.key.matches(ANCIENT);
+				return !spells.isEmpty() && weapon.matches(ANCIENT);
 			}
 			return poweredBase(weapon, 99) > 0 || !spells.isEmpty() && casts(weapon);
 		}
@@ -531,7 +531,7 @@ class GearAdvisor
 	private static boolean casts(Equip weapon)
 	{
 		return weapon.magic >= 10 && poweredBase(weapon, 99) == 0
-			&& weapon.key.matches(".*(staff|wand|sceptre).*") && !weapon.key.matches(".*(pharaoh|hiking|bob the cat|accursed|thammaron|crystal|corrupted|bone staff).*");
+			&& weapon.matches(".*(staff|wand|sceptre).*") && !weapon.matches(".*(pharaoh|hiking|bob the cat|accursed|thammaron|crystal|corrupted|bone staff).*");
 	}
 
 	private static boolean isCrossbow(Equip weapon)
@@ -542,8 +542,8 @@ class GearAdvisor
 	/** Weapons that are thrown, loaded or make their own ammo. */
 	private static boolean ownsAmmo(Equip weapon)
 	{
-		return !weapon.key.matches(".*(bow|bow \\(\\w+\\)|ballista|atlatl|crossbows?|c'bow)( .*)?") && !isCrossbow(weapon)
-			|| weapon.key.matches("(bow of faerdhinen|crystal bow|craw's bow|webweaver bow).*");
+		return !weapon.matches(".*(bow|bow \\(\\w+\\)|ballista|atlatl|crossbows?|c'bow)( .*)?") && !isCrossbow(weapon)
+			|| weapon.matches("(bow of faerdhinen|crystal bow|craw's bow|webweaver bow).*");
 	}
 
 	private boolean fits(Equip weapon, Equip ammo, Style style)
@@ -563,10 +563,10 @@ class GearAdvisor
 			{
 				return weapon.key.startsWith("ascension") && ammo.key.contains("ascension");
 			}
-			final boolean strong = weapon.key.matches("(dragon|dragon hunter|armadyl|zaryte) crossbow.*");
+			final boolean strong = weapon.matches("(dragon|dragon hunter|armadyl|zaryte) crossbow.*");
 			return weapon.key.startsWith("karil") ? ammo.key.contains("bolt rack")
 				: weapon.key.startsWith("hunters'") ? ammo.key.contains("antler") || ammo.key.contains("kebbit")
-				: ammo.key.contains("bolt") && !ammo.key.matches(".*(rack|antler|kebbit).*") && (strong || !ammo.key.contains("dragon b"));
+				: ammo.key.contains("bolt") && !ammo.matches(".*(rack|antler|kebbit).*") && (strong || !ammo.key.contains("dragon b"));
 		}
 		if (weapon.key.contains("ballista"))
 		{
@@ -576,15 +576,15 @@ class GearAdvisor
 		{
 			return ammo.key.contains("atlatl");
 		}
-		if (!ammo.key.matches("(seeking )?(bronze|iron|steel|mithril|adamant|rune|amethyst|dragon|broad|ice) arrows?.*"))
+		if (!ammo.matches("(seeking )?(bronze|iron|steel|mithril|adamant|rune|amethyst|dragon|broad|ice) arrows?.*"))
 		{
 			return false;
 		}
 		if (ammo.key.contains("dragon arrow"))
 		{
-			return weapon.key.matches("(twisted bow|dark bow|3rd age bow|venator bow|scorching bow).*");
+			return weapon.matches("(twisted bow|dark bow|3rd age bow|venator bow|scorching bow).*");
 		}
-		return !ammo.key.contains("amethyst") || weapon.key.matches("(twisted bow|dark bow|3rd age bow|venator bow|scorching bow|magic ).*");
+		return !ammo.key.contains("amethyst") || weapon.matches("(twisted bow|dark bow|3rd age bow|venator bow|scorching bow|magic ).*");
 	}
 
 	private static int bonus(Equip item, Style style)
@@ -677,7 +677,7 @@ class GearAdvisor
 		double damageFactor = effect[1];
 		final Equip head = setup.worn[Equip.HEAD];
 		final Equip neck = setup.worn[Equip.NECK];
-		final boolean helm = head != null && head.key.matches(".*(slayer helmet|black mask).*");
+		final boolean helm = head != null && head.matches(".*(slayer helmet|black mask).*");
 		final double slayer = !onTask || !helm || !style.melee() && !head.key.contains("(i)") ? 0 : style.melee() ? 1 / 6.0 : 0.15;
 		if (target.is("undead") && neck != null && neck.key.startsWith("salve amulet") && (style.melee() || neck.key.contains("i)")))
 		{
@@ -685,7 +685,7 @@ class GearAdvisor
 			accuracyFactor *= salve;
 			damageFactor *= salve;
 		}
-		else if (style == Style.RANGED && weapon.key.matches("(dragon hunter crossbow|scorching bow).*"))
+		else if (style == Style.RANGED && weapon.matches("(dragon hunter crossbow|scorching bow).*"))
 		{
 			// These add up instead of multiplying.
 			accuracyFactor += slayer;
@@ -705,7 +705,7 @@ class GearAdvisor
 		if (style == Style.MAGIC)
 		{
 			final int level = state.level("MAGIC") + 4;
-			final int times = weapon.key.contains("tumeken's shadow") ? 3 : 1;
+			final int times = weapon.key.contains("tumeken's shadow") ? target.tombs ? 4 : 3 : 1;
 			final double prayer = state.varbits.contains(target.auguryVarbit) && state.level("PRAYER") >= 77 ? 1.25 : 1.15;
 			final double base = (Math.floor(level * prayer) + 9) * (empty > 0 ? 1.45 : 1) * (attack * times + 64);
 			magicDamage = magicDamage * times + (empty > 1 ? 5 : 0);
@@ -755,15 +755,15 @@ class GearAdvisor
 			}
 		}
 		max *= damageFactor * share;
-		if (target.halved && !(style == Style.MAGIC || style == Style.STAB && weapon.key.matches(".*(spear|hasta|halberd|osmumten's fang).*")))
+		if (target.halved && !(style == Style.MAGIC || style == Style.STAB && weapon.matches(".*(spear|hasta|halberd|osmumten's fang).*")))
 		{
 			max /= 2;
 		}
-		if (target.fireOnly && !weapon.key.matches(DEMONBANE))
+		if (target.fireOnly && !weapon.matches(DEMONBANE))
 		{
 			max /= 3;
 		}
-		final boolean resisted = target.shifting && !weapon.key.matches(ABYSSAL_OR_DEMONBANE);
+		final boolean resisted = target.shifting && !weapon.matches(ABYSSAL_OR_DEMONBANE);
 
 		final Equip ring = setup.worn[Equip.RING];
 		final double brimstone = style == Style.MAGIC && ring != null && ring.key.startsWith("brimstone ring") ? 0.975 : 1;
@@ -780,6 +780,12 @@ class GearAdvisor
 		else if (style == Style.MAGIC && confliction(setup))
 		{
 			result.hit = afterMiss(result.hit, twoRolls(attackRoll, defenceRoll));
+		}
+		if (target.maxHits && style.melee())
+		{
+			// Averages count on half of the highest hit. The fang never reaches that.
+			result.hit = 1;
+			max *= weapon.key.startsWith("osmumten's fang") && use == null ? 1.7 : 2;
 		}
 		if (use == null)
 		{
@@ -834,7 +840,7 @@ class GearAdvisor
 		for (Spell spell : spells)
 		{
 			final boolean ancient = spell.kind.equals("ancient");
-			if (ancient && !weapon.key.matches(ANCIENT))
+			if (ancient && !weapon.matches(ANCIENT))
 			{
 				continue;
 			}

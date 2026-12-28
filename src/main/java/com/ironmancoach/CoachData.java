@@ -232,6 +232,8 @@ class CoachData
 		int flat;
 		/** Defence cannot be lowered past this. */
 		int floor;
+		/** True when every melee hit lands and does the most it can. */
+		boolean maxHits;
 		/** How well demonbane weapons work here, in percent. */
 		int demonbane;
 		boolean raid;

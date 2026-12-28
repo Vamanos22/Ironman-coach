@@ -2157,7 +2157,7 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Drop the salve amulet after Bloat. The Nylocas boss heals from the wrong style, so match its form. In phase 1 of Verzik you use the Dawnbringer from the room.",
+    "note": "Drop the salve amulet after Bloat. The Nylocas boss heals from the wrong style, so match its form. In phase 1 of Verzik you use the Dawnbringer from the room, or a melee weapon with many hits. Lowering her Defence does not work in phases 2 and 3. In phase 2, hit the purple nylocas with poison or venom, so that it damages her.",
     "hp": 3500,
     "floor": 150,
     "demonbane": 100,
@@ -2400,7 +2400,7 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Akkha blocks one style at a time, so keep melee for his last part. Every melee hit on the core is your highest, so a fast weapon is best. Drink an antipoison before Kephri.",
+    "note": "Akkha blocks one style at a time, so go between melee and your other style. At the end only melee works. Every melee hit on the core is your highest, so use fast specials there, such as a Dragon dagger. The Wardens' siphons need melee too. Drink an antipoison before Kephri.",
     "hp": 880,
     "floor": 120,
     "demonbane": 100,
@@ -2432,6 +2432,11 @@
     "items": [
      {
       "supply": "keris",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "corespec",
       "count": 1,
       "optional": true
      }
@@ -2494,16 +2499,16 @@
       "RANGED",
       "MAGIC"
      ],
-     "share": 28,
+     "share": 20,
      "noSpecial": true
     },
     {
-     "name": "Akkha's last part",
+     "name": "Akkha's other style and last part",
      "place": "akkha",
      "styles": [
       "MELEE"
      ],
-     "share": 12,
+     "share": 20,
      "noSpecial": true
     },
     {
@@ -3191,7 +3196,7 @@
     },
     "element": "water",
     "severity": 40,
-    "note": "The twisted bow is best against Ket-Zek and Jad, and the blowpipe against the smaller monsters."
+    "note": "The twisted bow is best against Ket-Zek and Jad, and the blowpipe against the smaller monsters. Hit each of Jad's healers once, so that they come to you, and do not kill them."
    },
    "group": "Waves",
    "kit": {
@@ -3496,7 +3501,7 @@
     "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Keep the claws for the last 10% of Sol Heredit. A dragon warhammer or Elder maul is not advised for a first quiver.",
+    "note": "Use the claws on the Serpent shamans, and save them for the last 10% of Sol Heredit. A dragon warhammer or Elder maul is not advised for a first quiver.",
     "hp": 1500,
     "floor": 0,
     "demonbane": 100,
@@ -21860,16 +21865,16 @@
    "taskOnly": false,
    "target": {
     "traits": [],
-    "defence": 1,
+    "defence": 100,
     "magic": 190,
     "magicAttack": 225,
     "hp": 4500,
     "flat": 0,
     "floor": 0,
     "demonbane": 100,
-    "stab": -60,
-    "slash": -60,
-    "crush": -60,
+    "stab": 70,
+    "slash": 70,
+    "crush": 70,
     "magicBonus": -30,
     "light": 70,
     "standard": 70,
@@ -21881,7 +21886,8 @@
     "choices": {},
     "tombs": true,
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "maxHits": true
    }
   },
   {
@@ -21963,7 +21969,7 @@
     "magicAttack": 80,
     "hp": 3500,
     "flat": 0,
-    "floor": 0,
+    "floor": 200,
     "demonbane": 100,
     "stab": 100,
     "slash": 60,
@@ -21976,7 +21982,8 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "note": "Specials that lower Defence do nothing here. Hit the purple nylocas with poison or venom, and it damages her."
    }
   },
   {
@@ -23991,6 +23998,17 @@
     "name": "Burning claws",
     "ids": [
      29577
+    ]
+   }
+  ],
+  "corespec": [
+   {
+    "name": "Dragon dagger",
+    "ids": [
+     5698,
+     5680,
+     1231,
+     1215
     ]
    }
   ]
