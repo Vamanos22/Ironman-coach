@@ -8922,22 +8922,111 @@
    "methods": [
     {
      "level": 1,
-     "name": "The first rooftop courses, starting in Draynor",
+     "name": "Draynor Village Rooftop Course",
      "xph": 10000,
      "mode": "AFK",
      "xp": 0,
-     "until": 29,
+     "until": 19,
      "map": [
-      3104,
+      3103,
       3279
      ]
     },
     {
-     "level": 30,
-     "name": "Rooftop courses",
-     "xph": 45000,
+     "level": 20,
+     "name": "Al Kharid Rooftop Course",
+     "xph": 12000,
      "mode": "AFK",
-     "xp": 0
+     "xp": 0,
+     "until": 29,
+     "map": [
+      3272,
+      3195
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Varrock Rooftop Course",
+     "xph": 14000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      3219,
+      3414
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Canifis Rooftop Course",
+     "xph": 19700,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "quest": "PRIEST_IN_PERIL",
+     "map": [
+      3505,
+      3491
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Falador Rooftop Course",
+     "xph": 28000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      3035,
+      3342
+     ]
+    },
+    {
+     "level": 60,
+     "name": "Seers' Village Rooftop Course",
+     "xph": 42000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      2728,
+      3488
+     ]
+    },
+    {
+     "level": 70,
+     "name": "Pollnivneach Rooftop Course",
+     "xph": 54000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 79,
+     "map": [
+      3349,
+      2962
+     ]
+    },
+    {
+     "level": 80,
+     "name": "Rellekka Rooftop Course",
+     "xph": 55000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "map": [
+      2624,
+      3677
+     ]
+    },
+    {
+     "level": 90,
+     "name": "Ardougne Rooftop Course",
+     "xph": 64000,
+     "mode": "AFK",
+     "xp": 0,
+     "map": [
+      2673,
+      3298
+     ]
     },
     {
      "level": 52,
