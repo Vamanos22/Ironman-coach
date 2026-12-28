@@ -1498,14 +1498,21 @@ class CoachPanel extends PluginPanel
 		LinkBrowser.browse("https://oldschool.runescape.wiki/w/Special:Search?search=" + query);
 	}
 
-	private static String time(double hours)
+	/** Rounded to what an estimate is worth: minutes for something short, whole hours for something long. */
+	static String time(double hours)
 	{
-		if (hours < 1)
+		final double exact = hours * 60;
+		final long step = exact < 10 ? 1 : exact < 57.5 ? 5 : 10;
+		final long minutes = Math.max(1, Math.round(exact / step) * step);
+		if (minutes < 60)
 		{
-			return "less than an hour";
+			return "about " + minutes + (minutes == 1 ? " minute" : " minutes");
 		}
-		final long rounded = Math.round(hours);
-		return "about " + rounded + (rounded == 1 ? " hour" : " hours");
+		if (minutes < 180)
+		{
+			return "about " + minutes / 60 + (minutes / 60 == 1 ? " hour" : " hours") + (minutes % 60 == 0 ? "" : " " + minutes % 60 + " min");
+		}
+		return "about " + Math.round(hours) + " hours";
 	}
 
 	private static JLabel header(String name)
