@@ -29,7 +29,7 @@ Tells you which item, quest or skill to go for next on your ironman, and what yo
 - **Plans your session.** Say how much time you have and get a plan with your runs in it.
 - **Slayer aware.** Bosses that need a task move to the top when you are on that task.
 - **Run timers.** Shows when your herb run and birdhouses are ready, with an optional notification.
-- **Shows the way.** Marks the place on the world map, and draws a route if you have the Shortest Path plugin.
+- **Shows the way.** Marks the place on the world map, and draws a route if you have the Shortest Path plugin. You can ask for it on a card and in the Gear tab.
 
 ## How to use it
 

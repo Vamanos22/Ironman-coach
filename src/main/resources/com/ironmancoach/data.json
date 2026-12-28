@@ -11478,7 +11478,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "kree'arra"
+   "achievements": "kree'arra",
+   "map": [
+    2916,
+    3747
+   ]
   },
   {
    "id": "zilyana",
@@ -11545,7 +11549,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "commander zilyana"
+   "achievements": "commander zilyana",
+   "map": [
+    2916,
+    3747
+   ]
   },
   {
    "id": "kril",
@@ -11619,7 +11627,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "k'ril tsutsaroth"
+   "achievements": "k'ril tsutsaroth",
+   "map": [
+    2916,
+    3747
+   ]
   },
   {
    "id": "rex",
@@ -11700,7 +11712,11 @@
     "solo": false,
     "note": "This is for all three kings. For only Rex you can leave the switches at home. The pet rock and thrownaxe open the door when you are alone."
    },
-   "achievements": "dagannoth rex"
+   "achievements": "dagannoth rex",
+   "map": [
+    1911,
+    4366
+   ]
   },
   {
    "id": "prime",
@@ -11781,7 +11797,11 @@
     "solo": false,
     "note": "This is for all three kings. For only Rex you can leave the switches at home. The pet rock and thrownaxe open the door when you are alone."
    },
-   "achievements": "dagannoth prime"
+   "achievements": "dagannoth prime",
+   "map": [
+    1911,
+    4366
+   ]
   },
   {
    "id": "supreme",
@@ -11862,7 +11882,11 @@
     "solo": false,
     "note": "This is for all three kings. For only Rex you can leave the switches at home. The pet rock and thrownaxe open the door when you are alone."
    },
-   "achievements": "dagannoth supreme"
+   "achievements": "dagannoth supreme",
+   "map": [
+    1911,
+    4366
+   ]
   },
   {
    "id": "kq1",
@@ -11940,7 +11964,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "kalphite queen"
+   "achievements": "kalphite queen",
+   "map": [
+    3226,
+    3109
+   ]
   },
   {
    "id": "kq2",
@@ -12014,7 +12042,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "kalphite queen"
+   "achievements": "kalphite queen",
+   "map": [
+    3226,
+    3109
+   ]
   },
   {
    "id": "corp",
@@ -12076,7 +12108,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "corporeal beast"
+   "achievements": "corporeal beast",
+   "map": [
+    3206,
+    3681
+   ]
   },
   {
    "id": "kbd",
@@ -12149,7 +12185,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "king black dragon"
+   "achievements": "king black dragon",
+   "map": [
+    3016,
+    3849
+   ]
   },
   {
    "id": "mole",
@@ -12223,7 +12263,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "giant mole"
+   "achievements": "giant mole",
+   "map": [
+    2989,
+    3378
+   ]
   },
   {
    "id": "sarachnis",
@@ -12286,7 +12330,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "sarachnis"
+   "achievements": "sarachnis",
+   "map": [
+    1702,
+    3575
+   ]
   },
   {
    "id": "skotizo",
@@ -12362,7 +12410,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "skotizo"
+   "achievements": "skotizo",
+   "map": [
+    1662,
+    10047
+   ]
   },
   {
    "id": "nightmare",
@@ -12426,7 +12478,11 @@
     "solo": false,
     "note": "The magic switch is for the totems."
    },
-   "achievements": "nightmare"
+   "achievements": "nightmare",
+   "map": [
+    3727,
+    3299
+   ]
   },
   {
    "id": "phosani",
@@ -12496,7 +12552,11 @@
     "solo": false,
     "note": "The magic switch is for the totems."
    },
-   "achievements": "phosani's nightmare"
+   "achievements": "phosani's nightmare",
+   "map": [
+    3727,
+    3299
+   ]
   },
   {
    "id": "hueycoatl",
@@ -12555,7 +12615,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "hueycoatl"
+   "achievements": "hueycoatl",
+   "map": [
+    1524,
+    3290
+   ]
   },
   {
    "id": "amoxliatl",
@@ -12622,7 +12686,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "amoxliatl"
+   "achievements": "amoxliatl",
+   "map": [
+    1642,
+    3222
+   ]
   },
   {
    "id": "scurrius",
@@ -12675,7 +12743,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "scurrius"
+   "achievements": "scurrius",
+   "map": [
+    3236,
+    3458
+   ]
   },
   {
    "id": "shellbane",
@@ -12743,7 +12815,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "shellbane gryphon"
+   "achievements": "shellbane gryphon",
+   "map": [
+    3175,
+    2478
+   ]
   },
   {
    "id": "dusk",
@@ -12829,7 +12905,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "grotesque guardians"
+   "achievements": "grotesque guardians",
+   "map": [
+    3428,
+    3537
+   ]
   },
   {
    "id": "dawn",
@@ -12915,7 +12995,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "grotesque guardians"
+   "achievements": "grotesque guardians",
+   "map": [
+    3428,
+    3537
+   ]
   },
   {
    "id": "artio",
@@ -12993,7 +13077,11 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "callisto"
+   "achievements": "callisto",
+   "map": [
+    3114,
+    3676
+   ]
   },
   {
    "id": "callisto",
@@ -13073,7 +13161,11 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "callisto"
+   "achievements": "callisto",
+   "map": [
+    3291,
+    3849
+   ]
   },
   {
    "id": "spindel",
@@ -13153,7 +13245,11 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "venenatis"
+   "achievements": "venenatis",
+   "map": [
+    3182,
+    3745
+   ]
   },
   {
    "id": "venenatis",
@@ -13233,7 +13329,11 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "venenatis"
+   "achievements": "venenatis",
+   "map": [
+    3319,
+    3798
+   ]
   },
   {
    "id": "calvarion",
@@ -13309,7 +13409,11 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "vet'ion"
+   "achievements": "vet'ion",
+   "map": [
+    3179,
+    3684
+   ]
   },
   {
    "id": "vetion",
@@ -13385,7 +13489,11 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "vet'ion"
+   "achievements": "vet'ion",
+   "map": [
+    3220,
+    3788
+   ]
   },
   {
    "id": "chaosele",
@@ -13456,7 +13564,11 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "chaos elemental"
+   "achievements": "chaos elemental",
+   "map": [
+    3263,
+    3918
+   ]
   },
   {
    "id": "scorpia",
@@ -13529,7 +13641,11 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "scorpia"
+   "achievements": "scorpia",
+   "map": [
+    3231,
+    3938
+   ]
   },
   {
    "id": "fanatic",
@@ -13800,7 +13916,11 @@
     "solo": false,
     "note": "This is for all six brothers."
    },
-   "achievements": "barrows"
+   "achievements": "barrows",
+   "map": [
+    3575,
+    3299
+   ]
   },
   {
    "id": "barrows-guthan",
@@ -13885,7 +14005,11 @@
     "solo": false,
     "note": "This is for all six brothers."
    },
-   "achievements": "barrows"
+   "achievements": "barrows",
+   "map": [
+    3578,
+    3281
+   ]
   },
   {
    "id": "barrows-torag",
@@ -13970,7 +14094,11 @@
     "solo": false,
     "note": "This is for all six brothers."
    },
-   "achievements": "barrows"
+   "achievements": "barrows",
+   "map": [
+    3553,
+    3281
+   ]
   },
   {
    "id": "barrows-verac",
@@ -14055,7 +14183,11 @@
     "solo": false,
     "note": "This is for all six brothers."
    },
-   "achievements": "barrows"
+   "achievements": "barrows",
+   "map": [
+    3556,
+    3297
+   ]
   },
   {
    "id": "barrows-karil",
@@ -14143,7 +14275,11 @@
     "solo": false,
     "note": "This is for all six brothers."
    },
-   "achievements": "barrows"
+   "achievements": "barrows",
+   "map": [
+    3567,
+    3274
+   ]
   },
   {
    "id": "barrows-ahrim",
@@ -14228,7 +14364,11 @@
     "solo": false,
     "note": "This is for all six brothers."
    },
-   "achievements": "barrows"
+   "achievements": "barrows",
+   "map": [
+    3564,
+    3291
+   ]
   },
   {
    "id": "blue-moon",
@@ -14332,7 +14472,11 @@
     "solo": false,
     "note": "Make the potions and food inside the dungeon: you do not need to bring them. The herbs, fish and lizards are all there."
    },
-   "achievements": "moons of peril"
+   "achievements": "moons of peril",
+   "map": [
+    1435,
+    3128
+   ]
   },
   {
    "id": "eclipse-moon",
@@ -14437,7 +14581,11 @@
     "solo": false,
     "note": "Make the potions and food inside the dungeon: you do not need to bring them. The herbs, fish and lizards are all there."
    },
-   "achievements": "moons of peril"
+   "achievements": "moons of peril",
+   "map": [
+    1435,
+    3128
+   ]
   },
   {
    "id": "muspah-melee",
@@ -14516,7 +14664,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "phantom muspah"
+   "achievements": "phantom muspah",
+   "map": [
+    2977,
+    3872
+   ]
   },
   {
    "id": "zebak",
@@ -19645,7 +19797,11 @@
     "solo": false,
     "note": "Put runes for a Shadow spell in the rune pouch, to stun him in phase 1."
    },
-   "achievements": "abyssal sire"
+   "achievements": "abyssal sire",
+   "map": [
+    3037,
+    4763
+   ]
   },
   {
    "id": "maggot",
@@ -19789,7 +19945,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "royal titans"
+   "achievements": "royal titans",
+   "map": [
+    2952,
+    9574
+   ]
   },
   {
    "id": "eldric",
@@ -19863,7 +20023,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "royal titans"
+   "achievements": "royal titans",
+   "map": [
+    2952,
+    9574
+   ]
   },
   {
    "id": "hespori",
@@ -19938,7 +20102,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "hespori"
+   "achievements": "hespori",
+   "map": [
+    1230,
+    3730
+   ]
   },
   {
    "id": "mimic",
@@ -20050,7 +20218,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "obor"
+   "achievements": "obor",
+   "map": [
+    3096,
+    9833
+   ]
   },
   {
    "id": "bryophyta",
@@ -20108,7 +20280,11 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "bryophyta"
+   "achievements": "bryophyta",
+   "map": [
+    3174,
+    9898
+   ]
   },
   {
    "id": "ice-demon",

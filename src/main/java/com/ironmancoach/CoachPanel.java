@@ -684,6 +684,13 @@ class CoachPanel extends PluginPanel
 	private void fillGear()
 	{
 		final CoachData.Source source = ((Place) placeBox.getSelectedItem()).source;
+		if (source.map != null)
+		{
+			final Suggestion place = new Suggestion();
+			place.title = source.name;
+			place.map = source.map;
+			content.add(button("Show route on the map", "Show or hide it on the world map, with a route when you have the Shortest Path plugin", () -> actions.showOnMap(place)));
+		}
 		if (source.outfit != null)
 		{
 			fillMinigame(source);
