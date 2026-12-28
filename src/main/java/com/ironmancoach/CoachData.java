@@ -467,6 +467,9 @@ class CoachData
 		String quest;
 		/** Id of the goal that has to be reached first, or null. */
 		String unlock;
+		/** Something else that has to be done, which this varbit tells, and what it is called; 0 and null when there is nothing. */
+		int varbit;
+		String after;
 		Map<String, Integer> skills;
 		/** Xp for one action, 0 when it varies too much to count materials. */
 		double xp;

@@ -584,10 +584,6 @@ class GearAdvisor
 		{
 			return weapon.matches("(twisted bow|dark bow|3rd age bow|(echo )?venator bow|scorching bow).*");
 		}
-		if (ammo.key.contains("broad") && weapon.key.startsWith("bone shortbow"))
-		{
-			return true;
-		}
 		return metal(ammo) <= wood(weapon);
 	}
 
@@ -596,10 +592,10 @@ class GearAdvisor
 	{
 		return item.matches(".*dragon bolts.*|(dragon|dragon hunter|armadyl|zaryte) crossbow.*") ? 8
 			: item.matches("(seeking )?(broad|amethyst) arrows?.*") ? 8
-			: item.matches("(seeking |amethyst )?(rune|runite|broad|amethyst|onyx|dragonstone) .*") ? 7
+			: item.key.startsWith("ice arrow") || item.matches("(seeking |amethyst )?(rune|runite|broad|amethyst|onyx|dragonstone) .*") ? 7
 			: item.matches("(seeking )?(adamant|ruby|diamond) .*") ? 6
 			: item.matches("(seeking )?(mithril|sapphire|emerald) .*") ? 5
-			: item.matches("(seeking )?(steel|topaz|ice) .*") ? 4
+			: item.matches("(seeking )?(steel|topaz) .*") ? 4
 			: item.matches("(seeking )?(iron|pearl|silver|dorgeshuun) .*") ? 3
 			: item.matches("(blurite|jade) .*") ? 2 : 1;
 	}
@@ -612,7 +608,7 @@ class GearAdvisor
 			: bow.key.contains("oak") ? 4
 			: bow.key.startsWith("willow") ? 5
 			: bow.key.startsWith("maple") ? 6
-			: bow.matches("(yew|bone) .*") ? 7 : 8;
+			: bow.key.startsWith("yew") ? 7 : 8;
 	}
 
 	private static int bonus(Equip item, Style style)

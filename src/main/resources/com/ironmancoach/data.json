@@ -9430,7 +9430,7 @@
     {
      "level": 1,
      "name": "Big bones at the Ectofuntus",
-     "xph": 24000,
+     "xph": 10800,
      "mode": "ACTIVE",
      "xp": 60,
      "quest": "PRIEST_IN_PERIL",
@@ -9453,7 +9453,7 @@
     {
      "level": 43,
      "name": "Dragon bones at the Ectofuntus; the altar in level 38 Wilderness gives more, but other players can kill you there",
-     "xph": 115000,
+     "xph": 51800,
      "mode": "ACTIVE",
      "xp": 288,
      "quest": "PRIEST_IN_PERIL",
@@ -9789,7 +9789,7 @@
     {
      "level": 30,
      "name": "Agility Pyramid, which also gives a lot of coins",
-     "xph": 25000,
+     "xph": 16000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 49,
@@ -9801,19 +9801,55 @@
     {
      "level": 50,
      "name": "Agility Pyramid, which also gives a lot of coins",
-     "xph": 33000,
+     "xph": 25000,
      "mode": "ACTIVE",
      "xp": 0,
-     "until": 69,
+     "until": 59,
      "map": [
       3347,
       2827
      ]
     },
     {
-     "level": 70,
+     "level": 60,
      "name": "Agility Pyramid, which also gives a lot of coins",
-     "xph": 44000,
+     "xph": 30000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 66,
+     "map": [
+      3347,
+      2827
+     ]
+    },
+    {
+     "level": 67,
+     "name": "Agility Pyramid, which also gives a lot of coins",
+     "xph": 35000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 74,
+     "map": [
+      3347,
+      2827
+     ]
+    },
+    {
+     "level": 75,
+     "name": "Agility Pyramid, which also gives a lot of coins",
+     "xph": 42000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 87,
+     "map": [
+      3347,
+      2827
+     ]
+    },
+    {
+     "level": 88,
+     "name": "Agility Pyramid, which also gives a lot of coins",
+     "xph": 44700,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
@@ -9824,7 +9860,19 @@
     {
      "level": 40,
      "name": "Brimhaven Agility Arena, for 200 coins a visit",
-     "xph": 50000,
+     "xph": 35000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      2805,
+      3192
+     ]
+    },
+    {
+     "level": 60,
+     "name": "Brimhaven Agility Arena, for 200 coins a visit",
+     "xph": 42000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
@@ -9934,8 +9982,8 @@
     },
     {
      "level": 45,
-     "name": "Blackjacking bandits in Pollnivneach",
-     "xph": 75000,
+     "name": "Blackjacking bearded bandits in Pollnivneach",
+     "xph": 86000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 54,
@@ -9948,7 +9996,7 @@
     {
      "level": 55,
      "name": "Blackjacking bandits in Pollnivneach",
-     "xph": 100000,
+     "xph": 121000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 64,
@@ -9960,8 +10008,21 @@
     },
     {
      "level": 65,
-     "name": "Blackjacking bandits in Pollnivneach",
-     "xph": 180000,
+     "name": "Blackjacking Menaphite thugs in Pollnivneach",
+     "xph": 209000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 74,
+     "quest": "THE_FEUD",
+     "map": [
+      3358,
+      2990
+     ]
+    },
+    {
+     "level": 75,
+     "name": "Blackjacking Menaphite thugs in Pollnivneach",
+     "xph": 226000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 84,
@@ -9973,8 +10034,8 @@
     },
     {
      "level": 85,
-     "name": "Blackjacking bandits in Pollnivneach",
-     "xph": 205000,
+     "name": "Blackjacking Menaphite thugs in Pollnivneach",
+     "xph": 241000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "THE_FEUD",
@@ -9986,7 +10047,7 @@
     {
      "level": 49,
      "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
-     "xph": 125000,
+     "xph": 130000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 54,
@@ -9998,7 +10059,7 @@
     {
      "level": 55,
      "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
-     "xph": 140000,
+     "xph": 142000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 64,
@@ -10010,7 +10071,7 @@
     {
      "level": 65,
      "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
-     "xph": 160000,
+     "xph": 161000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 74,
@@ -10022,7 +10083,7 @@
     {
      "level": 75,
      "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
-     "xph": 175000,
+     "xph": 180000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 84,
@@ -10034,7 +10095,7 @@
     {
      "level": 85,
      "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
-     "xph": 195000,
+     "xph": 199000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 94,
@@ -10046,7 +10107,7 @@
     {
      "level": 95,
      "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
-     "xph": 215000,
+     "xph": 218000,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
@@ -10156,7 +10217,7 @@
     {
      "level": 71,
      "name": "Pyramid Plunder",
-     "xph": 125000,
+     "xph": 120000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 80,
@@ -12308,7 +12369,20 @@
     {
      "level": 30,
      "name": "Motherlode Mine",
-     "xph": 20000,
+     "xph": 13000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 39,
+     "source": "motherlode",
+     "map": [
+      3060,
+      9766
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Motherlode Mine",
+     "xph": 26000,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
@@ -12321,7 +12395,20 @@
     {
      "level": 50,
      "name": "Motherlode Mine",
-     "xph": 30000,
+     "xph": 33000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 60,
+     "source": "motherlode",
+     "map": [
+      3060,
+      9766
+     ]
+    },
+    {
+     "level": 61,
+     "name": "Motherlode Mine",
+     "xph": 45000,
      "mode": "AFK",
      "xp": 0,
      "until": 69,
@@ -12334,7 +12421,20 @@
     {
      "level": 70,
      "name": "Motherlode Mine",
-     "xph": 40000,
+     "xph": 48000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 79,
+     "source": "motherlode",
+     "map": [
+      3060,
+      9766
+     ]
+    },
+    {
+     "level": 80,
+     "name": "Motherlode Mine",
+     "xph": 52000,
      "mode": "AFK",
      "xp": 0,
      "until": 89,
@@ -12347,7 +12447,7 @@
     {
      "level": 90,
      "name": "Motherlode Mine",
-     "xph": 50000,
+     "xph": 59000,
      "mode": "AFK",
      "xp": 0,
      "source": "motherlode",
@@ -12358,56 +12458,68 @@
     },
     {
      "level": 40,
-     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "name": "Gem rocks in the mine under Shilo Village",
      "xph": 40000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 49,
-     "quest": "SHILO_VILLAGE"
+     "quest": "SHILO_VILLAGE",
+     "varbit": 3599,
+     "after": "the medium Karamja Diary"
     },
     {
      "level": 50,
-     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "name": "Gem rocks in the mine under Shilo Village",
      "xph": 46000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 59,
-     "quest": "SHILO_VILLAGE"
+     "quest": "SHILO_VILLAGE",
+     "varbit": 3599,
+     "after": "the medium Karamja Diary"
     },
     {
      "level": 60,
-     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "name": "Gem rocks in the mine under Shilo Village",
      "xph": 52000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
-     "quest": "SHILO_VILLAGE"
+     "quest": "SHILO_VILLAGE",
+     "varbit": 3599,
+     "after": "the medium Karamja Diary"
     },
     {
      "level": 70,
-     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "name": "Gem rocks in the mine under Shilo Village",
      "xph": 58000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 79,
-     "quest": "SHILO_VILLAGE"
+     "quest": "SHILO_VILLAGE",
+     "varbit": 3599,
+     "after": "the medium Karamja Diary"
     },
     {
      "level": 80,
-     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "name": "Gem rocks in the mine under Shilo Village",
      "xph": 66000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 89,
-     "quest": "SHILO_VILLAGE"
+     "quest": "SHILO_VILLAGE",
+     "varbit": 3599,
+     "after": "the medium Karamja Diary"
     },
     {
      "level": 90,
-     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "name": "Gem rocks in the mine under Shilo Village",
      "xph": 70000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "SHILO_VILLAGE"
+     "quest": "SHILO_VILLAGE",
+     "varbit": 3599,
+     "after": "the medium Karamja Diary"
     },
     {
      "level": 41,
@@ -12461,6 +12573,15 @@
      "mode": "AFK",
      "xp": 0,
      "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 50,
+     "name": "Volcanic Mine",
+     "xph": 45000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "quest": "BONE_VOYAGE"
     },
     {
      "level": 70,
@@ -12901,14 +13022,14 @@
     },
     {
      "level": 48,
-     "name": "Barbarian Fishing, learned from Otto",
+     "name": "Barbarian Fishing for leaping trout, learned from Otto",
      "xph": 23000,
      "mode": "AFK",
      "xp": 0,
      "until": 57,
      "skills": {
-      "AGILITY": 30,
-      "STRENGTH": 30
+      "AGILITY": 15,
+      "STRENGTH": 15
      },
      "map": [
       2499,
@@ -12917,11 +13038,10 @@
     },
     {
      "level": 58,
-     "name": "Barbarian Fishing, learned from Otto",
+     "name": "Barbarian Fishing for leaping salmon, learned from Otto",
      "xph": 37000,
      "mode": "AFK",
      "xp": 0,
-     "until": 69,
      "skills": {
       "AGILITY": 30,
       "STRENGTH": 30
@@ -12933,14 +13053,14 @@
     },
     {
      "level": 70,
-     "name": "Barbarian Fishing, learned from Otto",
+     "name": "Barbarian Fishing for leaping sturgeon, learned from Otto",
      "xph": 48000,
      "mode": "AFK",
      "xp": 0,
      "until": 79,
      "skills": {
-      "AGILITY": 30,
-      "STRENGTH": 30
+      "AGILITY": 45,
+      "STRENGTH": 45
      },
      "map": [
       2499,
@@ -12949,14 +13069,14 @@
     },
     {
      "level": 80,
-     "name": "Barbarian Fishing, learned from Otto",
+     "name": "Barbarian Fishing for leaping sturgeon, learned from Otto",
      "xph": 52000,
      "mode": "AFK",
      "xp": 0,
      "until": 89,
      "skills": {
-      "AGILITY": 30,
-      "STRENGTH": 30
+      "AGILITY": 45,
+      "STRENGTH": 45
      },
      "map": [
       2499,
@@ -12965,13 +13085,13 @@
     },
     {
      "level": 90,
-     "name": "Barbarian Fishing, learned from Otto",
+     "name": "Barbarian Fishing for leaping sturgeon, learned from Otto",
      "xph": 54000,
      "mode": "AFK",
      "xp": 0,
      "skills": {
-      "AGILITY": 30,
-      "STRENGTH": 30
+      "AGILITY": 45,
+      "STRENGTH": 45
      },
      "map": [
       2499,
@@ -13428,7 +13548,7 @@
     {
      "level": 65,
      "name": "Pineapple pizzas in the Mess of Great Kourend, no supplies needed",
-     "xph": 150000,
+     "xph": 90000,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [

@@ -787,7 +787,8 @@ class Advisor
 
 	private boolean opened(CoachData.Method method, PlayerState state)
 	{
-		return (method.quest == null || state.finishedQuests.contains(method.quest)) && lock(method, state) == null;
+		return (method.quest == null || state.finishedQuests.contains(method.quest)) && lock(method, state) == null
+			&& (method.varbit == 0 || state.varbits.contains(method.varbit));
 	}
 
 	private boolean unlocked(CoachData.Method method, int level, PlayerState state)
@@ -809,6 +810,10 @@ class Advisor
 		if (lock != null)
 		{
 			parts.add(lock.name + (lock.points == 0 ? "" : " (" + number(lock.points) + " Slayer points, you have " + number(state.slayerPoints) + ")"));
+		}
+		if (method.varbit > 0 && !state.varbits.contains(method.varbit))
+		{
+			parts.add(method.after);
 		}
 		orEmpty(method.skills).forEach((skill, level) ->
 		{

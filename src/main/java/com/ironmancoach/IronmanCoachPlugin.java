@@ -391,6 +391,10 @@ public class IronmanCoachPlugin extends Plugin
 				{
 					relevantQuests.add(Quest.valueOf(method.quest));
 				}
+				if (method.varbit > 0)
+				{
+					relevantVarbits.add(method.varbit);
+				}
 				if (method.materials != null)
 				{
 					method.materials.forEach(material -> relevantItems.addAll(material.items));
