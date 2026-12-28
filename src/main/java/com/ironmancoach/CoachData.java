@@ -439,6 +439,8 @@ class CoachData
 		String unit;
 		/** True when xph already counts gathering. */
 		boolean allIn;
+		/** True for short runs that are the usual way to train this skill, such as tree runs. */
+		boolean main;
 		List<Material> materials;
 		List<Integer> map;
 	}

@@ -8627,7 +8627,7 @@
     {
      "level": 20,
      "name": "Sand Crabs on an accurate style",
-     "xph": 18000,
+     "xph": 16000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
@@ -8639,6 +8639,18 @@
     {
      "level": 40,
      "name": "Sand Crabs on an accurate style",
+     "xph": 27000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Sand Crabs on an accurate style",
      "xph": 32000,
      "mode": "AFK",
      "xp": 0,
@@ -8649,9 +8661,9 @@
      ]
     },
     {
-     "level": 30,
+     "level": 20,
      "name": "Gemstone Crab on an accurate style",
-     "xph": 22000,
+     "xph": 18000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
@@ -8660,7 +8672,7 @@
     {
      "level": 40,
      "name": "Gemstone Crab on an accurate style",
-     "xph": 34000,
+     "xph": 31000,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
@@ -8674,6 +8686,39 @@
      "xp": 0,
      "until": 69,
      "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 50,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 50000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "skills": {
+      "PRAYER": 40
+     }
+    },
+    {
+     "level": 60,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 75000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "skills": {
+      "PRAYER": 40
+     }
+    },
+    {
+     "level": 70,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 75,
+     "skills": {
+      "PRAYER": 40
+     }
     },
     {
      "level": 60,
@@ -8720,7 +8765,7 @@
     {
      "level": 20,
      "name": "Sand Crabs on an aggressive style",
-     "xph": 18000,
+     "xph": 16000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
@@ -8732,6 +8777,18 @@
     {
      "level": 40,
      "name": "Sand Crabs on an aggressive style",
+     "xph": 27000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Sand Crabs on an aggressive style",
      "xph": 32000,
      "mode": "AFK",
      "xp": 0,
@@ -8742,9 +8799,9 @@
      ]
     },
     {
-     "level": 30,
+     "level": 20,
      "name": "Gemstone Crab on an aggressive style",
-     "xph": 22000,
+     "xph": 18000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
@@ -8753,7 +8810,7 @@
     {
      "level": 40,
      "name": "Gemstone Crab on an aggressive style",
-     "xph": 34000,
+     "xph": 31000,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
@@ -8767,6 +8824,39 @@
      "xp": 0,
      "until": 69,
      "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 50,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 50000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "skills": {
+      "PRAYER": 40
+     }
+    },
+    {
+     "level": 60,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 75000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "skills": {
+      "PRAYER": 40
+     }
+    },
+    {
+     "level": 70,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 75,
+     "skills": {
+      "PRAYER": 40
+     }
     },
     {
      "level": 60,
@@ -8813,7 +8903,7 @@
     {
      "level": 20,
      "name": "Sand Crabs on a defensive style",
-     "xph": 18000,
+     "xph": 16000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
@@ -8825,6 +8915,18 @@
     {
      "level": 40,
      "name": "Sand Crabs on a defensive style",
+     "xph": 27000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Sand Crabs on a defensive style",
      "xph": 32000,
      "mode": "AFK",
      "xp": 0,
@@ -8835,9 +8937,9 @@
      ]
     },
     {
-     "level": 30,
+     "level": 20,
      "name": "Gemstone Crab on a defensive style",
-     "xph": 22000,
+     "xph": 18000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
@@ -8846,7 +8948,7 @@
     {
      "level": 40,
      "name": "Gemstone Crab on a defensive style",
-     "xph": 34000,
+     "xph": 31000,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
@@ -8860,6 +8962,39 @@
      "xp": 0,
      "until": 69,
      "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 50,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 50000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "skills": {
+      "PRAYER": 40
+     }
+    },
+    {
+     "level": 60,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 75000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "skills": {
+      "PRAYER": 40
+     }
+    },
+    {
+     "level": 70,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 75,
+     "skills": {
+      "PRAYER": 40
+     }
     },
     {
      "level": 60,
@@ -8906,7 +9041,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Chickens and cows with a bow",
+     "name": "Chickens and cows with a bow; Temple of Ikov and Horror from the Deep also give Ranged XP",
      "xph": 9000,
      "mode": "AFK",
      "xp": 0,
@@ -8919,7 +9054,7 @@
     {
      "level": 20,
      "name": "Sand Crabs with your best bow",
-     "xph": 18000,
+     "xph": 13000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
@@ -8931,7 +9066,19 @@
     {
      "level": 40,
      "name": "Sand Crabs with your best bow",
-     "xph": 32000,
+     "xph": 18000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Sand Crabs with your best bow",
+     "xph": 24000,
      "mode": "AFK",
      "xp": 0,
      "until": 69,
@@ -8941,9 +9088,9 @@
      ]
     },
     {
-     "level": 30,
+     "level": 28,
      "name": "Gemstone Crab with your best bow",
-     "xph": 22000,
+     "xph": 14500,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
@@ -8952,7 +9099,7 @@
     {
      "level": 40,
      "name": "Gemstone Crab with your best bow",
-     "xph": 34000,
+     "xph": 20000,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
@@ -8961,11 +9108,57 @@
     {
      "level": 50,
      "name": "Gemstone Crab with your best bow",
-     "xph": 36000,
+     "xph": 27000,
      "mode": "AFK",
      "xp": 0,
      "until": 69,
      "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "name": "Loar shades in Mort'ton with knives or darts",
+     "xph": 45000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 54,
+     "quest": "PRIEST_IN_PERIL",
+     "map": [
+      3488,
+      3288
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Scurrius in the Varrock Sewers, with the bone shortbow once you have it",
+     "xph": 45000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "skills": {
+      "PRAYER": 40
+     }
+    },
+    {
+     "level": 60,
+     "name": "Scurrius in the Varrock Sewers, with the bone shortbow once you have it",
+     "xph": 65000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "skills": {
+      "PRAYER": 40
+     }
+    },
+    {
+     "level": 70,
+     "name": "Scurrius in the Varrock Sewers, with the bone shortbow once you have it",
+     "xph": 85000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 75,
+     "skills": {
+      "PRAYER": 40
+     }
     },
     {
      "level": 50,
@@ -9147,16 +9340,61 @@
    "methods": [
     {
      "level": 1,
-     "name": "Burying or offering the bones you get while training",
-     "xph": 12000,
+     "name": "Burying the bones you get while training; The Restless Ghost and Holy Grail give a lot more",
+     "xph": 5000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 42
+     "xp": 0
+    },
+    {
+     "level": 1,
+     "name": "Big bones at the Ectofuntus",
+     "xph": 24000,
+     "mode": "ACTIVE",
+     "xp": 60,
+     "quest": "PRIEST_IN_PERIL",
+     "map": [
+      3660,
+      3522
+     ],
+     "materials": [
+      {
+       "name": "big bones",
+       "amount": 1,
+       "items": [
+        532
+       ],
+       "where": "hill giants, moss giants or other giants",
+       "perHour": 250
+      }
+     ]
+    },
+    {
+     "level": 43,
+     "name": "Dragon bones at the Ectofuntus; the altar in level 38 Wilderness gives more, but other players can kill you there",
+     "xph": 115000,
+     "mode": "ACTIVE",
+     "xp": 288,
+     "quest": "PRIEST_IN_PERIL",
+     "map": [
+      3660,
+      3522
+     ],
+     "materials": [
+      {
+       "name": "dragon bones",
+       "amount": 1,
+       "items": [
+        536
+       ],
+       "where": "dragons, or Vorkath",
+       "perHour": 120
+      }
+     ]
     },
     {
      "level": 43,
      "name": "Dragon bones on a gilded altar",
-     "xph": 250000,
+     "xph": 640000,
      "mode": "ACTIVE",
      "xp": 252,
      "materials": [
@@ -9168,6 +9406,29 @@
        ],
        "where": "Vorkath or other dragons",
        "perHour": 120
+      }
+     ],
+     "skills": {
+      "CONSTRUCTION": 75
+     }
+    },
+    {
+     "level": 30,
+     "name": "Blessed bone shards at the libation bowl in Teomat",
+     "xph": 670000,
+     "mode": "ACTIVE",
+     "xp": 5,
+     "unit": "shards",
+     "quest": "CHILDREN_OF_THE_SUN",
+     "materials": [
+      {
+       "name": "blessed bone shards",
+       "amount": 1,
+       "items": [
+        29381
+       ],
+       "where": "calcified rocks, Hunters' Rumours or the Moons of Peril",
+       "perHour": 2000
       }
      ]
     }
@@ -9190,7 +9451,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Slayer tasks",
+     "name": "Slayer tasks from Turael or Mazchna",
      "xph": 10000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -9203,7 +9464,7 @@
     },
     {
      "level": 40,
-     "name": "Slayer tasks from the best master you can use",
+     "name": "Slayer tasks from Vannaka or Chaeldar",
      "xph": 20000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -9216,7 +9477,7 @@
     },
     {
      "level": 70,
-     "name": "Slayer tasks, with burst or cannon where you can",
+     "name": "Slayer tasks from Duradel, or Chaeldar below combat level 100",
      "xph": 30000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -9229,7 +9490,7 @@
     },
     {
      "level": 85,
-     "name": "Slayer tasks, focused on bosses and barrage",
+     "name": "Slayer tasks from Duradel, focused on bosses and barrage",
      "xph": 40000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -9847,10 +10108,10 @@
    "methods": [
     {
      "level": 1,
-     "name": "Mahogany Homes, Beginner contracts",
-     "xph": 50000,
+     "name": "Mahogany Homes, Beginner contracts; Daddy's Home gives a quick start",
+     "xph": 42000,
      "mode": "ACTIVE",
-     "xp": 820,
+     "xp": 865,
      "until": 19,
      "unit": "contracts",
      "source": "homes",
@@ -9861,11 +10122,20 @@
      "materials": [
       {
        "name": "normal planks",
-       "amount": 11,
+       "amount": 9.7,
        "items": [
         960
        ],
        "where": "chop normal trees and use the sawmill",
+       "perHour": 400
+      },
+      {
+       "name": "steel bars",
+       "amount": 0.5,
+       "items": [
+        2353
+       ],
+       "where": "your own iron and coal",
        "perHour": 400
       }
      ]
@@ -9873,9 +10143,9 @@
     {
      "level": 20,
      "name": "Mahogany Homes, Novice contracts",
-     "xph": 110000,
+     "xph": 87000,
      "mode": "ACTIVE",
-     "xp": 1910,
+     "xp": 1887.4,
      "until": 49,
      "unit": "contracts",
      "source": "homes",
@@ -9886,12 +10156,25 @@
      "materials": [
       {
        "name": "oak planks",
-       "amount": 11,
+       "amount": 9.84,
        "items": [
         8778
        ],
        "where": "chop oaks and use the sawmill",
        "perHour": 400
+      },
+      {
+       "name": "steel bars",
+       "amount": 0.5,
+       "items": [
+        2353
+       ],
+       "where": "Blast Furnace",
+       "perHour": 1000,
+       "map": [
+        2931,
+        10197
+       ]
       }
      ]
     },
@@ -9900,12 +10183,12 @@
      "name": "Mahogany Homes, Adept contracts",
      "xph": 140000,
      "mode": "ACTIVE",
-     "xp": 3256,
+     "xp": 3275.6,
      "unit": "contracts",
      "materials": [
       {
        "name": "teak planks",
-       "amount": 11.63,
+       "amount": 11.5,
        "items": [
         8780
        ],
@@ -9914,7 +10197,7 @@
       },
       {
        "name": "steel bars",
-       "amount": 0.49,
+       "amount": 0.5,
        "items": [
         2353
        ],
@@ -9935,14 +10218,14 @@
     {
      "level": 70,
      "name": "Mahogany Homes, Expert contracts",
-     "xph": 175000,
+     "xph": 197000,
      "mode": "ACTIVE",
-     "xp": 4375.5,
+     "xp": 4373.4,
      "unit": "contracts",
      "materials": [
       {
        "name": "mahogany planks",
-       "amount": 12.85,
+       "amount": 12.71,
        "items": [
         8782
        ],
@@ -9951,7 +10234,7 @@
       },
       {
        "name": "steel bars",
-       "amount": 0.52,
+       "amount": 0.5,
        "items": [
         2353
        ],
@@ -10542,51 +10825,101 @@
    "methods": [
     {
      "level": 1,
-     "name": "Attack potions from the guams you find",
-     "xph": 10000,
+     "name": "Attack potions; Jungle Potion, Recruitment Drive and The Dig Site give level 19 quicker",
+     "xph": 62500,
      "mode": "AFK",
-     "xp": 0,
+     "xp": 25,
      "until": 11,
+     "unit": "potions",
      "quest": "DRUIDIC_RITUAL",
-     "allIn": true
+     "materials": [
+      {
+       "name": "guams",
+       "amount": 1,
+       "items": [
+        249,
+        199
+       ],
+       "where": "herb runs, or drops from monsters",
+       "perHour": 400
+      },
+      {
+       "name": "eyes of newt",
+       "amount": 1,
+       "items": [
+        221
+       ],
+       "where": "Betty in Port Sarim",
+       "perHour": 0
+      }
+     ]
     },
     {
      "level": 12,
-     "name": "Strength potions from the tarromins you find",
-     "xph": 20000,
+     "name": "Strength potions",
+     "xph": 125000,
      "mode": "AFK",
-     "xp": 0,
+     "xp": 50,
      "until": 25,
+     "unit": "potions",
      "quest": "DRUIDIC_RITUAL",
-     "allIn": true
+     "materials": [
+      {
+       "name": "tarromins",
+       "amount": 1,
+       "items": [
+        253,
+        203
+       ],
+       "where": "herb runs, or drops from monsters",
+       "perHour": 400
+      },
+      {
+       "name": "limpwurt roots",
+       "amount": 1,
+       "items": [
+        225
+       ],
+       "where": "hobgoblins, or a flower patch",
+       "perHour": 0
+      }
+     ]
     },
     {
      "level": 26,
-     "name": "Energy potions from the harralanders you find",
-     "xph": 30000,
+     "name": "Energy potions",
+     "xph": 168750,
      "mode": "AFK",
-     "xp": 0,
+     "xp": 67.5,
      "until": 37,
+     "unit": "potions",
      "quest": "DRUIDIC_RITUAL",
-     "allIn": true
-    },
-    {
-     "level": 60,
-     "name": "Mastering Mixology",
-     "xph": 30000,
-     "mode": "ACTIVE",
-     "xp": 0,
-     "quest": "CHILDREN_OF_THE_SUN",
-     "map": [
-      1388,
-      2920
-     ],
-     "allIn": true
+     "materials": [
+      {
+       "name": "harralanders",
+       "amount": 1,
+       "items": [
+        255,
+        205
+       ],
+       "where": "herb runs, or drops from monsters",
+       "perHour": 400
+      },
+      {
+       "name": "chocolate dust",
+       "amount": 1,
+       "items": [
+        1975
+       ],
+       "where": "the Culinaromancer's Chest, or grind chocolate bars",
+       "perHour": 0
+      }
+     ]
     },
     {
      "level": 38,
      "name": "Prayer potions",
-     "xph": 150000,
+     "xph": 218750,
      "mode": "AFK",
      "xp": 87.5,
      "materials": [
@@ -10613,9 +10946,110 @@
      "quest": "DRUIDIC_RITUAL"
     },
     {
+     "level": 45,
+     "name": "Super attack potions",
+     "xph": 250000,
+     "mode": "AFK",
+     "xp": 100,
+     "unit": "potions",
+     "quest": "DRUIDIC_RITUAL",
+     "materials": [
+      {
+       "name": "irits",
+       "amount": 1,
+       "items": [
+        259,
+        209
+       ],
+       "where": "herb runs, or drops from monsters",
+       "perHour": 400
+      },
+      {
+       "name": "eyes of newt",
+       "amount": 1,
+       "items": [
+        221
+       ],
+       "where": "Betty in Port Sarim",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "level": 55,
+     "name": "Super strength potions",
+     "xph": 312500,
+     "mode": "AFK",
+     "xp": 125,
+     "unit": "potions",
+     "quest": "DRUIDIC_RITUAL",
+     "materials": [
+      {
+       "name": "kwuarms",
+       "amount": 1,
+       "items": [
+        263,
+        213
+       ],
+       "where": "herb runs, or drops from monsters",
+       "perHour": 400
+      },
+      {
+       "name": "limpwurt roots",
+       "amount": 1,
+       "items": [
+        225
+       ],
+       "where": "a flower patch, or Slayer drops",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "level": 60,
+     "name": "Mastering Mixology",
+     "xph": 20000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 68,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "allIn": true,
+     "map": [
+      1388,
+      2920
+     ]
+    },
+    {
+     "level": 69,
+     "name": "Mastering Mixology",
+     "xph": 28000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 80,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "allIn": true,
+     "map": [
+      1388,
+      2920
+     ]
+    },
+    {
+     "level": 81,
+     "name": "Mastering Mixology",
+     "xph": 40000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "allIn": true,
+     "map": [
+      1388,
+      2920
+     ]
+    },
+    {
      "level": 63,
      "name": "Super restores",
-     "xph": 160000,
+     "xph": 356000,
      "mode": "AFK",
      "xp": 142.5,
      "materials": [
@@ -10642,9 +11076,39 @@
      "quest": "DRUIDIC_RITUAL"
     },
     {
+     "level": 72,
+     "name": "Ranging potions",
+     "xph": 406250,
+     "mode": "AFK",
+     "xp": 162.5,
+     "unit": "potions",
+     "quest": "DRUIDIC_RITUAL",
+     "materials": [
+      {
+       "name": "dwarf weeds",
+       "amount": 1,
+       "items": [
+        267,
+        217
+       ],
+       "where": "herb runs, or drops from monsters",
+       "perHour": 300
+      },
+      {
+       "name": "wines of Zamorak",
+       "amount": 1,
+       "items": [
+        245
+       ],
+       "where": "a Chaos Temple",
+       "perHour": 0
+      }
+     ]
+    },
+    {
      "level": 81,
      "name": "Saradomin brews",
-     "xph": 170000,
+     "xph": 450000,
      "mode": "AFK",
      "xp": 180,
      "materials": [
@@ -10693,7 +11157,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Potatoes, onions and cabbages in the allotments",
+     "name": "Potatoes, onions and cabbages in the allotments; The Garden of Death and Fairytale I give a lot more",
      "xph": 6000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -10701,26 +11165,107 @@
     },
     {
      "level": 15,
-     "name": "Oak tree runs, with allotments",
-     "xph": 30000,
+     "name": "An oak tree run once a day, with herbs on the way",
+     "xph": 28000,
      "mode": "QUICK",
-     "xp": 0,
-     "until": 26
+     "xp": 2400,
+     "until": 26,
+     "unit": "runs",
+     "main": true
     },
     {
      "level": 27,
-     "name": "Tree runs with oak or willow, and fruit trees",
-     "xph": 50000,
+     "name": "An oak and apple tree run once a day, with herbs on the way",
+     "xph": 55000,
      "mode": "QUICK",
-     "xp": 0,
-     "until": 37
+     "xp": 7300,
+     "until": 29,
+     "unit": "runs",
+     "main": true
     },
     {
-     "level": 38,
-     "name": "Herb run and tree run",
-     "xph": 150000,
+     "level": 30,
+     "name": "A willow and banana tree run once a day, with herbs on the way",
+     "xph": 100000,
      "mode": "QUICK",
-     "xp": 0
+     "xp": 14500,
+     "until": 44,
+     "unit": "runs",
+     "main": true
+    },
+    {
+     "level": 45,
+     "name": "A maple and curry tree run once a day, with herbs on the way",
+     "xph": 215000,
+     "mode": "QUICK",
+     "xp": 29000,
+     "until": 59,
+     "unit": "runs",
+     "main": true
+    },
+    {
+     "level": 60,
+     "name": "A yew and papaya tree run once a day, with herbs on the way",
+     "xph": 450000,
+     "mode": "QUICK",
+     "xp": 60000,
+     "until": 74,
+     "unit": "runs",
+     "main": true
+    },
+    {
+     "level": 75,
+     "name": "A magic and palm tree run once a day, with herbs on the way",
+     "xph": 900000,
+     "mode": "QUICK",
+     "xp": 124000,
+     "until": 84,
+     "unit": "runs",
+     "main": true
+    },
+    {
+     "level": 85,
+     "name": "A magic, dragonfruit, calquat and celastrus tree run once a day, with herbs on the way",
+     "xph": 1600000,
+     "mode": "QUICK",
+     "xp": 215000,
+     "unit": "runs",
+     "main": true
+    },
+    {
+     "level": 34,
+     "name": "Tithe Farm in Hosidius",
+     "xph": 25000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 53,
+     "map": [
+      1796,
+      3501
+     ]
+    },
+    {
+     "level": 54,
+     "name": "Tithe Farm in Hosidius",
+     "xph": 57000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 73,
+     "map": [
+      1796,
+      3501
+     ]
+    },
+    {
+     "level": 74,
+     "name": "Tithe Farm in Hosidius",
+     "xph": 95000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "map": [
+      1796,
+      3501
+     ]
     }
    ],
    "milestones": [
@@ -11446,9 +11991,9 @@
     {
      "level": 15,
      "name": "Giants' Foundry, bronze and iron",
-     "xph": 45000,
+     "xph": 72000,
      "mode": "ACTIVE",
-     "xp": 3000,
+     "xp": 4000,
      "until": 29,
      "unit": "swords",
      "quest": "SLEEPING_GIANTS",
@@ -11489,9 +12034,9 @@
     {
      "level": 30,
      "name": "Giants' Foundry, iron and steel",
-     "xph": 75000,
+     "xph": 104000,
      "mode": "ACTIVE",
-     "xp": 5000,
+     "xp": 6500,
      "until": 49,
      "unit": "swords",
      "quest": "SLEEPING_GIANTS",
@@ -11532,9 +12077,9 @@
     {
      "level": 50,
      "name": "Giants' Foundry, steel and mithril",
-     "xph": 105000,
+     "xph": 135000,
      "mode": "ACTIVE",
-     "xp": 7000,
+     "xp": 9000,
      "until": 69,
      "unit": "swords",
      "quest": "SLEEPING_GIANTS",
@@ -11546,7 +12091,7 @@
      "materials": [
       {
        "name": "steel bars",
-       "amount": 14,
+       "amount": 19,
        "items": [
         2353
        ],
@@ -11559,7 +12104,7 @@
       },
       {
        "name": "mithril bars",
-       "amount": 14,
+       "amount": 9,
        "items": [
         2359
        ],
@@ -11575,15 +12120,15 @@
     {
      "level": 70,
      "name": "Giants' Foundry, mithril and adamant",
-     "xph": 135000,
+     "xph": 186000,
      "mode": "ACTIVE",
-     "xp": 9000,
+     "xp": 13278,
      "quest": "SLEEPING_GIANTS",
      "unit": "swords",
      "materials": [
       {
        "name": "mithril bars",
-       "amount": 18,
+       "amount": 14,
        "items": [
         2359
        ],
@@ -11596,7 +12141,7 @@
       },
       {
        "name": "adamantite bars",
-       "amount": 10,
+       "amount": 14,
        "items": [
         2361
        ],
@@ -11617,9 +12162,9 @@
     {
      "level": 85,
      "name": "Giants' Foundry, adamant and rune",
-     "xph": 195000,
+     "xph": 222000,
      "mode": "ACTIVE",
-     "xp": 15000,
+     "xp": 17058,
      "quest": "SLEEPING_GIANTS",
      "unit": "swords",
      "materials": [
@@ -12030,42 +12575,154 @@
    "methods": [
     {
      "level": 1,
-     "name": "Shrimps and other small fish you catch",
-     "xph": 30000,
+     "name": "Sardines from the shop in Port Sarim; Cook's Assistant and Gertrude's Cat give a quick start",
+     "xph": 40000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 14
+     "xp": 40,
+     "until": 14,
+     "unit": "sardines",
+     "materials": [
+      {
+       "name": "raw sardines",
+       "amount": 1,
+       "items": [
+        327
+       ],
+       "where": "buy them from Gerrant in Port Sarim",
+       "perHour": 0
+      }
+     ]
     },
     {
      "level": 15,
-     "name": "Trout you catch",
+     "name": "Trout",
      "xph": 70000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 24
+     "xp": 70,
+     "until": 24,
+     "unit": "trout",
+     "materials": [
+      {
+       "name": "raw trout",
+       "amount": 1,
+       "items": [
+        335
+       ],
+       "where": "your fishing training",
+       "perHour": 300
+      }
+     ]
     },
     {
      "level": 25,
-     "name": "Salmon you catch",
-     "xph": 90000,
+     "name": "Salmon and trout",
+     "xph": 85000,
+     "mode": "AFK",
+     "xp": 80,
+     "until": 64,
+     "unit": "fish",
+     "materials": [
+      {
+       "name": "raw salmon or trout",
+       "amount": 1,
+       "items": [
+        331,
+        335
+       ],
+       "where": "your fishing training",
+       "perHour": 350
+      }
+     ]
+    },
+    {
+     "level": 28,
+     "name": "Sweetcorn at the Kastori ovens",
+     "xph": 45000,
      "mode": "AFK",
      "xp": 0,
-     "until": 39
+     "until": 39,
+     "quest": "CHILDREN_OF_THE_SUN"
     },
     {
      "level": 40,
-     "name": "Lobsters, and swordfish from level 45, that you catch",
-     "xph": 115000,
+     "name": "Sweetcorn at the Kastori ovens",
+     "xph": 60000,
      "mode": "AFK",
      "xp": 0,
-     "until": 79
+     "until": 53,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 54,
+     "name": "Sweetcorn at the Kastori ovens",
+     "xph": 70000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 64,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "name": "Lobsters",
+     "xph": 110000,
+     "mode": "AFK",
+     "xp": 120,
+     "until": 64,
+     "unit": "lobsters",
+     "materials": [
+      {
+       "name": "raw lobsters",
+       "amount": 1,
+       "items": [
+        377
+       ],
+       "where": "your fishing training",
+       "perHour": 180
+      }
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Cakes, with ingredients from an oak larder in your house",
+     "xph": 50000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 49,
+     "skills": {
+      "CONSTRUCTION": 33
+     }
+    },
+    {
+     "level": 50,
+     "name": "Cakes, with ingredients from an oak larder in your house",
+     "xph": 60000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "skills": {
+      "CONSTRUCTION": 33
+     }
+    },
+    {
+     "level": 60,
+     "name": "Cakes, with ingredients from an oak larder in your house",
+     "xph": 70000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 64,
+     "skills": {
+      "CONSTRUCTION": 33
+     }
     },
     {
      "level": 30,
      "name": "Karambwans",
-     "xph": 220000,
+     "xph": 141000,
      "mode": "AFK",
      "xp": 190,
+     "until": 39,
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "unit": "karambwans",
      "materials": [
       {
        "name": "raw karambwans",
@@ -12074,10 +12731,164 @@
         3142
        ],
        "where": "fish them near Tai Bwo Wannai",
-       "perHour": 650
+       "perHour": 450
       }
-     ],
-     "quest": "TAI_BWO_WANNAI_TRIO"
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Karambwans",
+     "xph": 160000,
+     "mode": "AFK",
+     "xp": 190,
+     "until": 49,
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "unit": "karambwans",
+     "materials": [
+      {
+       "name": "raw karambwans",
+       "amount": 1,
+       "items": [
+        3142
+       ],
+       "where": "fish them near Tai Bwo Wannai",
+       "perHour": 450
+      }
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Karambwans",
+     "xph": 180000,
+     "mode": "AFK",
+     "xp": 190,
+     "until": 59,
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "unit": "karambwans",
+     "materials": [
+      {
+       "name": "raw karambwans",
+       "amount": 1,
+       "items": [
+        3142
+       ],
+       "where": "fish them near Tai Bwo Wannai",
+       "perHour": 450
+      }
+     ]
+    },
+    {
+     "level": 60,
+     "name": "Karambwans",
+     "xph": 198000,
+     "mode": "AFK",
+     "xp": 190,
+     "until": 69,
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "unit": "karambwans",
+     "materials": [
+      {
+       "name": "raw karambwans",
+       "amount": 1,
+       "items": [
+        3142
+       ],
+       "where": "fish them near Tai Bwo Wannai",
+       "perHour": 450
+      }
+     ]
+    },
+    {
+     "level": 70,
+     "name": "Karambwans",
+     "xph": 218000,
+     "mode": "AFK",
+     "xp": 190,
+     "until": 79,
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "unit": "karambwans",
+     "materials": [
+      {
+       "name": "raw karambwans",
+       "amount": 1,
+       "items": [
+        3142
+       ],
+       "where": "fish them near Tai Bwo Wannai",
+       "perHour": 450
+      }
+     ]
+    },
+    {
+     "level": 80,
+     "name": "Karambwans",
+     "xph": 251000,
+     "mode": "AFK",
+     "xp": 190,
+     "until": 89,
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "unit": "karambwans",
+     "materials": [
+      {
+       "name": "raw karambwans",
+       "amount": 1,
+       "items": [
+        3142
+       ],
+       "where": "fish them near Tai Bwo Wannai",
+       "perHour": 450
+      }
+     ]
+    },
+    {
+     "level": 90,
+     "name": "Karambwans",
+     "xph": 263000,
+     "mode": "AFK",
+     "xp": 190,
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "unit": "karambwans",
+     "materials": [
+      {
+       "name": "raw karambwans",
+       "amount": 1,
+       "items": [
+        3142
+       ],
+       "where": "fish them near Tai Bwo Wannai",
+       "perHour": 450
+      }
+     ]
+    },
+    {
+     "level": 65,
+     "name": "Pineapple pizzas in the Mess of Great Kourend, no supplies needed",
+     "xph": 150000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "map": [
+      1640,
+      3626
+     ]
+    },
+    {
+     "level": 68,
+     "name": "Jugs of wine",
+     "xph": 490000,
+     "mode": "AFK",
+     "xp": 200,
+     "unit": "jugs",
+     "materials": [
+      {
+       "name": "grapes",
+       "amount": 1,
+       "items": [
+        1987
+       ],
+       "where": "the Vinery in Hosidius, the Culinaromancer's Chest, Zulrah or Vorkath",
+       "perHour": 400
+      }
+     ]
     },
     {
      "level": 80,
@@ -12093,7 +12904,7 @@
         383
        ],
        "where": "minnows in the Fishing Guild",
-       "perHour": 250,
+       "perHour": 375,
        "map": [
         2611,
         3390
@@ -12142,7 +12953,7 @@
     {
      "level": 50,
      "name": "Wintertodt",
-     "xph": 145000,
+     "xph": 177000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 59,
@@ -12155,7 +12966,7 @@
     {
      "level": 60,
      "name": "Wintertodt",
-     "xph": 175000,
+     "xph": 212000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
@@ -12168,7 +12979,7 @@
     {
      "level": 70,
      "name": "Wintertodt",
-     "xph": 205000,
+     "xph": 247000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 79,
@@ -12181,7 +12992,7 @@
     {
      "level": 80,
      "name": "Wintertodt",
-     "xph": 235000,
+     "xph": 283000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 89,
@@ -12194,7 +13005,7 @@
     {
      "level": 90,
      "name": "Wintertodt",
-     "xph": 265000,
+     "xph": 318000,
      "mode": "ACTIVE",
      "xp": 0,
      "source": "wintertodt",

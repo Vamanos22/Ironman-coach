@@ -644,8 +644,9 @@ class Advisor
 		}
 
 		final List<CoachData.Method> open = plan.methods.stream().filter(method -> unlocked(method, level, state)).collect(Collectors.toList());
-		List<CoachData.Method> methods = open.stream().filter(method -> mode.accepts(method.mode)).collect(Collectors.toList());
 		final boolean wanted = demand != null || ("skill:" + plan.skill).equals(state.pinned);
+		List<CoachData.Method> methods = open.stream()
+			.filter(method -> mode.accepts(method.mode) || method.main && wanted && mode == Mode.ALL).collect(Collectors.toList());
 		if (methods.isEmpty() && mode == Mode.ALL && wanted)
 		{
 			// Something needs this level, and short runs are the only way to get it.
@@ -716,7 +717,7 @@ class Advisor
 		plan.methods.stream()
 			.filter(method -> !locked && method.quest != null && !state.finishedQuests.contains(method.quest))
 			.filter(method -> hours(method, xpLeft, state) < hours(best, xpLeft, state) && level >= method.level && mode.accepts(method.mode))
-			.max(Comparator.comparingInt(method -> method.xph))
+			.min(Comparator.comparingDouble(method -> hours(method, xpLeft, state)))
 			.ifPresent(method -> s.tip += " Faster after " + questTitle(method.quest) + ": " + method.name + ".");
 		for (CoachData.Method other : methods.subList(1, Math.min(MAX_METHODS, methods.size())))
 		{
