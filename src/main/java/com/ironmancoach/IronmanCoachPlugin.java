@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -201,6 +202,7 @@ public class IronmanCoachPlugin extends Plugin
 	private boolean bankOpened;
 	private String pinned;
 	private final Map<String, Pace> paces = new HashMap<>();
+	private final Map<Skill, XpPace> xpPaces = new EnumMap<>(Skill.class);
 	private WorldMapPoint mapPoint;
 	private BufferedImage icon;
 	private Set<String> hidden = new HashSet<>();
@@ -403,6 +405,7 @@ public class IronmanCoachPlugin extends Plugin
 		finishedQuests.clear();
 		growing.clear();
 		paces.clear();
+		xpPaces.clear();
 		pinned = null;
 		profileLoaded = false;
 		dirty = false;
@@ -418,12 +421,18 @@ public class IronmanCoachPlugin extends Plugin
 			final CoachPanel target = panel;
 			SwingUtilities.invokeLater(() -> target.showState(null));
 		}
+		else if (event.getGameState() != GameState.LOGGED_IN && event.getGameState() != GameState.LOADING)
+		{
+			// The totals are sent again after logging in or changing worlds.
+			xpPaces.values().forEach(XpPace::pause);
+		}
 	}
 
 	@Subscribe
 	public void onStatChanged(StatChanged event)
 	{
 		dirty = true;
+		xpPaces.computeIfAbsent(event.getSkill(), skill -> new XpPace()).update(event.getXp(), Instant.now().getEpochSecond());
 	}
 
 	@Subscribe
@@ -745,6 +754,15 @@ public class IronmanCoachPlugin extends Plugin
 			state.levels.put(skill.name(), client.getRealSkillLevel(skill));
 			state.xp.put(skill.name(), client.getSkillExperience(skill));
 		}
+		final long now = Instant.now().getEpochSecond();
+		xpPaces.forEach((skill, pace) ->
+		{
+			final int perHour = pace.perHour(now);
+			if (perHour > 0)
+			{
+				state.xpPace.put(skill.name(), perHour);
+			}
+		});
 		state.finishedQuests.addAll(finishedQuests);
 		state.questPoints = client.getVarpValue(VarPlayerID.QP);
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.INV)));

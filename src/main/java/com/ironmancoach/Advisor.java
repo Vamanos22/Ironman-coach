@@ -695,7 +695,9 @@ class Advisor
 		s.title = skillName(plan.skill) + " " + level + " to " + target;
 		s.where = best.name + ", about " + rate(best, xpLeft, state) + ".";
 		s.why = why;
-		s.tip = number(xpLeft) + " XP to go.";
+		final Integer pace = state.xpPace.get(plan.skill);
+		s.tip = number(xpLeft) + " XP to go"
+			+ (pace == null ? "." : ", you now get " + number(Math.max(100, Math.round(pace / 100.0) * 100)) + " per hour.");
 		s.materials.addAll(materials(best, xpLeft, state));
 		plan.methods.stream()
 			.filter(method -> method.quest != null && !state.finishedQuests.contains(method.quest))
@@ -714,6 +716,12 @@ class Advisor
 		s.hours = hours(best, xpLeft, state);
 		addGathering(best, xpLeft, state, s);
 		s.score = score(value * (s.key.equals(state.pinned) ? PINNED : 1), s.hours);
+		if (pace != null)
+		{
+			// Only the time follows what the player does now; the order of the advice stays as it is.
+			s.hours = (double) xpLeft / pace;
+			s.ownPace = true;
+		}
 		return s;
 	}
 

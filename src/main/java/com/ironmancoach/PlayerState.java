@@ -25,6 +25,8 @@ class PlayerState
 	String pinned;
 	/** The player's own completions per hour, per source id. */
 	final Map<String, Double> pace = new HashMap<>();
+	/** Experience per hour the player gets right now, per skill that is being trained. */
+	final Map<String, Integer> xpPace = new HashMap<>();
 	/** Kill count per source id. */
 	final Map<String, Integer> killCounts = new HashMap<>();
 	final List<RunStatus> runs = new ArrayList<>();
