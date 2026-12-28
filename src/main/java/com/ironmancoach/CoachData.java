@@ -329,6 +329,9 @@ class CoachData
 		boolean guaranteed;
 		/** Unlocks that are not items; every varbit has to be 1. */
 		List<Integer> varbits;
+		/** Slayer points it costs, until the varbit says it was bought; 0 when it is not for points. */
+		int points;
+		int bought;
 		/** True when some of the items are better ones that make this goal pointless; only the icon is the goal itself. */
 		boolean exact;
 		/** Skill this helps to train; it is worth less when there is less left to train. Null for everything else. */
@@ -430,6 +433,8 @@ class CoachData
 		int xph;
 		String mode;
 		String quest;
+		/** Id of the goal that has to be reached first, or null. */
+		String unlock;
 		Map<String, Integer> skills;
 		/** Xp for one action, 0 when it varies too much to count materials. */
 		double xp;
@@ -453,6 +458,9 @@ class CoachData
 		/** How to get it, and about how many per hour; 0 when it comes from runs or shops. */
 		String where;
 		int perHour;
+		/** Coins for one in a shop, and who sells it; 0 when it cannot be bought. */
+		int price;
+		String shop;
 		List<Integer> map;
 	}
 

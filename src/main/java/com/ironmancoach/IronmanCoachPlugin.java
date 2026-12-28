@@ -365,10 +365,15 @@ public class IronmanCoachPlugin extends Plugin
 			{
 				relevantVarbits.addAll(goal.varbits);
 			}
+			if (goal.points > 0)
+			{
+				relevantVarbits.add(goal.bought);
+			}
 			addQuests(goal.quests);
 		}
 		data.supplies.values().forEach(kinds -> kinds.forEach(item -> relevantItems.addAll(item.ids)));
 		data.quests.keySet().forEach(quest -> relevantQuests.add(Quest.valueOf(quest)));
+		relevantItems.add(Advisor.COINS);
 		relevantQuests.add(Quest.DESERT_TREASURE_I);
 		relevantQuests.add(Quest.A_KINGDOM_DIVIDED);
 		for (CoachData.SkillPlan plan : data.skills)
@@ -802,6 +807,7 @@ public class IronmanCoachPlugin extends Plugin
 		}
 		readSlayerTask(state);
 		state.slayerPoints = client.getVarbitValue(VarbitID.SLAYER_POINTS);
+		state.slayerStreak = client.getVarbitValue(VarbitID.SLAYER_TASKS_COMPLETED);
 		readRuns(state);
 		readGear(state);
 		readWeek(state);

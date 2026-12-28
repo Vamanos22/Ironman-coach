@@ -45,6 +45,10 @@ class Advisor
 	private static final int GROWN = 70;
 	private static final int BASE_SKILL_VALUE = 25;
 	private static final int MAX_METHODS = 3;
+	private static final int MAX_LATER = 2;
+	static final int COINS = 995;
+	/** What a young account earns in an hour, for things that can only be bought. */
+	private static final double COINS_PER_HOUR = 200_000;
 
 	private final CoachData data;
 	private final Map<String, CoachData.Source> sources = new HashMap<>();
@@ -274,6 +278,10 @@ class Advisor
 		s.map = source == null ? goal.map : source.map;
 		s.source = goal.source;
 		s.missing.addAll(missing);
+		if (goal.points > 0 && !state.varbits.contains(goal.bought))
+		{
+			s.kills = new SlayerPoints(state).text(goal.points);
+		}
 		s.checked = true;
 		// Closest first: fewer things missing beats more value.
 		s.score = value / (1.0 + missing.size() + distance) / 100;
@@ -452,6 +460,12 @@ class Advisor
 		s.map = source == null ? goal.map : source.map;
 		s.source = goal.source;
 		s.hours = goal.hours;
+		if (goal.points > 0 && !state.varbits.contains(goal.bought))
+		{
+			final SlayerPoints points = new SlayerPoints(state);
+			s.kills = points.text(goal.points);
+			s.hours += SlayerPoints.hours(points.tasks(goal.points));
+		}
 
 		double factor = 1;
 		if (source != null)
@@ -708,21 +722,25 @@ class Advisor
 		s.key = "skill:" + plan.skill;
 		s.skill = plan.skill;
 		s.title = skillName(plan.skill) + " " + level + " to " + target;
-		s.where = first + best.name + ", about " + rate(best, xpLeft, state) + ".";
+		s.where = first + name(best, state) + ", about " + rate(best, xpLeft, state) + ".";
 		s.why = why;
 		final Integer pace = state.xpPace.get(plan.skill);
 		s.tip = number(xpLeft) + " XP to go"
 			+ (pace == null ? "." : ", you now get " + number(Math.max(100, Math.round(pace / 100.0) * 100)) + " per hour.");
 		s.materials.addAll(materials(best, xpLeft, state));
+		// What would be faster once something else is done, at most one method for each thing to do first.
+		final Map<String, CoachData.Method> later = new LinkedHashMap<>();
 		plan.methods.stream()
-			.filter(method -> !locked && method.quest != null && !state.finishedQuests.contains(method.quest))
-			.filter(method -> hours(method, xpLeft, state) < hours(best, xpLeft, state) && level >= method.level && mode.accepts(method.mode))
-			.min(Comparator.comparingDouble(method -> hours(method, xpLeft, state)))
-			.ifPresent(method -> s.tip += " Faster after " + questTitle(method.quest) + ": " + method.name + ".");
+			.filter(method -> !locked && !opened(method, state) && level >= method.level && (method.until == 0 || level <= method.until) && mode.accepts(method.mode))
+			.filter(method -> hours(method, xpLeft, state) < hours(best, xpLeft, state))
+			.sorted(Comparator.comparingDouble(method -> hours(method, xpLeft, state)))
+			.forEach(method -> later.putIfAbsent(needed(method, state), method));
+		later.entrySet().stream().limit(MAX_LATER)
+			.forEach(entry -> s.tip += " Faster after " + entry.getKey() + ": " + name(entry.getValue(), state) + ".");
 		for (CoachData.Method other : methods.subList(1, Math.min(MAX_METHODS, methods.size())))
 		{
 			final List<String> needed = materials(other, xpLeft, state);
-			s.also.add(other.name + ", " + rate(other, xpLeft, state)
+			s.also.add(name(other, state) + ", " + rate(other, xpLeft, state)
 				+ (needed.isEmpty() ? "" : ": " + String.join(", ", needed)));
 		}
 		s.wiki = skillName(plan.skill) + " training";
@@ -743,10 +761,27 @@ class Advisor
 		return s;
 	}
 
-	private static boolean unlocked(CoachData.Method method, int level, PlayerState state)
+	private static String name(CoachData.Method method, PlayerState state)
+	{
+		return method.name.replace("{master}", new SlayerPoints(state).master());
+	}
+
+	/** The goal that opens this method, or null when it is reached or there is none. */
+	private CoachData.Goal lock(CoachData.Method method, PlayerState state)
+	{
+		return method.unlock == null ? null : data.goals.stream()
+			.filter(goal -> goal.id.equals(method.unlock) && !isDone(goal, state)).findFirst().orElse(null);
+	}
+
+	private boolean opened(CoachData.Method method, PlayerState state)
+	{
+		return (method.quest == null || state.finishedQuests.contains(method.quest)) && lock(method, state) == null;
+	}
+
+	private boolean unlocked(CoachData.Method method, int level, PlayerState state)
 	{
 		return level >= method.level && (method.until == 0 || level <= method.until)
-			&& (method.quest == null || state.finishedQuests.contains(method.quest))
+			&& opened(method, state)
 			&& orEmpty(method.skills).entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue());
 	}
 
@@ -757,6 +792,11 @@ class Advisor
 		if (method.quest != null && !state.finishedQuests.contains(method.quest))
 		{
 			parts.add(questTitle(method.quest));
+		}
+		final CoachData.Goal lock = lock(method, state);
+		if (lock != null)
+		{
+			parts.add(lock.name + (lock.points == 0 ? "" : " (" + number(lock.points) + " Slayer points, you have " + number(state.slayerPoints) + ")"));
 		}
 		orEmpty(method.skills).forEach((skill, level) ->
 		{
@@ -774,15 +814,39 @@ class Advisor
 		double hours = (double) xpLeft / method.xph;
 		if (!method.allIn)
 		{
-			for (CoachData.Material material : orEmpty(method.materials))
+			final double[] left = toGather(method, xpLeft, state);
+			for (int i = 0; i < left.length; i++)
 			{
-				if (material.perHour > 0)
-				{
-					hours += missing(method, material, xpLeft, state) / material.perHour;
-				}
+				hours += gatherHours(method.materials.get(i), left[i]);
 			}
 		}
 		return hours;
+	}
+
+	/** Hours to get this many without the coins the player has now; 0 when that is unknown. */
+	private static double gatherHours(CoachData.Material material, double amount)
+	{
+		return material.perHour > 0 ? amount / material.perHour : amount * material.price / COINS_PER_HOUR;
+	}
+
+	/** How many of every material are still missing after buying what the player has the coins for. */
+	private static double[] toGather(CoachData.Method method, int xpLeft, PlayerState state)
+	{
+		final List<CoachData.Material> materials = orEmpty(method.materials);
+		final double[] left = new double[materials.size()];
+		double coins = state.count(Collections.singletonList(COINS));
+		for (int i = 0; i < left.length; i++)
+		{
+			final CoachData.Material material = materials.get(i);
+			left[i] = missing(method, material, xpLeft, state);
+			if (material.price > 0)
+			{
+				final double buy = Math.min(left[i], Math.floor(coins / material.price));
+				left[i] -= buy;
+				coins -= buy * material.price;
+			}
+		}
+		return left;
 	}
 
 	private static double missing(CoachData.Method method, CoachData.Material material, int xpLeft, PlayerState state)
@@ -793,27 +857,36 @@ class Advisor
 	private static String rate(CoachData.Method method, int xpLeft, PlayerState state)
 	{
 		final long thousands = Math.round(xpLeft / hours(method, xpLeft, state) / 1000);
-		final boolean gathering = method.materials != null && !method.allIn
-			&& method.materials.stream().anyMatch(m -> m.perHour > 0 && missing(method, m, xpLeft, state) > 0);
-		return Math.max(1, thousands) + "k XP per hour" + (gathering || method.allIn ? " with gathering" : "");
+		final double[] left = toGather(method, xpLeft, state);
+		boolean gathering = method.allIn;
+		for (int i = 0; i < left.length; i++)
+		{
+			gathering |= gatherHours(method.materials.get(i), left[i]) > 0;
+		}
+		return Math.max(1, thousands) + "k XP per hour" + (gathering ? " with gathering" : "");
 	}
 
 	/** Tells where the missing materials come from; the first one is the next step when this skill is the goal. */
 	private static void addGathering(CoachData.Method method, int xpLeft, PlayerState state, Suggestion s)
 	{
 		boolean first = true;
-		for (CoachData.Material material : orEmpty(method.materials))
+		final double[] left = toGather(method, xpLeft, state);
+		for (int i = 0; i < left.length; i++)
 		{
+			final CoachData.Material material = method.materials.get(i);
 			final double missing = missing(method, material, xpLeft, state);
-			if (missing <= 0 || material.where == null)
+			if (missing <= 0 || material.where == null && material.price == 0)
 			{
 				continue;
 			}
-			s.gathering.add(number(missing) + " " + material.name + ": " + material.where
-				+ (material.perHour > 0 ? ", " + CoachPanel.time(missing / material.perHour) : ""));
+			final String buy = material.price == 0 ? null : "buy from " + material.shop + ", " + number(material.price) + " coins each, "
+				+ number(missing * material.price) + " in total (you have " + number(state.count(Collections.singletonList(COINS))) + ")";
+			final String gather = material.where == null ? null
+				: material.where + (material.perHour > 0 ? ", " + CoachPanel.time(missing / material.perHour) : "");
+			s.gathering.add(number(missing) + " " + material.name + ": " + (buy == null ? gather : gather == null ? buy : gather + ". Or " + buy));
 			if (first && s.key.equals(state.pinned))
 			{
-				s.where = "Now: get " + number(missing) + " " + material.name + ". Then " + s.where;
+				s.where = (material.price > 0 && (left[i] == 0 || material.where == null) ? "Now: buy " : "Now: get ") + number(missing) + " " + material.name + ". Then " + s.where;
 				if (material.map != null)
 				{
 					s.map = material.map;

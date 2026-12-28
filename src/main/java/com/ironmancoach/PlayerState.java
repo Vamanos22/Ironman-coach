@@ -38,6 +38,8 @@ class PlayerState
 	String slayerTask;
 	int slayerLeft;
 	int slayerPoints;
+	/** Tasks done in a row; round numbers give extra points. */
+	int slayerStreak;
 	/** Everything the player can wear. */
 	final List<Equip> gear = new ArrayList<>();
 	/** The item behind every open goal that can be worn, by goal id. */

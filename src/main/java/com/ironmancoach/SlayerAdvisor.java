@@ -59,8 +59,8 @@ class SlayerAdvisor
 	{
 		if (verdict == Verdict.BLOCK)
 		{
-			return state.slayerPoints >= BLOCK_POINTS ? " Blocking costs " + BLOCK_POINTS + " points; you have " + state.slayerPoints + "."
-				: " You need " + BLOCK_POINTS + " points to block it.";
+			return state.slayerPoints >= BLOCK_POINTS ? " Blocking costs about " + BLOCK_POINTS + " points; you have " + state.slayerPoints + "."
+				: " You need about " + BLOCK_POINTS + " points to block it.";
 		}
 		if (verdict == Verdict.SKIP)
 		{

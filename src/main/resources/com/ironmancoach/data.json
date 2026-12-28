@@ -5021,7 +5021,7 @@
     }
    ],
    "mode": "ACTIVE",
-   "where": "Make the helmet with Slayer points, then imbue it through Nightmare Zone or Soul Wars.",
+   "where": "Unlock Malevolent Masquerade with any Slayer master, put the helmet together, then imbue it through Nightmare Zone or Soul Wars.",
    "skills": {
     "CRAFTING": 55
    },
@@ -5033,7 +5033,9 @@
     "ATTACK": 60,
     "STRENGTH": 60,
     "HITPOINTS": 60
-   }
+   },
+   "points": 400,
+   "bought": 3202
   },
   {
    "id": "god-cape",
@@ -5102,7 +5104,7 @@
    "icon": 12791,
    "value": 50,
    "why": "Saves two inventory slots on every trip with spells.",
-   "hours": 4,
+   "hours": 0,
    "inOrder": false,
    "parts": [
     {
@@ -5119,13 +5121,14 @@
     }
    ],
    "mode": "ACTIVE",
-   "where": "Slayer reward shop (750 points).",
+   "where": "Buy it from any Slayer master.",
    "adviceSkills": {
     "SLAYER": 60,
     "ATTACK": 60,
     "STRENGTH": 60,
     "HITPOINTS": 60
-   }
+   },
+   "points": 750
   },
   {
    "id": "herb-sack",
@@ -5133,7 +5136,7 @@
    "icon": 13226,
    "value": 50,
    "why": "Keeps the herbs from runs and Slayer in one slot.",
-   "hours": 4,
+   "hours": 0,
    "inOrder": false,
    "parts": [
     {
@@ -5147,7 +5150,7 @@
     }
    ],
    "mode": "ACTIVE",
-   "where": "Slayer reward shop (750 points).",
+   "where": "Buy it from any Slayer master.",
    "skills": {
     "HERBLORE": 58
    },
@@ -5156,7 +5159,8 @@
     "ATTACK": 60,
     "STRENGTH": 60,
     "HITPOINTS": 60
-   }
+   },
+   "points": 750
   },
   {
    "id": "torso",
@@ -8606,6 +8610,54 @@
    "skills": {
     "CRAFTING": 31
    }
+  },
+  {
+   "id": "broader-fletching",
+   "name": "Broader Fletching",
+   "icon": 4160,
+   "value": 45,
+   "why": "Lets you make broad arrows and bolts: the fastest Fletching you can do from the shop, and good ammunition.",
+   "hours": 0,
+   "inOrder": false,
+   "training": "FLETCHING",
+   "varbits": [
+    3208
+   ],
+   "points": 300,
+   "bought": 3208,
+   "mode": "ACTIVE",
+   "where": "Buy it from any Slayer master.",
+   "tip": "You can make broad arrows from 52 Fletching and shoot them from 55 Slayer and 50 Ranged.",
+   "skills": {
+    "FLETCHING": 52
+   },
+   "adviceSkills": {
+    "ATTACK": 40,
+    "STRENGTH": 40,
+    "DEFENCE": 40
+   }
+  },
+  {
+   "id": "bigger-and-badder",
+   "name": "Bigger and Badder",
+   "icon": 20724,
+   "value": 40,
+   "why": "Superior monsters show up during your tasks. They give extra Slayer XP and can drop the imbued heart.",
+   "hours": 0,
+   "inOrder": false,
+   "varbits": [
+    5358
+   ],
+   "points": 50,
+   "bought": 5358,
+   "mode": "ACTIVE",
+   "where": "Buy it from any Slayer master.",
+   "adviceSkills": {
+    "ATTACK": 40,
+    "STRENGTH": 40,
+    "DEFENCE": 40,
+    "SLAYER": 50
+   }
   }
  ],
  "skills": [
@@ -9183,7 +9235,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Strike spells on chickens and cows",
+     "name": "Strike spells on chickens and cows; Witch's Potion and Imp Catcher give level 10 quicker",
      "xph": 9000,
      "mode": "AFK",
      "xp": 0,
@@ -9451,7 +9503,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Slayer tasks from Turael or Mazchna",
+     "name": "Slayer tasks from {master}",
      "xph": 10000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -9464,7 +9516,7 @@
     },
     {
      "level": 40,
-     "name": "Slayer tasks from Vannaka or Chaeldar",
+     "name": "Slayer tasks from {master}",
      "xph": 20000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -9477,7 +9529,7 @@
     },
     {
      "level": 70,
-     "name": "Slayer tasks from Duradel, or Chaeldar below combat level 100",
+     "name": "Slayer tasks from {master}, with burst or cannon where you can",
      "xph": 30000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -9490,7 +9542,7 @@
     },
     {
      "level": 85,
-     "name": "Slayer tasks from Duradel, focused on bosses and barrage",
+     "name": "Slayer tasks from {master}, focused on bosses and barrage",
      "xph": 40000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -9529,7 +9581,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Draynor Village Rooftop Course",
+     "name": "Draynor Village Rooftop Course; The Tourist Trap and The Grand Tree give a lot more",
      "xph": 10000,
      "mode": "AFK",
      "xp": 0,
@@ -9637,8 +9689,8 @@
     },
     {
      "level": 52,
-     "name": "Hallowed Sepulchre",
-     "xph": 60000,
+     "name": "Hallowed Sepulchre, first floor",
+     "xph": 35000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "SINS_OF_THE_FATHER",
@@ -9646,12 +9698,55 @@
       3654,
       3384
      ],
-     "source": "sepulchre"
+     "source": "sepulchre",
+     "until": 61
     },
     {
-     "level": 82,
+     "level": 62,
+     "name": "Hallowed Sepulchre, up to floor 2",
+     "xph": 45000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "SINS_OF_THE_FATHER",
+     "map": [
+      3654,
+      3384
+     ],
+     "source": "sepulchre",
+     "until": 71
+    },
+    {
+     "level": 72,
+     "name": "Hallowed Sepulchre, up to floor 3",
+     "xph": 67000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "SINS_OF_THE_FATHER",
+     "map": [
+      3654,
+      3384
+     ],
+     "source": "sepulchre",
+     "until": 76
+    },
+    {
+     "level": 77,
      "name": "Hallowed Sepulchre, up to floor 4",
-     "xph": 75000,
+     "xph": 77000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "SINS_OF_THE_FATHER",
+     "map": [
+      3654,
+      3384
+     ],
+     "source": "sepulchre",
+     "until": 86
+    },
+    {
+     "level": 87,
+     "name": "Hallowed Sepulchre, all floors",
+     "xph": 94000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "SINS_OF_THE_FATHER",
@@ -9662,17 +9757,93 @@
      "source": "sepulchre"
     },
     {
-     "level": 92,
-     "name": "Hallowed Sepulchre, all floors",
-     "xph": 90000,
+     "level": 30,
+     "name": "Agility Pyramid, which also gives a lot of coins",
+     "xph": 25000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "SINS_OF_THE_FATHER",
+     "until": 49,
      "map": [
-      3654,
-      3384
-     ],
-     "source": "sepulchre"
+      3347,
+      2827
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Agility Pyramid, which also gives a lot of coins",
+     "xph": 33000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      3347,
+      2827
+     ]
+    },
+    {
+     "level": 70,
+     "name": "Agility Pyramid, which also gives a lot of coins",
+     "xph": 44000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "map": [
+      3347,
+      2827
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Brimhaven Agility Arena, for 200 coins a visit",
+     "xph": 50000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      2805,
+      3192
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Colossal Wyrm Course",
+     "xph": 31000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 61,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "map": [
+      1648,
+      2929
+     ]
+    },
+    {
+     "level": 62,
+     "name": "Colossal Wyrm Course, advanced",
+     "xph": 42000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "map": [
+      1648,
+      2929
+     ]
+    },
+    {
+     "level": 75,
+     "name": "Prifddinas Agility Course",
+     "xph": 59000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "quest": "SONG_OF_THE_ELVES"
+    },
+    {
+     "level": 90,
+     "name": "Prifddinas Agility Course",
+     "xph": 66000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "SONG_OF_THE_ELVES"
     }
    ],
    "milestones": [
@@ -9688,7 +9859,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Pickpocketing men and women",
+     "name": "Pickpocketing men and women; Fight Arena and Hazeel Cult give level 20 quicker",
      "xph": 5000,
      "mode": "AFK",
      "xp": 0,
@@ -9998,6 +10169,49 @@
      "xp": 306.9,
      "quest": "SINS_OF_THE_FATHER",
      "unit": "successful pickpockets"
+    },
+    {
+     "level": 65,
+     "name": "Market stalls in Port Roberts",
+     "xph": 120000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 81,
+     "skills": {
+      "SAILING": 50
+     },
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 82,
+     "name": "Market stalls in Port Roberts",
+     "xph": 204000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 86,
+     "skills": {
+      "SAILING": 50
+     },
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 87,
+     "name": "Market stalls in Port Roberts",
+     "xph": 250000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "skills": {
+      "SAILING": 50
+     },
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 75,
+     "name": "Gem stalls in Civitas illa Fortis, while changing worlds",
+     "xph": 150000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "CHILDREN_OF_THE_SUN"
     }
    ],
    "milestones": [
@@ -11000,25 +11214,34 @@
     },
     {
      "level": 52,
-     "name": "Broad arrows, after Broader Fletching for 300 Slayer points",
+     "name": "Broad arrows",
      "xph": 450000,
      "mode": "AFK",
      "xp": 10,
      "unit": "arrows",
-     "skills": {
-      "SLAYER": 40
-     },
      "materials": [
       {
-       "name": "coins",
-       "amount": 57,
+       "name": "broad arrowheads",
+       "amount": 1,
        "items": [
-        995
+        11874
        ],
-       "where": "then buy broad arrowheads from a Slayer master, and shafts and feathers",
-       "perHour": 200000
+       "perHour": 0,
+       "price": 55,
+       "shop": "any Slayer master"
+      },
+      {
+       "name": "headless arrows",
+       "amount": 1,
+       "items": [
+        53
+       ],
+       "perHour": 0,
+       "price": 8,
+       "shop": "a fishing shop (feathers) and the Ranging Guild (shafts)"
       }
-     ]
+     ],
+     "unlock": "broader-fletching"
     }
    ],
    "milestones": [
@@ -11515,11 +11738,11 @@
     },
     {
      "level": 15,
-     "name": "Ruby harvests with a butterfly net",
+     "name": "Ruby harvests with an insect net",
      "xph": 15000,
      "mode": "AFK",
      "xp": 0,
-     "until": 42
+     "until": 24
     },
     {
      "level": 21,
@@ -11613,7 +11836,6 @@
      "xph": 140000,
      "mode": "ACTIVE",
      "xp": 0,
-     "until": 90,
      "quest": "CHILDREN_OF_THE_SUN",
      "map": [
       1557,
@@ -11626,7 +11848,7 @@
      "xph": 195000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "CHILDREN_OF_THE_SUN",
+     "quest": "AT_FIRST_LIGHT",
      "map": [
       1557,
       3047
@@ -11900,6 +12122,42 @@
       3867
      ],
      "allIn": true
+    },
+    {
+     "level": 13,
+     "name": "Desert devils near Uzer, with a noose wand and ring of pursuit",
+     "xph": 18500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 24
+    },
+    {
+     "level": 25,
+     "name": "Sapphire glacialis near Rellekka, with an insect net",
+     "xph": 28500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 42
+    },
+    {
+     "level": 39,
+     "name": "Embertailed jerboas in Varlamore, with box traps",
+     "xph": 50000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 42,
+     "quest": "EAGLES_PEAK"
+    },
+    {
+     "level": 80,
+     "name": "Herbiboar on Fossil Island",
+     "xph": 120000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "HERBLORE": 31
+     }
     }
    ],
    "milestones": []
@@ -12174,6 +12432,14 @@
      "xph": 20000,
      "mode": "AFK",
      "xp": 0
+    },
+    {
+     "level": 70,
+     "name": "Zalcano in Prifddinas",
+     "xph": 85000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "SONG_OF_THE_ELVES"
     }
    ],
    "milestones": [
@@ -12223,8 +12489,10 @@
        "items": [
         2349
        ],
-       "where": "melt bronze platebodies and platelegs from the shops in Al Kharid",
-       "perHour": 500
+       "where": "mine the ore and smelt it yourself",
+       "perHour": 400,
+       "price": 8,
+       "shop": "Ordan at the Blast Furnace, as ore to smelt"
       },
       {
        "name": "iron bars",
@@ -12232,12 +12500,10 @@
        "items": [
         2351
        ],
-       "where": "Blast Furnace",
+       "where": "mine the ore and smelt it yourself",
        "perHour": 800,
-       "map": [
-        2931,
-        10197
-       ]
+       "price": 25,
+       "shop": "Ordan at the Blast Furnace, as ore to smelt"
       }
      ]
     },
@@ -12262,12 +12528,10 @@
        "items": [
         2351
        ],
-       "where": "Blast Furnace",
+       "where": "mine the ore and smelt it yourself",
        "perHour": 800,
-       "map": [
-        2931,
-        10197
-       ]
+       "price": 25,
+       "shop": "Ordan at the Blast Furnace, as ore to smelt"
       },
       {
        "name": "steel bars",
@@ -12275,12 +12539,10 @@
        "items": [
         2353
        ],
-       "where": "Blast Furnace",
-       "perHour": 1000,
-       "map": [
-        2931,
-        10197
-       ]
+       "where": "mine the ore and smelt it yourself",
+       "perHour": 300,
+       "price": 92,
+       "shop": "Ordan at the Blast Furnace, as ore to smelt"
       }
      ]
     },
@@ -12305,12 +12567,10 @@
        "items": [
         2353
        ],
-       "where": "Blast Furnace",
-       "perHour": 1000,
-       "map": [
-        2931,
-        10197
-       ]
+       "where": "mine the ore and smelt it yourself",
+       "perHour": 300,
+       "price": 92,
+       "shop": "Ordan at the Blast Furnace, as ore to smelt"
       },
       {
        "name": "mithril bars",
@@ -12318,12 +12578,10 @@
        "items": [
         2359
        ],
-       "where": "Blast Furnace",
-       "perHour": 600,
-       "map": [
-        2931,
-        10197
-       ]
+       "where": "mine the ore and smelt it yourself",
+       "perHour": 120,
+       "price": 377,
+       "shop": "Ordan at the Blast Furnace, as ore to smelt"
       }
      ]
     },
@@ -12342,12 +12600,10 @@
        "items": [
         2359
        ],
-       "where": "Blast Furnace",
-       "perHour": 600,
-       "map": [
-        2931,
-        10197
-       ]
+       "where": "mine the ore and smelt it yourself",
+       "perHour": 120,
+       "price": 377,
+       "shop": "Ordan at the Blast Furnace, as ore to smelt"
       },
       {
        "name": "adamantite bars",
@@ -12355,8 +12611,8 @@
        "items": [
         2361
        ],
-       "where": "Blast Furnace",
-       "perHour": 350,
+       "where": "mine the ore, or drops from bosses",
+       "perHour": 60,
        "map": [
         2931,
         10197
@@ -12384,8 +12640,8 @@
        "items": [
         2361
        ],
-       "where": "Blast Furnace",
-       "perHour": 350,
+       "where": "mine the ore, or drops from bosses",
+       "perHour": 60,
        "map": [
         2931,
         10197
@@ -12397,8 +12653,8 @@
        "items": [
         2363
        ],
-       "where": "Blast Furnace, or drops from bosses",
-       "perHour": 60,
+       "where": "mine the ore, or drops from bosses",
+       "perHour": 30,
        "map": [
         2931,
         10197
@@ -12413,7 +12669,7 @@
     },
     {
      "level": 30,
-     "name": "Blast Furnace, steel bars for cannonballs",
+     "name": "Blast Furnace, steel bars for cannonballs (the furnace takes 72,000 coins per hour)",
      "xph": 94500,
      "mode": "ACTIVE",
      "xp": 17.5,
@@ -12424,19 +12680,32 @@
      ],
      "materials": [
       {
-       "name": "coins",
-       "amount": 115,
+       "name": "iron ore",
+       "amount": 1,
        "items": [
-        995
+        440
        ],
-       "where": "then buy iron ore and coal from Ordan at the Blast Furnace",
-       "perHour": 200000
+       "where": "mine it yourself",
+       "perHour": 1000,
+       "price": 25,
+       "shop": "Ordan at the Blast Furnace"
+      },
+      {
+       "name": "coal",
+       "amount": 1,
+       "items": [
+        453
+       ],
+       "where": "mine it yourself",
+       "perHour": 400,
+       "price": 67,
+       "shop": "Ordan at the Blast Furnace"
       }
      ]
     },
     {
      "level": 40,
-     "name": "Blast Furnace, gold bars with goldsmith gauntlets",
+     "name": "Blast Furnace, gold bars with goldsmith gauntlets (the furnace takes 72,000 coins per hour)",
      "xph": 230000,
      "mode": "ACTIVE",
      "xp": 56.2,
@@ -12448,13 +12717,15 @@
      ],
      "materials": [
       {
-       "name": "coins",
-       "amount": 225,
+       "name": "gold ore",
+       "amount": 1,
        "items": [
-        995
+        444
        ],
-       "where": "then buy gold ore from Ordan at the Blast Furnace",
-       "perHour": 200000
+       "where": "mine it yourself",
+       "perHour": 500,
+       "price": 225,
+       "shop": "Ordan at the Blast Furnace"
       }
      ]
     }
@@ -12477,7 +12748,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Shrimps and anchovies",
+     "name": "Shrimps and anchovies; Sea Slug gives level 24 at once",
      "xph": 9000,
      "mode": "AFK",
      "xp": 0,
@@ -12753,7 +13024,7 @@
     },
     {
      "level": 82,
-     "name": "Minnows, traded for sharks",
+     "name": "Minnows, traded for sharks, in the full Angler's outfit",
      "xph": 40000,
      "mode": "AFK",
      "xp": 0,
@@ -12762,7 +13033,7 @@
     },
     {
      "level": 90,
-     "name": "Minnows, traded for sharks",
+     "name": "Minnows, traded for sharks, in the full Angler's outfit",
      "xph": 48000,
      "mode": "AFK",
      "xp": 0,
