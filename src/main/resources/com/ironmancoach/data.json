@@ -28547,5 +28547,9 @@
    "superior": true,
    "note": "only superior monsters, and points only with some tasks"
   }
- ]
+ ],
+ "wearQuests": {
+  "THE_KNIGHTS_SWORD": "blurite crossbow.*",
+  "MONKEY_MADNESS_II": "heavy ballista.*"
+ }
 }

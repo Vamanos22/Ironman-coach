@@ -13,6 +13,8 @@ class CoachData
 	List<Goal> goals;
 	List<SkillPlan> skills;
 	List<Master> masters;
+	/** Pattern for the names of items that need a quest to wield, by quest. */
+	Map<String, String> wearQuests;
 	List<Task> tasks;
 	/** More bosses and monsters that gear can be chosen for. */
 	List<Source> places;

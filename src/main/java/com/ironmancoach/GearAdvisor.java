@@ -563,10 +563,23 @@ class GearAdvisor
 			{
 				return weapon.key.startsWith("ascension") && ammo.key.contains("ascension");
 			}
-			return weapon.key.startsWith("karil") ? ammo.key.contains("bolt rack")
-				: weapon.key.startsWith("hunters'") ? ammo.key.contains("antler") || ammo.key.contains("kebbit")
-				: ammo.key.contains("bolt") && !ammo.matches(".*(rack|antler|kebbit).*")
-					&& (!ammo.key.startsWith("bone ") || weapon.key.startsWith("dorgeshuun")) && metal(ammo) <= metal(weapon);
+			if (weapon.key.startsWith("karil"))
+			{
+				return ammo.key.contains("bolt rack");
+			}
+			if (weapon.key.startsWith("hunters'"))
+			{
+				return ammo.key.contains(weapon.key.contains("sunlight") ? "antler" : "kebbit");
+			}
+			if (weapon.key.startsWith("dorgeshuun"))
+			{
+				return ammo.matches("(bone|bronze|barbed|blurite|iron) bolts.*");
+			}
+			if (weapon.key.equals("crossbow") || weapon.key.startsWith("phoenix"))
+			{
+				return ammo.key.startsWith("bronze bolts");
+			}
+			return ammo.key.contains("bolt") && !ammo.matches(".*(rack|antler|kebbit|bone ).*") && metal(ammo) <= metal(weapon);
 		}
 		if (weapon.key.contains("ballista"))
 		{

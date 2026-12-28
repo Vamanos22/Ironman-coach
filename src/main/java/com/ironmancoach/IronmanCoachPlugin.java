@@ -706,6 +706,14 @@ public class IronmanCoachPlugin extends Plugin
 		equip.key = equip.name.toLowerCase();
 		equip.slot = bonuses.getSlot();
 		equip.needs = wearLevels.getOrDefault(id, Collections.emptyMap());
+		data.wearQuests.forEach((quest, pattern) ->
+		{
+			if (equip.key.matches(pattern))
+			{
+				equip.quest = quest;
+				equip.questName = data.quests.get(quest).name;
+			}
+		});
 		equip.twoHanded = bonuses.isTwoHanded();
 		equip.stab = bonuses.getAstab();
 		equip.slash = bonuses.getAslash();

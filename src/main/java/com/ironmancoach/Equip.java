@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /** An item that can be worn, with the bonuses that matter for choosing it. */
 class Equip
@@ -44,18 +45,23 @@ class Equip
 
 	/** Levels needed to wear it, by skill enum name. */
 	Map<String, Integer> needs = Collections.emptyMap();
+	/** Quest needed to wield it, and how it is called; null for almost everything. */
+	String quest;
+	String questName;
 
 	boolean wearable(PlayerState state)
 	{
-		return needs.entrySet().stream().allMatch(need -> state.level(need.getKey()) >= need.getValue());
+		return (quest == null || state.finishedQuests.contains(quest))
+			&& needs.entrySet().stream().allMatch(need -> state.level(need.getKey()) >= need.getValue());
 	}
 
-	/** The levels the player still lacks, for example "75 Ranged". */
+	/** The levels and the quest the player still lacks, for example "75 Ranged". */
 	String missing(PlayerState state)
 	{
-		return needs.entrySet().stream()
-			.filter(need -> state.level(need.getKey()) < need.getValue())
-			.map(need -> need.getValue() + " " + Advisor.skillName(need.getKey()))
+		return Stream.concat(needs.entrySet().stream()
+				.filter(need -> state.level(need.getKey()) < need.getValue())
+				.map(need -> need.getValue() + " " + Advisor.skillName(need.getKey())),
+			quest == null || state.finishedQuests.contains(quest) ? Stream.empty() : Stream.of(questName))
 			.collect(Collectors.joining(", "));
 	}
 
