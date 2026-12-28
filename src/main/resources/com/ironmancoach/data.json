@@ -8614,7 +8614,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Chickens and cows on an accurate style",
+     "name": "Chickens and cows on an accurate style; Waterfall Quest gives level 30 at once",
      "xph": 9000,
      "mode": "AFK",
      "xp": 0,
@@ -8627,17 +8627,73 @@
     {
      "level": 20,
      "name": "Sand Crabs on an accurate style",
-     "xph": 30000,
+     "xph": 18000,
      "mode": "AFK",
      "xp": 0,
-     "until": 59,
+     "until": 39,
      "map": [
       1740,
       3470
      ]
     },
     {
+     "level": 40,
+     "name": "Sand Crabs on an accurate style",
+     "xph": 32000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Gemstone Crab on an accurate style",
+     "xph": 22000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 39,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "name": "Gemstone Crab on an accurate style",
+     "xph": 34000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
      "level": 50,
+     "name": "Gemstone Crab on an accurate style",
+     "xph": 36000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 60,
+     "name": "Sulphur Naguas on an accurate style",
+     "xph": 75000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 75,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 50,
+     "name": "Slayer on an accurate style",
+     "xph": 40000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69
+    },
+    {
+     "level": 70,
      "name": "Slayer on an accurate style",
      "xph": 50000,
      "mode": "AFK",
@@ -8651,7 +8707,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Chickens and cows on an aggressive style",
+     "name": "Chickens and cows on an aggressive style; Waterfall Quest gives level 30 at once",
      "xph": 9000,
      "mode": "AFK",
      "xp": 0,
@@ -8664,19 +8720,75 @@
     {
      "level": 20,
      "name": "Sand Crabs on an aggressive style",
-     "xph": 30000,
+     "xph": 18000,
      "mode": "AFK",
      "xp": 0,
-     "until": 59,
+     "until": 39,
      "map": [
       1740,
       3470
      ]
     },
     {
+     "level": 40,
+     "name": "Sand Crabs on an aggressive style",
+     "xph": 32000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Gemstone Crab on an aggressive style",
+     "xph": 22000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 39,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "name": "Gemstone Crab on an aggressive style",
+     "xph": 34000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 50,
+     "name": "Gemstone Crab on an aggressive style",
+     "xph": 36000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 60,
+     "name": "Sulphur Naguas on an aggressive style",
+     "xph": 75000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 75,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
      "level": 50,
      "name": "Slayer on an aggressive style",
-     "xph": 55000,
+     "xph": 40000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69
+    },
+    {
+     "level": 70,
+     "name": "Slayer on an aggressive style",
+     "xph": 50000,
      "mode": "AFK",
      "xp": 0
     }
@@ -8701,17 +8813,73 @@
     {
      "level": 20,
      "name": "Sand Crabs on a defensive style",
-     "xph": 30000,
+     "xph": 18000,
      "mode": "AFK",
      "xp": 0,
-     "until": 59,
+     "until": 39,
      "map": [
       1740,
       3470
      ]
     },
     {
+     "level": 40,
+     "name": "Sand Crabs on a defensive style",
+     "xph": 32000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Gemstone Crab on a defensive style",
+     "xph": 22000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 39,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "name": "Gemstone Crab on a defensive style",
+     "xph": 34000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
      "level": 50,
+     "name": "Gemstone Crab on a defensive style",
+     "xph": 36000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 60,
+     "name": "Sulphur Naguas on a defensive style",
+     "xph": 75000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 75,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 50,
+     "name": "Slayer on a defensive style",
+     "xph": 40000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69
+    },
+    {
+     "level": 70,
      "name": "Slayer on a defensive style",
      "xph": 50000,
      "mode": "AFK",
@@ -8751,17 +8919,64 @@
     {
      "level": 20,
      "name": "Sand Crabs with your best bow",
-     "xph": 30000,
+     "xph": 18000,
      "mode": "AFK",
      "xp": 0,
-     "until": 59,
+     "until": 39,
      "map": [
       1740,
       3470
      ]
     },
     {
+     "level": 40,
+     "name": "Sand Crabs with your best bow",
+     "xph": 32000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Gemstone Crab with your best bow",
+     "xph": 22000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 39,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "name": "Gemstone Crab with your best bow",
+     "xph": 34000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
      "level": 50,
+     "name": "Gemstone Crab with your best bow",
+     "xph": 36000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 50,
+     "name": "Slayer with ranged",
+     "xph": 45000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69
+    },
+    {
+     "level": 70,
      "name": "Slayer with ranged",
      "xph": 60000,
      "mode": "AFK",
@@ -8779,19 +8994,123 @@
      "xph": 9000,
      "mode": "AFK",
      "xp": 0,
-     "until": 20,
+     "until": 19,
      "map": [
       3230,
       3297
      ]
     },
     {
-     "level": 21,
+     "level": 20,
      "name": "Bolt spells on crabs or Slayer tasks",
-     "xph": 25000,
+     "xph": 22000,
      "mode": "AFK",
      "xp": 0,
      "until": 54
+    },
+    {
+     "level": 35,
+     "name": "Fire Bolt on the Gemstone Crab",
+     "xph": 35000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 54,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 20,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 30000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 29,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 45000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 39,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 60000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 75000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 60,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 90000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 70,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 105000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 79,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 80,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 120000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 89,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 90,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 135000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "map": [
+      1633,
+      3807
+     ]
     },
     {
      "level": 55,
@@ -8872,9 +9191,10 @@
     {
      "level": 1,
      "name": "Slayer tasks",
-     "xph": 35000,
+     "xph": 10000,
      "mode": "ACTIVE",
      "xp": 0,
+     "until": 39,
      "skills": {
       "ATTACK": 20,
       "STRENGTH": 20,
@@ -8882,9 +9202,35 @@
      }
     },
     {
-     "level": 75,
+     "level": 40,
+     "name": "Slayer tasks from the best master you can use",
+     "xph": 20000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "skills": {
+      "ATTACK": 20,
+      "STRENGTH": 20,
+      "DEFENCE": 20
+     }
+    },
+    {
+     "level": 70,
+     "name": "Slayer tasks, with burst or cannon where you can",
+     "xph": 30000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 84,
+     "skills": {
+      "ATTACK": 20,
+      "STRENGTH": 20,
+      "DEFENCE": 20
+     }
+    },
+    {
+     "level": 85,
      "name": "Slayer tasks, focused on bosses and barrage",
-     "xph": 45000,
+     "xph": 40000,
      "mode": "ACTIVE",
      "xp": 0,
      "skills": {
@@ -9081,24 +9427,262 @@
    "methods": [
     {
      "level": 1,
-     "name": "Pickpocketing men, then cake and silk stalls",
-     "xph": 15000,
+     "name": "Pickpocketing men and women",
+     "xph": 5000,
      "mode": "AFK",
      "xp": 0,
-     "until": 24
+     "until": 4,
+     "map": [
+      3222,
+      3218
+     ]
+    },
+    {
+     "level": 5,
+     "name": "Cake stalls in East Ardougne",
+     "xph": 16000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 24,
+     "map": [
+      2667,
+      3312
+     ]
     },
     {
      "level": 25,
-     "name": "Stealing from stalls and NPCs",
-     "xph": 40000,
+     "name": "Fruit stalls in Hosidius",
+     "xph": 34000,
      "mode": "AFK",
      "xp": 0,
-     "until": 54
+     "until": 49,
+     "map": [
+      1797,
+      3607
+     ]
+    },
+    {
+     "level": 36,
+     "name": "Chests in the villas of Aldarin, with a lockpick",
+     "xph": 45000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 44,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 45,
+     "name": "Blackjacking bandits in Pollnivneach",
+     "xph": 75000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 54,
+     "quest": "THE_FEUD",
+     "map": [
+      3358,
+      2990
+     ]
+    },
+    {
+     "level": 55,
+     "name": "Blackjacking bandits in Pollnivneach",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 64,
+     "quest": "THE_FEUD",
+     "map": [
+      3358,
+      2990
+     ]
+    },
+    {
+     "level": 65,
+     "name": "Blackjacking bandits in Pollnivneach",
+     "xph": 180000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 84,
+     "quest": "THE_FEUD",
+     "map": [
+      3358,
+      2990
+     ]
+    },
+    {
+     "level": 85,
+     "name": "Blackjacking bandits in Pollnivneach",
+     "xph": 205000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_FEUD",
+     "map": [
+      3358,
+      2990
+     ]
+    },
+    {
+     "level": 49,
+     "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
+     "xph": 125000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 54,
+     "map": [
+      1844,
+      3752
+     ]
+    },
+    {
+     "level": 55,
+     "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
+     "xph": 140000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 64,
+     "map": [
+      1844,
+      3752
+     ]
+    },
+    {
+     "level": 65,
+     "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
+     "xph": 160000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 74,
+     "map": [
+      1844,
+      3752
+     ]
+    },
+    {
+     "level": 75,
+     "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
+     "xph": 175000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 84,
+     "map": [
+      1844,
+      3752
+     ]
+    },
+    {
+     "level": 85,
+     "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
+     "xph": 195000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 94,
+     "map": [
+      1844,
+      3752
+     ]
+    },
+    {
+     "level": 95,
+     "name": "Stealing artefacts in Port Piscarilius, with a lockpick",
+     "xph": 215000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "map": [
+      1844,
+      3752
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Wealthy citizens and house keys in Civitas illa Fortis",
+     "xph": 72000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 60,
+     "name": "Wealthy citizens and house keys in Civitas illa Fortis",
+     "xph": 80000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 70,
+     "name": "Wealthy citizens and house keys in Civitas illa Fortis",
+     "xph": 93000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 90,
+     "name": "Wealthy citizens and house keys in Civitas illa Fortis",
+     "xph": 100000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "CHILDREN_OF_THE_SUN"
     },
     {
      "level": 55,
      "name": "Ardougne knights",
-     "xph": 90000,
+     "xph": 86000,
+     "mode": "AFK",
+     "xp": 84.3,
+     "until": 64,
+     "unit": "successful pickpockets",
+     "map": [
+      2662,
+      3305
+     ]
+    },
+    {
+     "level": 65,
+     "name": "Ardougne knights",
+     "xph": 109000,
+     "mode": "AFK",
+     "xp": 84.3,
+     "until": 74,
+     "unit": "successful pickpockets",
+     "map": [
+      2662,
+      3305
+     ]
+    },
+    {
+     "level": 75,
+     "name": "Ardougne knights",
+     "xph": 141000,
+     "mode": "AFK",
+     "xp": 84.3,
+     "until": 84,
+     "unit": "successful pickpockets",
+     "map": [
+      2662,
+      3305
+     ]
+    },
+    {
+     "level": 85,
+     "name": "Ardougne knights",
+     "xph": 182000,
+     "mode": "AFK",
+     "xp": 84.3,
+     "until": 94,
+     "unit": "successful pickpockets",
+     "map": [
+      2662,
+      3305
+     ]
+    },
+    {
+     "level": 95,
+     "name": "Ardougne knights",
+     "xph": 240000,
      "mode": "AFK",
      "xp": 84.3,
      "unit": "successful pickpockets",
@@ -9108,11 +9692,38 @@
      ]
     },
     {
-     "level": 81,
+     "level": 71,
      "name": "Pyramid Plunder",
-     "xph": 160000,
+     "xph": 125000,
      "mode": "ACTIVE",
      "xp": 0,
+     "until": 80,
+     "quest": "ICTHLARINS_LITTLE_HELPER",
+     "map": [
+      3289,
+      2784
+     ]
+    },
+    {
+     "level": 81,
+     "name": "Pyramid Plunder",
+     "xph": 190000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 90,
+     "quest": "ICTHLARINS_LITTLE_HELPER",
+     "map": [
+      3289,
+      2784
+     ]
+    },
+    {
+     "level": 91,
+     "name": "Pyramid Plunder",
+     "xph": 270000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "ICTHLARINS_LITTLE_HELPER",
      "map": [
       3289,
       2784
@@ -9150,8 +9761,57 @@
     },
     {
      "level": 27,
+     "name": "Crafting runes at the best altar you can use",
+     "xph": 9000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 76,
+     "quest": "RUNE_MYSTERIES"
+    },
+    {
+     "level": 27,
+     "name": "Guardians of the Rift",
+     "xph": 18000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 39,
+     "quest": "TEMPLE_OF_THE_EYE",
+     "source": "gotr"
+    },
+    {
+     "level": 40,
+     "name": "Guardians of the Rift",
+     "xph": 25000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 49,
+     "quest": "TEMPLE_OF_THE_EYE",
+     "source": "gotr"
+    },
+    {
+     "level": 50,
+     "name": "Guardians of the Rift",
+     "xph": 40000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 74,
+     "quest": "TEMPLE_OF_THE_EYE",
+     "source": "gotr"
+    },
+    {
+     "level": 75,
      "name": "Guardians of the Rift",
      "xph": 50000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 84,
+     "quest": "TEMPLE_OF_THE_EYE",
+     "source": "gotr"
+    },
+    {
+     "level": 85,
+     "name": "Guardians of the Rift",
+     "xph": 65000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "TEMPLE_OF_THE_EYE",
@@ -9188,15 +9848,52 @@
     {
      "level": 1,
      "name": "Mahogany Homes, Beginner contracts",
-     "xph": 30000,
+     "xph": 50000,
      "mode": "ACTIVE",
-     "xp": 0,
+     "xp": 820,
+     "until": 19,
+     "unit": "contracts",
+     "source": "homes",
      "map": [
       2990,
       3365
      ],
-     "until": 19,
-     "source": "homes"
+     "materials": [
+      {
+       "name": "normal planks",
+       "amount": 11,
+       "items": [
+        960
+       ],
+       "where": "chop normal trees and use the sawmill",
+       "perHour": 400
+      }
+     ]
+    },
+    {
+     "level": 20,
+     "name": "Mahogany Homes, Novice contracts",
+     "xph": 110000,
+     "mode": "ACTIVE",
+     "xp": 1910,
+     "until": 49,
+     "unit": "contracts",
+     "source": "homes",
+     "map": [
+      2990,
+      3365
+     ],
+     "materials": [
+      {
+       "name": "oak planks",
+       "amount": 11,
+       "items": [
+        8778
+       ],
+       "where": "chop oaks and use the sawmill",
+       "perHour": 400
+      }
+     ]
     },
     {
      "level": 50,
@@ -9271,19 +9968,6 @@
       3365
      ],
      "source": "homes"
-    },
-    {
-     "level": 20,
-     "name": "Mahogany Homes, Novice contracts",
-     "xph": 60000,
-     "mode": "ACTIVE",
-     "xp": 0,
-     "map": [
-      2990,
-      3365
-     ],
-     "until": 49,
-     "source": "homes"
     }
    ],
    "milestones": [
@@ -9299,18 +9983,116 @@
    "methods": [
     {
      "level": 1,
-     "name": "Leather items from the cows you kill",
-     "xph": 12000,
+     "name": "Leather gloves from the cows you kill",
+     "xph": 9000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 6
+    },
+    {
+     "level": 7,
+     "name": "Leather boots, cowls and vambraces from the cows you kill",
+     "xph": 11000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 13
+    },
+    {
+     "level": 14,
+     "name": "Leather bodies, and chaps from level 18, from the cows you kill",
+     "xph": 14000,
      "mode": "AFK",
      "xp": 0,
      "until": 19
     },
     {
+     "level": 20,
+     "name": "Blowing glass into empty oil lamps",
+     "xph": 43750,
+     "mode": "AFK",
+     "xp": 25,
+     "until": 32,
+     "unit": "empty oil lamps",
+     "materials": [
+      {
+       "name": "molten glass",
+       "amount": 1,
+       "items": [
+        1775
+       ],
+       "where": "giant seaweed or soda ash with sand, at a furnace",
+       "perHour": 700
+      }
+     ]
+    },
+    {
+     "level": 33,
+     "name": "Blowing glass into vials",
+     "xph": 61250,
+     "mode": "AFK",
+     "xp": 35,
+     "until": 41,
+     "unit": "vials",
+     "materials": [
+      {
+       "name": "molten glass",
+       "amount": 1,
+       "items": [
+        1775
+       ],
+       "where": "giant seaweed or soda ash with sand, at a furnace",
+       "perHour": 700
+      }
+     ]
+    },
+    {
+     "level": 42,
+     "name": "Blowing glass into empty fishbowls",
+     "xph": 74375,
+     "mode": "AFK",
+     "xp": 42.5,
+     "until": 45,
+     "unit": "empty fishbowls",
+     "materials": [
+      {
+       "name": "molten glass",
+       "amount": 1,
+       "items": [
+        1775
+       ],
+       "where": "giant seaweed or soda ash with sand, at a furnace",
+       "perHour": 700
+      }
+     ]
+    },
+    {
      "level": 46,
      "name": "Blowing glass into unpowered orbs",
-     "xph": 90000,
+     "xph": 91875,
      "mode": "AFK",
      "xp": 52.5,
+     "until": 60,
+     "unit": "unpowered orbs",
+     "materials": [
+      {
+       "name": "molten glass",
+       "amount": 1,
+       "items": [
+        1775
+       ],
+       "where": "giant seaweed or soda ash with sand, at a furnace",
+       "perHour": 700
+      }
+     ]
+    },
+    {
+     "level": 61,
+     "name": "Blowing glass into lantern lenses",
+     "xph": 96250,
+     "mode": "AFK",
+     "xp": 55,
+     "until": 86,
+     "unit": "lantern lenses",
      "materials": [
       {
        "name": "molten glass",
@@ -9324,17 +10106,9 @@
      ]
     },
     {
-     "level": 20,
-     "name": "Blowing glass",
-     "xph": 30000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 45
-    },
-    {
      "level": 87,
      "name": "Blowing glass into light orbs",
-     "xph": 115000,
+     "xph": 122500,
      "mode": "AFK",
      "xp": 70,
      "materials": [
@@ -9421,19 +10195,181 @@
    "methods": [
     {
      "level": 1,
-     "name": "Making arrow shafts and the first bows",
-     "xph": 15000,
+     "name": "Arrow shafts from normal logs, made into headless arrows",
+     "xph": 30000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 29
+     "xp": 20,
+     "until": 24,
+     "unit": "logs",
+     "materials": [
+      {
+       "name": "normal logs",
+       "items": [
+        1511
+       ],
+       "amount": 1,
+       "where": "chop normal trees",
+       "perHour": 400
+      },
+      {
+       "name": "feathers",
+       "amount": 15,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ]
     },
     {
-     "level": 30,
-     "name": "Making arrows and bows",
-     "xph": 40000,
+     "level": 20,
+     "name": "Vale Totems with oak logs",
+     "xph": 27000,
+     "mode": "ACTIVE",
+     "xp": 170,
+     "quest": "VALE_TOTEMS",
+     "unit": "totems at most",
+     "materials": [
+      {
+       "name": "oak logs",
+       "items": [
+        1521
+       ],
+       "amount": 5,
+       "where": "chop oak trees",
+       "perHour": 450
+      }
+     ],
+     "map": [
+      1411,
+      3361
+     ],
+     "until": 34
+    },
+    {
+     "level": 35,
+     "name": "Vale Totems with willow logs",
+     "xph": 66000,
+     "mode": "ACTIVE",
+     "xp": 413,
+     "quest": "VALE_TOTEMS",
+     "unit": "totems at most",
+     "materials": [
+      {
+       "name": "willow logs",
+       "items": [
+        1519
+       ],
+       "amount": 5,
+       "where": "chop willow trees",
+       "perHour": 500
+      }
+     ],
+     "map": [
+      1411,
+      3361
+     ],
+     "until": 49
+    },
+    {
+     "level": 25,
+     "name": "Oak longbows (u)",
+     "xph": 45000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 69
+     "xp": 25,
+     "until": 34,
+     "unit": "bows",
+     "materials": [
+      {
+       "name": "oak logs",
+       "items": [
+        1521
+       ],
+       "amount": 1,
+       "where": "chop oaks",
+       "perHour": 450
+      }
+     ]
+    },
+    {
+     "level": 35,
+     "name": "Willow shortbows (u)",
+     "xph": 59939,
+     "mode": "AFK",
+     "xp": 33.3,
+     "until": 39,
+     "unit": "bows",
+     "materials": [
+      {
+       "name": "willow logs",
+       "items": [
+        1519
+       ],
+       "amount": 1,
+       "where": "chop willows",
+       "perHour": 500
+      }
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Willow longbows (u)",
+     "xph": 74700,
+     "mode": "AFK",
+     "xp": 41.5,
+     "until": 49,
+     "unit": "bows",
+     "materials": [
+      {
+       "name": "willow logs",
+       "items": [
+        1519
+       ],
+       "amount": 1,
+       "where": "chop willows",
+       "perHour": 500
+      }
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Maple shortbows (u)",
+     "xph": 90000,
+     "mode": "AFK",
+     "xp": 50,
+     "until": 54,
+     "unit": "bows",
+     "materials": [
+      {
+       "name": "maple logs",
+       "items": [
+        1517
+       ],
+       "amount": 1,
+       "where": "chop maples",
+       "perHour": 600
+      }
+     ]
+    },
+    {
+     "level": 55,
+     "name": "Maple longbows (u)",
+     "xph": 104940,
+     "mode": "AFK",
+     "xp": 58.3,
+     "unit": "bows",
+     "materials": [
+      {
+       "name": "maple logs",
+       "items": [
+        1517
+       ],
+       "amount": 1,
+       "where": "chop maples",
+       "perHour": 600
+      }
+     ]
     },
     {
      "level": 50,
@@ -9605,25 +10541,47 @@
    "skill": "HERBLORE",
    "methods": [
     {
-     "level": 3,
-     "name": "Attack, Strength and other low potions from the herbs you find",
+     "level": 1,
+     "name": "Attack potions from the guams you find",
+     "xph": 10000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 11,
+     "quest": "DRUIDIC_RITUAL",
+     "allIn": true
+    },
+    {
+     "level": 12,
+     "name": "Strength potions from the tarromins you find",
+     "xph": 20000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 25,
+     "quest": "DRUIDIC_RITUAL",
+     "allIn": true
+    },
+    {
+     "level": 26,
+     "name": "Energy potions from the harralanders you find",
      "xph": 30000,
      "mode": "AFK",
      "xp": 0,
      "until": 37,
-     "quest": "DRUIDIC_RITUAL"
+     "quest": "DRUIDIC_RITUAL",
+     "allIn": true
     },
     {
      "level": 60,
      "name": "Mastering Mixology",
-     "xph": 60000,
+     "xph": 30000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "CHILDREN_OF_THE_SUN",
      "map": [
       1388,
       2920
-     ]
+     ],
+     "allIn": true
     },
     {
      "level": 38,
@@ -9640,7 +10598,7 @@
         99
        ],
        "where": "herb runs",
-       "perHour": 0
+       "perHour": 400
       },
       {
        "name": "snape grass",
@@ -9669,7 +10627,7 @@
         3004
        ],
        "where": "herb runs",
-       "perHour": 0
+       "perHour": 350
       },
       {
        "name": "red spiders' eggs",
@@ -9698,7 +10656,7 @@
         3002
        ],
        "where": "herb runs",
-       "perHour": 0
+       "perHour": 400
       },
       {
        "name": "crushed nests",
@@ -9743,8 +10701,16 @@
     },
     {
      "level": 15,
-     "name": "Oak and willow tree runs, with allotments",
+     "name": "Oak tree runs, with allotments",
      "xph": 30000,
+     "mode": "QUICK",
+     "xp": 0,
+     "until": 26
+    },
+    {
+     "level": 27,
+     "name": "Tree runs with oak or willow, and fruit trees",
+     "xph": 50000,
      "mode": "QUICK",
      "xp": 0,
      "until": 37
@@ -9754,8 +10720,7 @@
      "name": "Herb run and tree run",
      "xph": 150000,
      "mode": "QUICK",
-     "xp": 0,
-     "allIn": true
+     "xp": 0
     }
    ],
    "milestones": [
@@ -9771,20 +10736,287 @@
    "methods": [
     {
      "level": 1,
+     "name": "The Natural History Quiz in the Varrock Museum gives level 9",
+     "xph": 10000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 8,
+     "map": [
+      3258,
+      3449
+     ]
+    },
+    {
+     "level": 1,
      "name": "Birds with bird snares",
      "xph": 7000,
      "mode": "AFK",
      "xp": 0,
-     "until": 28
+     "until": 14
+    },
+    {
+     "level": 15,
+     "name": "Ruby harvests with a butterfly net",
+     "xph": 15000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 42
+    },
+    {
+     "level": 21,
+     "name": "Red crabs at The Pandemonium",
+     "xph": 31000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 42,
+     "quest": "PANDEMONIUM",
+     "skills": {
+      "CONSTRUCTION": 10
+     }
     },
     {
      "level": 29,
-     "name": "Swamp lizards, and falconry from level 43",
-     "xph": 30000,
+     "name": "Swamp lizards near Canifis",
+     "xph": 20000,
      "mode": "AFK",
      "xp": 0,
-     "until": 45,
-     "quest": "PRIEST_IN_PERIL"
+     "until": 42,
+     "quest": "PRIEST_IN_PERIL",
+     "map": [
+      3538,
+      3447
+     ]
+    },
+    {
+     "level": 43,
+     "name": "Falconry: spotted kebbits",
+     "xph": 60000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 56,
+     "map": [
+      2373,
+      3606
+     ]
+    },
+    {
+     "level": 57,
+     "name": "Falconry: dark kebbits",
+     "xph": 75000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 68,
+     "map": [
+      2373,
+      3606
+     ]
+    },
+    {
+     "level": 69,
+     "name": "Falconry: dashing kebbits",
+     "xph": 88000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "map": [
+      2373,
+      3606
+     ]
+    },
+    {
+     "level": 46,
+     "name": "Hunters' Rumours, Novice",
+     "xph": 70000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 56,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "map": [
+      1557,
+      3047
+     ]
+    },
+    {
+     "level": 57,
+     "name": "Hunters' Rumours, Adept",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 71,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "map": [
+      1557,
+      3047
+     ]
+    },
+    {
+     "level": 72,
+     "name": "Hunters' Rumours, Expert",
+     "xph": 140000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 90,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "map": [
+      1557,
+      3047
+     ]
+    },
+    {
+     "level": 91,
+     "name": "Hunters' Rumours, Master",
+     "xph": 195000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "map": [
+      1557,
+      3047
+     ]
+    },
+    {
+     "level": 5,
+     "name": "Birdhouse run with normal birdhouses",
+     "xph": 17920,
+     "mode": "QUICK",
+     "xp": 112,
+     "until": 13,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "CRAFTING": 5
+     },
+     "unit": "birdhouses",
+     "allIn": true,
+     "map": [
+      3766,
+      3867
+     ],
+     "materials": [
+      {
+       "name": "normal logs",
+       "items": [
+        1511
+       ],
+       "amount": 1,
+       "where": "chop normal trees",
+       "perHour": 400
+      }
+     ]
+    },
+    {
+     "level": 14,
+     "name": "Birdhouse run with oak birdhouses",
+     "xph": 26880,
+     "mode": "QUICK",
+     "xp": 168,
+     "until": 23,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "CRAFTING": 15
+     },
+     "unit": "birdhouses",
+     "allIn": true,
+     "map": [
+      3766,
+      3867
+     ],
+     "materials": [
+      {
+       "name": "oak logs",
+       "items": [
+        1521
+       ],
+       "amount": 1,
+       "where": "chop oak trees",
+       "perHour": 450
+      }
+     ]
+    },
+    {
+     "level": 24,
+     "name": "Birdhouse run with willow birdhouses",
+     "xph": 35840,
+     "mode": "QUICK",
+     "xp": 224,
+     "until": 33,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "CRAFTING": 25
+     },
+     "unit": "birdhouses",
+     "allIn": true,
+     "map": [
+      3766,
+      3867
+     ],
+     "materials": [
+      {
+       "name": "willow logs",
+       "items": [
+        1519
+       ],
+       "amount": 1,
+       "where": "chop willow trees",
+       "perHour": 500
+      }
+     ]
+    },
+    {
+     "level": 34,
+     "name": "Birdhouse run with teak birdhouses",
+     "xph": 44800,
+     "mode": "QUICK",
+     "xp": 280,
+     "until": 43,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "CRAFTING": 35
+     },
+     "unit": "birdhouses",
+     "allIn": true,
+     "map": [
+      3766,
+      3867
+     ],
+     "materials": [
+      {
+       "name": "teak logs",
+       "items": [
+        6333
+       ],
+       "amount": 1,
+       "where": "chop teak trees",
+       "perHour": 400
+      }
+     ]
+    },
+    {
+     "level": 44,
+     "name": "Birdhouse run with maple birdhouses",
+     "xph": 59040,
+     "mode": "QUICK",
+     "xp": 369,
+     "until": 48,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "CRAFTING": 45
+     },
+     "unit": "birdhouses",
+     "allIn": true,
+     "map": [
+      3766,
+      3867
+     ],
+     "materials": [
+      {
+       "name": "maple logs",
+       "items": [
+        1517
+       ],
+       "amount": 1,
+       "where": "chop maple trees",
+       "perHour": 600
+      }
+     ]
     },
     {
      "level": 49,
@@ -9909,18 +11141,6 @@
       3867
      ],
      "allIn": true
-    },
-    {
-     "level": 46,
-     "name": "Hunters' Rumours",
-     "xph": 110000,
-     "mode": "ACTIVE",
-     "xp": 0,
-     "quest": "CHILDREN_OF_THE_SUN",
-     "map": [
-      1557,
-      3047
-     ]
     }
    ],
    "milestones": []
@@ -9943,7 +11163,7 @@
     {
      "level": 15,
      "name": "Iron ore",
-     "xph": 28000,
+     "xph": 30000,
      "mode": "AFK",
      "xp": 0,
      "until": 29,
@@ -9954,20 +11174,238 @@
     },
     {
      "level": 30,
-     "name": "Motherlode Mine",
+     "name": "Iron ore",
      "xph": 45000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      3286,
+      3367
+     ]
+    },
+    {
+     "level": 60,
+     "name": "Iron ore in the Mining Guild",
+     "xph": 68000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "map": [
+      3021,
+      3339
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Motherlode Mine",
+     "xph": 20000,
      "mode": "AFK",
      "xp": 0,
+     "until": 49,
+     "source": "motherlode",
      "map": [
       3060,
       9766
-     ],
-     "source": "motherlode"
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Motherlode Mine",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "source": "motherlode",
+     "map": [
+      3060,
+      9766
+     ]
+    },
+    {
+     "level": 70,
+     "name": "Motherlode Mine",
+     "xph": 40000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "source": "motherlode",
+     "map": [
+      3060,
+      9766
+     ]
+    },
+    {
+     "level": 90,
+     "name": "Motherlode Mine",
+     "xph": 50000,
+     "mode": "AFK",
+     "xp": 0,
+     "source": "motherlode",
+     "map": [
+      3060,
+      9766
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "xph": 40000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 49,
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "level": 50,
+     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "xph": 46000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "level": 60,
+     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "xph": 52000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "level": 70,
+     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "xph": 58000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 79,
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "level": 80,
+     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "xph": 66000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 89,
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "level": 90,
+     "name": "Gem rocks under Shilo Village, after the medium Karamja Diary",
+     "xph": 70000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "SHILO_VILLAGE"
+    },
+    {
+     "level": 41,
+     "name": "Calcified rocks in Cam Torum, with Prayer XP from the shards",
+     "xph": 20000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 50,
+     "name": "Calcified rocks in Cam Torum, with Prayer XP from the shards",
+     "xph": 23500,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 60,
+     "name": "Calcified rocks in Cam Torum, with Prayer XP from the shards",
+     "xph": 27000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 70,
+     "name": "Calcified rocks in Cam Torum, with Prayer XP from the shards",
+     "xph": 34000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 79,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 80,
+     "name": "Calcified rocks in Cam Torum, with Prayer XP from the shards",
+     "xph": 39000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 90,
+     "name": "Calcified rocks in Cam Torum, with Prayer XP from the shards",
+     "xph": 44000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "PERILOUS_MOONS"
+    },
+    {
+     "level": 70,
+     "name": "Volcanic Mine",
+     "xph": 64000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 79,
+     "quest": "BONE_VOYAGE"
+    },
+    {
+     "level": 80,
+     "name": "Volcanic Mine",
+     "xph": 68000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 89,
+     "quest": "BONE_VOYAGE"
+    },
+    {
+     "level": 90,
+     "name": "Volcanic Mine",
+     "xph": 75000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "BONE_VOYAGE"
     },
     {
      "level": 10,
      "name": "Shooting stars",
-     "xph": 25000,
+     "xph": 6000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29
+    },
+    {
+     "level": 30,
+     "name": "Shooting stars",
+     "xph": 14000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59
+    },
+    {
+     "level": 60,
+     "name": "Shooting stars",
+     "xph": 24000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 79
+    },
+    {
+     "level": 80,
+     "name": "Shooting stars",
+     "xph": 26000,
      "mode": "AFK",
      "xp": 0
     },
@@ -9992,25 +11430,147 @@
    "methods": [
     {
      "level": 1,
-     "name": "Bronze and iron items from your own ore",
+     "name": "Bronze and iron items from your own ore; The Knight's Sword gives level 29",
      "xph": 12000,
      "mode": "AFK",
      "xp": 0,
      "until": 29
     },
     {
+     "level": 30,
+     "name": "Iron, steel and later mithril items from your own ore",
+     "xph": 15000,
+     "mode": "AFK",
+     "xp": 0
+    },
+    {
      "level": 15,
-     "name": "Giants' Foundry",
-     "xph": 60000,
+     "name": "Giants' Foundry, bronze and iron",
+     "xph": 45000,
      "mode": "ACTIVE",
-     "xp": 0,
+     "xp": 3000,
+     "until": 29,
+     "unit": "swords",
      "quest": "SLEEPING_GIANTS",
+     "source": "foundry",
      "map": [
       3361,
       3149
      ],
+     "materials": [
+      {
+       "name": "bronze bars",
+       "amount": 14,
+       "items": [
+        2349
+       ],
+       "where": "Blast Furnace",
+       "perHour": 500,
+       "map": [
+        2931,
+        10197
+       ]
+      },
+      {
+       "name": "iron bars",
+       "amount": 14,
+       "items": [
+        2351
+       ],
+       "where": "Blast Furnace",
+       "perHour": 800,
+       "map": [
+        2931,
+        10197
+       ]
+      }
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Giants' Foundry, iron and steel",
+     "xph": 75000,
+     "mode": "ACTIVE",
+     "xp": 5000,
+     "until": 49,
+     "unit": "swords",
+     "quest": "SLEEPING_GIANTS",
+     "source": "foundry",
+     "map": [
+      3361,
+      3149
+     ],
+     "materials": [
+      {
+       "name": "iron bars",
+       "amount": 14,
+       "items": [
+        2351
+       ],
+       "where": "Blast Furnace",
+       "perHour": 800,
+       "map": [
+        2931,
+        10197
+       ]
+      },
+      {
+       "name": "steel bars",
+       "amount": 14,
+       "items": [
+        2353
+       ],
+       "where": "Blast Furnace",
+       "perHour": 1000,
+       "map": [
+        2931,
+        10197
+       ]
+      }
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Giants' Foundry, steel and mithril",
+     "xph": 105000,
+     "mode": "ACTIVE",
+     "xp": 7000,
      "until": 69,
-     "source": "foundry"
+     "unit": "swords",
+     "quest": "SLEEPING_GIANTS",
+     "source": "foundry",
+     "map": [
+      3361,
+      3149
+     ],
+     "materials": [
+      {
+       "name": "steel bars",
+       "amount": 14,
+       "items": [
+        2353
+       ],
+       "where": "Blast Furnace",
+       "perHour": 1000,
+       "map": [
+        2931,
+        10197
+       ]
+      },
+      {
+       "name": "mithril bars",
+       "amount": 14,
+       "items": [
+        2359
+       ],
+       "where": "Blast Furnace",
+       "perHour": 600,
+       "map": [
+        2931,
+        10197
+       ]
+      }
+     ]
     },
     {
      "level": 70,
@@ -10097,16 +11657,60 @@
      "source": "foundry"
     },
     {
-     "level": 40,
-     "name": "Blast Furnace",
-     "xph": 80000,
+     "level": 30,
+     "name": "Blast Furnace, steel bars",
+     "xph": 94500,
      "mode": "ACTIVE",
-     "xp": 0,
+     "xp": 17.5,
+     "unit": "steel bars",
      "map": [
       2931,
       10197
      ],
-     "until": 69
+     "materials": [
+      {
+       "name": "iron ore",
+       "amount": 1,
+       "items": [
+        440
+       ],
+       "where": "mine iron",
+       "perHour": 900
+      },
+      {
+       "name": "coal",
+       "amount": 1,
+       "items": [
+        453
+       ],
+       "where": "mine coal or do the Motherlode Mine",
+       "perHour": 700
+      }
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Blast Furnace, gold bars with goldsmith gauntlets",
+     "xph": 380000,
+     "mode": "ACTIVE",
+     "xp": 56.2,
+     "unit": "gold bars",
+     "quest": "FAMILY_CREST",
+     "map": [
+      2931,
+      10197
+     ],
+     "materials": [
+      {
+       "name": "gold ore",
+       "amount": 1,
+       "items": [
+        444
+       ],
+       "where": "mine gold",
+       "perHour": 500
+      }
+     ]
     }
    ],
    "milestones": [
@@ -10140,7 +11744,43 @@
     {
      "level": 20,
      "name": "Fly fishing for trout and salmon",
+     "xph": 13000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29,
+     "map": [
+      3105,
+      3431
+     ]
+    },
+    {
+     "level": 30,
+     "name": "Fly fishing for trout and salmon",
      "xph": 25000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 39,
+     "map": [
+      3105,
+      3431
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Fly fishing for trout and salmon",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      3105,
+      3431
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Fly fishing for trout and salmon",
+     "xph": 34000,
      "mode": "AFK",
      "xp": 0,
      "until": 57,
@@ -10150,27 +11790,237 @@
      ]
     },
     {
+     "level": 48,
+     "name": "Barbarian Fishing, learned from Otto",
+     "xph": 23000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 57,
+     "skills": {
+      "AGILITY": 30,
+      "STRENGTH": 30
+     },
+     "map": [
+      2499,
+      3508
+     ]
+    },
+    {
+     "level": 58,
+     "name": "Barbarian Fishing, learned from Otto",
+     "xph": 37000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "skills": {
+      "AGILITY": 30,
+      "STRENGTH": 30
+     },
+     "map": [
+      2499,
+      3508
+     ]
+    },
+    {
+     "level": 70,
+     "name": "Barbarian Fishing, learned from Otto",
+     "xph": 48000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 79,
+     "skills": {
+      "AGILITY": 30,
+      "STRENGTH": 30
+     },
+     "map": [
+      2499,
+      3508
+     ]
+    },
+    {
+     "level": 80,
+     "name": "Barbarian Fishing, learned from Otto",
+     "xph": 52000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "skills": {
+      "AGILITY": 30,
+      "STRENGTH": 30
+     },
+     "map": [
+      2499,
+      3508
+     ]
+    },
+    {
+     "level": 90,
+     "name": "Barbarian Fishing, learned from Otto",
+     "xph": 54000,
+     "mode": "AFK",
+     "xp": 0,
+     "skills": {
+      "AGILITY": 30,
+      "STRENGTH": 30
+     },
+     "map": [
+      2499,
+      3508
+     ]
+    },
+    {
      "level": 35,
      "name": "Tempoross",
+     "xph": 30000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 49,
+     "source": "tempoross"
+    },
+    {
+     "level": 50,
+     "name": "Tempoross",
+     "xph": 45000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "source": "tempoross"
+    },
+    {
+     "level": 70,
+     "name": "Tempoross",
+     "xph": 62000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 79,
+     "source": "tempoross"
+    },
+    {
+     "level": 80,
+     "name": "Tempoross",
      "xph": 65000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 89,
+     "source": "tempoross"
+    },
+    {
+     "level": 90,
+     "name": "Tempoross",
+     "xph": 68000,
      "mode": "ACTIVE",
      "xp": 0,
      "source": "tempoross"
     },
     {
-     "level": 82,
-     "name": "Minnows, traded for sharks",
-     "xph": 45000,
-     "mode": "AFK",
-     "xp": 0
+     "level": 47,
+     "name": "Drift net fishing on Fossil Island, with Hunter XP",
+     "xph": 50000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 54,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "HUNTER": 44
+     }
+    },
+    {
+     "level": 55,
+     "name": "Drift net fishing on Fossil Island, with Hunter XP",
+     "xph": 64000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "HUNTER": 44
+     }
+    },
+    {
+     "level": 60,
+     "name": "Drift net fishing on Fossil Island, with Hunter XP",
+     "xph": 72000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "HUNTER": 44
+     }
+    },
+    {
+     "level": 70,
+     "name": "Drift net fishing on Fossil Island, with Hunter XP",
+     "xph": 88000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "BONE_VOYAGE",
+     "skills": {
+      "HUNTER": 44
+     }
     },
     {
      "level": 65,
      "name": "Karambwans",
-     "xph": 35000,
+     "xph": 24000,
      "mode": "AFK",
      "xp": 50,
-     "unit": "karambwans"
+     "until": 79,
+     "unit": "karambwans",
+     "quest": "TAI_BWO_WANNAI_TRIO"
+    },
+    {
+     "level": 80,
+     "name": "Karambwans",
+     "xph": 29000,
+     "mode": "AFK",
+     "xp": 50,
+     "until": 89,
+     "unit": "karambwans",
+     "quest": "TAI_BWO_WANNAI_TRIO"
+    },
+    {
+     "level": 90,
+     "name": "Karambwans",
+     "xph": 32000,
+     "mode": "AFK",
+     "xp": 50,
+     "unit": "karambwans",
+     "quest": "TAI_BWO_WANNAI_TRIO"
+    },
+    {
+     "level": 78,
+     "name": "Leechfins in Vampyrium",
+     "xph": 109000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "quest": "THE_BLOOD_MOON_RISES"
+    },
+    {
+     "level": 90,
+     "name": "Leechfins in Vampyrium",
+     "xph": 122000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "THE_BLOOD_MOON_RISES"
+    },
+    {
+     "level": 82,
+     "name": "Minnows, traded for sharks",
+     "xph": 40000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "quest": "FISHING_CONTEST"
+    },
+    {
+     "level": 90,
+     "name": "Minnows, traded for sharks",
+     "xph": 48000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "FISHING_CONTEST"
     }
    ],
    "milestones": []
@@ -10180,11 +12030,35 @@
    "methods": [
     {
      "level": 1,
-     "name": "Cooking the fish you catch",
-     "xph": 35000,
+     "name": "Shrimps and other small fish you catch",
+     "xph": 30000,
      "mode": "AFK",
      "xp": 0,
-     "until": 29
+     "until": 14
+    },
+    {
+     "level": 15,
+     "name": "Trout you catch",
+     "xph": 70000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 24
+    },
+    {
+     "level": 25,
+     "name": "Salmon you catch",
+     "xph": 90000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 39
+    },
+    {
+     "level": 40,
+     "name": "Lobsters, and swordfish from level 45, that you catch",
+     "xph": 115000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 79
     },
     {
      "level": 30,
@@ -10202,7 +12076,8 @@
        "where": "fish them near Tai Bwo Wannai",
        "perHour": 650
       }
-     ]
+     ],
+     "quest": "TAI_BWO_WANNAI_TRIO"
     },
     {
      "level": 80,
@@ -10234,8 +12109,32 @@
    "methods": [
     {
      "level": 1,
-     "name": "Burning the best logs you can cut",
-     "xph": 45000,
+     "name": "Cutting and burning normal logs",
+     "xph": 10000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 14
+    },
+    {
+     "level": 15,
+     "name": "Cutting and burning oak logs",
+     "xph": 20000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29
+    },
+    {
+     "level": 30,
+     "name": "Cutting and burning willow logs",
+     "xph": 33000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 34
+    },
+    {
+     "level": 35,
+     "name": "Cutting and burning teak logs",
+     "xph": 38000,
      "mode": "AFK",
      "xp": 0,
      "until": 49
@@ -10243,14 +12142,66 @@
     {
      "level": 50,
      "name": "Wintertodt",
-     "xph": 290000,
+     "xph": 145000,
      "mode": "ACTIVE",
      "xp": 0,
+     "until": 59,
+     "source": "wintertodt",
      "map": [
       1624,
       3938
-     ],
-     "source": "wintertodt"
+     ]
+    },
+    {
+     "level": 60,
+     "name": "Wintertodt",
+     "xph": 175000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "source": "wintertodt",
+     "map": [
+      1624,
+      3938
+     ]
+    },
+    {
+     "level": 70,
+     "name": "Wintertodt",
+     "xph": 205000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 79,
+     "source": "wintertodt",
+     "map": [
+      1624,
+      3938
+     ]
+    },
+    {
+     "level": 80,
+     "name": "Wintertodt",
+     "xph": 235000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 89,
+     "source": "wintertodt",
+     "map": [
+      1624,
+      3938
+     ]
+    },
+    {
+     "level": 90,
+     "name": "Wintertodt",
+     "xph": 265000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "source": "wintertodt",
+     "map": [
+      1624,
+      3938
+     ]
     }
    ],
    "milestones": []
@@ -10260,31 +12211,157 @@
    "methods": [
     {
      "level": 1,
-     "name": "Normal trees, then oaks",
+     "name": "Normal trees",
      "xph": 12000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 14
+    },
+    {
+     "level": 15,
+     "name": "Oak trees",
+     "xph": 20000,
      "mode": "AFK",
      "xp": 0,
      "until": 29
     },
     {
      "level": 30,
-     "name": "Willows, then teaks",
-     "xph": 35000,
+     "name": "Willow trees",
+     "xph": 30000,
      "mode": "AFK",
      "xp": 0,
-     "until": 59
+     "until": 34
+    },
+    {
+     "level": 35,
+     "name": "Teak trees",
+     "xph": 34000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 40,
+     "map": [
+      2334,
+      3048
+     ]
+    },
+    {
+     "level": 41,
+     "name": "Teak trees",
+     "xph": 42000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      2334,
+      3048
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Teak trees",
+     "xph": 46000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 60,
+     "map": [
+      2334,
+      3048
+     ]
+    },
+    {
+     "level": 61,
+     "name": "Teak trees",
+     "xph": 65000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 70,
+     "map": [
+      2334,
+      3048
+     ]
+    },
+    {
+     "level": 71,
+     "name": "Teak trees",
+     "xph": 74000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 79,
+     "map": [
+      2334,
+      3048
+     ]
+    },
+    {
+     "level": 80,
+     "name": "Teak trees",
+     "xph": 80000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 89,
+     "map": [
+      2334,
+      3048
+     ]
+    },
+    {
+     "level": 90,
+     "name": "Teak trees",
+     "xph": 87000,
+     "mode": "AFK",
+     "xp": 0,
+     "map": [
+      2334,
+      3048
+     ]
     },
     {
      "level": 60,
-     "name": "Forestry at yews",
-     "xph": 65000,
+     "name": "Yew trees, with Forestry",
+     "xph": 50000,
      "mode": "AFK",
-     "xp": 0
+     "xp": 0,
+     "until": 89
+    },
+    {
+     "level": 65,
+     "name": "Sulliusceps on Fossil Island",
+     "xph": 80000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 79,
+     "quest": "BONE_VOYAGE"
+    },
+    {
+     "level": 80,
+     "name": "Sulliusceps on Fossil Island",
+     "xph": 90000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 89,
+     "quest": "BONE_VOYAGE"
+    },
+    {
+     "level": 90,
+     "name": "Sulliusceps on Fossil Island",
+     "xph": 97000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "BONE_VOYAGE"
+    },
+    {
+     "level": 62,
+     "name": "Blisterwood in Darkmeyer",
+     "xph": 60000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "SINS_OF_THE_FATHER"
     },
     {
      "level": 90,
      "name": "Redwoods in the Woodcutting Guild",
-     "xph": 70000,
+     "xph": 58000,
      "mode": "AFK",
      "xp": 0,
      "map": [
@@ -10300,18 +12377,91 @@
    "methods": [
     {
      "level": 1,
-     "name": "Courier tasks",
-     "xph": 30000,
+     "name": "Courier tasks and sea charting",
+     "xph": 10000,
      "mode": "ACTIVE",
+     "xp": 0,
+     "until": 29,
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 15,
+     "name": "Salvaging shipwrecks",
+     "xph": 3000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 25,
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 26,
+     "name": "Salvaging shipwrecks",
+     "xph": 5000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 34,
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 35,
+     "name": "Salvaging shipwrecks",
+     "xph": 13000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 52,
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 53,
+     "name": "Salvaging shipwrecks",
+     "xph": 25000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 63,
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 64,
+     "name": "Salvaging shipwrecks",
+     "xph": 44000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 72,
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 73,
+     "name": "Salvaging shipwrecks",
+     "xph": 62000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 79,
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 80,
+     "name": "Salvaging shipwrecks",
+     "xph": 75000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 86,
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 87,
+     "name": "Salvaging shipwrecks",
+     "xph": 85000,
+     "mode": "AFK",
      "xp": 0,
      "quest": "PANDEMONIUM"
     },
     {
      "level": 30,
      "name": "Barracuda Trials: The Tempor Tantrum",
-     "xph": 25000,
+     "xph": 22000,
      "mode": "ACTIVE",
      "xp": 0,
+     "until": 54,
      "quest": "PANDEMONIUM"
     },
     {
@@ -10323,20 +12473,29 @@
      "quest": "PANDEMONIUM"
     },
     {
+     "level": 62,
+     "name": "Courier tasks from Rellekka",
+     "xph": 66000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 64,
+     "quest": "THE_FREMENNIK_TRIALS"
+    },
+    {
+     "level": 65,
+     "name": "Courier tasks from Rellekka and Etceteria",
+     "xph": 95000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_FREMENNIK_TRIALS"
+    },
+    {
      "level": 72,
      "name": "Barracuda Trials: The Gwenith Glide",
      "xph": 145000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "PANDEMONIUM"
-    },
-    {
-     "level": 15,
-     "name": "Salvaging shipwrecks",
-     "xph": 25000,
-     "mode": "AFK",
-     "xp": 0,
-     "quest": "PANDEMONIUM"
+     "quest": "REGICIDE"
     }
    ],
    "milestones": [

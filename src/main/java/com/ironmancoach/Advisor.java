@@ -645,10 +645,23 @@ class Advisor
 
 		final List<CoachData.Method> open = plan.methods.stream().filter(method -> unlocked(method, level, state)).collect(Collectors.toList());
 		List<CoachData.Method> methods = open.stream().filter(method -> mode.accepts(method.mode)).collect(Collectors.toList());
-		if (methods.isEmpty() && mode == Mode.ALL && demand != null)
+		final boolean wanted = demand != null || ("skill:" + plan.skill).equals(state.pinned);
+		if (methods.isEmpty() && mode == Mode.ALL && wanted)
 		{
 			// Something needs this level, and short runs are the only way to get it.
 			methods = open;
+		}
+		String first = "";
+		if (methods.isEmpty() && open.isEmpty() && wanted)
+		{
+			// Nothing to train with yet: say what opens this skill, the quest of its first method before any other.
+			final String entrance = plan.methods.get(0).quest;
+			methods = plan.methods.stream()
+				.filter(method -> level >= method.level && (method.until == 0 || level <= method.until) && mode.accepts(method.mode))
+				.sorted(Comparator.comparing((CoachData.Method method) -> entrance != null && entrance.equals(method.quest)
+					&& !state.finishedQuests.contains(entrance)).thenComparingInt(method -> method.xph).reversed())
+				.limit(1).collect(Collectors.toList());
+			first = methods.isEmpty() ? "" : "First: " + needed(methods.get(0), state) + ". Then: ";
 		}
 		if (methods.isEmpty())
 		{
@@ -684,6 +697,7 @@ class Advisor
 			target = step;
 		}
 
+		final boolean locked = !first.isEmpty();
 		final Suggestion s = new Suggestion();
 		final int xpLeft = Math.max(1, xpFor(target) - state.xp.getOrDefault(plan.skill, 0));
 		// Fastest from where the player stands: gathering what is missing counts as well.
@@ -693,14 +707,14 @@ class Advisor
 		s.key = "skill:" + plan.skill;
 		s.skill = plan.skill;
 		s.title = skillName(plan.skill) + " " + level + " to " + target;
-		s.where = best.name + ", about " + rate(best, xpLeft, state) + ".";
+		s.where = first + best.name + ", about " + rate(best, xpLeft, state) + ".";
 		s.why = why;
 		final Integer pace = state.xpPace.get(plan.skill);
 		s.tip = number(xpLeft) + " XP to go"
 			+ (pace == null ? "." : ", you now get " + number(Math.max(100, Math.round(pace / 100.0) * 100)) + " per hour.");
 		s.materials.addAll(materials(best, xpLeft, state));
 		plan.methods.stream()
-			.filter(method -> method.quest != null && !state.finishedQuests.contains(method.quest))
+			.filter(method -> !locked && method.quest != null && !state.finishedQuests.contains(method.quest))
 			.filter(method -> hours(method, xpLeft, state) < hours(best, xpLeft, state) && level >= method.level && mode.accepts(method.mode))
 			.max(Comparator.comparingInt(method -> method.xph))
 			.ifPresent(method -> s.tip += " Faster after " + questTitle(method.quest) + ": " + method.name + ".");
@@ -711,10 +725,13 @@ class Advisor
 				+ (needed.isEmpty() ? "" : ": " + String.join(", ", needed)));
 		}
 		s.wiki = skillName(plan.skill) + " training";
-		s.map = best.map;
+		s.map = locked ? null : best.map;
 		s.source = best.source;
 		s.hours = hours(best, xpLeft, state);
-		addGathering(best, xpLeft, state, s);
+		if (!locked)
+		{
+			addGathering(best, xpLeft, state, s);
+		}
 		s.score = score(value * (s.key.equals(state.pinned) ? PINNED : 1), s.hours);
 		if (pace != null)
 		{
@@ -730,6 +747,24 @@ class Advisor
 		return level >= method.level && (method.until == 0 || level <= method.until)
 			&& (method.quest == null || state.finishedQuests.contains(method.quest))
 			&& orEmpty(method.skills).entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue());
+	}
+
+	/** What still has to be done before this method can be used. */
+	private String needed(CoachData.Method method, PlayerState state)
+	{
+		final List<String> parts = new ArrayList<>();
+		if (method.quest != null && !state.finishedQuests.contains(method.quest))
+		{
+			parts.add(questTitle(method.quest));
+		}
+		orEmpty(method.skills).forEach((skill, level) ->
+		{
+			if (state.level(skill) < level)
+			{
+				parts.add(skillName(skill) + " " + level);
+			}
+		});
+		return String.join(", ", parts);
 	}
 
 	/** Hours to the target, with gathering what the player does not have yet. */
@@ -774,7 +809,7 @@ class Advisor
 				continue;
 			}
 			s.gathering.add(number(missing) + " " + material.name + ": " + material.where
-				+ (material.perHour > 0 ? ", about " + number(Math.max(1, missing / material.perHour)) + " h" : ""));
+				+ (material.perHour > 0 ? ", " + CoachPanel.time(missing / material.perHour) : ""));
 			if (first && s.key.equals(state.pinned))
 			{
 				s.where = "Now: get " + number(missing) + " " + material.name + ". Then " + s.where;
