@@ -3847,7 +3847,8 @@
     "thralls": false,
     "solo": false,
     "note": "Wear at least four warm items. Food that heals 4 or more all gives the same warmth, so bring the cheapest."
-   }
+   },
+   "achievements": "wintertodt"
   },
   {
    "id": "tempoross",
@@ -3924,7 +3925,8 @@
     "thralls": false,
     "solo": false,
     "note": "Rope, hammer and harpoon can also be taken from the crates on the ship. Leave the other slots empty for fish."
-   }
+   },
+   "achievements": "tempoross"
   },
   {
    "id": "gotr",

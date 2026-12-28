@@ -679,6 +679,7 @@ class CoachPanel extends PluginPanel
 			content.add(text("Would also help: " + String.join(", ", outfit.missing) + ".", SOFT, FULL_TEXT));
 		}
 		addInventory(source, outfit.setup, new InventoryAdvisor(data, state, source, null, outfit.setup).minigame());
+		addAchievements(source);
 	}
 
 	private void fillGear()
