@@ -8695,7 +8695,7 @@
      "xp": 0,
      "until": 59,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -8706,7 +8706,7 @@
      "xp": 0,
      "until": 69,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -8717,7 +8717,7 @@
      "xp": 0,
      "until": 75,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -8833,7 +8833,7 @@
      "xp": 0,
      "until": 59,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -8844,7 +8844,7 @@
      "xp": 0,
      "until": 69,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -8855,7 +8855,7 @@
      "xp": 0,
      "until": 75,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -8971,7 +8971,7 @@
      "xp": 0,
      "until": 59,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -8982,7 +8982,7 @@
      "xp": 0,
      "until": 69,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -8993,7 +8993,7 @@
      "xp": 0,
      "until": 75,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -9130,34 +9130,34 @@
     {
      "level": 50,
      "name": "Scurrius in the Varrock Sewers, with the bone shortbow once you have it",
-     "xph": 45000,
+     "xph": 35000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 59,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
      "level": 60,
      "name": "Scurrius in the Varrock Sewers, with the bone shortbow once you have it",
-     "xph": 65000,
+     "xph": 50000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
      "level": 70,
      "name": "Scurrius in the Varrock Sewers, with the bone shortbow once you have it",
-     "xph": 85000,
+     "xph": 65000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 75,
      "skills": {
-      "PRAYER": 40
+      "PRAYER": 43
      }
     },
     {
@@ -10013,7 +10013,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Crafting runes at the first altars; quests are a lot faster",
+     "name": "Crafting runes at the first altars; Enter the Abyss and Temple of the Eye give level 27 quicker",
      "xph": 7000,
      "mode": "AFK",
      "xp": 0,
@@ -10081,13 +10081,101 @@
     {
      "level": 77,
      "name": "Crafting blood runes in Arceuus",
-     "xph": 38000,
+     "xph": 37000,
      "mode": "AFK",
      "xp": 0,
      "map": [
       1719,
       3828
+     ],
+     "until": 89,
+     "skills": {
+      "MINING": 38,
+      "CRAFTING": 38
+     }
+    },
+    {
+     "level": 20,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 8500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 29,
+     "map": [
+      1633,
+      3807
      ]
+    },
+    {
+     "level": 30,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 12500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 39,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 17000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 21000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 60,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 25000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 70,
+     "name": "Finding books in the Arceuus Library",
+     "xph": 30000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 76,
+     "map": [
+      1633,
+      3807
+     ]
+    },
+    {
+     "level": 90,
+     "name": "Crafting soul runes in Arceuus",
+     "xph": 45000,
+     "mode": "AFK",
+     "xp": 0,
+     "skills": {
+      "MINING": 38,
+      "CRAFTING": 38
+     }
     }
    ],
    "milestones": [
@@ -10266,7 +10354,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Leather gloves from the cows you kill",
+     "name": "Leather gloves from the cows you kill; quests such as Murder Mystery and Elemental Workshop I take you to level 35",
      "xph": 9000,
      "mode": "AFK",
      "xp": 0,
@@ -10303,7 +10391,7 @@
        "items": [
         1775
        ],
-       "where": "giant seaweed or soda ash with sand, at a furnace",
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
      ]
@@ -10323,7 +10411,7 @@
        "items": [
         1775
        ],
-       "where": "giant seaweed or soda ash with sand, at a furnace",
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
      ]
@@ -10343,7 +10431,7 @@
        "items": [
         1775
        ],
-       "where": "giant seaweed or soda ash with sand, at a furnace",
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
      ]
@@ -10363,7 +10451,7 @@
        "items": [
         1775
        ],
-       "where": "giant seaweed or soda ash with sand, at a furnace",
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
      ]
@@ -10383,8 +10471,8 @@
        "items": [
         1775
        ],
-       "where": "giant seaweed and sand with Superglass Make",
-       "perHour": 1500
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
+       "perHour": 700
       }
      ]
     },
@@ -10401,8 +10489,8 @@
        "items": [
         1775
        ],
-       "where": "giant seaweed and sand with Superglass Make",
-       "perHour": 1500
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
+       "perHour": 700
       }
      ]
     },
@@ -10469,6 +10557,77 @@
       2239
      ],
      "allIn": true
+    },
+    {
+     "level": 61,
+     "name": "Superglass Make, and blowing the glass into lantern lenses",
+     "xph": 96250,
+     "mode": "AFK",
+     "xp": 55,
+     "until": 86,
+     "unit": "lantern lenses",
+     "materials": [
+      {
+       "name": "molten glass",
+       "amount": 1,
+       "items": [
+        1775
+       ],
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then Superglass Make",
+       "perHour": 4100
+      }
+     ],
+     "quest": "LUNAR_DIPLOMACY",
+     "skills": {
+      "MAGIC": 77
+     }
+    },
+    {
+     "level": 87,
+     "name": "Superglass Make, and blowing the glass into light orbs",
+     "xph": 122500,
+     "mode": "AFK",
+     "xp": 70,
+     "unit": "light orbs",
+     "materials": [
+      {
+       "name": "molten glass",
+       "amount": 1,
+       "items": [
+        1775
+       ],
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then Superglass Make",
+       "perHour": 4400
+      }
+     ],
+     "quest": "LUNAR_DIPLOMACY",
+     "skills": {
+      "MAGIC": 77
+     }
+    },
+    {
+     "level": 87,
+     "name": "Making light orbs and fixing lamps in Dorgesh-Kaan, with Firemaking XP",
+     "xph": 90000,
+     "mode": "ACTIVE",
+     "xp": 604,
+     "unit": "lamps",
+     "quest": "THE_LOST_TRIBE",
+     "skills": {
+      "THIEVING": 44,
+      "FIREMAKING": 52
+     },
+     "materials": [
+      {
+       "name": "molten glass",
+       "amount": 1,
+       "items": [
+        1775
+       ],
+       "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
+       "perHour": 700
+      }
+     ]
     }
    ],
    "milestones": []
@@ -10508,9 +10667,9 @@
     {
      "level": 20,
      "name": "Vale Totems with oak logs",
-     "xph": 27000,
+     "xph": 22500,
      "mode": "ACTIVE",
-     "xp": 170,
+     "xp": 217.3,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -10533,9 +10692,9 @@
     {
      "level": 35,
      "name": "Vale Totems with willow logs",
-     "xph": 66000,
+     "xph": 55000,
      "mode": "ACTIVE",
-     "xp": 413,
+     "xp": 539.3,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -10657,7 +10816,7 @@
     {
      "level": 50,
      "name": "Vale Totems with maple logs",
-     "xph": 70000,
+     "xph": 87500,
      "mode": "ACTIVE",
      "xp": 854.8,
      "quest": "VALE_TOTEMS",
@@ -10681,7 +10840,7 @@
     {
      "level": 65,
      "name": "Vale Totems with yew logs",
-     "xph": 95000,
+     "xph": 140000,
      "mode": "ACTIVE",
      "xp": 1387.4,
      "quest": "VALE_TOTEMS",
@@ -10709,7 +10868,7 @@
     {
      "level": 80,
      "name": "Vale Totems with magic logs",
-     "xph": 170000,
+     "xph": 265000,
      "mode": "ACTIVE",
      "xp": 2635.3,
      "quest": "VALE_TOTEMS",
@@ -10737,7 +10896,7 @@
     {
      "level": 90,
      "name": "Vale Totems with redwood logs",
-     "xph": 200000,
+     "xph": 325000,
      "mode": "ACTIVE",
      "xp": 3123.3,
      "quest": "VALE_TOTEMS",
@@ -10803,6 +10962,61 @@
         1579,
         3484
        ]
+      }
+     ]
+    },
+    {
+     "level": 22,
+     "name": "Iron darts, from tips you smith yourself",
+     "xph": 68000,
+     "mode": "AFK",
+     "xp": 38,
+     "until": 51,
+     "unit": "iron bars",
+     "quest": "THE_TOURIST_TRAP",
+     "skills": {
+      "SMITHING": 19
+     },
+     "materials": [
+      {
+       "name": "iron bars",
+       "amount": 1,
+       "items": [
+        2351
+       ],
+       "where": "your own iron ore",
+       "perHour": 800
+      },
+      {
+       "name": "feathers",
+       "amount": 10,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "level": 52,
+     "name": "Broad arrows, after Broader Fletching for 300 Slayer points",
+     "xph": 450000,
+     "mode": "AFK",
+     "xp": 10,
+     "unit": "arrows",
+     "skills": {
+      "SLAYER": 40
+     },
+     "materials": [
+      {
+       "name": "coins",
+       "amount": 57,
+       "items": [
+        995
+       ],
+       "where": "then buy broad arrowheads from a Slayer master, and shafts and feathers",
+       "perHour": 200000
       }
      ]
     }
@@ -11975,7 +12189,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Bronze and iron items from your own ore; The Knight's Sword gives level 29",
+     "name": "Bronze and iron items from your own ore; quests such as The Knight's Sword take you to level 37",
      "xph": 12000,
      "mode": "AFK",
      "xp": 0,
@@ -11991,9 +12205,9 @@
     {
      "level": 15,
      "name": "Giants' Foundry, bronze and iron",
-     "xph": 72000,
+     "xph": 56000,
      "mode": "ACTIVE",
-     "xp": 4000,
+     "xp": 5100,
      "until": 29,
      "unit": "swords",
      "quest": "SLEEPING_GIANTS",
@@ -12009,12 +12223,8 @@
        "items": [
         2349
        ],
-       "where": "Blast Furnace",
-       "perHour": 500,
-       "map": [
-        2931,
-        10197
-       ]
+       "where": "melt bronze platebodies and platelegs from the shops in Al Kharid",
+       "perHour": 500
       },
       {
        "name": "iron bars",
@@ -12034,9 +12244,9 @@
     {
      "level": 30,
      "name": "Giants' Foundry, iron and steel",
-     "xph": 104000,
+     "xph": 84000,
      "mode": "ACTIVE",
-     "xp": 6500,
+     "xp": 7600,
      "until": 49,
      "unit": "swords",
      "quest": "SLEEPING_GIANTS",
@@ -12077,7 +12287,7 @@
     {
      "level": 50,
      "name": "Giants' Foundry, steel and mithril",
-     "xph": 135000,
+     "xph": 117000,
      "mode": "ACTIVE",
      "xp": 9000,
      "until": 69,
@@ -12120,7 +12330,7 @@
     {
      "level": 70,
      "name": "Giants' Foundry, mithril and adamant",
-     "xph": 186000,
+     "xph": 146000,
      "mode": "ACTIVE",
      "xp": 13278,
      "quest": "SLEEPING_GIANTS",
@@ -12162,7 +12372,7 @@
     {
      "level": 85,
      "name": "Giants' Foundry, adamant and rune",
-     "xph": 222000,
+     "xph": 172000,
      "mode": "ACTIVE",
      "xp": 17058,
      "quest": "SLEEPING_GIANTS",
@@ -12203,7 +12413,7 @@
     },
     {
      "level": 30,
-     "name": "Blast Furnace, steel bars",
+     "name": "Blast Furnace, steel bars for cannonballs",
      "xph": 94500,
      "mode": "ACTIVE",
      "xp": 17.5,
@@ -12214,29 +12424,20 @@
      ],
      "materials": [
       {
-       "name": "iron ore",
-       "amount": 1,
+       "name": "coins",
+       "amount": 115,
        "items": [
-        440
+        995
        ],
-       "where": "mine iron",
-       "perHour": 900
-      },
-      {
-       "name": "coal",
-       "amount": 1,
-       "items": [
-        453
-       ],
-       "where": "mine coal or do the Motherlode Mine",
-       "perHour": 700
+       "where": "then buy iron ore and coal from Ordan at the Blast Furnace",
+       "perHour": 200000
       }
      ]
     },
     {
      "level": 40,
      "name": "Blast Furnace, gold bars with goldsmith gauntlets",
-     "xph": 380000,
+     "xph": 230000,
      "mode": "ACTIVE",
      "xp": 56.2,
      "unit": "gold bars",
@@ -12247,13 +12448,13 @@
      ],
      "materials": [
       {
-       "name": "gold ore",
-       "amount": 1,
+       "name": "coins",
+       "amount": 225,
        "items": [
-        444
+        995
        ],
-       "where": "mine gold",
-       "perHour": 500
+       "where": "then buy gold ore from Ordan at the Blast Furnace",
+       "perHour": 200000
       }
      ]
     }
@@ -13022,7 +13223,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "Normal trees",
+     "name": "Normal trees; the quest Monk's Friend skips most of these levels",
      "xph": 12000,
      "mode": "AFK",
      "xp": 0,
@@ -13179,6 +13380,24 @@
       1575,
       3479
      ]
+    },
+    {
+     "level": 77,
+     "name": "Bloodwood in Vampyrium, with a felling axe",
+     "xph": 130000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_BLOOD_MOON_RISES"
+    },
+    {
+     "level": 80,
+     "name": "Ironwood on Sunbleak Island",
+     "xph": 80000,
+     "mode": "AFK",
+     "xp": 0,
+     "skills": {
+      "SAILING": 72
+     }
     }
    ],
    "milestones": []
@@ -13268,7 +13487,7 @@
     },
     {
      "level": 30,
-     "name": "Barracuda Trials: The Tempor Tantrum",
+     "name": "Barracuda Trials: The Tempor Tantrum, with an iron helm, oak mast and linen sails",
      "xph": 22000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -13277,7 +13496,7 @@
     },
     {
      "level": 55,
-     "name": "Barracuda Trials: The Jubbly Jive",
+     "name": "Barracuda Trials: The Jubbly Jive, with a mithril helm and inoculation station",
      "xph": 80000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -13290,7 +13509,7 @@
      "mode": "ACTIVE",
      "xp": 0,
      "until": 64,
-     "quest": "THE_FREMENNIK_TRIALS"
+     "quest": "PANDEMONIUM"
     },
     {
      "level": 65,
@@ -13298,11 +13517,11 @@
      "xph": 95000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "THE_FREMENNIK_TRIALS"
+     "quest": "PANDEMONIUM"
     },
     {
      "level": 72,
-     "name": "Barracuda Trials: The Gwenith Glide",
+     "name": "Barracuda Trials: The Gwenith Glide, with an adamant keel",
      "xph": 145000,
      "mode": "ACTIVE",
      "xp": 0,
