@@ -4398,6 +4398,7 @@
    "id": "burning-claws",
    "name": "Burning claws",
    "icon": 29577,
+   "exact": true,
    "value": 40,
    "why": "Strong special attack weapon.",
    "hours": 0,

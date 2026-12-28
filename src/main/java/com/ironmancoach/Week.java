@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -18,26 +19,66 @@ class Week
 	LocalDate monday;
 	final Map<String, Integer> xp = new HashMap<>();
 	final Map<String, Integer> kills = new HashMap<>();
+	/** Goals the player already had when they were first checked this week. */
 	final Set<String> done = new HashSet<>();
+	/** Goals the player did not have yet when they were first checked this week. */
+	final Set<String> open = new HashSet<>();
 
 	static LocalDate mondayOf(LocalDate day)
 	{
 		return day.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
 	}
 
-	static Week start(LocalDate today, PlayerState state, Collection<CoachData.Goal> goals)
+	static Week start(LocalDate today, PlayerState state)
 	{
 		final Week week = new Week();
 		week.monday = mondayOf(today);
 		week.xp.putAll(state.xp);
 		week.kills.putAll(state.killCounts);
-		goals.stream().filter(goal -> Advisor.isDone(goal, state)).forEach(goal -> week.done.add(goal.id));
 		return week;
+	}
+
+	/**
+	 * Sorts the goals that were not checked yet this week into done and open. Items wait until the bank has been
+	 * opened, because the saved bank can be out of date. Returns true when something changed.
+	 */
+	boolean check(PlayerState state, Collection<CoachData.Goal> goals)
+	{
+		boolean changed = false;
+		for (CoachData.Goal goal : goals)
+		{
+			if (!isChecked(goal) && (goal.varbits != null || state.bankOpened))
+			{
+				(Advisor.isDone(goal, state) ? done : open).add(goal.id);
+				changed = true;
+			}
+		}
+		return changed;
+	}
+
+	/** True while there are items that can only be checked in the bank. */
+	boolean needsBank(Collection<CoachData.Goal> goals)
+	{
+		return goals.stream().anyMatch(goal -> goal.varbits == null && !isChecked(goal));
+	}
+
+	/** The goals the player got since they were first checked this week. */
+	List<CoachData.Goal> reached(PlayerState state, Collection<CoachData.Goal> goals)
+	{
+		return goals.stream()
+			.filter(goal -> open.contains(goal.id) && Advisor.isDone(goal, state))
+			.filter(goal -> !goal.exact || state.items.containsKey(goal.icon))
+			.collect(Collectors.toList());
+	}
+
+	private boolean isChecked(CoachData.Goal goal)
+	{
+		return done.contains(goal.id) || open.contains(goal.id);
 	}
 
 	String save()
 	{
-		return monday + "|" + join(xp) + "|" + join(kills) + "|" + String.join(",", done);
+		return monday + "|" + join(xp) + "|" + join(kills) + "|" + String.join(",", done) + "|" + String.join(",", open);
 	}
 
 	/** Returns null when nothing usable was saved. */
@@ -48,7 +89,8 @@ class Week
 			return null;
 		}
 		final String[] parts = saved.split("\\|", -1);
-		if (parts.length != 4)
+		// The first version saved four parts, without the open goals.
+		if (parts.length != 4 && parts.length != 5)
 		{
 			return null;
 		}
@@ -59,6 +101,10 @@ class Week
 			split(parts[1], week.xp);
 			split(parts[2], week.kills);
 			Arrays.stream(parts[3].split(",")).filter(id -> !id.isEmpty()).forEach(week.done::add);
+			if (parts.length == 5)
+			{
+				Arrays.stream(parts[4].split(",")).filter(id -> !id.isEmpty()).forEach(week.open::add);
+			}
 			return week;
 		}
 		catch (DateTimeParseException | NumberFormatException | ArrayIndexOutOfBoundsException e)

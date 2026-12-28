@@ -27,6 +27,8 @@ class PlayerState
 	final Map<String, Integer> killCounts = new HashMap<>();
 	final List<RunStatus> runs = new ArrayList<>();
 	boolean bankKnown;
+	/** True when the bank has been opened since logging in, so its contents are up to date. */
+	boolean bankOpened;
 	/** Current Slayer task, or null without one. */
 	String slayerTask;
 	int slayerLeft;

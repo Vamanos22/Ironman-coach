@@ -1155,7 +1155,7 @@ class CoachPanel extends PluginPanel
 		final Week week = state.week;
 		if (week == null)
 		{
-			content.add(text("Your week starts once your bank has been opened.", SOFT, FULL_TEXT));
+			content.add(text("Your week starts once you are logged in.", SOFT, FULL_TEXT));
 			return;
 		}
 
@@ -1177,9 +1177,12 @@ class CoachPanel extends PluginPanel
 			.map(e -> String.format(Locale.ENGLISH, "%s: %,d XP", Advisor.skillName(e.getKey()), e.getValue()))
 			.collect(Collectors.toList());
 		addLines("MOST TRAINED", skills, SOFT);
-		addLines("GOALS REACHED", data.goals.stream()
-			.filter(goal -> !week.done.contains(goal.id) && Advisor.isDone(goal, state))
+		addLines("GOALS REACHED", week.reached(state, data.goals).stream()
 			.map(goal -> goal.name).collect(Collectors.toList()), GOOD);
+		if (week.needsBank(data.goals))
+		{
+			content.add(text("Open your bank to keep track of the goals you reach this week.", SOFT, FULL_TEXT));
+		}
 		addLines("KILLS", data.sources.stream()
 			.filter(source -> week.kills.containsKey(source.id) && state.killCounts.getOrDefault(source.id, 0) > week.kills.get(source.id))
 			.map(source -> source.name + ": " + (state.killCounts.get(source.id) - week.kills.get(source.id)))

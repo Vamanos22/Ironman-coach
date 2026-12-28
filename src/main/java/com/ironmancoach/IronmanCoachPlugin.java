@@ -186,6 +186,8 @@ public class IronmanCoachPlugin extends Plugin
 	/** Levels needed to wear an item, by item id. */
 	private final Map<Integer, Map<String, Integer>> wearLevels = new HashMap<>();
 	private Week week;
+	/** Whether the bank has been opened since logging in. */
+	private boolean bankOpened;
 	private String pinned;
 	private final Map<String, Pace> paces = new HashMap<>();
 	private WorldMapPoint mapPoint;
@@ -376,6 +378,7 @@ public class IronmanCoachPlugin extends Plugin
 		lastForgotten = List.of();
 		bankGear = new HashSet<>();
 		week = null;
+		bankOpened = false;
 		hidden = new HashSet<>();
 		finishedQuests.clear();
 		growing.clear();
@@ -410,6 +413,7 @@ public class IronmanCoachPlugin extends Plugin
 		{
 			bankItems = relevantIn(event.getItemContainer());
 			bankGear = wearableIn(event.getItemContainer());
+			bankOpened = true;
 			if (profileLoaded)
 			{
 				saveBank();
@@ -658,9 +662,14 @@ public class IronmanCoachPlugin extends Plugin
 	private void readWeek(PlayerState state)
 	{
 		final LocalDate today = LocalDate.now();
-		if (state.bankKnown && (week == null || !Week.mondayOf(today).equals(week.monday)))
+		boolean changed = false;
+		if (week == null || !Week.mondayOf(today).equals(week.monday))
 		{
-			week = Week.start(today, state, data.goals);
+			week = Week.start(today, state);
+			changed = true;
+		}
+		if (week.check(state, data.goals) || changed)
+		{
 			configManager.setRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_WEEK, week.save());
 		}
 		state.week = week;
@@ -690,6 +699,7 @@ public class IronmanCoachPlugin extends Plugin
 			addItems(state, storedPotions);
 			state.bankKnown = true;
 		}
+		state.bankOpened = bankOpened;
 		for (int varbit : relevantVarbits)
 		{
 			if (client.getVarbitValue(varbit) > 0)

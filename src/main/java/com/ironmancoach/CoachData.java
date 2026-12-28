@@ -253,6 +253,8 @@ class CoachData
 		boolean guaranteed;
 		/** Unlocks that are not items; every varbit has to be 1. */
 		List<Integer> varbits;
+		/** True when some of the items are better ones that make this goal pointless; only the icon is the goal itself. */
+		boolean exact;
 		int value;
 		/** Time for goals without drop rates, and extra time on top for those with. */
 		double hours;
