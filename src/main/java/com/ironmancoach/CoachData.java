@@ -15,6 +15,7 @@ class CoachData
 	List<Master> masters;
 	/** Pattern for the names of items that need a quest to wield, by quest. */
 	Map<String, String> wearQuests;
+	List<WearDiary> wearDiaries;
 	List<Task> tasks;
 	/** More bosses and monsters that gear can be chosen for. */
 	List<Source> places;
@@ -425,6 +426,14 @@ class CoachData
 		String skill;
 		List<Method> methods;
 		List<Milestone> milestones;
+	}
+
+	/** Items that need an achievement diary to wield, which a varbit tells. */
+	static class WearDiary
+	{
+		String match;
+		int varbit;
+		String name;
 	}
 
 	static class Master

@@ -5999,8 +5999,9 @@
     }
    ],
    "wear": {
-    "ATTACK": 70
-   }
+    "ATTACK": 78
+   },
+   "tip": "Also needs a Zamorakian hasta, and the firemaking, fishing and smithing parts of Barbarian Training to wield it."
   },
   {
    "id": "brimstone",
@@ -6040,13 +6041,18 @@
       31097,
       33172
      ],
-     "rate": 512
+     "rate": 520
     }
    ],
    "wear": {
     "DEFENCE": 75,
     "STRENGTH": 75
-   }
+   },
+   "skills": {
+    "RUNECRAFT": 60,
+    "MAGIC": 60
+   },
+   "tip": "Also needs dragon boots, 60 Runecraft and 60 Magic."
   },
   {
    "id": "pegasians",
@@ -6068,13 +6074,18 @@
       31097,
       33172
      ],
-     "rate": 512
+     "rate": 520
     }
    ],
    "wear": {
     "DEFENCE": 75,
     "RANGED": 75
-   }
+   },
+   "skills": {
+    "RUNECRAFT": 60,
+    "MAGIC": 60
+   },
+   "tip": "Also needs ranger boots, 60 Runecraft and 60 Magic."
   },
   {
    "id": "eternals",
@@ -6097,13 +6108,18 @@
       31097,
       33172
      ],
-     "rate": 512
+     "rate": 520
     }
    ],
    "wear": {
     "DEFENCE": 75,
     "MAGIC": 75
-   }
+   },
+   "skills": {
+    "RUNECRAFT": 60,
+    "MAGIC": 60
+   },
+   "tip": "Also needs infinity boots, 60 Runecraft and 60 Magic."
   },
   {
    "id": "noxious",
@@ -6142,6 +6158,10 @@
    ],
    "wear": {
     "ATTACK": 80
+   },
+   "skills": {
+    "SMITHING": 72,
+    "CRAFTING": 72
    }
   },
   {
@@ -6168,7 +6188,11 @@
    ],
    "wear": {
     "HITPOINTS": 90
-   }
+   },
+   "skills": {
+    "CRAFTING": 86
+   },
+   "tip": "Also needs an amulet of torture."
   },
   {
    "id": "emberlight",
@@ -6190,6 +6214,9 @@
    "tip": "Uses a tormented synapse on your Arclight.",
    "wear": {
     "ATTACK": 77
+   },
+   "skills": {
+    "SMITHING": 74
    }
   },
   {
@@ -6212,6 +6239,9 @@
    "tip": "Uses a tormented synapse and a magic longbow (u).",
    "wear": {
     "RANGED": 77
+   },
+   "skills": {
+    "FLETCHING": 74
    }
   },
   {
@@ -6276,7 +6306,7 @@
    "value": 60,
    "why": "Good melee set that needs no outside supplies.",
    "hours": 0,
-   "inOrder": false,
+   "inOrder": true,
    "source": "moons",
    "parts": [
     {
@@ -6449,7 +6479,7 @@
      "rate": 516
     }
    ],
-   "tip": "Also needs an Armadyl crossbow and nihil shards.",
+   "tip": "Also needs an Armadyl crossbow and 250 nihil shards.",
    "wear": {
     "RANGED": 80
    }
@@ -6830,7 +6860,11 @@
      "rate": 1088
     }
    ],
-   "tip": "Also needs a berserker ring and three chromium ingots."
+   "tip": "Also needs a berserker icon, 500 blood runes and three chromium ingots.",
+   "skills": {
+    "MAGIC": 90,
+    "CRAFTING": 80
+   }
   },
   {
    "id": "magus",
@@ -6912,26 +6946,27 @@
       30777,
       33462
      ],
-     "rate": 1100
+     "rate": 600
     },
     {
      "items": [
       30753,
       30779
      ],
-     "rate": 1100
+     "rate": 600
     },
     {
      "items": [
       30756,
       30781
      ],
-     "rate": 1100
+     "rate": 600
     }
    ],
    "wear": {
     "DEFENCE": 78
-   }
+   },
+   "tip": "These chances are for a solo kill; in a duo they are about half. You can also make a piece from 450 oathplate shards with 83 Smithing."
   },
   {
    "id": "ayak",
@@ -6977,12 +7012,20 @@
     "FARMING": 70,
     "SMITHING": 68,
     "CONSTRUCTION": 50,
-    "RUNECRAFT": 65
+    "RUNECRAFT": 65,
+    "AGILITY": 39,
+    "FIREMAKING": 50,
+    "STRENGTH": 38,
+    "RANGED": 21
    },
    "quests": [
     "LEGENDS_QUEST",
     "MOURNINGS_END_PART_II",
-    "WATCHTOWER"
+    "WATCHTOWER",
+    "ENLIGHTENED_JOURNEY",
+    "THE_HAND_IN_THE_SAND",
+    "TOWER_OF_LIFE",
+    "UNDERGROUND_PASS"
    ],
    "varbits": [
     4460
@@ -7040,13 +7083,21 @@
     "CRAFTING": 55,
     "ATTACK": 50,
     "FIREMAKING": 60,
-    "SMITHING": 68
+    "SMITHING": 68,
+    "HUNTER": 47,
+    "CONSTRUCTION": 20,
+    "HERBLORE": 36,
+    "WOODCUTTING": 35
    },
    "quests": [
     "CONTACT",
     "DESERT_TREASURE_I",
     "DREAM_MENTOR",
-    "THE_FEUD"
+    "THE_FEUD",
+    "THE_GOLEM",
+    "EAGLES_PEAK",
+    "SPIRITS_OF_THE_ELID",
+    "ENAKHRAS_LAMENT"
    ],
    "varbits": [
     4485
@@ -7099,12 +7150,17 @@
     "AGILITY": 50,
     "MINING": 60,
     "THIEVING": 50,
-    "DEFENCE": 50
+    "DEFENCE": 50,
+    "CONSTRUCTION": 16,
+    "SMITHING": 13
    },
    "quests": [
     "GRIM_TALES",
     "HEROES_QUEST",
-    "THE_SLUG_MENACE"
+    "THE_SLUG_MENACE",
+    "DORICS_QUEST",
+    "THE_KNIGHTS_SWORD",
+    "RUNE_MYSTERIES"
    ],
    "varbits": [
     4464
@@ -7154,13 +7210,24 @@
     "THIEVING": 75,
     "WOODCUTTING": 56,
     "MINING": 70,
-    "SMITHING": 60
+    "SMITHING": 60,
+    "CRAFTING": 23,
+    "FIREMAKING": 15,
+    "CONSTRUCTION": 37,
+    "SLAYER": 47,
+    "PRAYER": 43
    },
    "quests": [
     "EADGARS_RUSE",
     "LUNAR_DIPLOMACY",
     "THE_FREMENNIK_ISLES",
-    "THRONE_OF_MISCELLANIA"
+    "THRONE_OF_MISCELLANIA",
+    "THE_FREMENNIK_TRIALS",
+    "TROLL_STRONGHOLD",
+    "DEATH_PLATEAU",
+    "EAGLES_PEAK",
+    "BETWEEN_A_ROCK",
+    "HORROR_FROM_THE_DEEP"
    ],
    "varbits": [
     4493
@@ -7219,11 +7286,19 @@
     "FIREMAKING": 65,
     "THIEVING": 53,
     "CONSTRUCTION": 50,
-    "SMITHING": 75
+    "SMITHING": 75,
+    "FARMING": 26,
+    "COOKING": 43,
+    "HERBLORE": 48,
+    "MINING": 30,
+    "RANGED": 40
    },
    "quests": [
     "KINGS_RANSOM",
-    "TAI_BWO_WANNAI_TRIO"
+    "TAI_BWO_WANNAI_TRIO",
+    "ALFRED_GRIMHANDS_BARCRAWL",
+    "ELEMENTAL_WORKSHOP_II",
+    "WATERFALL_QUEST"
    ],
    "varbits": [
     4477
@@ -7274,10 +7349,25 @@
    "skills": {
     "RUNECRAFT": 91,
     "FARMING": 72,
-    "HERBLORE": 87
+    "HERBLORE": 87,
+    "AGILITY": 53,
+    "MINING": 52,
+    "COOKING": 50,
+    "FISHING": 65,
+    "HUNTER": 41,
+    "WOODCUTTING": 50,
+    "RANGED": 42,
+    "SLAYER": 50,
+    "STRENGTH": 50,
+    "THIEVING": 50
    },
    "varbits": [
     4566
+   ],
+   "quests": [
+    "THE_GRAND_TREE",
+    "SHILO_VILLAGE",
+    "TAI_BWO_WANNAI_TRIO"
    ]
   },
   {
@@ -7297,10 +7387,24 @@
     "FARMING": 74,
     "THIEVING": 49,
     "SLAYER": 62,
-    "MAGIC": 66
+    "MAGIC": 66,
+    "CONSTRUCTION": 25,
+    "FISHING": 43,
+    "HERBLORE": 12,
+    "AGILITY": 49,
+    "CRAFTING": 30,
+    "FIREMAKING": 50,
+    "HUNTER": 53
    },
    "quests": [
-    "DREAM_MENTOR"
+    "DREAM_MENTOR",
+    "DRUIDIC_RITUAL",
+    "THE_DEPTHS_OF_DESPAIR",
+    "THE_QUEEN_OF_THIEVES",
+    "TALE_OF_THE_RIGHTEOUS",
+    "THE_FORSAKEN_TOWER",
+    "THE_ASCENT_OF_ARCEUUS",
+    "EAGLES_PEAK"
    ],
    "varbits": [
     7927
@@ -7353,13 +7457,23 @@
     "FARMING": 63,
     "FIREMAKING": 65,
     "PRAYER": 52,
-    "CRAFTING": 70
+    "CRAFTING": 70,
+    "FISHING": 30,
+    "MINING": 15,
+    "SLAYER": 7,
+    "HUNTER": 42,
+    "RANGED": 50,
+    "STRENGTH": 19,
+    "THIEVING": 38
    },
    "quests": [
     "ANOTHER_SLICE_OF_HAM",
     "LOST_CITY",
     "RECIPE_FOR_DISASTER",
-    "TEARS_OF_GUTHIX"
+    "TEARS_OF_GUTHIX",
+    "RUNE_MYSTERIES",
+    "COOKS_ASSISTANT",
+    "ANIMAL_MAGNETISM"
    ],
    "varbits": [
     4497
@@ -7414,7 +7528,12 @@
     "SLAYER": 58,
     "PRAYER": 70,
     "DEFENCE": 70,
-    "MINING": 55
+    "MINING": 55,
+    "COOKING": 40,
+    "CRAFTING": 15,
+    "HERBLORE": 22,
+    "HUNTER": 29,
+    "SMITHING": 35
    },
    "quests": [
     "CABIN_FEVER",
@@ -7422,7 +7541,10 @@
     "HAUNTED_MINE",
     "IN_AID_OF_THE_MYREQUE",
     "KINGS_RANSOM",
-    "NATURE_SPIRIT"
+    "NATURE_SPIRIT",
+    "LAIR_OF_TARN_RAZORLOR",
+    "DWARF_CANNON",
+    "GHOSTS_AHOY"
    ],
    "varbits": [
     4489
@@ -7477,10 +7599,22 @@
     "CONSTRUCTION": 50,
     "FARMING": 68,
     "PRAYER": 52,
-    "AGILITY": 51
+    "AGILITY": 51,
+    "CRAFTING": 8,
+    "FISHING": 20,
+    "MINING": 15,
+    "RUNECRAFT": 9,
+    "THIEVING": 5
    },
    "quests": [
-    "DESERT_TREASURE_I"
+    "DESERT_TREASURE_I",
+    "RUNE_MYSTERIES",
+    "GARDEN_OF_TRANQUILLITY",
+    "THE_DIG_SITE",
+    "GERTRUDES_CAT",
+    "TREE_GNOME_VILLAGE",
+    "A_SOULS_BANE",
+    "ENLIGHTENED_JOURNEY"
    ],
    "varbits": [
     4481
@@ -7530,7 +7664,7 @@
     "RANGED": 70,
     "AGILITY": 56,
     "FISHING": 62,
-    "COOKING": 62,
+    "COOKING": 70,
     "HUNTER": 69,
     "WOODCUTTING": 50,
     "FIREMAKING": 50,
@@ -7538,14 +7672,18 @@
     "FARMING": 68,
     "CONSTRUCTION": 65,
     "MAGIC": 64,
-    "THIEVING": 75
+    "THIEVING": 75,
+    "FLETCHING": 20
    },
    "quests": [
     "BIG_CHOMPY_BIRD_HUNTING",
     "MONKEY_MADNESS_I",
     "REGICIDE",
     "ROVING_ELVES",
-    "SWAN_SONG"
+    "SWAN_SONG",
+    "RUNE_MYSTERIES",
+    "THE_EYES_OF_GLOUPHRIE",
+    "EAGLES_PEAK"
    ],
    "varbits": [
     4473
@@ -28584,5 +28722,12 @@
   "SLEEPING_GIANTS": "colossal blade",
   "THE_FINAL_DAWN": "arkan blade",
   "RECIPE_FOR_DISASTER": "barrows gloves"
- }
+ },
+ "wearDiaries": [
+  {
+   "match": "crystal halberd.*",
+   "varbit": 4473,
+   "name": "the hard Western Provinces Diary"
+  }
+ ]
 }

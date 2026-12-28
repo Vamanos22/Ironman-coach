@@ -380,6 +380,7 @@ public class IronmanCoachPlugin extends Plugin
 				relevantVarbits.add(master.eliteVarbit);
 			}
 		}
+		data.wearDiaries.forEach(diary -> relevantVarbits.add(diary.varbit));
 		relevantItems.add(Advisor.COINS);
 		relevantQuests.add(Quest.DESERT_TREASURE_I);
 		relevantQuests.add(Quest.A_KINGDOM_DIVIDED);
@@ -706,6 +707,7 @@ public class IronmanCoachPlugin extends Plugin
 		equip.key = equip.name.toLowerCase();
 		equip.slot = bonuses.getSlot();
 		equip.needs = wearLevels.getOrDefault(id, Collections.emptyMap());
+		equip.diary = data.wearDiaries.stream().filter(diary -> equip.key.matches(diary.match)).findFirst().orElse(null);
 		data.wearQuests.forEach((quest, pattern) ->
 		{
 			if (equip.key.matches(pattern))

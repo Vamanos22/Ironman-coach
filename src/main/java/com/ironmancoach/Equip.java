@@ -48,21 +48,34 @@ class Equip
 	/** Quest needed to wield it, and how it is called; null for almost everything. */
 	String quest;
 	String questName;
+	/** Diary needed to wield it, or null. */
+	CoachData.WearDiary diary;
 
 	boolean wearable(PlayerState state)
 	{
-		return (quest == null || state.finishedQuests.contains(quest))
+		return questDone(state) && diaryDone(state)
 			&& needs.entrySet().stream().allMatch(need -> state.level(need.getKey()) >= need.getValue());
 	}
 
 	/** The levels and the quest the player still lacks, for example "75 Ranged". */
 	String missing(PlayerState state)
 	{
-		return Stream.concat(needs.entrySet().stream()
-				.filter(need -> state.level(need.getKey()) < need.getValue())
-				.map(need -> need.getValue() + " " + Advisor.skillName(need.getKey())),
-			quest == null || state.finishedQuests.contains(quest) ? Stream.empty() : Stream.of(questName))
-			.collect(Collectors.joining(", "));
+		final Stream<String> levels = needs.entrySet().stream()
+			.filter(need -> state.level(need.getKey()) < need.getValue())
+			.map(need -> need.getValue() + " " + Advisor.skillName(need.getKey()));
+		final Stream<String> others = Stream.of(questDone(state) ? "" : questName, diaryDone(state) ? "" : diary.name)
+			.filter(other -> !other.isEmpty());
+		return Stream.concat(levels, others).collect(Collectors.joining(", "));
+	}
+
+	private boolean questDone(PlayerState state)
+	{
+		return quest == null || state.finishedQuests.contains(quest);
+	}
+
+	private boolean diaryDone(PlayerState state)
+	{
+		return diary == null || state.varbits.contains(diary.varbit);
 	}
 
 	/** Broken and empty items cannot be used as they are. */
