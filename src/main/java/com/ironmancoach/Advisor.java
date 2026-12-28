@@ -1,12 +1,16 @@
 package com.ironmancoach;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -16,7 +20,6 @@ import java.util.stream.Collectors;
  */
 class Advisor
 {
-	private static final double QUEST_HOURS = 3;
 	private static final double PASS_ON = 0.6;
 	/** Share of a goal's value that goes to levels that are recommended but not required. */
 	private static final double PASS_ON_ADVICE = 0.35;
@@ -28,6 +31,18 @@ class Advisor
 	private static final double PER_ADVICE_MISSING = 0.85;
 	/** What an item for training is still worth when the skill is nearly done. */
 	private static final double TRAINED = 0.05;
+	/** Share of the value of a quest that goes to the quests before it. */
+	private static final double PASS_ON_QUEST = 0.85;
+	/** Average number of levels below the advice at which a goal is too early for the account. */
+	private static final int TOO_EARLY = 12;
+	/** How many quests of the growing path are suggested, and how far ahead their levels count. */
+	private static final int PATH = 5;
+	private static final int PATH_AHEAD = 15;
+	private static final int PATH_LEVELS = 12;
+	private static final int PATH_VALUE = 95;
+	private static final int PATH_STEP = 7;
+	/** From this level on a skill can go straight to its goal; below it, it goes up in steps of ten. */
+	private static final int GROWN = 70;
 	private static final int BASE_SKILL_VALUE = 25;
 	private static final int MAX_METHODS = 3;
 
@@ -69,9 +84,11 @@ class Advisor
 		final Map<String, Double> bonus = new HashMap<>();
 		final List<Suggestion> ready = new ArrayList<>();
 		final List<Suggestion> locked = new ArrayList<>();
+		final QuestLog log;
 
-		Work(PlayerState state, Mode mode)
+		Work(CoachData data, PlayerState state, Mode mode)
 		{
+			this.log = new QuestLog(data, state);
 			this.state = state;
 			this.mode = mode;
 		}
@@ -79,7 +96,7 @@ class Advisor
 
 	List<Suggestion> advise(PlayerState state, Mode mode)
 	{
-		final Work work = new Work(state, mode);
+		final Work work = new Work(data, state, mode);
 		for (CoachData.Goal goal : data.goals)
 		{
 			if (!isDone(goal, state) && !state.hidden.contains(key(goal)))
@@ -98,16 +115,29 @@ class Advisor
 		}
 		playable.stream().filter(goal -> mode.accepts(mode(goal))).forEach(goal -> work.ready.add(goalSuggestion(goal, work)));
 
+		resolveQuests(work);
+		final Map<String, Double> path = growingPath(work);
+
 		final List<Suggestion> result = combine(work.ready);
 		if (mode == Mode.ALL || mode == Mode.ACTIVE)
 		{
-			work.quests.forEach((quest, demand) ->
+			final Set<String> quests = new LinkedHashSet<>(path.keySet());
+			quests.addAll(work.quests.keySet());
+			for (String quest : quests)
 			{
-				if (!state.hidden.contains("quest:" + quest))
+				if (state.hidden.contains("quest:" + quest))
 				{
-					result.add(questSuggestion(quest, demand, state));
+					continue;
 				}
-			});
+				if (work.log.ready(quest))
+				{
+					result.add(questSuggestion(quest, work.quests.get(quest), path.getOrDefault(quest, 0.0), work));
+				}
+				else if (("quest:" + quest).equals(state.pinned))
+				{
+					result.add(lockedQuest(quest, work));
+				}
+			}
 			result.addAll(combineLocked(work.locked));
 		}
 		for (CoachData.SkillPlan plan : data.skills)
@@ -158,37 +188,64 @@ class Advisor
 		{
 			orEmpty(source.skills).forEach((skill, level) -> skills.merge(skill, level, Math::max));
 			quests.addAll(orEmpty(source.quests));
-			orEmpty(source.adviceSkills).forEach((skill, level) ->
-			{
-				if (state.level(skill) < level)
-				{
-					addLevel(work, skill, level, value * PASS_ON_ADVICE, source.name, goal);
-				}
-			});
 		}
+		final Map<String, Integer> advice = advice(goal, source);
+		final Map<String, Integer> all = new LinkedHashMap<>(advice);
+		skills.forEach((skill, level) -> all.merge(skill, level, Math::max));
+		orEmpty(goal.wear).forEach((skill, level) -> all.merge(skill, level, Math::max));
+		final boolean early = tooEarly(all, state);
+		final boolean pinned = key(goal).equals(state.pinned);
+		// Something that is still far away should not decide what a young account does now, unless the player wants it.
+		final double levels = early && !pinned ? passed / 2 : passed;
+		final List<String> aim = new ArrayList<>();
+		advice.forEach((skill, level) ->
+		{
+			if (state.level(skill) < level)
+			{
+				addLevel(work, skill, level, early ? levels : value * PASS_ON_ADVICE, goal.name, pinned);
+				aim.add(level + " " + skillName(skill));
+			}
+		});
+		// Too far away to be of any use now, even when nothing forbids it.
+		if (early && !aim.isEmpty())
+		{
+			missing.add("levels that make this doable: " + String.join(", ", aim));
+		}
+		double distance = all.entrySet().stream().mapToInt(e -> Math.max(0, e.getValue() - state.level(e.getKey()))).sum() / 10.0;
 
 		skills.forEach((skill, level) ->
 		{
 			if (state.level(skill) < level)
 			{
-				missing.add(level + " " + skillName(skill) + " (you have " + state.level(skill) + ")");
-				addLevel(work, skill, level, passed, goal.name, goal);
+				if (!aim.contains(level + " " + skillName(skill)))
+				{
+					missing.add(level + " " + skillName(skill) + " (you have " + state.level(skill) + ")");
+				}
+				addLevel(work, skill, level, levels, goal.name, pinned);
 			}
 		});
 		orEmpty(goal.wear).forEach((skill, level) ->
 		{
 			if (state.level(skill) < level && skills.getOrDefault(skill, 0) < level)
 			{
-				missing.add(level + " " + skillName(skill) + " to use it (you have " + state.level(skill) + ")");
-				addLevel(work, skill, level, passed, "using " + goal.name, goal);
+				if (!early || advice.getOrDefault(skill, 0) < level)
+				{
+					missing.add(level + " " + skillName(skill) + " to use it (you have " + state.level(skill) + ")");
+				}
+				addLevel(work, skill, level, levels, "using " + goal.name, pinned);
 			}
 		});
 		for (String quest : quests)
 		{
 			if (!state.finishedQuests.contains(quest))
 			{
-				missing.add(questName(quest));
-				work.quests.computeIfAbsent(quest, k -> new Demand()).add(passed, goal.name);
+				final int first = work.log.chain(quest).size() - 1;
+				missing.add(work.log.name(quest) + (first > 0 ? ", with " + first + (first == 1 ? " quest" : " quests") + " to do first" : ""));
+				distance += first;
+				if (!early || pinned)
+				{
+					addQuest(work, quest, passed, goal.name, pinned);
+				}
 			}
 		}
 		for (String need : orEmpty(goal.needs))
@@ -219,9 +276,123 @@ class Advisor
 		s.missing.addAll(missing);
 		s.checked = true;
 		// Closest first: fewer things missing beats more value.
-		s.score = value / (1.0 + missing.size()) / 100;
+		s.score = value / (1.0 + missing.size() + distance) / 100;
 		work.locked.add(s);
 		return true;
+	}
+
+	private static Map<String, Integer> advice(CoachData.Goal goal, CoachData.Source source)
+	{
+		final Map<String, Integer> advice = new LinkedHashMap<>(orEmpty(goal.adviceSkills));
+		if (source != null)
+		{
+			orEmpty(source.adviceSkills).forEach((skill, level) -> advice.merge(skill, level, Math::max));
+		}
+		return advice;
+	}
+
+	/** True when the account is on average a lot of levels away from what is sensible. */
+	private static boolean tooEarly(Map<String, Integer> advice, PlayerState state)
+	{
+		return advice.entrySet().stream().mapToInt(e -> Math.max(0, e.getValue() - state.level(e.getKey()))).average().orElse(0) > TOO_EARLY;
+	}
+
+	/** Returns true when this made the quest more wanted. */
+	private static boolean addQuest(Work work, String quest, double value, String reason, boolean pinned)
+	{
+		final Demand demand = work.quests.computeIfAbsent(quest, k -> new Demand());
+		final double before = demand.value;
+		if (pinned && !demand.pinned)
+		{
+			// The player's own goal is the reason to show.
+			demand.reasons.clear();
+		}
+		if (pinned || !demand.pinned)
+		{
+			demand.add(value, reason);
+		}
+		final boolean more = demand.value > before || pinned && !demand.pinned;
+		demand.pinned |= pinned;
+		return more;
+	}
+
+	/** Passes the value of quests that cannot be started yet on to the quests and levels before them. */
+	private void resolveQuests(Work work)
+	{
+		if (work.state.pinned != null && work.state.pinned.startsWith("quest:"))
+		{
+			final String quest = work.state.pinned.substring("quest:".length());
+			if (!work.log.finished(quest))
+			{
+				addQuest(work, quest, PATH_VALUE * PINNED, "your goal", true);
+			}
+		}
+		final Deque<String> todo = new ArrayDeque<>(work.quests.keySet());
+		while (!todo.isEmpty())
+		{
+			final String quest = todo.poll();
+			final Demand demand = work.quests.get(quest);
+			for (String before : work.log.before(quest))
+			{
+				if (addQuest(work, before, demand.value * PASS_ON_QUEST, work.log.name(quest), demand.pinned))
+				{
+					todo.add(before);
+				}
+			}
+		}
+		work.quests.forEach((quest, demand) -> addLevels(work, quest, demand.value * PASS_ON, demand.pinned));
+	}
+
+	/** The levels a quest needs, and combat when the player is too weak for it. */
+	private static void addLevels(Work work, String quest, double value, boolean pinned)
+	{
+		final String name = work.log.name(quest);
+		work.log.levels(quest).forEach((skill, level) -> addLevel(work, skill, level, value, name, pinned));
+		if (!work.log.strongEnough(quest))
+		{
+			// With these three at the same level, the combat level is a little higher than that.
+			final int level = Math.max(10, (int) (work.log.info(quest).combat * 0.8));
+			for (String skill : new String[]{"ATTACK", "STRENGTH", "DEFENCE"})
+			{
+				if (work.state.level(skill) < level)
+				{
+					addLevel(work, skill, level, value, "fighting in " + name, pinned);
+				}
+			}
+		}
+	}
+
+	/** The next quests for an account of this size, with their value. A young account gains the most from them. */
+	private static Map<String, Double> growingPath(Work work)
+	{
+		final double youth = Math.max(0.15, Math.min(1, (60 - work.state.averageLevel()) / 50));
+		final Map<String, Double> path = new LinkedHashMap<>();
+		int ahead = 0;
+		for (String quest : work.log.open())
+		{
+			if (work.state.hidden.contains("quest:" + quest))
+			{
+				continue;
+			}
+			if (work.log.ready(quest))
+			{
+				if (path.size() < PATH)
+				{
+					path.put(quest, (PATH_VALUE - PATH_STEP * path.size()) * youth);
+				}
+			}
+			else if (ahead < PATH_AHEAD && work.log.before(quest).isEmpty()
+				&& work.log.levels(quest).entrySet().stream().allMatch(e -> e.getValue() - work.state.level(e.getKey()) <= PATH_LEVELS))
+			{
+				addLevels(work, quest, PATH_VALUE * PASS_ON * youth * (PATH_AHEAD - ahead) / PATH_AHEAD, false);
+			}
+			ahead++;
+			if (path.size() >= PATH && ahead >= PATH_AHEAD)
+			{
+				break;
+			}
+		}
+		return path;
 	}
 
 	static boolean isDone(CoachData.Goal goal, PlayerState state)
@@ -238,10 +409,9 @@ class Advisor
 		return orEmpty(goal.parts).stream().filter(part -> !state.owns(part.items)).collect(Collectors.toList());
 	}
 
-	private static void addLevel(Work work, String skill, int level, double value, String reason, CoachData.Goal goal)
+	private static void addLevel(Work work, String skill, int level, double value, String reason, boolean pinned)
 	{
 		final Demand demand = work.levels.computeIfAbsent(skill, k -> new Demand());
-		final boolean pinned = key(goal).equals(work.state.pinned);
 		if (demand.pinned && !pinned)
 		{
 			return;
@@ -295,7 +465,11 @@ class Advisor
 				final Integer kc = state.killCounts.get(source.id);
 				s.kills = "About " + number(kills) + " " + (source.unit == null ? "kills" : source.unit) + (goal.inOrder && source.unit != null ? " to go" : " on average") + (kc == null ? "" : " (your count: " + number(kc) + ")") + luck(goal, left, kc);
 			}
-			factor = checkAdvice(source, state, s) * checkTask(source, state, s);
+			factor = checkAdvice(goal, source, state, s) * checkTask(source, state, s);
+		}
+		else if (goal.adviceSkills != null)
+		{
+			factor = checkAdvice(goal, null, state, s);
 		}
 
 		for (CoachData.Step step : orEmpty(goal.steps))
@@ -344,17 +518,17 @@ class Advisor
 		return kills;
 	}
 
-	private static double checkAdvice(CoachData.Source source, PlayerState state, Suggestion s)
+	private static double checkAdvice(CoachData.Goal goal, CoachData.Source source, PlayerState state, Suggestion s)
 	{
 		s.checked = true;
-		orEmpty(source.adviceSkills).forEach((skill, level) ->
+		advice(goal, source).forEach((skill, level) ->
 		{
 			if (state.level(skill) < level)
 			{
 				s.advised.add(level + " " + skillName(skill) + " (you have " + state.level(skill) + ")");
 			}
 		});
-		for (CoachData.Gear gear : orEmpty(source.adviceGear))
+		for (CoachData.Gear gear : source == null ? Collections.<CoachData.Gear>emptyList() : orEmpty(source.adviceGear))
 		{
 			if (!state.canUse(gear.items))
 			{
@@ -422,22 +596,39 @@ class Advisor
 		return data.goals.stream().filter(goal -> key(goal).equals(key)).findFirst().orElseThrow(IllegalStateException::new);
 	}
 
-	private static Suggestion questSuggestion(String quest, Demand demand, PlayerState state)
+	private static Suggestion lockedQuest(String quest, Work work)
 	{
 		final Suggestion s = new Suggestion();
-		final String name = questName(quest);
+		s.type = Suggestion.Type.LOCKED;
+		s.key = "quest:" + quest;
+		s.title = work.log.name(quest);
+		s.wiki = s.title;
+		s.where = "Follow the steps with the Quest Helper plugin.";
+		s.why = work.log.rewards(quest);
+		s.missing.addAll(work.log.missing(quest));
+		s.checked = true;
+		return s;
+	}
+
+	/** Demand is null for a quest that is only a good next step. */
+	private static Suggestion questSuggestion(String quest, Demand demand, double pathValue, Work work)
+	{
+		final Suggestion s = new Suggestion();
+		final String name = work.log.name(quest);
 		s.type = Suggestion.Type.QUEST;
 		s.key = "quest:" + quest;
 		s.title = name;
 		s.where = "Follow the steps with the Quest Helper plugin.";
-		s.why = "Needed for: " + shortList(demand.reasons) + ".";
+		s.why = (pathValue > 0 ? "A good next step for your account. " : "") + (demand == null ? "" : "Needed for: " + shortList(demand.reasons) + ". ")
+			+ work.log.rewards(quest);
+		s.tip = work.log.info(quest).tip;
 		s.wiki = name;
-		s.hours = QUEST_HOURS;
-		s.score = score(demand.value * (s.key.equals(state.pinned) ? PINNED : 1), s.hours);
+		s.hours = work.log.info(quest).hours;
+		s.score = score(Math.max(pathValue, demand == null ? 0 : demand.value) * (s.key.equals(work.state.pinned) ? PINNED : 1), s.hours);
 		return s;
 	}
 
-	private static Suggestion skillSuggestion(CoachData.SkillPlan plan, PlayerState state, Demand demand, Mode mode)
+	private Suggestion skillSuggestion(CoachData.SkillPlan plan, PlayerState state, Demand demand, Mode mode)
 	{
 		final int level = state.level(plan.skill);
 		if (level >= 99)
@@ -445,9 +636,13 @@ class Advisor
 			return null;
 		}
 
-		final List<CoachData.Method> methods = plan.methods.stream()
-			.filter(method -> mode.accepts(method.mode) && unlocked(method, level, state))
-			.collect(Collectors.toList());
+		final List<CoachData.Method> open = plan.methods.stream().filter(method -> unlocked(method, level, state)).collect(Collectors.toList());
+		List<CoachData.Method> methods = open.stream().filter(method -> mode.accepts(method.mode)).collect(Collectors.toList());
+		if (methods.isEmpty() && mode == Mode.ALL && demand != null)
+		{
+			// Something needs this level, and short runs are the only way to get it.
+			methods = open;
+		}
 		if (methods.isEmpty())
 		{
 			return null;
@@ -473,6 +668,15 @@ class Advisor
 			why = "Level " + target + " for: " + shortList(demand.reasons) + ".";
 		}
 
+		// An account grows step by step, so a far level first gets a nearer one.
+		final int step = level >= GROWN ? 99 : level < 10 ? 10 : (level / 10 + 1) * 10;
+		if (step < target)
+		{
+			value *= 0.4 + 0.6 * step / target;
+			why = target == 99 ? "Your next step in this skill." : "On the way to l" + why.substring(1);
+			target = step;
+		}
+
 		final Suggestion s = new Suggestion();
 		final int xpLeft = Math.max(1, xpFor(target) - state.xp.getOrDefault(plan.skill, 0));
 		// Fastest from where the player stands: gathering what is missing counts as well.
@@ -490,7 +694,7 @@ class Advisor
 			.filter(method -> method.quest != null && !state.finishedQuests.contains(method.quest))
 			.filter(method -> hours(method, xpLeft, state) < hours(best, xpLeft, state) && level >= method.level && mode.accepts(method.mode))
 			.max(Comparator.comparingInt(method -> method.xph))
-			.ifPresent(method -> s.tip += " Faster after " + questName(method.quest) + ": " + method.name + ".");
+			.ifPresent(method -> s.tip += " Faster after " + questTitle(method.quest) + ": " + method.name + ".");
 		for (CoachData.Method other : methods.subList(1, Math.min(MAX_METHODS, methods.size())))
 		{
 			final List<String> needed = materials(other, xpLeft, state);
@@ -652,10 +856,15 @@ class Advisor
 			orEmpty(source.skills).forEach((skill, level) -> skills.merge(skill, level, Math::max));
 			quests.addAll(orEmpty(source.quests));
 		}
+		// Quests need levels and other quests of their own.
+		final QuestLog log = new QuestLog(data, state);
+		final Set<String> chain = new LinkedHashSet<>();
+		quests.forEach(quest -> chain.addAll(log.chain(quest)));
+		chain.forEach(quest -> orEmpty(log.info(quest).skills).forEach((skill, level) -> skills.merge(skill, level, Math::max)));
 		final Need need = new Need();
 		need.name = goal.name;
 		skills.forEach((skill, level) -> need.xp += Math.max(0, xpFor(level) - xp.getOrDefault(skill, 0)));
-		need.quests = (int) quests.stream().filter(quest -> !state.finishedQuests.contains(quest)).count();
+		need.quests = chain.size();
 		need.done = isDone(goal, state);
 		return need;
 	}
@@ -665,7 +874,13 @@ class Advisor
 		return skill.charAt(0) + skill.substring(1).toLowerCase();
 	}
 
-	private static String questName(String quest)
+	private String questTitle(String quest)
+	{
+		return data.quests.containsKey(quest) ? data.quests.get(quest).name : questName(quest);
+	}
+
+	/** A readable name for a quest that is not in the list. */
+	static String questName(String quest)
 	{
 		final StringBuilder name = new StringBuilder();
 		for (String word : quest.replace("__", "_-_").split("_"))

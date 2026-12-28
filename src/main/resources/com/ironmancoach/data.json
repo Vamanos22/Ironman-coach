@@ -4417,6 +4417,12 @@
    "wear": {
     "ATTACK": 60,
     "DEFENCE": 60
+   },
+   "adviceSkills": {
+    "ATTACK": 65,
+    "STRENGTH": 65,
+    "DEFENCE": 60,
+    "HITPOINTS": 60
    }
   },
   {
@@ -4483,6 +4489,12 @@
    },
    "wear": {
     "DEFENCE": 10
+   },
+   "adviceSkills": {
+    "SLAYER": 55,
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "HITPOINTS": 60
    }
   },
   {
@@ -4533,6 +4545,11 @@
    ],
    "wear": {
     "MAGIC": 75
+   },
+   "adviceSkills": {
+    "MAGIC": 75,
+    "DEFENCE": 60,
+    "HITPOINTS": 70
    }
   },
   {
@@ -4558,7 +4575,13 @@
     }
    ],
    "mode": "ACTIVE",
-   "where": "Slayer reward shop (750 points)."
+   "where": "Slayer reward shop (750 points).",
+   "adviceSkills": {
+    "SLAYER": 60,
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "HITPOINTS": 60
+   }
   },
   {
    "id": "herb-sack",
@@ -4583,6 +4606,12 @@
    "where": "Slayer reward shop (750 points).",
    "skills": {
     "HERBLORE": 58
+   },
+   "adviceSkills": {
+    "SLAYER": 60,
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "HITPOINTS": 60
    }
   },
   {
@@ -4630,6 +4659,12 @@
    ],
    "wear": {
     "DEFENCE": 40
+   },
+   "adviceSkills": {
+    "ATTACK": 55,
+    "STRENGTH": 55,
+    "DEFENCE": 45,
+    "HITPOINTS": 55
    }
   },
   {
@@ -7065,6 +7100,12 @@
     "RANGED": 42,
     "MAGIC": 42,
     "PRAYER": 22
+   },
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "DEFENCE": 50,
+    "HITPOINTS": 60
    }
   },
   {
@@ -7598,6 +7639,417 @@
    "varbits": [
     1505
    ]
+  },
+  {
+   "id": "graceful",
+   "name": "Graceful outfit",
+   "icon": 11850,
+   "value": 55,
+   "why": "Your run energy lasts a lot longer, and that helps with everything.",
+   "hours": 14,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      11850,
+      11851,
+      13579,
+      13580,
+      13591,
+      13592,
+      13603,
+      13604,
+      13615,
+      13616,
+      13627,
+      13628,
+      13667,
+      13668,
+      21061,
+      21063,
+      24743,
+      24745,
+      25069,
+      25071,
+      27444,
+      27446,
+      30045,
+      30047,
+      35039,
+      35041
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      11854,
+      11855,
+      13583,
+      13584,
+      13595,
+      13596,
+      13607,
+      13608,
+      13619,
+      13620,
+      13631,
+      13632,
+      13671,
+      13672,
+      21067,
+      21069,
+      24749,
+      24751,
+      25075,
+      25077,
+      27450,
+      27452,
+      30051,
+      30053,
+      35045,
+      35047
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      11856,
+      11857,
+      13585,
+      13586,
+      13597,
+      13598,
+      13609,
+      13610,
+      13621,
+      13622,
+      13633,
+      13634,
+      13673,
+      13674,
+      21070,
+      21072,
+      24752,
+      24754,
+      25078,
+      25080,
+      27453,
+      27455,
+      30054,
+      30056,
+      35048,
+      35050
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      11858,
+      11859,
+      13587,
+      13588,
+      13599,
+      13600,
+      13611,
+      13612,
+      13623,
+      13624,
+      13635,
+      13636,
+      13675,
+      13676,
+      21073,
+      21075,
+      24755,
+      24757,
+      25081,
+      25083,
+      27456,
+      27458,
+      30057,
+      30059,
+      35051,
+      35053
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      11860,
+      11861,
+      13589,
+      13590,
+      13601,
+      13602,
+      13613,
+      13614,
+      13625,
+      13626,
+      13637,
+      13638,
+      13677,
+      13678,
+      21076,
+      21078,
+      24758,
+      24760,
+      25084,
+      25086,
+      27459,
+      27461,
+      30060,
+      30062,
+      35054,
+      35056
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      11852,
+      11853,
+      13581,
+      13582,
+      13593,
+      13594,
+      13605,
+      13606,
+      13617,
+      13618,
+      13629,
+      13630,
+      13669,
+      13670,
+      21064,
+      21066,
+      24746,
+      24748,
+      25072,
+      25074,
+      27447,
+      27449,
+      30048,
+      30050,
+      35042,
+      35044
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "AFK",
+   "where": "Buy it from Grace in the Rogues' Den with 260 marks of grace from rooftop courses.",
+   "adviceSkills": {
+    "AGILITY": 40
+   },
+   "map": [
+    2906,
+    3537
+   ]
+  },
+  {
+   "id": "dragon-scimitar",
+   "name": "Dragon scimitar",
+   "icon": 4587,
+   "value": 45,
+   "why": "The best training weapon until the abyssal whip.",
+   "hours": 1,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      4587,
+      20000,
+      4151,
+      4178,
+      12006,
+      12773,
+      12774,
+      20405,
+      26482,
+      26484,
+      34619,
+      12004
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "Buy it from Daga on Ape Atoll for 100,000 coins.",
+   "quests": [
+    "MONKEY_MADNESS_I"
+   ],
+   "wear": {
+    "ATTACK": 60
+   },
+   "exact": true
+  },
+  {
+   "id": "ibans-staff",
+   "name": "Iban's staff",
+   "icon": 1409,
+   "value": 40,
+   "why": "Strong magic early on, with its own spell.",
+   "hours": 1,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      1409,
+      12658,
+      11905,
+      11907,
+      11908,
+      12899,
+      12900,
+      22288,
+      22290,
+      22292,
+      22294,
+      22323,
+      22481,
+      25731,
+      25733,
+      27275,
+      27277,
+      28547,
+      28549,
+      31113,
+      31115,
+      33314,
+      33316,
+      33318,
+      33320,
+      33322,
+      33323,
+      33326,
+      33328,
+      33434
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "You get it in Underground Pass.",
+   "quests": [
+    "UNDERGROUND_PASS"
+   ],
+   "wear": {
+    "MAGIC": 50,
+    "ATTACK": 50
+   },
+   "exact": true
+  },
+  {
+   "id": "avas",
+   "name": "Ava's accumulator",
+   "icon": 10499,
+   "value": 45,
+   "why": "Picks up your arrows and makes you more accurate.",
+   "hours": 1,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      10499,
+      21898,
+      21914,
+      21916,
+      22109,
+      24135,
+      24222,
+      27359,
+      27361,
+      27363,
+      27365,
+      27374,
+      27376,
+      28826,
+      28828,
+      28830,
+      28902,
+      28906,
+      28947,
+      28949,
+      28951,
+      28953,
+      28955,
+      28957,
+      33524,
+      33526,
+      33528,
+      33530,
+      33532,
+      33533,
+      9756,
+      13280,
+      13342
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "Get it from Ava in Draynor Manor for 75 steel arrows.",
+   "quests": [
+    "ANIMAL_MAGNETISM"
+   ],
+   "skills": {
+    "RANGED": 50
+   },
+   "exact": true,
+   "map": [
+    3093,
+    3357
+   ]
+  },
+  {
+   "id": "ectophial",
+   "name": "Ectophial",
+   "icon": 4251,
+   "value": 25,
+   "why": "A free teleport to Morytania that never runs out.",
+   "hours": 0.5,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      4251,
+      4252
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "You get it after Ghosts Ahoy.",
+   "quests": [
+    "GHOSTS_AHOY"
+   ]
+  },
+  {
+   "id": "fairy-rings",
+   "name": "Dramen staff, for the fairy rings",
+   "icon": 772,
+   "value": 50,
+   "why": "Fairy rings take you all over the map for free.",
+   "hours": 0.5,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      772,
+      9084
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "Cut a dramen branch under Entrana, then start Fairytale II.",
+   "quests": [
+    "LOST_CITY",
+    "FAIRYTALE_I__GROWING_PAINS"
+   ],
+   "skills": {
+    "CRAFTING": 31
+   }
   }
  ],
  "skills": [
@@ -7606,6 +8058,30 @@
    "methods": [
     {
      "level": 1,
+     "name": "Chickens and cows on an accurate style",
+     "xph": 9000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 19,
+     "map": [
+      3230,
+      3297
+     ]
+    },
+    {
+     "level": 20,
+     "name": "Sand Crabs on an accurate style",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
      "name": "Slayer on an accurate style",
      "xph": 50000,
      "mode": "AFK",
@@ -7619,6 +8095,30 @@
    "methods": [
     {
      "level": 1,
+     "name": "Chickens and cows on an aggressive style",
+     "xph": 9000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 19,
+     "map": [
+      3230,
+      3297
+     ]
+    },
+    {
+     "level": 20,
+     "name": "Sand Crabs on an aggressive style",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
      "name": "Slayer on an aggressive style",
      "xph": 55000,
      "mode": "AFK",
@@ -7632,6 +8132,30 @@
    "methods": [
     {
      "level": 1,
+     "name": "Chickens and cows on a defensive style",
+     "xph": 9000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 19,
+     "map": [
+      3230,
+      3297
+     ]
+    },
+    {
+     "level": 20,
+     "name": "Sand Crabs on a defensive style",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
      "name": "Slayer on a defensive style",
      "xph": 50000,
      "mode": "AFK",
@@ -7646,7 +8170,7 @@
     {
      "level": 1,
      "name": "Comes along with combat",
-     "xph": 20000,
+     "xph": 10000,
      "mode": "AFK",
      "xp": 0
     }
@@ -7658,6 +8182,30 @@
    "methods": [
     {
      "level": 1,
+     "name": "Chickens and cows with a bow",
+     "xph": 9000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 19,
+     "map": [
+      3230,
+      3297
+     ]
+    },
+    {
+     "level": 20,
+     "name": "Sand Crabs with your best bow",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
      "name": "Slayer with ranged",
      "xph": 60000,
      "mode": "AFK",
@@ -7669,6 +8217,26 @@
   {
    "skill": "MAGIC",
    "methods": [
+    {
+     "level": 1,
+     "name": "Strike spells on chickens and cows",
+     "xph": 9000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 20,
+     "map": [
+      3230,
+      3297
+     ]
+    },
+    {
+     "level": 21,
+     "name": "Bolt spells on crabs or Slayer tasks",
+     "xph": 25000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 54
+    },
     {
      "level": 55,
      "name": "High Alchemy",
@@ -7704,6 +8272,14 @@
    "methods": [
     {
      "level": 1,
+     "name": "Burying or offering the bones you get while training",
+     "xph": 12000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 42
+    },
+    {
+     "level": 43,
      "name": "Dragon bones on a gilded altar",
      "xph": 250000,
      "mode": "ACTIVE",
@@ -7742,14 +8318,24 @@
      "name": "Slayer tasks",
      "xph": 35000,
      "mode": "ACTIVE",
-     "xp": 0
+     "xp": 0,
+     "skills": {
+      "ATTACK": 20,
+      "STRENGTH": 20,
+      "DEFENCE": 20
+     }
     },
     {
      "level": 75,
      "name": "Slayer tasks, focused on bosses and barrage",
      "xph": 45000,
      "mode": "ACTIVE",
-     "xp": 0
+     "xp": 0,
+     "skills": {
+      "ATTACK": 20,
+      "STRENGTH": 20,
+      "DEFENCE": 20
+     }
     }
    ],
    "milestones": [
@@ -7780,6 +8366,18 @@
    "methods": [
     {
      "level": 1,
+     "name": "The first rooftop courses, starting in Draynor",
+     "xph": 10000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29,
+     "map": [
+      3104,
+      3279
+     ]
+    },
+    {
+     "level": 30,
      "name": "Rooftop courses",
      "xph": 45000,
      "mode": "AFK",
@@ -7838,6 +8436,14 @@
    "methods": [
     {
      "level": 1,
+     "name": "Pickpocketing men, then cake and silk stalls",
+     "xph": 15000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 24
+    },
+    {
+     "level": 25,
      "name": "Stealing from stalls and NPCs",
      "xph": 40000,
      "mode": "AFK",
@@ -7889,6 +8495,15 @@
    "skill": "RUNECRAFT",
    "methods": [
     {
+     "level": 1,
+     "name": "Crafting runes at the first altars; quests are a lot faster",
+     "xph": 7000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 26,
+     "quest": "RUNE_MYSTERIES"
+    },
+    {
      "level": 27,
      "name": "Guardians of the Rift",
      "xph": 50000,
@@ -7925,6 +8540,19 @@
   {
    "skill": "CONSTRUCTION",
    "methods": [
+    {
+     "level": 1,
+     "name": "Mahogany Homes, Beginner contracts",
+     "xph": 30000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "map": [
+      2989,
+      3363
+     ],
+     "until": 19,
+     "source": "homes"
+    },
     {
      "level": 50,
      "name": "Mahogany Homes, Adept contracts",
@@ -8000,8 +8628,8 @@
      "source": "homes"
     },
     {
-     "level": 1,
-     "name": "Mahogany Homes",
+     "level": 20,
+     "name": "Mahogany Homes, Novice contracts",
      "xph": 60000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -8025,6 +8653,14 @@
    "skill": "CRAFTING",
    "methods": [
     {
+     "level": 1,
+     "name": "Leather items from the cows you kill",
+     "xph": 12000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 19
+    },
+    {
      "level": 46,
      "name": "Blowing glass into unpowered orbs",
      "xph": 90000,
@@ -8043,7 +8679,7 @@
      ]
     },
     {
-     "level": 1,
+     "level": 20,
      "name": "Blowing glass",
      "xph": 30000,
      "mode": "AFK",
@@ -8140,6 +8776,14 @@
    "methods": [
     {
      "level": 1,
+     "name": "Making arrow shafts and the first bows",
+     "xph": 15000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29
+    },
+    {
+     "level": 30,
      "name": "Making arrows and bows",
      "xph": 40000,
      "mode": "AFK",
@@ -8316,6 +8960,15 @@
    "skill": "HERBLORE",
    "methods": [
     {
+     "level": 3,
+     "name": "Attack, Strength and other low potions from the herbs you find",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 37,
+     "quest": "DRUIDIC_RITUAL"
+    },
+    {
      "level": 60,
      "name": "Mastering Mixology",
      "xph": 60000,
@@ -8353,7 +9006,8 @@
        "where": "Farming patches",
        "perHour": 0
       }
-     ]
+     ],
+     "quest": "DRUIDIC_RITUAL"
     },
     {
      "level": 63,
@@ -8381,7 +9035,8 @@
        "where": "spiders in Edgeville Dungeon or Slayer drops",
        "perHour": 0
       }
-     ]
+     ],
+     "quest": "DRUIDIC_RITUAL"
     },
     {
      "level": 81,
@@ -8409,7 +9064,8 @@
        "where": "nests from birdhouse runs",
        "perHour": 0
       }
-     ]
+     ],
+     "quest": "DRUIDIC_RITUAL"
     },
     {
      "level": 38,
@@ -8417,7 +9073,8 @@
      "xph": 150000,
      "mode": "QUICK",
      "xp": 0,
-     "allIn": true
+     "allIn": true,
+     "quest": "DRUIDIC_RITUAL"
     }
    ],
    "milestones": [
@@ -8431,6 +9088,22 @@
   {
    "skill": "FARMING",
    "methods": [
+    {
+     "level": 1,
+     "name": "Potatoes, onions and cabbages in the allotments",
+     "xph": 6000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 14
+    },
+    {
+     "level": 15,
+     "name": "Oak and willow tree runs, with allotments",
+     "xph": 30000,
+     "mode": "QUICK",
+     "xp": 0,
+     "until": 37
+    },
     {
      "level": 38,
      "name": "Herb run and tree run",
@@ -8451,6 +9124,23 @@
   {
    "skill": "HUNTER",
    "methods": [
+    {
+     "level": 1,
+     "name": "Birds with bird snares",
+     "xph": 7000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 28
+    },
+    {
+     "level": 29,
+     "name": "Swamp lizards, and falconry from level 43",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 45,
+     "quest": "PRIEST_IN_PERIL"
+    },
     {
      "level": 49,
      "name": "Birdhouse run with mahogany birdhouses",
@@ -8594,6 +9284,30 @@
    "skill": "MINING",
    "methods": [
     {
+     "level": 1,
+     "name": "Copper and tin ore",
+     "xph": 7000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 14,
+     "map": [
+      3286,
+      3367
+     ]
+    },
+    {
+     "level": 15,
+     "name": "Iron ore",
+     "xph": 28000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29,
+     "map": [
+      3286,
+      3367
+     ]
+    },
+    {
      "level": 30,
      "name": "Motherlode Mine",
      "xph": 45000,
@@ -8631,6 +9345,14 @@
   {
    "skill": "SMITHING",
    "methods": [
+    {
+     "level": 1,
+     "name": "Bronze and iron items from your own ore",
+     "xph": 12000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29
+    },
     {
      "level": 15,
      "name": "Giants' Foundry",
@@ -8759,6 +9481,30 @@
    "skill": "FISHING",
    "methods": [
     {
+     "level": 1,
+     "name": "Shrimps and anchovies",
+     "xph": 9000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 19,
+     "map": [
+      3087,
+      3228
+     ]
+    },
+    {
+     "level": 20,
+     "name": "Fly fishing for trout and salmon",
+     "xph": 25000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 57,
+     "map": [
+      3105,
+      3431
+     ]
+    },
+    {
      "level": 35,
      "name": "Tempoross",
      "xph": 65000,
@@ -8787,6 +9533,14 @@
   {
    "skill": "COOKING",
    "methods": [
+    {
+     "level": 1,
+     "name": "Cooking the fish you catch",
+     "xph": 35000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29
+    },
     {
      "level": 30,
      "name": "Karambwans",
@@ -8834,6 +9588,14 @@
    "skill": "FIREMAKING",
    "methods": [
     {
+     "level": 1,
+     "name": "Burning the best logs you can cut",
+     "xph": 45000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49
+    },
+    {
      "level": 50,
      "name": "Wintertodt",
      "xph": 290000,
@@ -8851,6 +9613,22 @@
   {
    "skill": "WOODCUTTING",
    "methods": [
+    {
+     "level": 1,
+     "name": "Normal trees, then oaks",
+     "xph": 12000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 29
+    },
+    {
+     "level": 30,
+     "name": "Willows, then teaks",
+     "xph": 35000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 59
+    },
     {
      "level": 60,
      "name": "Forestry at yews",
@@ -8880,35 +9658,40 @@
      "name": "Courier tasks",
      "xph": 30000,
      "mode": "ACTIVE",
-     "xp": 0
+     "xp": 0,
+     "quest": "PANDEMONIUM"
     },
     {
      "level": 30,
      "name": "Barracuda Trials: The Tempor Tantrum",
      "xph": 25000,
      "mode": "ACTIVE",
-     "xp": 0
+     "xp": 0,
+     "quest": "PANDEMONIUM"
     },
     {
      "level": 55,
      "name": "Barracuda Trials: The Jubbly Jive",
      "xph": 80000,
      "mode": "ACTIVE",
-     "xp": 0
+     "xp": 0,
+     "quest": "PANDEMONIUM"
     },
     {
      "level": 72,
      "name": "Barracuda Trials: The Gwenith Glide",
      "xph": 145000,
      "mode": "ACTIVE",
-     "xp": 0
+     "xp": 0,
+     "quest": "PANDEMONIUM"
     },
     {
      "level": 15,
      "name": "Salvaging shipwrecks",
      "xph": 25000,
      "mode": "AFK",
-     "xp": 0
+     "xp": 0,
+     "quest": "PANDEMONIUM"
     }
    ],
    "milestones": [

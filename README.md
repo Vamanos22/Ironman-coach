@@ -5,6 +5,7 @@ Tells you which item, quest or skill to go for next on your ironman, and what yo
 ## What it does
 
 - **One clear answer.** The top card shows what to do now, where and why. Below it are the next best items, quests and skills.
+- **Grows with your account.** A new account starts with the first quests and low levels, step by step. Quests only show up when you have the levels and the quests before them, and bosses when your levels are close to what they need.
 - **Checks requirements.** For every boss you see what you are missing, and which stats and gear are recommended first. Make a boss drop your goal and the missing steps move to the top.
 - **Counts drops together.** One boss with several upgrades beats a boss with one.
 - **Best gear from your bank.** Pick any boss, raid room or Slayer monster and see your strongest setup, plus which upgrades help the most there and where they come from. Upgrades that are quick to get are listed apart.
@@ -47,4 +48,4 @@ Everything stays on your computer. The plugin sends nothing and makes no web req
 
 ## Credits
 
-Drop rates were compiled with the help of [Log Adviser](https://github.com/SFranciscoSouza/LogAdviser) (BSD 2-Clause) and the OSRS Wiki. Monster stats come from the OSRS Wiki. Diary requirements and item bonuses come from RuneLite. Levels to wear items were compiled with the help of [tsps](https://github.com/RSPSApp/tsps) (BSD 2-Clause, Copyright (c) 2022-2026, dennisdev, xrsps). Combat formulas follow the OSRS Wiki. Combat Achievements are read from the game itself, with the list ids as used by [CA Boss Checklist](https://github.com/2hBuilds/ca-boss-checklist) (BSD 2-Clause).
+Quest requirements, rewards and the quest order come from [Quest Helper](https://github.com/Zoinkwiz/quest-helper) (BSD 2-Clause, Copyright (c) 2020, Zoinkwiz), which follows the ironman quest guide of the OSRS Wiki. Drop rates were compiled with the help of [Log Adviser](https://github.com/SFranciscoSouza/LogAdviser) (BSD 2-Clause) and the OSRS Wiki. Monster stats come from the OSRS Wiki. Diary requirements and item bonuses come from RuneLite. Levels to wear items were compiled with the help of [tsps](https://github.com/RSPSApp/tsps) (BSD 2-Clause, Copyright (c) 2022-2026, dennisdev, xrsps). Combat formulas follow the OSRS Wiki. Combat Achievements are read from the game itself, with the list ids as used by [CA Boss Checklist](https://github.com/2hBuilds/ca-boss-checklist) (BSD 2-Clause).

@@ -23,6 +23,8 @@ class CoachData
 	Map<String, String> consumables;
 	/** Runes for one cast, by spell: item id and amount. */
 	Map<String, Map<Integer, Integer>> runes;
+	/** Every quest in the order that suits a growing account, from quests.json. */
+	Map<String, QuestInfo> quests = new LinkedHashMap<>();
 	/** Strong items that are not a goal of their own. */
 	List<Extra> extras;
 
@@ -30,6 +32,26 @@ class CoachData
 	Source place(String id)
 	{
 		return Stream.concat(sources.stream(), places.stream()).filter(source -> source.id.equals(id)).findFirst().orElse(null);
+	}
+
+	/** The contents of quests.json, by quest enum name. */
+	static class QuestList extends LinkedHashMap<String, QuestInfo>
+	{
+	}
+
+	static class QuestInfo
+	{
+		String name;
+		double hours = 1;
+		Map<String, Integer> skills;
+		List<String> quests;
+		/** Quest points to start it. */
+		int points;
+		/** Combat level that is needed or sensible, 0 when it does not matter. */
+		int combat;
+		/** Experience it gives, the most first. */
+		Map<String, Integer> xp;
+		String tip;
 	}
 
 	/** The contents of wear.json: item ids by the levels they need. */
@@ -269,6 +291,8 @@ class CoachData
 		/** Time for goals without drop rates, and extra time on top for those with. */
 		double hours;
 		Map<String, Integer> skills;
+		/** Sensible levels for goals without a source; not needed to try. */
+		Map<String, Integer> adviceSkills;
 		/** Levels to wear or wield it. */
 		Map<String, Integer> wear;
 		List<String> quests;

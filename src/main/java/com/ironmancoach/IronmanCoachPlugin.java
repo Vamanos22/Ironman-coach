@@ -210,6 +210,10 @@ public class IronmanCoachPlugin extends Plugin
 	protected void startUp() throws Exception
 	{
 		data = read("data.json", CoachData.class);
+		data.quests = read("quests.json", CoachData.QuestList.class);
+		// A quest can be newer than the player's version of RuneLite.
+		final Set<String> known = Arrays.stream(Quest.values()).map(Quest::name).collect(Collectors.toSet());
+		data.quests.keySet().retainAll(known);
 		loadLevels();
 		collectRelevant();
 
@@ -351,6 +355,7 @@ public class IronmanCoachPlugin extends Plugin
 			addQuests(goal.quests);
 		}
 		data.supplies.values().forEach(kinds -> kinds.forEach(item -> relevantItems.addAll(item.ids)));
+		data.quests.keySet().forEach(quest -> relevantQuests.add(Quest.valueOf(quest)));
 		relevantQuests.add(Quest.DESERT_TREASURE_I);
 		relevantQuests.add(Quest.A_KINGDOM_DIVIDED);
 		for (CoachData.SkillPlan plan : data.skills)
@@ -691,6 +696,7 @@ public class IronmanCoachPlugin extends Plugin
 			state.xp.put(skill.name(), client.getSkillExperience(skill));
 		}
 		state.finishedQuests.addAll(finishedQuests);
+		state.questPoints = client.getVarpValue(VarPlayerID.QP);
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.INV)));
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.WORN)));
 		if (bankItems != null)

@@ -26,6 +26,7 @@ class PlayerState
 	/** Kill count per source id. */
 	final Map<String, Integer> killCounts = new HashMap<>();
 	final List<RunStatus> runs = new ArrayList<>();
+	int questPoints;
 	boolean bankKnown;
 	/** True when the bank has been opened since logging in, so its contents are up to date. */
 	boolean bankOpened;
@@ -48,6 +49,22 @@ class PlayerState
 	int level(String skill)
 	{
 		return levels.getOrDefault(skill, 1);
+	}
+
+	/** The combat level, as the game counts it. */
+	int combatLevel()
+	{
+		final double base = 0.25 * (level("DEFENCE") + Math.max(10, level("HITPOINTS")) + level("PRAYER") / 2);
+		final double melee = 0.325 * (level("ATTACK") + level("STRENGTH"));
+		final double ranged = 0.325 * (level("RANGED") * 3 / 2);
+		final double magic = 0.325 * (level("MAGIC") * 3 / 2);
+		return (int) (base + Math.max(melee, Math.max(ranged, magic)));
+	}
+
+	/** The average level of all skills, as a measure of how far the account is. */
+	double averageLevel()
+	{
+		return levels.values().stream().mapToInt(Integer::intValue).average().orElse(1);
 	}
 
 	boolean owns(Collection<Integer> ids)

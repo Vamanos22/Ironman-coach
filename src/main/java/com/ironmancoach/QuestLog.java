@@ -1,0 +1,128 @@
+package com.ironmancoach;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/** Knows what every quest needs, so that only quests the account is ready for are suggested. */
+class QuestLog
+{
+	private final Map<String, CoachData.QuestInfo> quests;
+	private final PlayerState state;
+
+	QuestLog(CoachData data, PlayerState state)
+	{
+		this.quests = data.quests;
+		this.state = state;
+	}
+
+	/** Never null; a quest that is not in the list has no known requirements. */
+	CoachData.QuestInfo info(String quest)
+	{
+		return quests.getOrDefault(quest, new CoachData.QuestInfo());
+	}
+
+	boolean finished(String quest)
+	{
+		return state.finishedQuests.contains(quest);
+	}
+
+	/** Every quest that is not finished, in the order that suits a growing account. */
+	List<String> open()
+	{
+		final List<String> open = new ArrayList<>(quests.keySet());
+		open.removeIf(this::finished);
+		return open;
+	}
+
+	/** Quests that have to be done right before this one. */
+	List<String> before(String quest)
+	{
+		final List<String> before = new ArrayList<>(info(quest).quests == null ? Collections.emptyList() : info(quest).quests);
+		before.removeIf(this::finished);
+		return before;
+	}
+
+	/** This quest and everything before it that is not finished. */
+	Set<String> chain(String quest)
+	{
+		final Set<String> chain = new LinkedHashSet<>();
+		follow(quest, chain);
+		return chain;
+	}
+
+	private void follow(String quest, Set<String> chain)
+	{
+		if (!finished(quest) && chain.add(quest))
+		{
+			before(quest).forEach(other -> follow(other, chain));
+		}
+	}
+
+	/** The levels the player does not have yet for this quest. */
+	Map<String, Integer> levels(String quest)
+	{
+		final Map<String, Integer> missing = new LinkedHashMap<>();
+		if (info(quest).skills != null)
+		{
+			info(quest).skills.forEach((skill, level) ->
+			{
+				if (state.level(skill) < level)
+				{
+					missing.put(skill, level);
+				}
+			});
+		}
+		return missing;
+	}
+
+	boolean strongEnough(String quest)
+	{
+		return state.combatLevel() >= info(quest).combat;
+	}
+
+	boolean ready(String quest)
+	{
+		return before(quest).isEmpty() && levels(quest).isEmpty() && strongEnough(quest) && state.questPoints >= info(quest).points;
+	}
+
+	/** What is in the way of this quest, to show to the player. */
+	List<String> missing(String quest)
+	{
+		final List<String> missing = new ArrayList<>();
+		levels(quest).forEach((skill, level) -> missing.add(level + " " + Advisor.skillName(skill) + " (you have " + state.level(skill) + ")"));
+		if (!strongEnough(quest))
+		{
+			missing.add("combat level " + info(quest).combat + " advised (you have " + state.combatLevel() + ")");
+		}
+		if (state.questPoints < info(quest).points)
+		{
+			missing.add(info(quest).points + " quest points (you have " + state.questPoints + ")");
+		}
+		before(quest).forEach(other -> missing.add(name(other)));
+		return missing;
+	}
+
+	/** The rewards in experience, the largest first, or an empty text. */
+	String rewards(String quest)
+	{
+		final Map<String, Integer> xp = info(quest).xp;
+		if (xp == null)
+		{
+			return "";
+		}
+		final List<String> parts = new ArrayList<>();
+		xp.forEach((skill, amount) -> parts.add(String.format("%,d %s", amount, Advisor.skillName(skill))));
+		final int more = parts.size() - 3;
+		return "Gives " + String.join(", ", parts.subList(0, Math.min(3, parts.size()))) + " XP" + (more > 0 ? " and more" : "") + ".";
+	}
+
+	String name(String quest)
+	{
+		return info(quest).name == null ? Advisor.questName(quest) : info(quest).name;
+	}
+}
