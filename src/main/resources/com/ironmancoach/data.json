@@ -3714,7 +3714,7 @@
    "id": "wintertodt",
    "name": "Wintertodt",
    "group": "Minigames",
-   "perHour": 15,
+   "perHour": 28,
    "unit": "reward searches",
    "mode": "ACTIVE",
    "taskOnly": false,
@@ -5698,7 +5698,11 @@
    ],
    "wear": {
     "MAGIC": 78
-   }
+   },
+   "skills": {
+    "CRAFTING": 59
+   },
+   "tip": "Uses a magic fang on your trident of the seas."
   },
   {
    "id": "serp",
@@ -5725,6 +5729,9 @@
    ],
    "wear": {
     "DEFENCE": 75
+   },
+   "skills": {
+    "CRAFTING": 52
    }
   },
   {
@@ -6455,9 +6462,12 @@
      "rate": 516
     }
    ],
-   "tip": "Needs 90 Smithing and Bandos pieces to restore.",
+   "tip": "Chance based on a team of two. Restoring a piece also takes Bandosian components.",
    "wear": {
     "DEFENCE": 80
+   },
+   "skills": {
+    "SMITHING": 90
    }
   },
   {
@@ -6479,7 +6489,7 @@
      "rate": 516
     }
    ],
-   "tip": "Also needs an Armadyl crossbow and 250 nihil shards.",
+   "tip": "Chance based on a team of two. Also needs an Armadyl crossbow and 250 nihil shards.",
    "wear": {
     "RANGED": 80
    }
@@ -6504,7 +6514,8 @@
    "wear": {
     "DEFENCE": 45,
     "RANGED": 80
-   }
+   },
+   "tip": "Chance based on a team of two."
   },
   {
    "id": "rigour",
@@ -6886,7 +6897,11 @@
      "rate": 720
     }
    ],
-   "tip": "Also needs a seers ring and three chromium ingots."
+   "tip": "Also needs a seers icon, 500 blood runes and three chromium ingots.",
+   "skills": {
+    "MAGIC": 90,
+    "CRAFTING": 80
+   }
   },
   {
    "id": "venator-ring",
@@ -6907,7 +6922,11 @@
      "rate": 768
     }
    ],
-   "tip": "Also needs an archers ring and three chromium ingots."
+   "tip": "Also needs an archer icon, 500 blood runes and three chromium ingots.",
+   "skills": {
+    "MAGIC": 90,
+    "CRAFTING": 80
+   }
   },
   {
    "id": "bellator",
@@ -6928,7 +6947,11 @@
      "rate": 512
     }
    ],
-   "tip": "Also needs a warrior ring and three chromium ingots."
+   "tip": "Also needs a warrior icon, 500 blood runes and three chromium ingots.",
+   "skills": {
+    "MAGIC": 90,
+    "CRAFTING": 80
+   }
   },
   {
    "id": "oathplate",
@@ -6987,10 +7010,10 @@
       31113,
       31115
      ],
-     "rate": 71
+     "rate": 148
     }
    ],
-   "tip": "Chance per run to a deep delve.",
+   "tip": "Chance per run up to delve 8. Every deeper delve adds a chance of 1 in 540.",
    "wear": {
     "MAGIC": 83
    }
@@ -7025,7 +7048,8 @@
     "ENLIGHTENED_JOURNEY",
     "THE_HAND_IN_THE_SAND",
     "TOWER_OF_LIFE",
-    "UNDERGROUND_PASS"
+    "UNDERGROUND_PASS",
+    "MONKEY_MADNESS_I"
    ],
    "varbits": [
     4460
@@ -7061,7 +7085,8 @@
    ],
    "needs": [
     "diary-ardougne-hard"
-   ]
+   ],
+   "tip": "Also needs a salve amulet imbued at Nightmare Zone."
   },
   {
    "id": "diary-desert-hard",
@@ -7101,7 +7126,8 @@
    ],
    "varbits": [
     4485
-   ]
+   ],
+   "tip": "Also needs a Kalphite Queen kill and a Slayer helmet."
   },
   {
    "id": "diary-desert-elite",
@@ -7131,7 +7157,8 @@
    ],
    "needs": [
     "diary-desert-hard"
-   ]
+   ],
+   "tip": "Also needs the Kalphite Queen's head, mounted in your house."
   },
   {
    "id": "diary-falador-hard",
@@ -7160,11 +7187,13 @@
     "THE_SLUG_MENACE",
     "DORICS_QUEST",
     "THE_KNIGHTS_SWORD",
-    "RUNE_MYSTERIES"
+    "RUNE_MYSTERIES",
+    "SKIPPY_AND_THE_MOGRES"
    ],
    "varbits": [
     4464
-   ]
+   ],
+   "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill and a prospector helmet."
   },
   {
    "id": "diary-falador-elite",
@@ -7191,7 +7220,8 @@
    ],
    "needs": [
     "diary-falador-hard"
-   ]
+   ],
+   "tip": "Also needs a skillcape or the quest cape, and the rank of White Knight Master."
   },
   {
    "id": "diary-fremennik-hard",
@@ -7261,7 +7291,8 @@
    ],
    "needs": [
     "diary-fremennik-hard"
-   ]
+   ],
+   "tip": "Also needs a kill of every Dagannoth King and of the four God Wars generals."
   },
   {
    "id": "diary-kandarin-hard",
@@ -7302,7 +7333,8 @@
    ],
    "varbits": [
     4477
-   ]
+   ],
+   "tip": "Also needs Barbarian Training and a Penance Queen kill in Barbarian Assault."
   },
   {
    "id": "diary-kandarin-elite",
@@ -7334,7 +7366,8 @@
    ],
    "needs": [
     "diary-kandarin-hard"
-   ]
+   ],
+   "tip": "Also needs level 5 in every role of Barbarian Assault."
   },
   {
    "id": "diary-karamja-elite",
@@ -7368,6 +7401,10 @@
     "THE_GRAND_TREE",
     "SHILO_VILLAGE",
     "TAI_BWO_WANNAI_TRIO"
+   ],
+   "tip": "Also needs combat level 100 and all easier Karamja tasks.",
+   "needs": [
+    "fire-cape"
    ]
   },
   {
@@ -7408,7 +7445,8 @@
    ],
    "varbits": [
     7927
-   ]
+   ],
+   "tip": "Also needs a lizardman shaman kill in the Lizardman Temple."
   },
   {
    "id": "diary-kourend-elite",
@@ -7437,7 +7475,8 @@
    ],
    "needs": [
     "diary-kourend-hard"
-   ]
+   ],
+   "tip": "Also needs a Chambers of Xeric raid, a hydra kill and a Skotizo kill."
   },
   {
    "id": "diary-lumbridge-hard",
@@ -7477,6 +7516,10 @@
    ],
    "varbits": [
     4497
+   ],
+   "needs": [
+    "barrows-gloves",
+    "bones-to-peaches"
    ]
   },
   {
@@ -7499,14 +7542,21 @@
     "RUNECRAFT": 76
    },
    "quests": [
-    "DEATH_TO_THE_DORGESHUUN"
+    "DEATH_TO_THE_DORGESHUUN",
+    "SONG_OF_THE_ELVES",
+    "DRAGON_SLAYER_II",
+    "MONKEY_MADNESS_II",
+    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE",
+    "WHILE_GUTHIX_SLEEPS",
+    "THE_BLOOD_MOON_RISES"
    ],
    "varbits": [
     4498
    ],
    "needs": [
     "diary-lumbridge-hard"
-   ]
+   ],
+   "tip": "Needs every quest in the game, for the quest point cape."
   },
   {
    "id": "diary-morytania-hard",
@@ -7579,7 +7629,8 @@
    ],
    "needs": [
     "diary-morytania-hard"
-   ]
+   ],
+   "tip": "Also needs a full Barrows set to wear while you open the chest there."
   },
   {
    "id": "diary-varrock-hard",
@@ -7592,7 +7643,7 @@
    "mode": "ACTIVE",
    "where": "Follow the tasks in the achievement diary tab.",
    "skills": {
-    "HUNTER": 66,
+    "HUNTER": 69,
     "WOODCUTTING": 60,
     "MAGIC": 54,
     "FIREMAKING": 60,
@@ -7618,7 +7669,8 @@
    ],
    "varbits": [
     4481
-   ]
+   ],
+   "tip": "Also needs 153 kudos in the Varrock Museum and a skull sceptre."
   },
   {
    "id": "diary-varrock-elite",
@@ -7687,7 +7739,8 @@
    ],
    "varbits": [
     4473
-   ]
+   ],
+   "tip": "Also needs a Zulrah kill and 300 chompy birds."
   },
   {
    "id": "diary-western-elite",
@@ -7715,8 +7768,10 @@
     4474
    ],
    "needs": [
-    "diary-western-hard"
-   ]
+    "diary-western-hard",
+    "void"
+   ],
+   "tip": "Also needs a Thermonuclear smoke devil kill and 1,000 chompy birds."
   },
   {
    "id": "void",
@@ -7860,25 +7915,25 @@
      "items": [
       20708
      ],
-     "rate": 37.5
+     "rate": 150
     },
     {
      "items": [
       20704
      ],
-     "rate": 37.5
+     "rate": 150
     },
     {
      "items": [
       20706
      ],
-     "rate": 37.5
+     "rate": 150
     },
     {
      "items": [
       20710
      ],
-     "rate": 37.5
+     "rate": 150
     }
    ],
    "tip": "You always get a piece you have the fewest of.",
@@ -8044,8 +8099,11 @@
    ],
    "tip": "Only from the Grand Hallowed Coffin at the end of floor 5.",
    "skills": {
-    "AGILITY": 92,
+    "AGILITY": 87,
     "THIEVING": 84
+   },
+   "wear": {
+    "AGILITY": 70
    }
   },
   {
@@ -11914,6 +11972,16 @@
     },
     {
      "level": 30,
+     "name": "A willow and apple tree run once a day, with herbs on the way",
+     "xph": 92000,
+     "mode": "QUICK",
+     "xp": 12300,
+     "until": 32,
+     "unit": "runs",
+     "main": true
+    },
+    {
+     "level": 33,
      "name": "A willow and banana tree run once a day, with herbs on the way",
      "xph": 100000,
      "mode": "QUICK",
