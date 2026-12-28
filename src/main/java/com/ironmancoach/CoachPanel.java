@@ -123,9 +123,6 @@ class CoachPanel extends PluginPanel
 		}
 	}
 
-	/** The gear advice for the Fight Caves, the Inferno and the Colosseum is not good enough yet, so it is left out for now. */
-	private static final String HIDDEN_GROUP = "Waves";
-
 	private final CoachData data;
 	private final ItemEffects effects;
 	/** The style the player picked in the gear view, or null for the best one. */
@@ -142,7 +139,7 @@ class CoachPanel extends PluginPanel
 	private final JPanel content = new JPanel(new DynamicGridLayout(0, 1, 0, 5));
 	private final Map<View, JButton> viewButtons = new EnumMap<>(View.class);
 	private final JComboBox<Place> placeBox = new JComboBox<>();
-	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Slayer", "Minigames"});
+	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer", "Minigames"});
 	private final List<Place> places = new ArrayList<>();
 	private View view = View.NOW;
 	/** The place the player is going to, or null. */
@@ -151,6 +148,9 @@ class CoachPanel extends PluginPanel
 	/** The last upgrades, and everything they depend on. */
 	private List<GearAdvisor.Upgrade> lastUpgrades;
 	private List<Object> lastUpgradesFor;
+	/** The last gear for a whole run, and everything it depends on. */
+	private RunAdvisor lastRun;
+	private List<Object> lastRunFor;
 	private PlayerState state;
 
 	CoachPanel(CoachData data, Advisor advisor, ItemManager itemManager, SkillIconManager skillIconManager, Actions actions)
@@ -179,7 +179,8 @@ class CoachPanel extends PluginPanel
 
 		data.sources.stream().filter(source -> source.target != null || source.outfit != null).forEach(source -> places.add(new Place(source)));
 		data.places.forEach(source -> places.add(new Place(source)));
-		places.removeIf(place -> HIDDEN_GROUP.equals(place.source.group));
+		// A raid or a series of waves is one run with one set of gear, so its separate rooms are not in the list.
+		places.removeIf(place -> "Raids|Waves".contains(place.source.group) && place.source.run == null);
 		places.sort(Comparator.comparing(Place::toString));
 		fillPlaces("Bosses");
 		groupBox.setFocusable(false);
@@ -672,6 +673,11 @@ class CoachPanel extends PluginPanel
 			fillMinigame(source);
 			return;
 		}
+		if (source.run != null)
+		{
+			fillRun(source);
+			return;
+		}
 		final List<StyleAdvisor.Option> options = StyleAdvisor.compare(state, source);
 		final StyleAdvisor.Option shown = options.stream()
 			.filter(option -> option.choice == chosen && option.setup != null).findFirst().orElse(StyleAdvisor.first(options));
@@ -740,6 +746,112 @@ class CoachPanel extends PluginPanel
 		addAchievements(source);
 		content.add(text("Counts your levels, your best prayer, a potion, set effects and special attacks. Percentages are faster kills on average.",
 			ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+	}
+
+	/** Choosing gear for a whole run takes a while, so it is kept until something changes. */
+	private RunAdvisor run(CoachData.Source source)
+	{
+		final List<Object> reasons = reasons(source.id, Collections.emptySet());
+		if (!reasons.equals(lastRunFor))
+		{
+			lastRun = new RunAdvisor(data, state, source, effects);
+			lastRunFor = reasons;
+		}
+		return lastRun;
+	}
+
+	/** Everything that a choice of gear depends on. */
+	private List<Object> reasons(String place, Set<String> candidates)
+	{
+		return List.of(place, state.gear.stream().map(item -> item.id).collect(Collectors.toSet()), new HashMap<>(state.levels),
+			new HashSet<>(candidates), new HashSet<>(state.finishedQuests), new HashSet<>(state.varbits), String.valueOf(state.slayerTask));
+	}
+
+	/** One set of gear and switches for a whole raid or all waves. */
+	private void fillRun(CoachData.Source source)
+	{
+		final RunAdvisor run = run(source);
+		if (run.start == null)
+		{
+			content.add(text("No suitable weapons found in your bank for this.", WARN, FULL_TEXT));
+			return;
+		}
+		content.add(text("One setup for the whole run: this is what you wear at the start, and what you switch to.", SOFT, FULL_TEXT));
+		content.add(header("WEAR AT THE START"));
+		final JPanel worn = box();
+		GearAdvisor.worn(run.start).forEach(item -> worn.add(itemLine(item.id, item.name, null, GOOD)));
+		content.add(worn);
+
+		if (!run.switches.isEmpty())
+		{
+			content.add(header("SWITCHES (" + run.switches.size() + ")"));
+			final JPanel list = box();
+			for (Equip item : run.switches)
+			{
+				list.add(itemLine(item.id, item.name, null, GOOD));
+				list.add(text("For " + run.uses(item) + ".", SOFT, FULL_TEXT - 10));
+			}
+			content.add(list);
+		}
+		if (!run.specials.isEmpty())
+		{
+			content.add(header("SPECIAL ATTACKS"));
+			final JPanel list = box();
+			run.specials.forEach((item, where) ->
+			{
+				list.add(itemLine(item.id, item.name, null, GOOD));
+				list.add(text("At " + where + ".", SOFT, FULL_TEXT - 10));
+			});
+			content.add(list);
+		}
+		if (!run.without.isEmpty())
+		{
+			content.add(text("You have no good weapon yet for: " + String.join(", ", run.without) + ".", WARN, FULL_TEXT));
+		}
+		content.add(text(String.format(Locale.ENGLISH, "With these switches you do %.0f%% of the damage you could do with unlimited space.", run.quality() * 100), GOOD, FULL_TEXT));
+
+		addInventory(source, run.start, new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run));
+		addFights(source, run);
+		if (source.target.note != null)
+		{
+			content.add(text(source.target.note, WARN, FULL_TEXT));
+		}
+		addRunUpgrades(source, run);
+		addAchievements(source);
+	}
+
+	/** What to wear in every fight, as the difference with the start. */
+	private void addFights(CoachData.Source source, RunAdvisor run)
+	{
+		content.add(header("Waves".equals(source.group) ? "WAVE BY WAVE" : "ROOM BY ROOM"));
+		final JPanel list = box();
+		final List<Equip> start = GearAdvisor.worn(run.start);
+		for (RunAdvisor.Part part : run.parts)
+		{
+			if (part.now == null)
+			{
+				continue;
+			}
+			final Equip weapon = part.now.worn[Equip.WEAPON];
+			list.add(text(part.fight.name + ": " + part.choice.toString().toLowerCase(), Color.WHITE, FULL_TEXT - 10));
+			final String change = GearAdvisor.worn(part.now).stream().filter(item -> item != weapon && !start.contains(item))
+				.map(item -> item.name).collect(Collectors.joining(", "));
+			list.add(text(weapon.name + (part.now.spell == null ? "" : ", " + part.now.spell) + (change.isEmpty() ? "" : "<br>Switch to: " + change), SOFT, FULL_TEXT - 10));
+		}
+		content.add(list);
+	}
+
+	/** Upgrades for the longest fights, counted for the share of the run they help in. */
+	private void addRunUpgrades(CoachData.Source source, RunAdvisor run)
+	{
+		final Map<String, Equip> candidates = candidates();
+		final List<Object> reasons = reasons(source.id + "run", candidates.keySet());
+		if (!reasons.equals(lastUpgradesFor))
+		{
+			lastUpgrades = run.upgrades(state.gear, candidates, effects);
+			lastUpgradesFor = reasons;
+		}
+		showUpgrades("BEST UPGRADES FOR THE WHOLE RUN");
 	}
 
 	private void go(Trip trip)
@@ -923,10 +1035,28 @@ class CoachPanel extends PluginPanel
 	/** The strongest items that help here, and the ones that are quick to get. */
 	private void addUpgrades(GearAdvisor gear, GearAdvisor.Setup setup, String place)
 	{
+		final Map<String, Equip> candidates = candidates();
+		final List<Object> reasons = reasons(place, candidates.keySet());
+		if (!reasons.equals(lastUpgradesFor))
+		{
+			lastUpgrades = gear.upgrades(state.gear, candidates, setup, effects);
+			lastUpgradesFor = reasons;
+		}
+		showUpgrades("BEST UPGRADES HERE");
+	}
+
+	/** Open goals and other strong items. */
+	private Map<String, Equip> candidates()
+	{
 		final Map<String, Equip> candidates = new HashMap<>(state.goalGear);
 		// Some goals are in both lists; the other one knows that they are quick to get.
 		candidates.values().removeIf(item -> state.extraGear.values().stream().anyMatch(extra -> extra.id == item.id));
 		candidates.putAll(state.extraGear);
+		return candidates;
+	}
+
+	private void showUpgrades(String title)
+	{
 		final Map<String, String> where = new HashMap<>();
 		final Set<String> quick = new HashSet<>();
 		state.goalGear.forEach((id, item) -> data.goals.stream().filter(goal -> goal.id.equals(id)).findFirst().ifPresent(goal ->
@@ -946,18 +1076,11 @@ class CoachPanel extends PluginPanel
 				}
 			}
 		}
-		final List<Object> reasons = List.of(place, state.gear.stream().map(item -> item.id).collect(Collectors.toSet()), new HashMap<>(state.levels),
-			new HashSet<>(candidates.keySet()), new HashSet<>(state.finishedQuests), new HashSet<>(state.varbits), String.valueOf(state.slayerTask));
-		if (!reasons.equals(lastUpgradesFor))
-		{
-			lastUpgrades = gear.upgrades(state.gear, candidates, setup, effects);
-			lastUpgradesFor = reasons;
-		}
 		final List<GearAdvisor.Upgrade> upgrades = lastUpgrades;
 		final List<GearAdvisor.Upgrade> fast = upgrades.stream().filter(u -> quick.contains(u.name)).limit(3).collect(Collectors.toList());
 		final List<GearAdvisor.Upgrade> strong = upgrades.stream().filter(u -> !fast.contains(u)).limit(6).collect(Collectors.toList());
 		addUpgrades("QUICK UPGRADES", fast, where);
-		addUpgrades("BEST UPGRADES HERE", strong, where);
+		addUpgrades(title, strong, where);
 	}
 
 	private void addUpgrades(String name, List<GearAdvisor.Upgrade> upgrades, Map<String, String> where)
@@ -1039,6 +1162,15 @@ class CoachPanel extends PluginPanel
 		final CoachData.Source source = main.source == null ? null : data.place(main.source);
 		if (source == null || source.target == null || source.kit == null || !hasGear(source.id))
 		{
+			return;
+		}
+		if (source.run != null)
+		{
+			final RunAdvisor run = run(source);
+			if (run.start != null)
+			{
+				addTrips(new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run));
+			}
 			return;
 		}
 		final StyleAdvisor.Option best = StyleAdvisor.first(StyleAdvisor.compare(state, source));

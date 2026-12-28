@@ -63,6 +63,8 @@ class InventoryAdvisor
 	/** Number of slots per supply item that is already used. */
 	private final Map<String, Integer> used = new LinkedHashMap<>();
 	private boolean casts;
+	/** The whole run, or null for one boss. */
+	private RunAdvisor run;
 
 	InventoryAdvisor(CoachData data, PlayerState state, CoachData.Source source, GearAdvisor.Choice choice, GearAdvisor.Setup main)
 	{
@@ -71,6 +73,13 @@ class InventoryAdvisor
 		this.source = source;
 		this.choice = choice;
 		this.main = main;
+	}
+
+	/** The inventory for a whole raid or all waves. */
+	Plan plan(RunAdvisor run)
+	{
+		this.run = run;
+		return plan(run.specials.keySet());
 	}
 
 	/** The inventory, with these weapons for special attacks. */
@@ -87,7 +96,11 @@ class InventoryAdvisor
 
 		final Set<String> boosts = new HashSet<>();
 		boosts.add(boost(choice));
-		if (!kit.solo || kit.swaps.stream().anyMatch(swap -> swap.choice.equals(choice.name())))
+		if (run != null)
+		{
+			addRun(boosts);
+		}
+		else if (!kit.solo || kit.swaps.stream().anyMatch(swap -> swap.choice.equals(choice.name())))
 		{
 			kit.swaps.forEach(swap -> addSwitch(swap, boosts));
 		}
@@ -108,7 +121,7 @@ class InventoryAdvisor
 		}
 		if (thralls || casts)
 		{
-			supply("pouch", 1, false, thralls ? "Runes for thralls" : "Runes for " + main.spell);
+			supply("pouch", 1, false, thralls ? "Runes for thralls" : "Runes for " + plan.spells.get(0));
 		}
 		if (kit.boost > 0)
 		{
@@ -145,6 +158,35 @@ class InventoryAdvisor
 		if (item.unless == null || !has(item.unless))
 		{
 			supply(item.supply, item.count, item.optional, "Needed or useful here");
+		}
+	}
+
+	/** All switches of the run, that were chosen together. */
+	private void addRun(Set<String> boosts)
+	{
+		for (Equip item : run.switches)
+		{
+			pack(item, "For " + run.uses(item));
+		}
+		for (RunAdvisor.Part part : run.parts)
+		{
+			if (part.now == null)
+			{
+				continue;
+			}
+			// A few casts are not worth a potion.
+			if (part.choice != GearAdvisor.Choice.BARRAGE && !part.fight.optional)
+			{
+				boosts.add(boost(part.choice));
+			}
+			if (part.now.spell != null)
+			{
+				casts = true;
+				if (!plan.spells.contains(part.now.spell))
+				{
+					plan.spells.add(part.now.spell);
+				}
+			}
 		}
 	}
 

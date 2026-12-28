@@ -97,12 +97,14 @@ class CoachData
 		Kit kit;
 		/** What to wear for a minigame where fighting is not the point, the best item first for every slot; null elsewhere. */
 		List<Gear> outfit;
+		/** The fights of a whole raid or all waves, in order, to choose one set of gear for; null elsewhere. */
+		List<Fight> run;
 		/** What the goals here are counted in, or null for kills. */
 		String unit;
 
 		String label()
 		{
-			return gearName == null ? name : gearName;
+			return gearName == null || run != null ? name : gearName;
 		}
 	}
 
@@ -134,6 +136,22 @@ class CoachData
 		boolean optional;
 		/** Not needed when the player has this supply, or null. */
 		String unless;
+	}
+
+	/** One fight of a longer run. */
+	static class Fight
+	{
+		String name;
+		/** Id of the place with its defence. */
+		String place;
+		/** Styles that work, by the name of the choice; the strongest one is used. */
+		List<String> styles;
+		/** Roughly how much of the time goes to it. */
+		double share;
+		/** True when it is handy, but can be done without. */
+		boolean optional;
+		/** True when a special attack in another style is a bad idea here. */
+		boolean noSpecial;
 	}
 
 	/** Gear for another style or another boss on the same trip. */

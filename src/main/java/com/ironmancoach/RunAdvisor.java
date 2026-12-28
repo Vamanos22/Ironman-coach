@@ -1,0 +1,471 @@
+package com.ironmancoach;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/**
+ * Puts together one set of gear and switches for a whole raid or all waves. It starts with the gear for the longest
+ * fight, makes sure there is a weapon for every style, and then adds whatever saves the most time per slot.
+ */
+class RunAdvisor
+{
+	/** Slots left for food, whatever the switches would add. */
+	private static final int FOOD = 2;
+	private static final int SPECIALS = 2;
+	private static final int TRADES = 4;
+	/** Upgrades are only looked up for the longest fights, because it takes time. */
+	private static final int UPGRADE_FIGHTS = 5;
+	/** A piece has to save at least this share of the run to be worth its slot. */
+	private static final double WORTH_A_SLOT = 0.003;
+	/** A style that is needed anyway is chosen when it is nearly as good. */
+	private static final double NEEDED_ANYWAY = 1.08;
+	/** A special attack weapon has to be good for at least this share of the damage. */
+	private static final double WORTH_A_SPECIAL = 0.004;
+
+	/** One fight of the run. */
+	static class Part
+	{
+		CoachData.Fight fight;
+		CoachData.Source place;
+		GearAdvisor.Choice choice;
+		GearAdvisor gear;
+		/** The best the player owns for just this fight, and what it is with the items that come along. */
+		GearAdvisor.Setup full;
+		GearAdvisor.Setup now;
+	}
+
+	final List<Part> parts = new ArrayList<>();
+	/** Fights the player has no weapon for. */
+	final List<String> without = new ArrayList<>();
+	/** What to wear for the first fight, or null when nothing works at all. */
+	GearAdvisor.Setup start;
+	/** Everything else that is worn at some point. */
+	final List<Equip> switches = new ArrayList<>();
+	/** Weapons that only come along for their special attack, and where to use them. */
+	final Map<Equip, String> specials = new LinkedHashMap<>();
+
+	private final Set<Equip> bag = new LinkedHashSet<>();
+	private final double total;
+
+	RunAdvisor(CoachData data, PlayerState state, CoachData.Source source, ItemEffects effects)
+	{
+		choose(data, state, source);
+		total = parts.stream().mapToDouble(part -> part.fight.share).sum();
+		if (parts.isEmpty())
+		{
+			return;
+		}
+		final int room = room(source.kit) - SPECIALS;
+		bag.addAll(GearAdvisor.worn(Collections.max(parts, Comparator.comparingDouble(part -> part.fight.share)).full));
+		update();
+		addWeapons();
+		// What turns out not to be used makes room for something else.
+		for (int round = 0; round < 2; round++)
+		{
+			fill(room);
+			prune();
+		}
+		improve(room);
+		prune();
+		fill(room);
+		prune();
+		start = atTheStart();
+		final List<Equip> worn = GearAdvisor.worn(start);
+		bag.stream().filter(item -> !worn.contains(item)).forEach(switches::add);
+		switches.sort(Comparator.comparingInt(this::firstUse).thenComparing(item -> item.slot != Equip.WEAPON));
+		addSpecials(state, effects);
+	}
+
+	/** Picks the style for every fight. */
+	private void choose(CoachData data, PlayerState state, CoachData.Source source)
+	{
+		final Set<String> needed = source.run.stream().filter(fight -> fight.styles.size() == 1 && !fight.optional)
+			.map(fight -> fight.styles.get(0)).collect(Collectors.toSet());
+		for (CoachData.Fight fight : source.run)
+		{
+			Part best = null;
+			double most = 0;
+			for (String style : fight.styles)
+			{
+				final Part part = new Part();
+				part.fight = fight;
+				part.place = data.place(fight.place);
+				part.choice = GearAdvisor.Choice.valueOf(style);
+				part.gear = new GearAdvisor(state, part.place, part.choice);
+				part.full = part.gear.best(state.gear);
+				final double value = part.full == null ? 0 : part.full.dps * (needed.contains(style) ? NEEDED_ANYWAY : 1);
+				if (value > most)
+				{
+					most = value;
+					best = part;
+				}
+			}
+			if (best != null)
+			{
+				parts.add(best);
+			}
+			else if (!fight.optional)
+			{
+				without.add(fight.name);
+			}
+		}
+	}
+
+	/** Slots for switches and special attacks, after everything else that has to come along. */
+	private static int room(CoachData.Kit kit)
+	{
+		final int items = kit.items.stream().mapToInt(item -> item.count).sum();
+		// Other styles get one potion of their own, and thralls or spells need a book and runes.
+		return Math.max(4, InventoryAdvisor.SIZE - items - (kit.boost > 0 ? kit.boost + 1 : 0) - kit.prayer - kit.brew - kit.karambwan
+			- Math.min(FOOD, kit.food) - (kit.thralls ? 2 : 0));
+	}
+
+	/** The best use of the bag in every fight. */
+	private void update()
+	{
+		for (Part part : parts)
+		{
+			part.now = part.gear.best(bag);
+		}
+	}
+
+	private static double done(Part part, GearAdvisor.Setup setup)
+	{
+		return setup == null ? 0 : Math.min(1, part.gear.dps(setup) / part.full.dps) * part.fight.share;
+	}
+
+	/** For a style without a weapon: the one that does best in all fights with that style together. */
+	private void addWeapons()
+	{
+		for (Part part : parts)
+		{
+			if (part.now != null || part.fight.optional)
+			{
+				continue;
+			}
+			final List<Part> same = parts.stream().filter(other -> other.choice == part.choice).collect(Collectors.toList());
+			List<Equip> best = null;
+			double most = -1;
+			for (Part other : same)
+			{
+				final List<Equip> weapon = weapon(other.full);
+				final Set<Equip> with = new LinkedHashSet<>(bag);
+				with.addAll(weapon);
+				final double value = same.stream().mapToDouble(p -> done(p, p.gear.best(with))).sum();
+				if (value > most && part.gear.best(with) != null)
+				{
+					most = value;
+					best = weapon;
+				}
+			}
+			if (best != null)
+			{
+				bag.addAll(best);
+				update();
+			}
+		}
+	}
+
+	/** The weapon with the ammo or shield that it was chosen with. */
+	private static List<Equip> weapon(GearAdvisor.Setup setup)
+	{
+		final List<Equip> items = new ArrayList<>();
+		items.add(setup.worn[Equip.WEAPON]);
+		final Equip ammo = setup.worn[Equip.AMMO];
+		if (ammo != null && ammo.rangedStrength > 0)
+		{
+			items.add(ammo);
+		}
+		return items;
+	}
+
+	/** The gear for the first fight. Slots that are empty there hold something for later, so that it takes no space. */
+	private GearAdvisor.Setup atTheStart()
+	{
+		final GearAdvisor.Setup first = parts.stream().filter(part -> part.now != null).findFirst().orElseThrow(IllegalStateException::new).now;
+		final GearAdvisor.Setup setup = new GearAdvisor.Setup();
+		System.arraycopy(first.worn, 0, setup.worn, 0, setup.worn.length);
+		setup.style = first.style;
+		setup.dps = first.dps;
+		setup.spell = first.spell;
+		bag.stream().sorted(Comparator.comparingInt(this::firstUse)).forEach(item ->
+		{
+			if (setup.worn[item.slot] == null && item.slot != Equip.WEAPON && !(item.slot == Equip.SHIELD && setup.worn[Equip.WEAPON].twoHanded))
+			{
+				setup.worn[item.slot] = item;
+			}
+		});
+		return setup;
+	}
+
+	private int slots()
+	{
+		return bag.size() - GearAdvisor.worn(atTheStart()).size();
+	}
+
+	private double score()
+	{
+		return parts.stream().mapToDouble(part -> done(part, part.now)).sum();
+	}
+
+	/** Trades one switch for another when that is better for the run as a whole. */
+	private void improve(int room)
+	{
+		for (int round = 0; round < TRADES; round++)
+		{
+			final Set<Equip> old = new LinkedHashSet<>(bag);
+			Set<Equip> best = null;
+			double most = score() + WORTH_A_SLOT * total;
+			final List<Collection<Equip>> wanted = candidates().stream().filter(extra -> extra.size() <= 2)
+				.sorted(Comparator.comparingDouble(this::gain).reversed()).limit(TRADES).collect(Collectors.toList());
+			for (Collection<Equip> extra : wanted)
+			{
+				for (Equip out : old)
+				{
+					final Set<Equip> with = new LinkedHashSet<>(old);
+					with.remove(out);
+					with.addAll(extra);
+					final double value = scoreWith(with, out, extra, most);
+					if (value > most)
+					{
+						bag.clear();
+						bag.addAll(with);
+						update();
+						if (slots() <= room)
+						{
+							most = value;
+							best = with;
+						}
+						bag.clear();
+						bag.addAll(old);
+						update();
+					}
+				}
+			}
+			if (best == null)
+			{
+				return;
+			}
+			bag.clear();
+			bag.addAll(best);
+			update();
+		}
+	}
+
+	/** The score after a trade, or 0 when it leaves a fight without a weapon or cannot beat the best one so far. */
+	private double scoreWith(Set<Equip> with, Equip out, Collection<Equip> extra, double most)
+	{
+		double possible = total;
+		for (Part part : parts)
+		{
+			final boolean loses = part.now != null && part.now.worn[out.slot] == out;
+			final boolean wins = GearAdvisor.worn(part.full).stream().anyMatch(extra::contains);
+			final GearAdvisor.Setup setup = loses || wins ? part.gear.best(with) : part.now;
+			if (setup == null && !part.fight.optional)
+			{
+				return 0;
+			}
+			possible -= part.fight.share - done(part, setup);
+			if (possible <= most)
+			{
+				return 0;
+			}
+		}
+		return possible;
+	}
+
+	/** Adds the items, or groups of items, that save the most per slot. */
+	private void fill(int room)
+	{
+		while (slots() < room)
+		{
+			final int left = room - slots();
+			Collection<Equip> best = null;
+			double most = WORTH_A_SLOT * total;
+			for (Collection<Equip> extra : candidates())
+			{
+				if (extra.size() > left)
+				{
+					continue;
+				}
+				final double gain = gain(extra) / extra.size();
+				if (gain > most)
+				{
+					most = gain;
+					best = extra;
+				}
+			}
+			if (best == null)
+			{
+				return;
+			}
+			bag.addAll(best);
+			update();
+		}
+	}
+
+	/** Every missing piece of a best setup by itself, and all of them together for sets that need each other. */
+	private Set<Collection<Equip>> candidates()
+	{
+		final Set<Collection<Equip>> all = new LinkedHashSet<>();
+		for (Part part : parts)
+		{
+			final Set<Equip> missing = new LinkedHashSet<>(GearAdvisor.worn(part.full));
+			missing.removeAll(bag);
+			missing.stream().filter(item -> item.slot != Equip.WEAPON && item.slot != Equip.AMMO).forEach(item -> all.add(Collections.singleton(item)));
+			final Set<Equip> weapon = new LinkedHashSet<>(weapon(part.full));
+			weapon.removeAll(bag);
+			if (!weapon.isEmpty())
+			{
+				all.add(weapon);
+			}
+			if (missing.size() > 1)
+			{
+				all.add(missing);
+			}
+		}
+		return all;
+	}
+
+	private double gain(Collection<Equip> extra)
+	{
+		final boolean weapon = extra.stream().anyMatch(item -> item.slot == Equip.WEAPON);
+		double gain = 0;
+		for (Part part : parts)
+		{
+			final double now = done(part, part.now);
+			if (now >= part.fight.share * 0.999)
+			{
+				continue;
+			}
+			final GearAdvisor.Setup setup;
+			if (weapon || part.now == null)
+			{
+				final Set<Equip> with = new LinkedHashSet<>(bag);
+				with.addAll(extra);
+				setup = part.gear.best(with);
+			}
+			else
+			{
+				setup = new GearAdvisor.Setup();
+				setup.style = part.now.style;
+				System.arraycopy(part.now.worn, 0, setup.worn, 0, setup.worn.length);
+				for (Equip item : extra)
+				{
+					if (item.slot != Equip.SHIELD || !setup.worn[Equip.WEAPON].twoHanded)
+					{
+						setup.worn[item.slot] = item;
+					}
+				}
+			}
+			gain += Math.max(0, done(part, setup) - now);
+		}
+		return gain;
+	}
+
+	private void prune()
+	{
+		final Set<Equip> used = new LinkedHashSet<>();
+		parts.stream().filter(part -> part.now != null).forEach(part -> used.addAll(GearAdvisor.worn(part.now)));
+		bag.retainAll(used);
+	}
+
+	private int firstUse(Equip item)
+	{
+		for (int i = 0; i < parts.size(); i++)
+		{
+			if (parts.get(i).now != null && GearAdvisor.worn(parts.get(i).now).contains(item))
+			{
+				return i;
+			}
+		}
+		return parts.size();
+	}
+
+	/** Where an item is worn: every fight with a style, or else the names of the fights. */
+	String uses(Equip item)
+	{
+		final List<Part> used = parts.stream().filter(part -> part.now != null && GearAdvisor.worn(part.now).contains(item)).collect(Collectors.toList());
+		final Set<String> text = new LinkedHashSet<>();
+		for (Part part : used)
+		{
+			final List<Part> same = parts.stream().filter(other -> other.choice == part.choice).collect(Collectors.toList());
+			text.add(same.size() > 1 && used.containsAll(same) ? "every " + part.choice.toString().toLowerCase() + " fight" : part.fight.name);
+		}
+		return String.join(", ", text);
+	}
+
+	private void addSpecials(PlayerState state, ItemEffects effects)
+	{
+		final Map<Equip, Double> worth = new HashMap<>();
+		final Map<Equip, List<String>> where = new HashMap<>();
+		for (Part part : parts)
+		{
+			if (part.now == null || part.fight.noSpecial || part.choice == GearAdvisor.Choice.BARRAGE)
+			{
+				continue;
+			}
+			final SpecialAdvisor.Plan plan = new SpecialAdvisor(part.gear, effects, part.place.target, part.now).plan(part.gear.wearable(state.gear));
+			if (plan == null)
+			{
+				continue;
+			}
+			for (Equip weapon : plan.weapons)
+			{
+				worth.merge(weapon, plan.gain / part.place.target.hp * part.fight.share / total / plan.weapons.size(), Double::sum);
+				where.computeIfAbsent(weapon, k -> new ArrayList<>()).add(part.fight.name);
+			}
+		}
+		// A weapon that comes along anyway costs no slot.
+		final List<Equip> sorted = worth.keySet().stream()
+			.sorted(Comparator.comparingDouble((Equip weapon) -> worth.get(weapon)).reversed()).collect(Collectors.toList());
+		int extra = 0;
+		for (Equip weapon : sorted)
+		{
+			final boolean carried = bag.stream().anyMatch(item -> item.key.equals(weapon.key));
+			if (worth.get(weapon) >= WORTH_A_SPECIAL && (carried || extra < SPECIALS))
+			{
+				specials.put(weapon, String.join(", ", new LinkedHashSet<>(where.get(weapon))));
+				extra += carried ? 0 : 1;
+			}
+		}
+	}
+
+	/** What would add the most to the run as a whole, best first. */
+	List<GearAdvisor.Upgrade> upgrades(Collection<Equip> owned, Map<String, Equip> goals, ItemEffects effects)
+	{
+		final List<Part> longest = parts.stream().filter(part -> part.choice != GearAdvisor.Choice.BARRAGE)
+			.sorted(Comparator.comparingDouble((Part part) -> part.fight.share).reversed()).limit(UPGRADE_FIGHTS).collect(Collectors.toList());
+		final Map<String, GearAdvisor.Upgrade> all = new HashMap<>();
+		for (Part part : longest)
+		{
+			for (GearAdvisor.Upgrade upgrade : part.gear.upgrades(owned, goals, part.full, effects))
+			{
+				upgrade.percent *= part.fight.share / total;
+				all.merge(upgrade.name, upgrade, (a, b) ->
+				{
+					a.percent += b.percent;
+					a.special &= b.special;
+					return a;
+				});
+			}
+		}
+		return all.values().stream().filter(upgrade -> upgrade.percent > 0.5)
+			.sorted(Comparator.comparingDouble((GearAdvisor.Upgrade upgrade) -> upgrade.percent).reversed()).collect(Collectors.toList());
+	}
+
+	/** How much of the best possible damage is left with only these items, from 0 to 1. */
+	double quality()
+	{
+		return score() / total;
+	}
+}

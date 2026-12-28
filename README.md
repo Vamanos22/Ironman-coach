@@ -9,6 +9,7 @@ Tells you which item, quest or skill to go for next on your ironman, and what yo
 - **Checks requirements.** For every boss you see what you are missing, and which stats and gear are recommended first. Make a boss drop your goal and the missing steps move to the top.
 - **Counts drops together.** One boss with several upgrades beats a boss with one.
 - **Best gear from your bank.** Pick any boss, raid room or Slayer monster and see your strongest setup, plus which upgrades help the most there and where they come from. Upgrades that are quick to get are listed apart.
+- **One setup for a whole raid or all waves.** For the Chambers of Xeric, Theatre of Blood, Tombs of Amascut, Fight Caves, Inferno and Colosseum it chooses what to wear at the start and which switches and special attack weapons to bring, so that you do the most damage over the whole run with the space you have. A list shows what to wear in every room or wave.
 - **Melee, ranged or magic.** Compares the three styles with your own gear, tells you which one is best and which one to avoid, and shows the setup for each. Slayer tasks that work with Ice Barrage show that as an extra option.
 - **Shows the weakness.** You see the defence of every monster per style, and how much weaker your next best weapons are.
 - **Knows what you can wear.** Items you do not have the levels for are never part of your setup. They show the level you need, and you can make that your goal.

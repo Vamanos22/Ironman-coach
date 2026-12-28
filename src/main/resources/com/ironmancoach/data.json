@@ -1855,7 +1855,7 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "This setup is for the head of Olm. Bring melee and magic for the hands.",
+    "note": "Which rooms you get is different every time. Leave the switches for rooms you do not have.",
     "hp": 800,
     "floor": 0,
     "demonbane": 100,
@@ -1911,10 +1911,115 @@
     "restore": true,
     "wild": false,
     "thralls": true,
-    "solo": false,
-    "note": "This is for the whole raid."
+    "solo": false
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "run": [
+    {
+     "name": "Tekton",
+     "place": "tekton",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 8
+    },
+    {
+     "name": "Ice demon",
+     "place": "ice-demon",
+     "styles": [
+      "MAGIC"
+     ],
+     "share": 3,
+     "optional": true,
+     "noSpecial": true
+    },
+    {
+     "name": "Melee vanguard",
+     "place": "vanguard-melee",
+     "styles": [
+      "MAGIC"
+     ],
+     "share": 4,
+     "noSpecial": true
+    },
+    {
+     "name": "Ranged vanguard",
+     "place": "vanguard-ranged",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 4,
+     "noSpecial": true
+    },
+    {
+     "name": "Magic vanguard",
+     "place": "vanguard-magic",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 4,
+     "noSpecial": true
+    },
+    {
+     "name": "Vasa",
+     "place": "vasa",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 6
+    },
+    {
+     "name": "Vasa's crystals",
+     "place": "vasa",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 4
+    },
+    {
+     "name": "Vespula",
+     "place": "vespula",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 5
+    },
+    {
+     "name": "Muttadiles",
+     "place": "muttadile-big",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 8
+    },
+    {
+     "name": "Olm's right hand",
+     "place": "olm-right",
+     "styles": [
+      "MAGIC"
+     ],
+     "share": 16,
+     "noSpecial": true
+    },
+    {
+     "name": "Olm's left hand",
+     "place": "olm-left",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 16
+    },
+    {
+     "name": "Olm's head",
+     "place": "cox",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 22
+    }
+   ]
   },
   {
    "id": "tob",
@@ -2006,7 +2111,7 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "This setup is for Verzik. Other rooms need other styles.",
+    "note": "The Nylocas boss heals from the wrong style, so match its colour.",
     "hp": 3500,
     "floor": 150,
     "demonbane": 100,
@@ -2044,10 +2149,88 @@
     "restore": true,
     "wild": false,
     "thralls": true,
-    "solo": false,
-    "note": "This is for the whole raid."
+    "solo": false
    },
-   "achievements": "theatre of blood"
+   "achievements": "theatre of blood",
+   "run": [
+    {
+     "name": "Maiden",
+     "place": "maiden",
+     "styles": [
+      "MELEE",
+      "RANGED"
+     ],
+     "share": 15
+    },
+    {
+     "name": "Maiden's nylocas",
+     "place": "maiden",
+     "styles": [
+      "BARRAGE"
+     ],
+     "share": 3,
+     "optional": true
+    },
+    {
+     "name": "Bloat",
+     "place": "bloat",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 10
+    },
+    {
+     "name": "Melee nylocas",
+     "place": "vasilias",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 6,
+     "noSpecial": true
+    },
+    {
+     "name": "Ranged nylocas",
+     "place": "vasilias",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 6,
+     "noSpecial": true
+    },
+    {
+     "name": "Magic nylocas",
+     "place": "vasilias",
+     "styles": [
+      "MAGIC"
+     ],
+     "share": 6,
+     "noSpecial": true
+    },
+    {
+     "name": "Sotetseg",
+     "place": "sotetseg",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 14
+    },
+    {
+     "name": "Xarpus",
+     "place": "xarpus",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 14
+    },
+    {
+     "name": "Verzik",
+     "place": "tob",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 26
+    }
+   ]
   },
   {
    "id": "toa",
@@ -2149,7 +2332,7 @@
     "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "This setup is for the last phase. Bring melee for the energy siphons and for the core in phase 2.",
+    "note": "Akkha blocks one style at a time. Keep melee for his last part.",
     "hp": 880,
     "floor": 120,
     "demonbane": 100,
@@ -2205,10 +2388,73 @@
     "restore": true,
     "wild": false,
     "thralls": true,
-    "solo": false,
-    "note": "This is for the whole raid."
+    "solo": false
    },
-   "achievements": "tombs of amascut"
+   "achievements": "tombs of amascut",
+   "run": [
+    {
+     "name": "Kephri",
+     "place": "kephri",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 11
+    },
+    {
+     "name": "Zebak",
+     "place": "zebak",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 15
+    },
+    {
+     "name": "Akkha",
+     "place": "akkha",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 9,
+     "noSpecial": true
+    },
+    {
+     "name": "Akkha's last part",
+     "place": "akkha",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 7,
+     "noSpecial": true
+    },
+    {
+     "name": "Ba-Ba",
+     "place": "baba",
+     "styles": [
+      "MELEE",
+      "RANGED"
+     ],
+     "share": 12
+    },
+    {
+     "name": "Wardens' core and siphons",
+     "place": "toa",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 10
+    },
+    {
+     "name": "Wardens' last phase",
+     "place": "toa",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 36
+    }
+   ]
   },
   {
    "id": "vardorvis",
@@ -2873,7 +3119,27 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "tztok-jad"
+   "achievements": "tztok-jad",
+   "run": [
+    {
+     "name": "Waves",
+     "place": "caves",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 60,
+     "noSpecial": true
+    },
+    {
+     "name": "Jad",
+     "place": "caves",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 40,
+     "noSpecial": true
+    }
+   ]
   },
   {
    "id": "inferno",
@@ -2954,7 +3220,7 @@
     "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "This setup is for Zuk. The other monsters are in this list as well.",
+    "note": "Kill the mager first when you can, because it revives others. Zuk is immune to melee.",
     "hp": 1200,
     "floor": 0,
     "demonbane": 100,
@@ -2984,16 +3250,6 @@
       "supply": "stamina",
       "count": 1,
       "optional": false
-     },
-     {
-      "supply": "blowpipe",
-      "count": 1,
-      "optional": true
-     },
-     {
-      "supply": "pouch",
-      "count": 1,
-      "optional": false
      }
     ],
     "swaps": [
@@ -3006,10 +3262,68 @@
     "restore": true,
     "wild": false,
     "thralls": false,
-    "solo": false,
-    "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
+    "solo": false
    },
-   "achievements": "tzkal-zuk"
+   "achievements": "tzkal-zuk",
+   "run": [
+    {
+     "name": "Rangers",
+     "place": "jal-xil",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 10
+    },
+    {
+     "name": "Meleers",
+     "place": "jal-imkot",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 8
+    },
+    {
+     "name": "Blobs",
+     "place": "jal-ak",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 8
+    },
+    {
+     "name": "Small monsters and healing",
+     "place": "jal-ak",
+     "styles": [
+      "BARRAGE"
+     ],
+     "share": 8,
+     "optional": true
+    },
+    {
+     "name": "Magers",
+     "place": "jal-zek",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 20
+    },
+    {
+     "name": "Jads",
+     "place": "jaltok",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 14
+    },
+    {
+     "name": "Zuk",
+     "place": "inferno",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 32
+    }
+   ]
   },
   {
    "id": "colosseum",
@@ -3070,7 +3384,7 @@
     "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "This setup is for Sol Heredit. Keep Dragon claws or another strong special for the last 10%.",
+    "note": "Keep Dragon claws or another strong special for the last 10% of Sol Heredit.",
     "hp": 1500,
     "floor": 0,
     "demonbane": 100,
@@ -3115,7 +3429,70 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "fortis colosseum"
+   "achievements": "fortis colosseum",
+   "run": [
+    {
+     "name": "Serpent shaman",
+     "place": "col-serpent-shaman",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 8
+    },
+    {
+     "name": "Jaguar warriors",
+     "place": "col-jaguar-warrior",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 10
+    },
+    {
+     "name": "Javelin Colossus",
+     "place": "col-javelin-colossus",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 14
+    },
+    {
+     "name": "Manticore",
+     "place": "col-manticore",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 16
+    },
+    {
+     "name": "Shockwave Colossus",
+     "place": "col-shockwave-colossus",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 12
+    },
+    {
+     "name": "Minotaur",
+     "place": "col-minotaur-(fortis-colosseum)",
+     "styles": [
+      "RANGED",
+      "MAGIC"
+     ],
+     "share": 10,
+     "noSpecial": true
+    },
+    {
+     "name": "Sol Heredit",
+     "place": "colosseum",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 30
+    }
+   ]
   },
   {
    "id": "pest",
