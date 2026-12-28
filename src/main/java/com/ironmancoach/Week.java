@@ -23,6 +23,8 @@ class Week
 	final Set<String> done = new HashSet<>();
 	/** Goals the player did not have yet when they were first checked this week. */
 	final Set<String> open = new HashSet<>();
+	/** Open goals the player got without the group storage. Putting the item in there later does not undo that. */
+	final Set<String> got = new HashSet<>();
 
 	static LocalDate mondayOf(LocalDate day)
 	{
@@ -52,8 +54,29 @@ class Week
 				(Advisor.isDone(goal, state) ? done : open).add(goal.id);
 				changed = true;
 			}
+			if (open.contains(goal.id) && !got.contains(goal.id) && Advisor.isDone(goal, state))
+			{
+				if (isOwn(goal, state))
+				{
+					got.add(goal.id);
+				}
+				else
+				{
+					// It was in the group storage all along.
+					open.remove(goal.id);
+					done.add(goal.id);
+				}
+				changed = true;
+			}
 		}
 		return changed;
+	}
+
+	/** True when the player has it without anything from the group storage. */
+	private static boolean isOwn(CoachData.Goal goal, PlayerState state)
+	{
+		return goal.parts == null || goal.parts.stream().allMatch(part -> part.items.stream()
+			.anyMatch(id -> state.items.containsKey(id) && !state.fromGroup.contains(id)));
 	}
 
 	/** True while there are items that can only be checked in the bank. */
@@ -78,7 +101,7 @@ class Week
 
 	String save()
 	{
-		return monday + "|" + join(xp) + "|" + join(kills) + "|" + String.join(",", done) + "|" + String.join(",", open);
+		return monday + "|" + join(xp) + "|" + join(kills) + "|" + String.join(",", done) + "|" + String.join(",", open) + "|" + String.join(",", got);
 	}
 
 	/** Returns null when nothing usable was saved. */
@@ -89,8 +112,8 @@ class Week
 			return null;
 		}
 		final String[] parts = saved.split("\\|", -1);
-		// The first version saved four parts, without the open goals.
-		if (parts.length != 4 && parts.length != 5)
+		// Older versions saved four parts, without the open goals, or five.
+		if (parts.length < 4 || parts.length > 6)
 		{
 			return null;
 		}
@@ -101,9 +124,13 @@ class Week
 			split(parts[1], week.xp);
 			split(parts[2], week.kills);
 			Arrays.stream(parts[3].split(",")).filter(id -> !id.isEmpty()).forEach(week.done::add);
-			if (parts.length == 5)
+			if (parts.length > 4)
 			{
 				Arrays.stream(parts[4].split(",")).filter(id -> !id.isEmpty()).forEach(week.open::add);
+			}
+			if (parts.length > 5)
+			{
+				Arrays.stream(parts[5].split(",")).filter(id -> !id.isEmpty()).forEach(week.got::add);
 			}
 			return week;
 		}

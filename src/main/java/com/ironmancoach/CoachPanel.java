@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
@@ -30,6 +31,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.SwingConstants;
+import javax.swing.SwingWorker;
 import net.runelite.api.Skill;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.SkillIconManager;
@@ -38,9 +40,12 @@ import net.runelite.client.ui.DynamicGridLayout;
 import net.runelite.client.ui.FontManager;
 import net.runelite.client.ui.PluginPanel;
 import net.runelite.client.util.LinkBrowser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 class CoachPanel extends PluginPanel
 {
+	private static final Logger log = LoggerFactory.getLogger(CoachPanel.class);
 	/** Text widths in html pixels, which Swing draws about 1.3 times as wide. */
 	private static final int FULL_TEXT = 155;
 	private static final int WIDE_TEXT = 112;
@@ -148,10 +153,19 @@ class CoachPanel extends PluginPanel
 	/** The last upgrades, and everything they depend on. */
 	private List<GearAdvisor.Upgrade> lastUpgrades;
 	private List<Object> lastUpgradesFor;
-	/** The last gear for a whole run, and everything it depends on. */
-	private RunAdvisor lastRun;
-	private List<Object> lastRunFor;
+	private RunResult lastRun;
+	/** What the gear for a whole run is being worked out for at the moment, or null. */
+	private List<Object> workingOn;
 	private PlayerState state;
+
+	/** The gear for a whole run with its upgrades, and everything that depends on. */
+	private static class RunResult
+	{
+		String place;
+		List<Object> reasons;
+		RunAdvisor run;
+		List<GearAdvisor.Upgrade> upgrades;
+	}
 
 	CoachPanel(CoachData data, Advisor advisor, ItemManager itemManager, SkillIconManager skillIconManager, Actions actions)
 	{
@@ -216,6 +230,8 @@ class CoachPanel extends PluginPanel
 		if (state == null)
 		{
 			going = null;
+			lastRun = null;
+			workingOn = null;
 		}
 		if (active)
 		{
@@ -748,16 +764,66 @@ class CoachPanel extends PluginPanel
 			ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
 	}
 
-	/** Choosing gear for a whole run takes a while, so it is kept until something changes. */
-	private RunAdvisor run(CoachData.Source source)
+	/**
+	 * Choosing gear for a whole run takes a while, so it happens in the background and is kept until something changes.
+	 * Until it is ready this gives the previous result for the same run, or null.
+	 */
+	private RunResult run(CoachData.Source source)
 	{
-		final List<Object> reasons = reasons(source.id, Collections.emptySet());
-		if (!reasons.equals(lastRunFor))
+		final Map<String, Equip> candidates = candidates();
+		final List<Object> reasons = reasons(source.id, candidates.keySet());
+		if (lastRun != null && reasons.equals(lastRun.reasons))
 		{
-			lastRun = RunAdvisor.of(data, state, source, effects);
-			lastRunFor = reasons;
+			return lastRun;
 		}
-		return lastRun;
+		if (!reasons.equals(workingOn))
+		{
+			workingOn = reasons;
+			workOut(source, state, candidates, reasons);
+		}
+		return lastRun != null && lastRun.place.equals(source.id) ? lastRun : null;
+	}
+
+	private void workOut(CoachData.Source source, PlayerState account, Map<String, Equip> candidates, List<Object> reasons)
+	{
+		new SwingWorker<RunResult, Void>()
+		{
+			@Override
+			protected RunResult doInBackground()
+			{
+				final ItemEffects own = new ItemEffects(data);
+				final RunResult result = new RunResult();
+				result.place = source.id;
+				result.reasons = reasons;
+				result.run = RunAdvisor.of(data, account, source, own);
+				result.upgrades = result.run.start == null ? Collections.emptyList() : result.run.upgrades(account.gear, candidates, own);
+				return result;
+			}
+
+			@Override
+			protected void done()
+			{
+				if (workingOn != reasons)
+				{
+					// Something else was asked for in the meantime.
+					return;
+				}
+				try
+				{
+					lastRun = get();
+					workingOn = null;
+				}
+				catch (InterruptedException | ExecutionException e)
+				{
+					log.warn("Could not work out the gear for {}", source.id, e);
+					return;
+				}
+				if (active)
+				{
+					rebuild();
+				}
+			}
+		}.execute();
 	}
 
 	/** Everything that a choice of gear depends on. */
@@ -770,7 +836,13 @@ class CoachPanel extends PluginPanel
 	/** One set of gear and switches for a whole raid or all waves. */
 	private void fillRun(CoachData.Source source)
 	{
-		final RunAdvisor run = run(source);
+		final RunResult result = run(source);
+		if (result == null)
+		{
+			content.add(text("Working out the best setup for the whole run...", SOFT, FULL_TEXT));
+			return;
+		}
+		final RunAdvisor run = result.run;
 		if (run.start == null)
 		{
 			content.add(text("No suitable weapons found in your bank for this.", WARN, FULL_TEXT));
@@ -816,7 +888,10 @@ class CoachPanel extends PluginPanel
 		{
 			content.add(text(source.target.note, WARN, FULL_TEXT));
 		}
-		addRunUpgrades(source, run);
+		// Upgrades for the longest fights, counted for the share of the run they help in.
+		lastUpgrades = result.upgrades;
+		lastUpgradesFor = null;
+		showUpgrades("BEST UPGRADES FOR THE WHOLE RUN");
 		addAchievements(source);
 	}
 
@@ -839,19 +914,6 @@ class CoachPanel extends PluginPanel
 			list.add(text(weapon.name + (part.now.spell == null ? "" : ", " + part.now.spell) + (change.isEmpty() ? "" : "<br>Switch to: " + change), SOFT, FULL_TEXT - 10));
 		}
 		content.add(list);
-	}
-
-	/** Upgrades for the longest fights, counted for the share of the run they help in. */
-	private void addRunUpgrades(CoachData.Source source, RunAdvisor run)
-	{
-		final Map<String, Equip> candidates = candidates();
-		final List<Object> reasons = reasons(source.id + "run", candidates.keySet());
-		if (!reasons.equals(lastUpgradesFor))
-		{
-			lastUpgrades = run.upgrades(state.gear, candidates, effects);
-			lastUpgradesFor = reasons;
-		}
-		showUpgrades("BEST UPGRADES FOR THE WHOLE RUN");
 	}
 
 	private void go(Trip trip)
@@ -1166,9 +1228,10 @@ class CoachPanel extends PluginPanel
 		}
 		if (source.run != null)
 		{
-			final RunAdvisor run = run(source);
-			if (run.start != null)
+			final RunResult result = run(source);
+			if (result != null && result.run.start != null)
 			{
+				final RunAdvisor run = result.run;
 				addTrips(new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run));
 			}
 			return;

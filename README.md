@@ -34,7 +34,7 @@ Tells you which item, quest or skill to go for next on your ironman, and what yo
 ## How to use it
 
 1. Open the Ironman Coach panel in the sidebar.
-2. Open your bank once. The plugin remembers which relevant items you have.
+2. Open your bank once. The plugin remembers which relevant items you have. In a group? Open your group storage once too, those items count as well.
 3. Right-click any card to set it as your goal, show it on the map, open the wiki or hide it.
 
 Show in bank uses RuneLite's Bank Tags plugin. Run timers need RuneLite's Time Tracking plugin, and your own pace at bosses needs the Chat Commands plugin. Both are on by default.

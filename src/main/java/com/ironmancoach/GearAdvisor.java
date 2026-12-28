@@ -923,7 +923,7 @@ class GearAdvisor
 	private double landed(Setup setup, double hit)
 	{
 		final String key = setup.worn[Equip.WEAPON].key;
-		if (key.matches("(glacial temotli|sulphur blades|earthbound tecpatl|torag's hammers|tonalztics of ralos|dark bow).*"))
+		if (setup.worn[Equip.WEAPON].matches("(glacial temotli|sulphur blades|earthbound tecpatl|torag's hammers|tonalztics of ralos|dark bow).*"))
 		{
 			return hit * 2;
 		}
@@ -1188,7 +1188,7 @@ class GearAdvisor
 		{
 			return new double[]{1.2, 1.2};
 		}
-		if (target.wilderness && key.matches("(craw's bow|webweaver bow|viggora's chainmace|ursine chainmace|thammaron's sceptre|accursed sceptre).*"))
+		if (target.wilderness && setup.worn[Equip.WEAPON].matches("(craw's bow|webweaver bow|viggora's chainmace|ursine chainmace|thammaron's sceptre|accursed sceptre).*"))
 		{
 			return new double[]{1.5, 1.5};
 		}
@@ -1234,7 +1234,7 @@ class GearAdvisor
 		{
 			return new double[]{bane(0.05), bane(0.05)};
 		}
-		if (key.matches(OBSIDIAN))
+		if (setup.worn[Equip.WEAPON].matches(OBSIDIAN))
 		{
 			final double set = wears(setup, "obsidian") ? 1.1 : 1;
 			return new double[]{set, set * (is(setup, Equip.NECK, "berserker necklace") ? 1.2 : 1)};

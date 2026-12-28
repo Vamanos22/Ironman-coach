@@ -92,6 +92,8 @@ public class IronmanCoachPlugin extends Plugin
 	private static final String KEY_GEAR = "gear";
 	private static final String KEY_WEEK = "week";
 	private static final String KEY_POTIONS = "potions";
+	private static final String KEY_GROUP = "groupStorage";
+	private static final String KEY_GROUP_GEAR = "groupGear";
 	private static final String BANK_TAG = "_ironmancoach_";
 	/** The game's lists of Combat Achievements, from easy to grandmaster, and the names of the monsters. */
 	private static final int[] ACHIEVEMENTS = {3981, 3982, 3983, 3984, 3985, 3986};
@@ -175,6 +177,12 @@ public class IronmanCoachPlugin extends Plugin
 	/** Doses in the potion storage, by the id of the potion with one dose. */
 	private Map<Integer, Integer> storedPotions = new HashMap<>();
 	private boolean potionsChanged;
+	/** What was in the shared storage of a group ironman the last time it was open. */
+	private Map<Integer, Integer> groupItems = new HashMap<>();
+	private Set<Integer> groupGear = new HashSet<>();
+	/** Everything seen in there since the last refresh, because an item can be taken out quickly. */
+	private final Set<Integer> seenInGroup = new HashSet<>();
+	private boolean groupChanged;
 	private final List<Achievement> achievements = new ArrayList<>();
 	/** What the player is preparing for, or null. */
 	private Trip trip;
@@ -379,6 +387,10 @@ public class IronmanCoachPlugin extends Plugin
 		bankItems = null;
 		storedPotions = new HashMap<>();
 		potionsChanged = false;
+		groupItems = new HashMap<>();
+		groupGear = new HashSet<>();
+		seenInGroup.clear();
+		groupChanged = false;
 		trip = null;
 		lastForgotten = List.of();
 		bankGear = new HashSet<>();
@@ -426,6 +438,10 @@ public class IronmanCoachPlugin extends Plugin
 			potionsChanged = true;
 			dirty = true;
 		}
+		else if (event.getContainerId() == InventoryID.INV_GROUP_TEMP)
+		{
+			groupChanged = true;
+		}
 		else if (event.getContainerId() == InventoryID.INV || event.getContainerId() == InventoryID.WORN)
 		{
 			// Something may have gone in or out of the potion storage.
@@ -456,11 +472,32 @@ public class IronmanCoachPlugin extends Plugin
 			potionsChanged = false;
 			readStoredPotions();
 		}
+		// Only while it is open: what comes in when it closes says nothing about the contents.
+		if (groupChanged && client.getWidget(InterfaceID.SharedBank.ITEMS) != null)
+		{
+			groupChanged = false;
+			readGroupStorage();
+		}
 		if (dirty && ticks % REFRESH_TICKS == 0)
 		{
 			refresh();
 		}
 		ticks++;
+	}
+
+	private void readGroupStorage()
+	{
+		final ItemContainer container = client.getItemContainer(InventoryID.INV_GROUP_TEMP);
+		if (container == null)
+		{
+			return;
+		}
+		groupItems = relevantIn(container);
+		groupGear = wearableIn(container);
+		seenInGroup.addAll(groupItems.keySet());
+		save(KEY_GROUP, groupItems.entrySet().stream().map(e -> e.getKey() + ":" + e.getValue()).collect(Collectors.toList()));
+		save(KEY_GROUP_GEAR, groupGear);
+		dirty = true;
 	}
 
 	private void loadProfile()
@@ -492,6 +529,15 @@ public class IronmanCoachPlugin extends Plugin
 				final String[] parts = saved.split(":");
 				storedPotions.put(Integer.valueOf(parts[0]), Integer.parseInt(parts[1]));
 			}
+		}
+		if (groupItems.isEmpty())
+		{
+			for (String saved : load(KEY_GROUP))
+			{
+				final String[] parts = saved.split(":");
+				groupItems.put(Integer.valueOf(parts[0]), Integer.parseInt(parts[1]));
+			}
+			load(KEY_GROUP_GEAR).forEach(id -> groupGear.add(Integer.valueOf(id)));
 		}
 		week = Week.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_WEEK));
 		pinned = configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED);
@@ -650,6 +696,7 @@ public class IronmanCoachPlugin extends Plugin
 	private void readGear(PlayerState state)
 	{
 		final Set<Integer> ids = new HashSet<>(bankGear);
+		ids.addAll(groupGear);
 		ids.addAll(wearableIn(client.getItemContainer(InventoryID.INV)));
 		ids.addAll(wearableIn(client.getItemContainer(InventoryID.WORN)));
 		ids.forEach(id -> equip(id).ifPresent(state.gear::add));
@@ -699,6 +746,10 @@ public class IronmanCoachPlugin extends Plugin
 		state.questPoints = client.getVarpValue(VarPlayerID.QP);
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.INV)));
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.WORN)));
+		addItems(state, groupItems);
+		state.fromGroup.addAll(groupItems.keySet());
+		state.fromGroup.addAll(seenInGroup);
+		seenInGroup.clear();
 		if (bankItems != null)
 		{
 			addItems(state, bankItems);
