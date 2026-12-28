@@ -1,0 +1,1021 @@
+package com.ironmancoach;
+
+import com.google.gson.Gson;
+import com.google.inject.Provides;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
+import javax.inject.Inject;
+import javax.swing.SwingUtilities;
+import net.runelite.api.Client;
+import net.runelite.api.EnumComposition;
+import net.runelite.api.EnumID;
+import net.runelite.api.GameState;
+import net.runelite.api.Item;
+import net.runelite.api.ItemContainer;
+import net.runelite.api.Quest;
+import net.runelite.api.QuestState;
+import net.runelite.api.ScriptID;
+import net.runelite.api.Skill;
+import net.runelite.api.StructComposition;
+import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.GameTick;
+import net.runelite.api.events.ItemContainerChanged;
+import net.runelite.api.events.ScriptPreFired;
+import net.runelite.api.events.StatChanged;
+import net.runelite.api.events.WidgetClosed;
+import net.runelite.api.gameval.DBTableID;
+import net.runelite.api.gameval.InterfaceID;
+import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.VarPlayerID;
+import net.runelite.api.gameval.VarbitID;
+import net.runelite.client.Notifier;
+import net.runelite.client.callback.ClientThread;
+import net.runelite.client.config.ConfigManager;
+import net.runelite.client.config.Notification;
+import net.runelite.client.eventbus.EventBus;
+import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ConfigChanged;
+import net.runelite.client.events.NpcLootReceived;
+import net.runelite.client.events.PluginMessage;
+import net.runelite.client.game.ItemEquipmentStats;
+import net.runelite.client.game.ItemManager;
+import net.runelite.client.game.ItemStats;
+import net.runelite.client.game.SkillIconManager;
+import net.runelite.client.plugins.Plugin;
+import net.runelite.client.plugins.PluginDependency;
+import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.plugins.banktags.BankTagsPlugin;
+import net.runelite.client.plugins.banktags.BankTagsService;
+import net.runelite.client.plugins.banktags.TagManager;
+import net.runelite.client.plugins.banktags.tabs.Layout;
+import net.runelite.client.plugins.banktags.tabs.LayoutManager;
+import net.runelite.client.ui.ClientToolbar;
+import net.runelite.client.ui.NavigationButton;
+import net.runelite.client.ui.overlay.worldmap.WorldMapPoint;
+import net.runelite.client.ui.overlay.worldmap.WorldMapPointManager;
+import net.runelite.client.util.ImageUtil;
+
+@PluginDescriptor(
+	name = "Ironman Coach",
+	description = "Tells ironmen which item, quest or skill to go for next",
+	tags = {"ironman", "progression", "goals", "gear", "skills"}
+)
+@PluginDependency(BankTagsPlugin.class)
+public class IronmanCoachPlugin extends Plugin
+{
+	private static final String TIME_TRACKING = "timetracking";
+	/** Slayer target that stands for a boss task. */
+	private static final int BOSS_TARGET = 98;
+	private static final String KEY_BANK = "bank";
+	private static final String KEY_HIDDEN = "hidden";
+	private static final String KEY_PINNED = "pinned";
+	private static final String KEY_PACE = "pace.";
+	private static final String KEY_GEAR = "gear";
+	private static final String KEY_WEEK = "week";
+	private static final String KEY_POTIONS = "potions";
+	private static final String BANK_TAG = "_ironmancoach_";
+	/** The game's lists of Combat Achievements, from easy to grandmaster, and the names of the monsters. */
+	private static final int[] ACHIEVEMENTS = {3981, 3982, 3983, 3984, 3985, 3986};
+	private static final int ACHIEVEMENT_MONSTERS = 3971;
+	private static final int ACHIEVEMENT_ID = 1306;
+	private static final int ACHIEVEMENT_NAME = 1308;
+	private static final int ACHIEVEMENT_DESCRIPTION = 1309;
+	private static final int ACHIEVEMENT_MONSTER = 1312;
+	/** Each of these holds 32 achievements. */
+	private static final int[] ACHIEVED = {
+		VarPlayerID.CA_TASK_COMPLETED_0, VarPlayerID.CA_TASK_COMPLETED_1, VarPlayerID.CA_TASK_COMPLETED_2,
+		VarPlayerID.CA_TASK_COMPLETED_3, VarPlayerID.CA_TASK_COMPLETED_4, VarPlayerID.CA_TASK_COMPLETED_5,
+		VarPlayerID.CA_TASK_COMPLETED_6, VarPlayerID.CA_TASK_COMPLETED_7, VarPlayerID.CA_TASK_COMPLETED_8,
+		VarPlayerID.CA_TASK_COMPLETED_9, VarPlayerID.CA_TASK_COMPLETED_10, VarPlayerID.CA_TASK_COMPLETED_11,
+		VarPlayerID.CA_TASK_COMPLETED_12, VarPlayerID.CA_TASK_COMPLETED_13, VarPlayerID.CA_TASK_COMPLETED_14,
+		VarPlayerID.CA_TASK_COMPLETED_15, VarPlayerID.CA_TASK_COMPLETED_16, VarPlayerID.CA_TASK_COMPLETED_17,
+		VarPlayerID.CA_TASK_COMPLETED_18, VarPlayerID.CA_TASK_COMPLETED_19, VarPlayerID.CA_TASK_COMPLETED_20
+	};
+	private static final int[] POUCH_RUNES = {VarbitID.RUNE_POUCH_TYPE_1, VarbitID.RUNE_POUCH_TYPE_2, VarbitID.RUNE_POUCH_TYPE_3,
+		VarbitID.RUNE_POUCH_TYPE_4, VarbitID.RUNE_POUCH_TYPE_5, VarbitID.RUNE_POUCH_TYPE_6};
+	private static final int[] POUCH_AMOUNTS = {VarbitID.RUNE_POUCH_QUANTITY_1, VarbitID.RUNE_POUCH_QUANTITY_2, VarbitID.RUNE_POUCH_QUANTITY_3,
+		VarbitID.RUNE_POUCH_QUANTITY_4, VarbitID.RUNE_POUCH_QUANTITY_5, VarbitID.RUNE_POUCH_QUANTITY_6};
+	/** Where the Chat Commands plugin keeps kill counts. */
+	private static final String KILL_COUNT = "killcount";
+	private static final String SHORTEST_PATH = "shortestpath";
+	/** Ticks between checks; quests and run times are read every tenth check. */
+	private static final int REFRESH_TICKS = 10;
+
+	@Inject
+	private Client client;
+
+	@Inject
+	private ClientThread clientThread;
+
+	@Inject
+	private ClientToolbar clientToolbar;
+
+	@Inject
+	private ConfigManager configManager;
+
+	@Inject
+	private ItemManager itemManager;
+
+	@Inject
+	private SkillIconManager skillIconManager;
+
+	@Inject
+	private Gson gson;
+
+	@Inject
+	private Notifier notifier;
+
+	@Inject
+	private EventBus eventBus;
+
+	@Inject
+	private WorldMapPointManager worldMapPointManager;
+
+	@Inject
+	private BankTagsService bankTags;
+
+	@Inject
+	private TagManager tagManager;
+
+	@Inject
+	private LayoutManager layoutManager;
+
+	@Inject
+	private IronmanCoachConfig config;
+
+	private CoachData data;
+	private CoachPanel panel;
+	private NavigationButton navButton;
+
+	/** Item ids the goals ask about; nothing else is remembered. */
+	private final Set<Integer> relevantItems = new HashSet<>();
+	private final Set<Quest> relevantQuests = new HashSet<>();
+	private final Set<Integer> relevantVarbits = new HashSet<>();
+
+	private Map<Integer, Integer> bankItems;
+	/** Doses in the potion storage, by the id of the potion with one dose. */
+	private Map<Integer, Integer> storedPotions = new HashMap<>();
+	private boolean potionsChanged;
+	private final List<Achievement> achievements = new ArrayList<>();
+	/** What the player is preparing for, or null. */
+	private Trip trip;
+	private List<String> lastForgotten = List.of();
+	/** Ids of everything in the bank that can be worn. */
+	private Set<Integer> bankGear = new HashSet<>();
+	/** Bonuses per item id; an empty value means it cannot be worn. */
+	private final Map<Integer, Optional<Equip>> equipment = new HashMap<>();
+	/** Levels needed to wear an item, by item id. */
+	private final Map<Integer, Map<String, Integer>> wearLevels = new HashMap<>();
+	private Week week;
+	private String pinned;
+	private final Map<String, Pace> paces = new HashMap<>();
+	private WorldMapPoint mapPoint;
+	private BufferedImage icon;
+	private Set<String> hidden = new HashSet<>();
+	private final Set<String> finishedQuests = new HashSet<>();
+	/** Runs that were still growing at the last check, so a notification comes only once. */
+	private final Set<String> growing = new HashSet<>();
+	private boolean profileLoaded;
+	private boolean dirty;
+	private int ticks;
+
+	@Provides
+	IronmanCoachConfig provideConfig(ConfigManager configManager)
+	{
+		return configManager.getConfig(IronmanCoachConfig.class);
+	}
+
+	@Override
+	protected void startUp() throws Exception
+	{
+		data = read("data.json", CoachData.class);
+		loadLevels();
+		collectRelevant();
+
+		final Advisor advisor = new Advisor(data);
+		panel = new CoachPanel(data, advisor, itemManager, skillIconManager, new CoachPanel.Actions()
+		{
+			@Override
+			public void hide(String key)
+			{
+				clientThread.invoke(() -> IronmanCoachPlugin.this.hide(key));
+			}
+
+			@Override
+			public void unhideAll()
+			{
+				clientThread.invoke(IronmanCoachPlugin.this::unhideAll);
+			}
+
+			@Override
+			public void pin(String key)
+			{
+				clientThread.invoke(() -> IronmanCoachPlugin.this.pin(key));
+			}
+
+			@Override
+			public void showOnMap(Suggestion suggestion)
+			{
+				clientThread.invoke(() -> IronmanCoachPlugin.this.showOnMap(suggestion));
+			}
+
+			@Override
+			public void prepare(Trip trip)
+			{
+				clientThread.invoke(() -> IronmanCoachPlugin.this.prepare(trip));
+			}
+		});
+
+		icon = ImageUtil.loadImageResource(IronmanCoachPlugin.class, "icon.png");
+		navButton = NavigationButton.builder()
+			.tooltip("Ironman Coach")
+			.icon(icon)
+			.priority(6)
+			.panel(panel)
+			.build();
+		clientToolbar.addNavigation(navButton);
+		tagManager.registerTag(BANK_TAG, this::isForTrip);
+		resetSession();
+	}
+
+	@Override
+	protected void shutDown()
+	{
+		clientToolbar.removeNavigation(navButton);
+		clientThread.invoke(() -> prepare(null));
+		tagManager.unregisterTag(BANK_TAG);
+		achievements.clear();
+		clearMap();
+		icon = null;
+		navButton = null;
+		panel = null;
+		data = null;
+		relevantItems.clear();
+		relevantQuests.clear();
+		relevantVarbits.clear();
+		equipment.clear();
+		wearLevels.clear();
+		resetSession();
+	}
+
+	private <T> T read(String file, Class<T> type) throws IOException
+	{
+		try (InputStream in = IronmanCoachPlugin.class.getResourceAsStream(file);
+			Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8))
+		{
+			return gson.fromJson(reader, type);
+		}
+	}
+
+	/** The file groups item ids by the levels they need, written as "ATTACK:75 STRENGTH:75". */
+	private void loadLevels() throws IOException
+	{
+		final CoachData.WearLevels groups = read("wear.json", CoachData.WearLevels.class);
+		groups.forEach((levels, ids) ->
+		{
+			final Map<String, Integer> needs = new LinkedHashMap<>();
+			for (String level : levels.split(" "))
+			{
+				final String[] parts = level.split(":");
+				needs.put(parts[0], Integer.valueOf(parts[1]));
+			}
+			for (String id : ids.split(","))
+			{
+				wearLevels.put(Integer.valueOf(id), needs);
+			}
+		});
+	}
+
+	private void addQuests(List<String> quests)
+	{
+		if (quests != null)
+		{
+			quests.forEach(quest -> relevantQuests.add(Quest.valueOf(quest)));
+		}
+	}
+
+	private void collectRelevant()
+	{
+		for (CoachData.Source source : data.sources)
+		{
+			addQuests(source.quests);
+			if (source.adviceGear != null)
+			{
+				source.adviceGear.forEach(gear -> relevantItems.addAll(gear.items));
+			}
+			if (source.target != null)
+			{
+				relevantVarbits.add(source.target.rigourVarbit);
+				relevantVarbits.add(source.target.auguryVarbit);
+				if (source.target.mustWear != null && source.target.mustWear.unlessVarbit != 0)
+				{
+					relevantVarbits.add(source.target.mustWear.unlessVarbit);
+				}
+			}
+		}
+		for (CoachData.Goal goal : data.goals)
+		{
+			if (goal.parts != null)
+			{
+				goal.parts.forEach(part -> relevantItems.addAll(part.items));
+			}
+			if (goal.steps != null)
+			{
+				goal.steps.forEach(step -> relevantItems.addAll(step.items));
+			}
+			if (goal.varbits != null)
+			{
+				relevantVarbits.addAll(goal.varbits);
+			}
+			addQuests(goal.quests);
+		}
+		data.supplies.values().forEach(kinds -> kinds.forEach(item -> relevantItems.addAll(item.ids)));
+		relevantQuests.add(Quest.DESERT_TREASURE_I);
+		relevantQuests.add(Quest.A_KINGDOM_DIVIDED);
+		for (CoachData.SkillPlan plan : data.skills)
+		{
+			for (CoachData.Method method : plan.methods)
+			{
+				if (method.quest != null)
+				{
+					relevantQuests.add(Quest.valueOf(method.quest));
+				}
+				if (method.materials != null)
+				{
+					method.materials.forEach(material -> relevantItems.addAll(material.items));
+				}
+			}
+		}
+	}
+
+	private void resetSession()
+	{
+		bankItems = null;
+		storedPotions = new HashMap<>();
+		potionsChanged = false;
+		trip = null;
+		lastForgotten = List.of();
+		bankGear = new HashSet<>();
+		week = null;
+		hidden = new HashSet<>();
+		finishedQuests.clear();
+		growing.clear();
+		paces.clear();
+		pinned = null;
+		profileLoaded = false;
+		dirty = false;
+		ticks = 0;
+	}
+
+	@Subscribe
+	public void onGameStateChanged(GameStateChanged event)
+	{
+		if (event.getGameState() == GameState.LOGIN_SCREEN)
+		{
+			resetSession();
+			final CoachPanel target = panel;
+			SwingUtilities.invokeLater(() -> target.showState(null));
+		}
+	}
+
+	@Subscribe
+	public void onStatChanged(StatChanged event)
+	{
+		dirty = true;
+	}
+
+	@Subscribe
+	public void onItemContainerChanged(ItemContainerChanged event)
+	{
+		if (event.getContainerId() == InventoryID.BANK)
+		{
+			bankItems = relevantIn(event.getItemContainer());
+			bankGear = wearableIn(event.getItemContainer());
+			if (profileLoaded)
+			{
+				saveBank();
+			}
+			potionsChanged = true;
+			dirty = true;
+		}
+		else if (event.getContainerId() == InventoryID.INV || event.getContainerId() == InventoryID.WORN)
+		{
+			// Something may have gone in or out of the potion storage.
+			potionsChanged = true;
+			dirty = true;
+		}
+	}
+
+	@Subscribe
+	public void onGameTick(GameTick event)
+	{
+		if (!profileLoaded)
+		{
+			if (configManager.getRSProfileKey() == null)
+			{
+				return;
+			}
+			loadProfile();
+		}
+
+		if (ticks % (REFRESH_TICKS * 10) == 0)
+		{
+			readQuests();
+			dirty = true;
+		}
+		if (potionsChanged && client.getWidget(InterfaceID.Bankmain.UNIVERSE) != null)
+		{
+			potionsChanged = false;
+			readStoredPotions();
+		}
+		if (dirty && ticks % REFRESH_TICKS == 0)
+		{
+			refresh();
+		}
+		ticks++;
+	}
+
+	private void loadProfile()
+	{
+		profileLoaded = true;
+		hidden = new HashSet<>(load(KEY_HIDDEN));
+		if (bankItems != null)
+		{
+			saveBank();
+		}
+		else if (configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_BANK) != null)
+		{
+			bankItems = new HashMap<>();
+			for (String saved : load(KEY_BANK))
+			{
+				// "id:quantity"; the first version saved only the id.
+				final String[] parts = saved.split(":");
+				bankItems.put(Integer.valueOf(parts[0]), parts.length > 1 ? Integer.parseInt(parts[1]) : 1);
+			}
+		}
+		if (bankGear.isEmpty())
+		{
+			load(KEY_GEAR).forEach(id -> bankGear.add(Integer.valueOf(id)));
+		}
+		if (storedPotions.isEmpty())
+		{
+			for (String saved : load(KEY_POTIONS))
+			{
+				final String[] parts = saved.split(":");
+				storedPotions.put(Integer.valueOf(parts[0]), Integer.parseInt(parts[1]));
+			}
+		}
+		week = Week.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_WEEK));
+		pinned = configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED);
+		for (CoachData.Source source : data.sources)
+		{
+			paces.put(source.id, Pace.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PACE + source.id)));
+		}
+	}
+
+	private List<String> load(String key)
+	{
+		final String value = configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, key);
+		return value == null || value.isEmpty() ? List.of() : Arrays.asList(value.split(","));
+	}
+
+	private void save(String key, Collection<?> values)
+	{
+		configManager.setRSProfileConfiguration(IronmanCoachConfig.GROUP, key,
+			values.stream().map(String::valueOf).sorted().collect(Collectors.joining(",")));
+	}
+
+	private void saveBank()
+	{
+		save(KEY_GEAR, bankGear);
+		save(KEY_BANK, bankItems.entrySet().stream().map(e -> e.getKey() + ":" + e.getValue()).collect(Collectors.toList()));
+	}
+
+	@Subscribe
+	public void onConfigChanged(ConfigChanged event)
+	{
+		// Chat Commands writes the new kill count here after every kill.
+		if (KILL_COUNT.equals(event.getGroup()) && event.getNewValue() != null)
+		{
+			for (CoachData.Source source : data.sources)
+			{
+				if (source.kc != null && isKillCountOf(source, event.getKey()))
+				{
+					completed(source);
+				}
+			}
+		}
+	}
+
+	@Subscribe
+	public void onNpcLootReceived(NpcLootReceived event)
+	{
+		final String name = event.getNpc().getName();
+		for (CoachData.Source source : data.sources)
+		{
+			if (source.npc != null && source.npc.equalsIgnoreCase(name))
+			{
+				completed(source);
+			}
+		}
+	}
+
+	private static boolean isKillCountOf(CoachData.Source source, String key)
+	{
+		// Raids add their mode to the name, and some bosses are written with "the".
+		return key.startsWith(source.kc) || key.startsWith("the " + source.kc);
+	}
+
+	private int killCount(String boss)
+	{
+		final Integer kills = configManager.getRSProfileConfiguration(KILL_COUNT, boss, int.class);
+		return kills == null ? 0 : kills;
+	}
+
+	private void completed(CoachData.Source source)
+	{
+		final Pace pace = paces.get(source.id);
+		if (pace != null && pace.complete(Instant.now().getEpochSecond(), source.perHour))
+		{
+			configManager.setRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PACE + source.id, pace.save());
+			dirty = true;
+		}
+	}
+
+	private void readQuests()
+	{
+		for (Quest quest : relevantQuests)
+		{
+			if (!finishedQuests.contains(quest.name()) && quest.getState(client) == QuestState.FINISHED)
+			{
+				finishedQuests.add(quest.name());
+			}
+		}
+	}
+
+	private Map<Integer, Integer> relevantIn(ItemContainer container)
+	{
+		final Map<Integer, Integer> found = new HashMap<>();
+		if (container != null)
+		{
+			for (Item item : container.getItems())
+			{
+				if (item.getQuantity() > 0 && relevantItems.contains(item.getId()))
+				{
+					found.merge(item.getId(), item.getQuantity(), Integer::sum);
+				}
+			}
+		}
+		return found;
+	}
+
+	private Set<Integer> wearableIn(ItemContainer container)
+	{
+		final Set<Integer> found = new HashSet<>();
+		if (container != null)
+		{
+			for (Item item : container.getItems())
+			{
+				if (item.getQuantity() > 0 && equip(item.getId()).isPresent())
+				{
+					found.add(item.getId());
+				}
+			}
+		}
+		return found;
+	}
+
+	private Optional<Equip> equip(int id)
+	{
+		return id <= 0 ? Optional.empty() : equipment.computeIfAbsent(id, this::readEquip);
+	}
+
+	private Optional<Equip> readEquip(int id)
+	{
+		final ItemStats stats = itemManager.getItemStats(id);
+		if (stats == null || !stats.isEquipable() || stats.getEquipment() == null)
+		{
+			return Optional.empty();
+		}
+		final ItemEquipmentStats bonuses = stats.getEquipment();
+		final Equip equip = new Equip();
+		equip.id = id;
+		equip.name = itemManager.getItemComposition(id).getName();
+		equip.key = equip.name.toLowerCase();
+		equip.slot = bonuses.getSlot();
+		equip.needs = wearLevels.getOrDefault(id, Collections.emptyMap());
+		equip.twoHanded = bonuses.isTwoHanded();
+		equip.stab = bonuses.getAstab();
+		equip.slash = bonuses.getAslash();
+		equip.crush = bonuses.getAcrush();
+		equip.magic = bonuses.getAmagic();
+		equip.ranged = bonuses.getArange();
+		equip.strength = bonuses.getStr();
+		equip.rangedStrength = bonuses.getRstr();
+		equip.magicDamage = bonuses.getMdmg();
+		equip.prayer = bonuses.getPrayer();
+		equip.speed = bonuses.getAspeed();
+		equip.defence = bonuses.getDstab() + bonuses.getDslash() + bonuses.getDcrush() + bonuses.getDmagic() + bonuses.getDrange();
+		return Optional.of(equip);
+	}
+
+	private void readGear(PlayerState state)
+	{
+		final Set<Integer> ids = new HashSet<>(bankGear);
+		ids.addAll(wearableIn(client.getItemContainer(InventoryID.INV)));
+		ids.addAll(wearableIn(client.getItemContainer(InventoryID.WORN)));
+		ids.forEach(id -> equip(id).ifPresent(state.gear::add));
+		for (CoachData.Goal goal : data.goals)
+		{
+			if (goal.parts != null && !Advisor.isDone(goal, state))
+			{
+				equip(goal.icon).ifPresent(item -> state.goalGear.put(goal.id, item));
+			}
+		}
+		data.extras.forEach(extra -> equip(extra.item).ifPresent(item -> state.extraGear.put(extra.name, item)));
+	}
+
+	/** Keeps the account as it was on Monday, so the panel can show what changed since. */
+	private void readWeek(PlayerState state)
+	{
+		final LocalDate today = LocalDate.now();
+		if (state.bankKnown && (week == null || !Week.mondayOf(today).equals(week.monday)))
+		{
+			week = Week.start(today, state, data.goals);
+			configManager.setRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_WEEK, week.save());
+		}
+		state.week = week;
+	}
+
+	private static void addItems(PlayerState state, Map<Integer, Integer> found)
+	{
+		found.forEach((id, quantity) -> state.items.merge(id, quantity, Integer::sum));
+	}
+
+	private void refresh()
+	{
+		dirty = false;
+
+		final PlayerState state = new PlayerState();
+		for (Skill skill : Skill.values())
+		{
+			state.levels.put(skill.name(), client.getRealSkillLevel(skill));
+			state.xp.put(skill.name(), client.getSkillExperience(skill));
+		}
+		state.finishedQuests.addAll(finishedQuests);
+		addItems(state, relevantIn(client.getItemContainer(InventoryID.INV)));
+		addItems(state, relevantIn(client.getItemContainer(InventoryID.WORN)));
+		if (bankItems != null)
+		{
+			addItems(state, bankItems);
+			addItems(state, storedPotions);
+			state.bankKnown = true;
+		}
+		for (int varbit : relevantVarbits)
+		{
+			if (client.getVarbitValue(varbit) > 0)
+			{
+				state.varbits.add(varbit);
+			}
+		}
+		state.hidden.addAll(hidden);
+		state.pinned = pinned;
+		for (CoachData.Source source : data.sources)
+		{
+			final double perHour = paces.get(source.id).perHour();
+			if (perHour > 0)
+			{
+				state.pace.put(source.id, perHour);
+			}
+			final int kills = source.kc == null ? 0 : killCount(source.kc) + killCount("the " + source.kc);
+			if (kills > 0)
+			{
+				state.killCounts.put(source.id, kills);
+			}
+		}
+		readSlayerTask(state);
+		state.slayerPoints = client.getVarbitValue(VarbitID.SLAYER_POINTS);
+		readRuns(state);
+		readGear(state);
+		readWeek(state);
+		readAchievements(state);
+
+		final CoachPanel target = panel;
+		SwingUtilities.invokeLater(() -> target.showState(state));
+	}
+
+	private void readSlayerTask(PlayerState state)
+	{
+		final int left = client.getVarpValue(VarPlayerID.SLAYER_COUNT);
+		if (left <= 0)
+		{
+			return;
+		}
+
+		final int target = client.getVarpValue(VarPlayerID.SLAYER_TARGET);
+		final int row;
+		if (target == BOSS_TARGET)
+		{
+			final List<Integer> bosses = client.getDBRowsByValue(DBTableID.SlayerTaskSublist.ID,
+				DBTableID.SlayerTaskSublist.COL_TASK_SUBTABLE_ID, 0, client.getVarbitValue(VarbitID.SLAYER_TARGET_BOSSID));
+			if (bosses.isEmpty())
+			{
+				return;
+			}
+			row = (Integer) client.getDBTableField(bosses.get(0), DBTableID.SlayerTaskSublist.COL_TASK, 0)[0];
+		}
+		else
+		{
+			final List<Integer> tasks = client.getDBRowsByValue(DBTableID.SlayerTask.ID, DBTableID.SlayerTask.COL_ID, 0, target);
+			if (tasks.isEmpty())
+			{
+				return;
+			}
+			row = tasks.get(0);
+		}
+		state.slayerTask = (String) client.getDBTableField(row, DBTableID.SlayerTask.COL_NAME_UPPERCASE, 0)[0];
+		state.slayerLeft = left;
+	}
+
+	/** The potion storage is not part of the bank container, so the game has to count it. */
+	private void readStoredPotions()
+	{
+		final Map<Integer, Integer> found = new HashMap<>();
+		for (int potion : client.getEnum(EnumID.POTIONSTORE_POTIONS).getIntVals())
+		{
+			client.runScript(ScriptID.POTIONSTORE_DOSES, potion);
+			final int doses = client.getIntStack()[0];
+			final int oneDose = client.getEnum(potion).getIntValue(1);
+			if (doses > 0 && relevantItems.contains(oneDose))
+			{
+				found.put(oneDose, doses);
+			}
+		}
+		if (!found.equals(storedPotions))
+		{
+			storedPotions = found;
+			dirty = true;
+			if (profileLoaded)
+			{
+				save(KEY_POTIONS, found.entrySet().stream().map(e -> e.getKey() + ":" + e.getValue()).collect(Collectors.toList()));
+			}
+		}
+	}
+
+	private void readAchievements(PlayerState state)
+	{
+		if (achievements.isEmpty())
+		{
+			final EnumComposition monsters = client.getEnum(ACHIEVEMENT_MONSTERS);
+			for (int tier = 0; tier < ACHIEVEMENTS.length; tier++)
+			{
+				for (int id : client.getEnum(ACHIEVEMENTS[tier]).getIntVals())
+				{
+					final StructComposition task = client.getStructComposition(id);
+					final String monster = monsters.getStringValue(task.getIntValue(ACHIEVEMENT_MONSTER));
+					if (monster == null)
+					{
+						continue;
+					}
+					final Achievement achievement = new Achievement();
+					achievement.id = task.getIntValue(ACHIEVEMENT_ID);
+					achievement.monster = Achievement.monsterKey(monster);
+					achievement.name = task.getStringValue(ACHIEVEMENT_NAME);
+					achievement.description = task.getStringValue(ACHIEVEMENT_DESCRIPTION);
+					achievement.tier = tier;
+					achievements.add(achievement);
+				}
+			}
+		}
+		state.achievements = List.copyOf(achievements);
+		for (Achievement task : achievements)
+		{
+			if (task.id / 32 < ACHIEVED.length && (client.getVarpValue(ACHIEVED[task.id / 32]) & 1 << task.id % 32) != 0)
+			{
+				state.achieved.add(task.id);
+			}
+		}
+	}
+
+	private boolean isForTrip(int item)
+	{
+		return trip != null && trip.contains(itemManager.canonicalize(item));
+	}
+
+	/** Chooses what to show in the bank, or nothing any more with null. */
+	private void prepare(Trip next)
+	{
+		trip = next;
+		lastForgotten = List.of();
+		if (next != null)
+		{
+			showInBank();
+			return;
+		}
+		if (BANK_TAG.equals(bankTags.getActiveTag()))
+		{
+			bankTags.closeBankTag();
+		}
+		layoutManager.removeLayout(BANK_TAG);
+	}
+
+	private void showInBank()
+	{
+		if (trip != null && client.getWidget(InterfaceID.Bankmain.UNIVERSE) != null)
+		{
+			layoutManager.saveLayout(new Layout(BANK_TAG, trip.layout()));
+			bankTags.openBankTag(BANK_TAG, BankTagsService.OPTION_HIDE_TAG_NAME | BankTagsService.OPTION_ITEMS_NOT_IN_LAYOUT_AT_BOTTOM);
+		}
+	}
+
+	/** Runs after the Bank Tags plugin, that opens the last tag by itself. */
+	@Subscribe(priority = -1)
+	public void onScriptPreFired(ScriptPreFired event)
+	{
+		if (event.getScriptId() == ScriptID.BANKMAIN_INIT)
+		{
+			potionsChanged = true;
+			if (trip != null)
+			{
+				showInBank();
+			}
+			else if (BANK_TAG.equals(bankTags.getActiveTag()))
+			{
+				bankTags.closeBankTag();
+			}
+		}
+	}
+
+	@Subscribe
+	public void onWidgetClosed(WidgetClosed event)
+	{
+		if (event.getGroupId() == InterfaceID.BANKMAIN && trip != null)
+		{
+			final List<String> forgotten = trip.forgotten(carried(), carriedNames());
+			if (!forgotten.isEmpty() && !forgotten.equals(lastForgotten))
+			{
+				notifier.notify(config.forgottenNotification(), "For " + trip.place + " you may still need: " + String.join(", ", forgotten) + ".");
+			}
+			lastForgotten = forgotten;
+		}
+	}
+
+	/** Everything in the inventory, worn, and in the rune pouch when that comes along. */
+	private Map<Integer, Integer> carried()
+	{
+		final Map<Integer, Integer> items = new HashMap<>();
+		for (int id : new int[]{InventoryID.INV, InventoryID.WORN})
+		{
+			final ItemContainer container = client.getItemContainer(id);
+			if (container != null)
+			{
+				Arrays.stream(container.getItems()).filter(item -> item.getQuantity() > 0)
+					.forEach(item -> items.merge(item.getId(), item.getQuantity(), Integer::sum));
+			}
+		}
+		if (data.supplies.get("pouch").stream().flatMap(pouch -> pouch.ids.stream()).anyMatch(items::containsKey))
+		{
+			final EnumComposition runes = client.getEnum(EnumID.RUNEPOUCH_RUNE);
+			for (int i = 0; i < POUCH_RUNES.length; i++)
+			{
+				final int amount = client.getVarbitValue(POUCH_AMOUNTS[i]);
+				if (amount > 0)
+				{
+					items.merge(runes.getIntValue(client.getVarbitValue(POUCH_RUNES[i])), amount, Integer::sum);
+				}
+			}
+		}
+		return items;
+	}
+
+	private Set<String> carriedNames()
+	{
+		final Set<String> names = new HashSet<>();
+		for (int id : new int[]{InventoryID.INV, InventoryID.WORN})
+		{
+			wearableIn(client.getItemContainer(id)).forEach(item -> equip(item).ifPresent(equip -> names.add(equip.name)));
+		}
+		return names;
+	}
+
+	private void readRuns(PlayerState state)
+	{
+		final RunStatus herbs = RunStatus.herbs(this::timeTracking);
+		final RunStatus birdhouses = RunStatus.birdhouses(this::timeTracking);
+		state.runs.add(herbs);
+		state.runs.add(birdhouses);
+		notifyWhenReady(herbs, config.herbNotification());
+		notifyWhenReady(birdhouses, config.birdhouseNotification());
+	}
+
+	private String timeTracking(String key)
+	{
+		return configManager.getRSProfileConfiguration(TIME_TRACKING, key);
+	}
+
+	private void notifyWhenReady(RunStatus run, Notification notification)
+	{
+		if (!run.ready(Instant.now().getEpochSecond()))
+		{
+			if (run.planted > 0)
+			{
+				growing.add(run.name);
+			}
+			else
+			{
+				growing.remove(run.name);
+			}
+		}
+		else if (growing.remove(run.name))
+		{
+			notifier.notify(notification, run.name + " ready.");
+		}
+	}
+
+	private void hide(String key)
+	{
+		if (profileLoaded && hidden.add(key))
+		{
+			save(KEY_HIDDEN, hidden);
+			refresh();
+		}
+	}
+
+	/** Sets a goal, or clears it when it already was one. */
+	private void pin(String key)
+	{
+		if (!profileLoaded)
+		{
+			return;
+		}
+		if (key.equals(pinned))
+		{
+			pinned = null;
+			configManager.unsetRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED);
+		}
+		else
+		{
+			pinned = key;
+			configManager.setRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED, key);
+		}
+		refresh();
+	}
+
+	/** Marks a place on the world map, or removes the mark when it was already there. */
+	private void showOnMap(Suggestion suggestion)
+	{
+		final WorldPoint place = new WorldPoint(suggestion.map.get(0), suggestion.map.get(1), 0);
+		final boolean shown = mapPoint != null && place.equals(mapPoint.getWorldPoint());
+		clearMap();
+		if (!shown)
+		{
+			mapPoint = new WorldMapPoint(place, icon);
+			mapPoint.setName("Ironman Coach");
+			mapPoint.setTooltip(suggestion.title);
+			mapPoint.setSnapToEdge(true);
+			mapPoint.setJumpOnClick(true);
+			worldMapPointManager.add(mapPoint);
+			// Draws a route when the Shortest Path plugin is installed; nothing happens without it.
+			eventBus.post(new PluginMessage(SHORTEST_PATH, "path", Map.of("target", place)));
+		}
+	}
+
+	private void clearMap()
+	{
+		if (mapPoint != null)
+		{
+			worldMapPointManager.remove(mapPoint);
+			mapPoint = null;
+			eventBus.post(new PluginMessage(SHORTEST_PATH, "clear"));
+		}
+	}
+
+	private void unhideAll()
+	{
+		if (profileLoaded)
+		{
+			hidden.clear();
+			save(KEY_HIDDEN, hidden);
+			refresh();
+		}
+	}
+}

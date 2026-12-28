@@ -1,0 +1,49 @@
+# Ironman Coach
+
+Tells you which item, quest or skill to go for next on your ironman, and what you still need for it.
+
+## What it does
+
+- **One clear answer.** The top card shows what to do now, where and why. Below it are the next best items, quests and skills.
+- **Checks requirements.** For every boss you see what you are missing, and which stats and gear are recommended first. Make a boss drop your goal and the missing steps move to the top.
+- **Counts drops together.** One boss with several upgrades beats a boss with one.
+- **Best gear from your bank.** Pick any boss, raid room or Slayer monster and see your strongest setup, plus which upgrades help the most there and where they come from. Upgrades that are quick to get are listed apart.
+- **Melee, ranged or magic.** Compares the three styles with your own gear, tells you which one is best and which one to avoid, and shows the setup for each. Slayer tasks that work with Ice Barrage show that as an extra option.
+- **Shows the weakness.** You see the defence of every monster per style, and how much weaker your next best weapons are.
+- **Knows what you can wear.** Items you do not have the levels for are never part of your setup. They show the level you need, and you can make that your goal.
+- **Knows what items do.** Set effects such as Void, crystal and obsidian, bonuses against dragons, demons and undead, enchanted bolts and more all count, and the panel explains them.
+- **Special attacks.** Shows which special attacks to open with at each boss, for example lowering its Defence first.
+- **Inventory setup.** For every boss, raid and Slayer monster it fills the 28 slots with what you own: switches, special attack weapons, potions, tools and food. What you are missing is marked in red. Potions in your potion storage count too.
+- **Show in bank.** One click shows only that gear and inventory in your bank, laid out like your equipment and inventory. When you close the bank without something you own, or without the right runes, you get a warning.
+- **Supplies for how many trips.** Shows how long your potions and food last, what runs out first, and how to make more of it.
+- **Combat Achievements.** Shows which ones are still open at each boss, the easiest first.
+- **Drop luck.** Next to the average number of kills you see how many players would have had the drop by now.
+- **Works well together.** Points out items that are stronger as a group, and which one you still need.
+- **Slayer help.** Tells you which tasks to do, skip or block, based on the goals you still have.
+- **Weekly progress.** Shows your XP, levels, kills and reached goals since Monday.
+- **Learns your pace.** After a few kills, times are based on your own kills per hour, banking included.
+- **Counts materials.** Skills show the method, how many materials you need, how many you already have, and where to get the rest.
+- **Plans your session.** Say how much time you have and get a plan with your runs in it.
+- **Slayer aware.** Bosses that need a task move to the top when you are on that task.
+- **Run timers.** Shows when your herb run and birdhouses are ready, with an optional notification.
+- **Shows the way.** Marks the place on the world map, and draws a route if you have the Shortest Path plugin.
+
+## How to use it
+
+1. Open the Ironman Coach panel in the sidebar.
+2. Open your bank once. The plugin remembers which relevant items you have.
+3. Right-click any card to set it as your goal, show it on the map, open the wiki or hide it.
+
+Show in bank uses RuneLite's Bank Tags plugin. Run timers need RuneLite's Time Tracking plugin, and your own pace at bosses needs the Chat Commands plugin. Both are on by default.
+
+## How the advice works
+
+Each goal has a value and an average time, and goals that give the most for your time come first. A goal you cannot do yet passes its value on to whatever blocks it. Gear is chosen by calculated damage per second with your best prayer and a potion. Spells count too. Runes are only checked when you close the bank. Not counted: Barrows set effects, how you survive, and boss phases with their own rules. The values, recommended stats and speeds are estimates, so treat the order as advice. They are in [`data.json`](src/main/resources/com/ironmancoach/data.json), and corrections are welcome.
+
+## Privacy
+
+Everything stays on your computer. The plugin sends nothing and makes no web requests. The Wiki button opens your browser.
+
+## Credits
+
+Drop rates were compiled with the help of [Log Adviser](https://github.com/SFranciscoSouza/LogAdviser) (BSD 2-Clause) and the OSRS Wiki. Monster stats come from the OSRS Wiki. Diary requirements and item bonuses come from RuneLite. Levels to wear items were compiled with the help of [tsps](https://github.com/RSPSApp/tsps) (BSD 2-Clause, Copyright (c) 2022-2026, dennisdev, xrsps). Combat formulas follow the OSRS Wiki. Combat Achievements are read from the game itself, with the list ids as used by [CA Boss Checklist](https://github.com/2hBuilds/ca-boss-checklist) (BSD 2-Clause).

@@ -1,0 +1,98 @@
+package com.ironmancoach;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+/** What to do with a Slayer task, from the goals that are still open and how good the task is in general. */
+class SlayerAdvisor
+{
+	private static final int SKIP_POINTS = 30;
+	private static final int BLOCK_POINTS = 100;
+
+	enum Verdict
+	{
+		DO, FINE, SKIP, BLOCK
+	}
+
+	static class Advice
+	{
+		String task;
+		Verdict verdict;
+		String text;
+	}
+
+	private final CoachData data;
+	private final PlayerState state;
+
+	SlayerAdvisor(CoachData data, PlayerState state)
+	{
+		this.data = data;
+		this.state = state;
+	}
+
+	Advice advise(String task)
+	{
+		final Advice advice = new Advice();
+		advice.task = task;
+		final String name = task.toLowerCase();
+		final List<String> wanted = goals(name);
+		final CoachData.Task known = data.tasks.stream().filter(t -> name.contains(t.match)).findFirst().orElse(null);
+		if (!wanted.isEmpty())
+		{
+			advice.verdict = Verdict.DO;
+			advice.text = "Do it, for: " + String.join(", ", wanted) + "." + (known != null && known.barrage ? " You can use Ice Barrage." : "");
+		}
+		else if (known == null)
+		{
+			advice.verdict = Verdict.FINE;
+			advice.text = "No strong opinion on this one.";
+		}
+		else
+		{
+			advice.verdict = Verdict.valueOf(known.verdict);
+			advice.text = known.why + (known.barrage && !known.why.contains("arrage") ? " You can use Ice Barrage." : "") + cost(advice.verdict);
+		}
+		return advice;
+	}
+
+	private String cost(Verdict verdict)
+	{
+		if (verdict == Verdict.BLOCK)
+		{
+			return state.slayerPoints >= BLOCK_POINTS ? " Blocking costs " + BLOCK_POINTS + " points; you have " + state.slayerPoints + "."
+				: " You need " + BLOCK_POINTS + " points to block it.";
+		}
+		if (verdict == Verdict.SKIP)
+		{
+			return state.slayerPoints >= SKIP_POINTS ? " Skipping costs " + SKIP_POINTS + " points; you have " + state.slayerPoints + "."
+				: " Too few points to skip; get a new task from Turael instead.";
+		}
+		return "";
+	}
+
+	/** Known tasks with this verdict for this account. */
+	List<Advice> with(Verdict verdict)
+	{
+		return data.tasks.stream()
+			.filter(task -> state.level("SLAYER") >= task.level)
+			.map(task -> advise(task.name))
+			.filter(advice -> advice.verdict == verdict)
+			.collect(Collectors.toList());
+	}
+
+	private List<String> goals(String task)
+	{
+		return data.goals.stream()
+			.filter(goal -> goal.source != null && !Advisor.isDone(goal, state) && !state.hidden.contains("goal:" + goal.id))
+			.filter(goal ->
+			{
+				final CoachData.Source source = data.sources.stream().filter(s -> s.id.equals(goal.source)).findFirst().orElseThrow(IllegalStateException::new);
+				return source.tasks != null && source.tasks.stream().anyMatch(task::contains)
+					&& (source.skills == null || source.skills.entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue()))
+					&& (source.quests == null || state.finishedQuests.containsAll(source.quests));
+			})
+			.map(goal -> goal.name)
+			.limit(4)
+			.collect(Collectors.toList());
+	}
+}

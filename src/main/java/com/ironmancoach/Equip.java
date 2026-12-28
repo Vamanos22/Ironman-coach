@@ -1,0 +1,64 @@
+package com.ironmancoach;
+
+import java.util.Collections;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/** An item that can be worn, with the bonuses that matter for choosing it. */
+class Equip
+{
+	static final int HEAD = 0;
+	static final int CAPE = 1;
+	static final int NECK = 2;
+	static final int WEAPON = 3;
+	static final int BODY = 4;
+	static final int SHIELD = 5;
+	static final int LEGS = 7;
+	static final int HANDS = 9;
+	static final int FEET = 10;
+	static final int RING = 12;
+	static final int AMMO = 13;
+	static final int SLOTS = 14;
+
+	int id;
+	String name;
+	/** The name in lower case, which is what the rules look at. */
+	String key;
+	int slot;
+	boolean twoHanded;
+	int stab;
+	int slash;
+	int crush;
+	int magic;
+	int ranged;
+	int strength;
+	int rangedStrength;
+	double magicDamage;
+	int prayer;
+	int speed;
+	/** All defence bonuses together. */
+	int defence;
+
+	/** Levels needed to wear it, by skill enum name. */
+	Map<String, Integer> needs = Collections.emptyMap();
+
+	boolean wearable(PlayerState state)
+	{
+		return needs.entrySet().stream().allMatch(need -> state.level(need.getKey()) >= need.getValue());
+	}
+
+	/** The levels the player still lacks, for example "75 Ranged". */
+	String missing(PlayerState state)
+	{
+		return needs.entrySet().stream()
+			.filter(need -> state.level(need.getKey()) < need.getValue())
+			.map(need -> need.getValue() + " " + Advisor.skillName(need.getKey()))
+			.collect(Collectors.joining(", "));
+	}
+
+	/** Broken and empty items cannot be used as they are. */
+	boolean usable()
+	{
+		return !key.matches(".*(\\(uncharged\\)|\\(inactive\\)|\\(broken\\)|\\(empty\\)|\\(damaged\\)| 0$).*");
+	}
+}

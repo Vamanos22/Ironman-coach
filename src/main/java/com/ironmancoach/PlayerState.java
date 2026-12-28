@@ -1,0 +1,67 @@
+package com.ironmancoach;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/** A snapshot of the account. Skills and quests are keyed by their enum name. */
+class PlayerState
+{
+	final Map<String, Integer> xp = new HashMap<>();
+	final Map<String, Integer> levels = new HashMap<>();
+	final Set<String> finishedQuests = new HashSet<>();
+	/** Quantity per item id, for the items the data asks about. */
+	final Map<Integer, Integer> items = new HashMap<>();
+	final Set<Integer> varbits = new HashSet<>();
+	/** Suggestions the player marked as done or not wanted. */
+	final Set<String> hidden = new HashSet<>();
+	/** Key of the suggestion the player set as goal, or null. */
+	String pinned;
+	/** The player's own completions per hour, per source id. */
+	final Map<String, Double> pace = new HashMap<>();
+	/** Kill count per source id. */
+	final Map<String, Integer> killCounts = new HashMap<>();
+	final List<RunStatus> runs = new ArrayList<>();
+	boolean bankKnown;
+	/** Current Slayer task, or null without one. */
+	String slayerTask;
+	int slayerLeft;
+	int slayerPoints;
+	/** Everything the player can wear. */
+	final List<Equip> gear = new ArrayList<>();
+	/** The item behind every open goal that can be worn, by goal id. */
+	final Map<String, Equip> goalGear = new HashMap<>();
+	/** Strong items that are not a goal, by item id. */
+	final Map<String, Equip> extraGear = new HashMap<>();
+	/** Every Combat Achievement, and the ids of those that are done. */
+	List<Achievement> achievements = new ArrayList<>();
+	final Set<Integer> achieved = new HashSet<>();
+	/** The account at the start of this week, or null. */
+	Week week;
+
+	int level(String skill)
+	{
+		return levels.getOrDefault(skill, 1);
+	}
+
+	boolean owns(Collection<Integer> ids)
+	{
+		return ids.stream().anyMatch(items::containsKey);
+	}
+
+	/** Owns one of these and has the levels for it. */
+	boolean canUse(Collection<Integer> ids)
+	{
+		return ids.stream().anyMatch(id -> items.containsKey(id)
+			&& gear.stream().noneMatch(item -> item.id == id && !item.wearable(this)));
+	}
+
+	int count(Collection<Integer> ids)
+	{
+		return ids.stream().mapToInt(id -> items.getOrDefault(id, 0)).sum();
+	}
+}

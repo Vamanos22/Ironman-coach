@@ -1,0 +1,49 @@
+package com.ironmancoach;
+
+import java.util.ArrayList;
+import java.util.List;
+
+class Suggestion
+{
+	enum Type
+	{
+		ITEM, QUEST, SKILL, LOCKED
+	}
+
+	Type type;
+	/** Key used to hide the suggestion or set it as goal. */
+	String key;
+	String title;
+	String where;
+	String why;
+	String tip;
+	String wiki;
+	/** Item id for items, otherwise -1. */
+	int icon = -1;
+	/** Skill enum name for skills, otherwise null. */
+	String skill;
+	/** Hard requirements that are not met. */
+	final List<String> missing = new ArrayList<>();
+	/** Recommended stats and items that are not met. */
+	final List<String> advised = new ArrayList<>();
+	/** True when requirements were looked at. */
+	boolean checked;
+	/** Materials to gather, for skills. */
+	final List<String> materials = new ArrayList<>();
+	/** Where to get the materials that are missing. */
+	final List<String> gathering = new ArrayList<>();
+	/** Source id the goal comes from, or null. */
+	String source;
+	/** Other goals that come from the same place. */
+	final List<String> also = new ArrayList<>();
+	/** Kill count and expected kills, otherwise null. */
+	String kills;
+	/** What to wait for before this can be done, otherwise null. */
+	String waiting;
+	/** World map x and y, or null. */
+	List<Integer> map;
+	double hours;
+	/** True when the time comes from the player's own pace. */
+	boolean ownPace;
+	double score;
+}

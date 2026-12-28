@@ -1,0 +1,379 @@
+package com.ironmancoach;
+
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+
+/** The contents of data.json. */
+class CoachData
+{
+	List<Source> sources;
+	List<Goal> goals;
+	List<SkillPlan> skills;
+	List<Task> tasks;
+	/** More bosses and monsters that gear can be chosen for. */
+	List<Source> places;
+	List<Effect> effects;
+	List<Combo> combos;
+	/** Kinds of the same potion, food or tool, the best one first. */
+	Map<String, List<Supply>> supplies;
+	/** Supplies that get used up, with their name in the plural. */
+	Map<String, String> consumables;
+	/** Runes for one cast, by spell: item id and amount. */
+	Map<String, Map<Integer, Integer>> runes;
+	/** Strong items that are not a goal of their own. */
+	List<Extra> extras;
+
+	/** A boss or monster that gear can be chosen for, or null. */
+	Source place(String id)
+	{
+		return Stream.concat(sources.stream(), places.stream()).filter(source -> source.id.equals(id)).findFirst().orElse(null);
+	}
+
+	/** The contents of wear.json: item ids by the levels they need. */
+	static class WearLevels extends LinkedHashMap<String, String>
+	{
+	}
+
+	/** A place goals come from: a boss, raid or minigame. */
+	static class Source
+	{
+		String id;
+		String name;
+		/** Name in the gear list, when that is more precise. */
+		String gearName;
+		/** True to choose gear as if the player is on the task. */
+		boolean assumeTask;
+		/** Part of the gear list it is in. */
+		String group;
+		/** Completions per hour for a typical player, until the player's own pace is known. */
+		double perHour;
+		/** Boss name in the game's kill count message, or null when loot has to be counted instead. */
+		String kc;
+		/** Name of the npc whose loot is counted. */
+		String npc;
+		String mode;
+		/** Needed to get in at all. */
+		Map<String, Integer> skills;
+		List<String> quests;
+		/** Slayer tasks this belongs to, as parts of the task name in lower case. */
+		List<String> tasks;
+		/** True when it can only be done on such a task. */
+		boolean taskOnly;
+		/** Sensible stats and items; not needed to get in. */
+		Map<String, Integer> adviceSkills;
+		List<Gear> adviceGear;
+		/** What the player fights here, or null when gear cannot be chosen. */
+		Target target;
+		/** World map x and y. */
+		List<Integer> map;
+		/** Name of the monster in the Combat Achievements, in lower case, or null. */
+		String achievements;
+		/** What to bring in the inventory. */
+		Kit kit;
+
+		String label()
+		{
+			return gearName == null ? name : gearName;
+		}
+	}
+
+	/** An inventory, as numbers of slots. */
+	static class Kit
+	{
+		int boost;
+		int prayer;
+		int brew;
+		int karambwan;
+		/** The most food to bring; it fills what is left. */
+		int food;
+		List<KitItem> items;
+		List<Swap> swaps;
+		/** True for restores instead of prayer potions, because of brews or drained stats. */
+		boolean restore;
+		boolean wild;
+		boolean thralls;
+		/** True when a style that is not in the switches is used alone. */
+		boolean solo;
+		String note;
+	}
+
+	static class KitItem
+	{
+		String supply;
+		int count;
+		/** True to leave it out when the player does not have it. */
+		boolean optional;
+	}
+
+	/** Gear for another style or another boss on the same trip. */
+	static class Swap
+	{
+		String place;
+		String choice;
+		int pieces;
+	}
+
+	static class Supply
+	{
+		String name;
+		/** Potions from 4 doses to 1, or versions of the same item. */
+		List<Integer> ids;
+		boolean doses;
+		boolean stacks;
+		boolean usual;
+		/** How to get more, or null. */
+		String make;
+	}
+
+	static class Extra
+	{
+		int item;
+		String name;
+		String where;
+		/** True when it is a lot quicker to get than the best items. */
+		boolean quick;
+	}
+
+	/** Defence of a boss, for choosing gear. */
+	static class Target
+	{
+		/** What to know about melee, ranged and magic here, by the name of the choice. */
+		Map<String, Choice> choices;
+		/** Elemental weakness, or null, and how strong it is in percent. */
+		String element;
+		int severity;
+		/** Where to use multi-target spells, or null when that does not work here. */
+		String barrage;
+		/** Targets for one cast, 0 for the usual number. */
+		int barrageTargets;
+		boolean wilderness;
+		/** True inside the Tombs of Amascut, where Osmumten's fang is more accurate. */
+		boolean tombs;
+		/** True for the Corporeal Beast, that halves the damage of most weapons. */
+		boolean halved;
+		/** True for the Ice demon, that takes a third of the damage unless it is a fire spell or demonbane. */
+		boolean fireOnly;
+		/** Why an item is useful here: the start of its name, and the reason. */
+		Map<String, String> itemNotes = new HashMap<>();
+		/** True for tormented demons, that resist most weapons and drop their shield now and then. */
+		boolean shifting;
+		/** Armour to wear together, if the player owns all of it. */
+		List<MustWear> fullSet;
+		/** Defence of every form, for a boss that keeps changing. */
+		List<Form> forms;
+		List<String> traits;
+		int defence;
+		int magic;
+		/** Its own magic attack bonus, which the twisted bow looks at. */
+		int magicAttack;
+		int stab;
+		int slash;
+		int crush;
+		int magicBonus;
+		int light;
+		int standard;
+		int heavy;
+		int size;
+		int hp;
+		/** Taken off every hit that lands, so a negative number is extra damage. */
+		int flat;
+		/** Defence cannot be lowered past this. */
+		int floor;
+		/** How well demonbane weapons work here, in percent. */
+		int demonbane;
+		boolean raid;
+		int rigourVarbit;
+		int auguryVarbit;
+		MustWear mustWear;
+		String note;
+
+		boolean is(String trait)
+		{
+			return traits != null && traits.contains(trait);
+		}
+	}
+
+	static class Choice
+	{
+		String text;
+		/** True when it can be done, but another style is the better idea. */
+		boolean avoid;
+		/** True when it cannot be done at all. */
+		boolean blocked;
+		/** Share of the damage that gets through, 0 when all of it does. */
+		double factor;
+	}
+
+	static class Form
+	{
+		int magicBonus;
+		int ranged;
+	}
+
+	/** An item slot that is not free to choose. */
+	static class MustWear
+	{
+		int slot;
+		List<Integer> items;
+		/** Unlock that lifts the rule, or 0. */
+		int unlessVarbit;
+	}
+
+	static class Task
+	{
+		String name;
+		/** Part of the task name in lower case. */
+		String match;
+		int level;
+		String verdict;
+		String why;
+		/** True when multi-target spells are the fast way. */
+		boolean barrage;
+	}
+
+	static class Gear
+	{
+		String name;
+		List<Integer> items;
+	}
+
+	static class Goal
+	{
+		String id;
+		String name;
+		int icon;
+		String source;
+		List<Part> parts;
+		/** True when the parts have to be collected one after another. */
+		boolean inOrder;
+		/** True when it always drops after a number of kills. */
+		boolean guaranteed;
+		/** Unlocks that are not items; every varbit has to be 1. */
+		List<Integer> varbits;
+		int value;
+		/** Time for goals without drop rates, and extra time on top for those with. */
+		double hours;
+		Map<String, Integer> skills;
+		/** Levels to wear or wield it. */
+		Map<String, Integer> wear;
+		List<String> quests;
+		List<String> needs;
+		List<Step> steps;
+		/** Only for goals without a source. */
+		String mode;
+		String where;
+		String why;
+		String tip;
+		List<Integer> map;
+	}
+
+	/** Owned when any of its item ids is owned. */
+	static class Part
+	{
+		List<Integer> items;
+		/** Average number of completions for one, 0 when unknown. */
+		double rate;
+	}
+
+	/** Something to collect first; the first missing one is what the player is sent to. */
+	static class Step
+	{
+		String name;
+		List<Integer> items;
+		String where;
+		double hours;
+	}
+
+	/** What an item does besides its bonuses. */
+	static class Effect
+	{
+		/** Pattern for the whole item name in lower case. */
+		String match;
+		String passive;
+		String special;
+		/** Numbers behind the special attack, or null when it cannot be compared. */
+		Use use;
+	}
+
+	static class Use
+	{
+		int energy;
+		/** One of BOLT, BURNING, CLAWS, DARKBOW, FANG, INSTANT, RALOS, SURE, SWEEP or AYAK, or null for a plain hit. */
+		String kind;
+		/** Multipliers, 0 when unchanged. */
+		double accuracy;
+		double damage;
+		/** Average damage added on a hit. */
+		double extra;
+		int hits;
+		/** Style of defence it rolls against, when that differs from the attack. */
+		String against;
+		/** Share of the current Defence taken away on a hit. */
+		double drain;
+		/** Share of the starting Defence taken away on a hit. */
+		double drainBase;
+		double drainDemon;
+		boolean drainByDamage;
+		boolean demonOnly;
+	}
+
+	/** Items that are worth more together. */
+	static class Combo
+	{
+		/** Patterns for item names in lower case. */
+		List<String> items;
+		/** What to call each of them. */
+		List<String> names;
+		String text;
+		/** MELEE, RANGED or MAGIC, or null when it does not matter. */
+		String style;
+	}
+
+	static class SkillPlan
+	{
+		String skill;
+		List<Method> methods;
+		List<Milestone> milestones;
+	}
+
+	static class Method
+	{
+		int level;
+		/** Last level at which this still makes sense, or 0. */
+		int until;
+		String name;
+		int xph;
+		String mode;
+		String quest;
+		Map<String, Integer> skills;
+		/** Xp for one action, 0 when it varies too much to count materials. */
+		double xp;
+		/** What one action is called, for example "golems". */
+		String unit;
+		/** True when xph already counts gathering. */
+		boolean allIn;
+		List<Material> materials;
+		List<Integer> map;
+	}
+
+	static class Material
+	{
+		String name;
+		List<Integer> items;
+		double amount;
+		/** How to get it, and about how many per hour; 0 when it comes from runs or shops. */
+		String where;
+		int perHour;
+		List<Integer> map;
+	}
+
+	static class Milestone
+	{
+		int level;
+		String text;
+		int value;
+	}
+}
