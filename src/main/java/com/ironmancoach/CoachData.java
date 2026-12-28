@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.stream.Stream;
 
 /** The contents of data.json. */
@@ -459,8 +460,16 @@ class CoachData
 		/** True when tasks have to be done in one given place. */
 		boolean places;
 		boolean wilderness;
-		/** True when only superior monsters count. */
-		boolean superior;
+		/** True when this is never the best choice for points. */
+		boolean aside;
+		/** True when a part of the quest is enough. */
+		boolean partly;
+		/** Points to skip a task, or 0 for the normal price. */
+		int skip;
+		/** How it works here, for a master with rules of its own, or null. */
+		String about;
+		/** What more tasks with this master give, by the number of tasks, or null. */
+		TreeMap<Integer, String> unlocks;
 		/** Combat level from which this is worth advising. */
 		int sensible;
 		String note;

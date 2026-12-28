@@ -1,12 +1,15 @@
 package com.ironmancoach;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /** Which Slayer masters this account can use, and how many tasks it takes to earn points with them. */
 class SlayerPoints
 {
 	private static final int MOST_TASKS = 1000;
+	/** After this many tasks Mortimer lets you choose from three. */
+	private static final int MORE_CHOICE = 50;
 	/** A rough time for one task, with banking. */
 	private static final double HOURS_PER_TASK = 0.75;
 
@@ -22,7 +25,7 @@ class SlayerPoints
 		this.data = data;
 		this.state = state;
 		final List<CoachData.Master> open = data.masters.stream().filter(m -> missing(m).isEmpty() && !m.wilderness).collect(Collectors.toList());
-		this.master = open.stream().filter(m -> !m.places && !m.superior).reduce((a, b) -> b).orElse(data.masters.get(0));
+		this.master = open.stream().filter(m -> !m.places && !m.aside).reduce((a, b) -> b).orElse(data.masters.get(0));
 		this.most = open.stream().reduce(master, (a, b) -> points(b) > points(a) ? b : a);
 	}
 
@@ -47,7 +50,7 @@ class SlayerPoints
 	{
 		if (of.quest != null && !state.finishedQuests.contains(of.quest))
 		{
-			return Advisor.questName(of.quest);
+			return Advisor.questName(of.quest) + (of.partly ? " (a part of it is enough)" : "");
 		}
 		if (state.level("SLAYER") < of.slayer)
 		{
@@ -139,8 +142,19 @@ class SlayerPoints
 	/** What one master gives, for the list. */
 	String describe(CoachData.Master of)
 	{
+		if (of.about != null)
+		{
+			return of.where + ". " + (state.mortimerTasks < MORE_CHOICE ? of.about : of.about.replace("one of two tasks", "one of three tasks")) + unlocks(of);
+		}
 		final int points = points(of);
 		return of.where + ". " + (points == 0 ? "No points" : points + " points a task, " + 5 * points + " for every tenth") + (of.note == null ? "" : ", " + of.note) + ".";
+	}
+
+	/** What the player gets after more tasks with a master that has something to unlock. */
+	private String unlocks(CoachData.Master of)
+	{
+		final Map.Entry<Integer, String> next = of.unlocks == null ? null : of.unlocks.higherEntry(state.mortimerTasks);
+		return next == null ? "" : " You did " + state.mortimerTasks + (state.mortimerTasks == 1 ? " task" : " tasks") + " with him; at " + next.getKey() + " you unlock " + next.getValue() + ".";
 	}
 
 	private static String count(int tasks)

@@ -19,6 +19,8 @@ import java.util.stream.Collectors;
  */
 class GearAdvisor
 {
+	/** The varbit PRAYER_ZEAL_UNLOCKED. */
+	private static final int ZEAL_UNLOCKED = 16578;
 	private static final int ROUNDS = 2;
 	private static final int WEAPONS_TRIED = 14;
 	private static final int CLOSE_WEAPONS = 3;
@@ -778,10 +780,12 @@ class GearAdvisor
 			final int attackLevel = state.level("ATTACK") + 5 + state.level("ATTACK") * 15 / 100;
 			final int strengthLevel = state.level("STRENGTH") + 5 + state.level("STRENGTH") * 15 / 100;
 			final boolean piety = state.level("PRAYER") >= 70 && state.level("DEFENCE") >= 70;
+			final boolean zeal = piety && state.varbits.contains(ZEAL_UNLOCKED) && state.level("PRAYER") >= 84
+				&& state.level("ATTACK") >= 75 && state.level("STRENGTH") >= 75;
 			// Five soul stacks.
 			final double stacks = weapon.key.startsWith("soulreaper axe") ? 0.3 : 0;
-			roll = (Math.floor(attackLevel * (piety ? 1.2 : 1.15)) + 8) * (empty > 0 ? 1.1 : 1) * (attack + 64);
-			max = Math.floor(0.5 + (Math.floor(strengthLevel * ((piety ? 1.23 : 1.15) + stacks)) + 11) * (empty > 0 ? 1.1 : 1) * (strength + 64) / 640);
+			roll = (Math.floor(attackLevel * (zeal ? 1.25 : piety ? 1.2 : 1.15)) + 8) * (empty > 0 ? 1.1 : 1) * (attack + 64);
+			max = Math.floor(0.5 + (Math.floor(strengthLevel * ((zeal ? 1.28 : piety ? 1.23 : 1.15) + stacks)) + 11) * (empty > 0 ? 1.1 : 1) * (strength + 64) / 640);
 			if (weapon.key.equals("bone mace"))
 			{
 				max += 10;

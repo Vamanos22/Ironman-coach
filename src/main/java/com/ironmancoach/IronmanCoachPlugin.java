@@ -831,6 +831,7 @@ public class IronmanCoachPlugin extends Plugin
 		state.slayerStreak = client.getVarbitValue(VarbitID.SLAYER_TASKS_COMPLETED);
 		state.wildernessStreak = client.getVarbitValue(VarbitID.SLAYER_WILDERNESS_TASKS_COMPLETED);
 		state.slayerMaster = client.getVarbitValue(VarbitID.SLAYER_MASTER);
+		state.mortimerTasks = client.getVarpValue(VarPlayerID.SLAYER_MORTIMER_TASKS_COMPLETED);
 		readRuns(state);
 		readGear(state);
 		readWeek(state);

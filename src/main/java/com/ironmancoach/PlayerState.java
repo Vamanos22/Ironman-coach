@@ -44,6 +44,8 @@ class PlayerState
 	int wildernessStreak;
 	/** The game's number for the master of the current task. */
 	int slayerMaster;
+	/** Tasks done with Mortimer, who counts them on their own. */
+	int mortimerTasks;
 	/** Everything the player can wear. */
 	final List<Equip> gear = new ArrayList<>();
 	/** The item behind every open goal that can be worn, by goal id. */

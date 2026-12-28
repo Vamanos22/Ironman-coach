@@ -2549,6 +2549,264 @@
    ]
   },
   {
+   "id": "archive",
+   "name": "The Fractured Archive",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "map": [
+    4127,
+    5508
+   ],
+   "kc": "fractured archive",
+   "quests": [
+    "WHILE_GUTHIX_SLEEPS"
+   ],
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 75,
+    "HITPOINTS": 90,
+    "RANGED": 90,
+    "MAGIC": 75,
+    "PRAYER": 77
+   },
+   "adviceGear": [
+    {
+     "name": "Strong ranged weapon",
+     "items": [
+      11785,
+      12924,
+      12926,
+      20997,
+      23611,
+      25862,
+      25865,
+      25867,
+      25869,
+      25884,
+      25886,
+      25888,
+      25890,
+      25892,
+      25894,
+      25896,
+      26374,
+      27186,
+      27187,
+      28687,
+      28688,
+      33021
+     ]
+    }
+   ],
+   "target": {
+    "traits": [
+     "demon"
+    ],
+    "defence": 250,
+    "magic": 300,
+    "magicAttack": 350,
+    "hp": 5250,
+    "flat": 0,
+    "floor": 150,
+    "demonbane": 100,
+    "stab": 150,
+    "slash": 100,
+    "crush": 30,
+    "magicBonus": 200,
+    "light": 250,
+    "standard": 250,
+    "heavy": 250,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Crush is the best by far."
+     },
+     "RANGED": {
+      "text": "Extremely high ranged defence, until the last part.",
+      "avoid": true
+     }
+    },
+    "note": "You fight five of the eight bosses: the Archive Guardian first, Ocellus last, and in between you choose one of two doors each time. Leave the switches for bosses you do not choose at home. Lower their Defence first, for example with an elder maul or dragon warhammer. For the Dagon'hai one player has to be on the standard spellbook, with runes for all four elements. Ice spells help against Dreadnoth and Xarth."
+   },
+   "group": "Raids",
+   "gearName": "TFA: Ocellus, phase 3",
+   "kit": {
+    "boost": 1,
+    "prayer": 4,
+    "brew": 4,
+    "karambwan": 0,
+    "food": 2,
+    "items": [
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "surge",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [
+     {
+      "place": "tfa-ocellus-1",
+      "choice": "RANGED",
+      "pieces": 5
+     }
+    ],
+    "restore": true,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "fractured archive",
+   "run": [
+    {
+     "name": "Archive Guardian, flying",
+     "place": "tfa-guardian-air",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 11
+    },
+    {
+     "name": "Archive Guardian, on the ground",
+     "place": "tfa-guardian",
+     "styles": [
+      "MELEE",
+      "RANGED"
+     ],
+     "share": 22
+    },
+    {
+     "name": "Ezekiel",
+     "place": "tfa-ezekiel",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 30
+    },
+    {
+     "name": "Bork",
+     "place": "tfa-bork",
+     "styles": [
+      "RANGED",
+      "MELEE"
+     ],
+     "share": 15
+    },
+    {
+     "name": "The Smorks",
+     "place": "tfa-smorks",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 6,
+     "noSpecial": true
+    },
+    {
+     "name": "Moia with her binders",
+     "place": "tfa-moia",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 12
+    },
+    {
+     "name": "Moia alone",
+     "place": "tfa-moia",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 7
+    },
+    {
+     "name": "Dreadnoth",
+     "place": "tfa-dreadnoth",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 21
+    },
+    {
+     "name": "The Dagon'hai",
+     "place": "tfa-dagonhai",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 19
+    },
+    {
+     "name": "Xarth, phase 1",
+     "place": "tfa-xarth",
+     "styles": [
+      "MELEE",
+      "MAGIC"
+     ],
+     "share": 13
+    },
+    {
+     "name": "Xarth, phase 2",
+     "place": "tfa-xarth",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 13,
+     "noSpecial": true
+    },
+    {
+     "name": "Ocellus, phase 1",
+     "place": "tfa-ocellus-1",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 50
+    },
+    {
+     "name": "Ocellus, phase 2",
+     "place": "tfa-ocellus-2",
+     "styles": [
+      "RANGED",
+      "MELEE"
+     ],
+     "share": 15,
+     "noSpecial": true
+    },
+    {
+     "name": "Ocellus, phase 3",
+     "place": "archive",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 75
+    },
+    {
+     "name": "Ocellus, last phase in the air",
+     "place": "tfa-ocellus-4",
+     "styles": [
+      "RANGED"
+     ],
+     "share": 15,
+     "noSpecial": true
+    },
+    {
+     "name": "Ocellus, last phase on the ground",
+     "place": "tfa-ocellus-4",
+     "styles": [
+      "MELEE"
+     ],
+     "share": 15,
+     "noSpecial": true
+    }
+   ]
+  },
+  {
    "id": "vardorvis",
    "name": "Vardorvis",
    "perHour": 25,
@@ -5446,7 +5704,9 @@
       33323,
       33326,
       33328,
-      33434
+      33434,
+      34725,
+      34727
      ],
      "rate": 512
     }
@@ -5690,7 +5950,9 @@
       33314,
       33316,
       33318,
-      33320
+      33320,
+      34725,
+      34727
      ],
      "rate": 512
     }
@@ -6825,6 +7087,124 @@
    ],
    "wear": {
     "MAGIC": 85
+   }
+  },
+  {
+   "id": "obligator",
+   "name": "Obligator",
+   "icon": 34715,
+   "value": 110,
+   "why": "The best crush weapon, mostly against large bosses.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "archive",
+   "parts": [
+    {
+     "items": [
+      34715,
+      34717
+     ],
+     "rate": 510
+    }
+   ],
+   "tip": "Chance based on a team of two. Alone it is twice as high per raid.",
+   "wear": {
+    "ATTACK": 85
+   }
+  },
+  {
+   "id": "ascension",
+   "name": "Ascension crossbows",
+   "icon": 34681,
+   "value": 95,
+   "why": "Very fast ranged weapon.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "archive",
+   "parts": [
+    {
+     "items": [
+      34681
+     ],
+     "rate": 255
+    }
+   ],
+   "tip": "Chance based on a team of two. Alone it is twice as high per raid. They only fire ascension bolts.",
+   "wear": {
+    "RANGED": 80
+   }
+  },
+  {
+   "id": "zorya",
+   "name": "Zorya's tome",
+   "icon": 34725,
+   "value": 85,
+   "why": "Very fast magic weapon with a spell of its own.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "archive",
+   "parts": [
+    {
+     "items": [
+      34725,
+      34727
+     ],
+     "rate": 128
+    }
+   ],
+   "tip": "Chance based on a team of two. Alone it is twice as high per raid. It uses astral and nature runes.",
+   "wear": {
+    "MAGIC": 85
+   }
+  },
+  {
+   "id": "zeal",
+   "name": "Zeal prayer",
+   "icon": 34679,
+   "value": 90,
+   "why": "Better than Piety: 5% more Attack and Strength, with every melee weapon.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "archive",
+   "parts": [
+    {
+     "items": [
+      34679
+     ],
+     "rate": 170
+    }
+   ],
+   "tip": "Chance based on a team of two. Alone it is twice as high per raid. Take the Horn of Bran to Camelot to unlock the prayer.",
+   "skills": {
+    "PRAYER": 84,
+    "ATTACK": 75,
+    "STRENGTH": 75,
+    "DEFENCE": 70
+   },
+   "varbits": [
+    16578
+   ]
+  },
+  {
+   "id": "rondache",
+   "name": "Rondache",
+   "icon": 34719,
+   "value": 35,
+   "why": "Very strong shield for when you have to survive.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "archive",
+   "parts": [
+    {
+     "items": [
+      34719
+     ],
+     "rate": 102
+    }
+   ],
+   "tip": "Chance based on a team of two. Alone it is twice as high per raid.",
+   "wear": {
+    "DEFENCE": 80
    }
   },
   {
@@ -8681,7 +9061,9 @@
       33328,
       33434,
       33330,
-      33332
+      33332,
+      34725,
+      34727
      ],
      "rate": 0
     }
@@ -15257,6 +15639,10 @@
   {
    "match": "hallowfell.*",
    "passive": "Every swing can also hit two other enemies, each for up to half of your max hit."
+  },
+  {
+   "match": "rondache",
+   "passive": "Makes every hit you take a bit lower. The damage it blocks charges its special attack, Shield Slam."
   }
  ],
  "combos": [
@@ -26461,6 +26847,497 @@
     "element": "water",
     "severity": 40
    }
+  },
+  {
+   "id": "tfa-guardian-air",
+   "name": "TFA: Archive Guardian, flying",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "flying"
+    ],
+    "defence": 260,
+    "magic": 250,
+    "magicAttack": 350,
+    "hp": 550,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 120,
+    "slash": 110,
+    "crush": 20,
+    "magicBonus": 130,
+    "light": 55,
+    "standard": 120,
+    "heavy": 50,
+    "size": 5,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "It flies, so melee does not reach it.",
+      "blocked": true
+     },
+     "RANGED": {
+      "text": "The usual style, until it falls down."
+     }
+    },
+    "note": "Use Protect from Missiles against the rocks."
+   }
+  },
+  {
+   "id": "tfa-guardian",
+   "name": "TFA: Archive Guardian, on the ground",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 260,
+    "magic": 250,
+    "magicAttack": 350,
+    "hp": 1100,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 120,
+    "slash": 90,
+    "crush": 20,
+    "magicBonus": 50,
+    "light": 50,
+    "standard": 115,
+    "heavy": 50,
+    "size": 5,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Weakest to crush."
+     },
+     "MAGIC": {
+      "text": "Very weak to fire spells, but Ancient Magicks do nothing."
+     }
+    },
+    "element": "fire",
+    "severity": 80,
+    "note": "The mushrooms poison you: bring an antipoison or a serpentine helm. Use Protect from Melee against the sweeps, and Protect from Magic against the big beam."
+   }
+  },
+  {
+   "id": "tfa-ezekiel",
+   "name": "TFA: Ezekiel",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 200,
+    "magic": 200,
+    "magicAttack": 250,
+    "hp": 3000,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 150,
+    "slash": 90,
+    "crush": 35,
+    "magicBonus": 200,
+    "light": 445,
+    "standard": 370,
+    "heavy": 320,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "The style for Ezekiel, on crush or slash. You move a lot, so a slow and strong weapon is best."
+     },
+     "RANGED": {
+      "text": "Extremely high ranged defence.",
+      "avoid": true
+     },
+     "MAGIC": {
+      "text": "High magic defence. Wind spells only help on his swords.",
+      "avoid": true
+     }
+    },
+    "element": "earth",
+    "severity": 25,
+    "note": "Use Protect from Melee, and Protect from Magic for his spells. Make his flying swords hit him, or he heals."
+   }
+  },
+  {
+   "id": "tfa-bork",
+   "name": "TFA: Bork",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 300,
+    "magic": 90,
+    "magicAttack": 0,
+    "hp": 1500,
+    "flat": 0,
+    "floor": 180,
+    "demonbane": 100,
+    "stab": 140,
+    "slash": 130,
+    "crush": 10,
+    "magicBonus": 300,
+    "light": 80,
+    "standard": 50,
+    "heavy": 5,
+    "size": 4,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "Heavy ranged works best: use a crossbow."
+     },
+     "MELEE": {
+      "text": "Weakest to crush."
+     },
+     "MAGIC": {
+      "text": "Extremely high magic defence.",
+      "avoid": true
+     }
+    },
+    "element": "earth",
+    "severity": 40,
+    "note": "Stun him with the big cannon, because that lowers his armour. Do not kill the Smorks before him: then his stomp can kill the whole team."
+   }
+  },
+  {
+   "id": "tfa-smorks",
+   "name": "TFA: The Smorks",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 220,
+    "magic": 185,
+    "magicAttack": 185,
+    "hp": 600,
+    "flat": 2,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 220,
+    "slash": 170,
+    "crush": 160,
+    "magicBonus": 400,
+    "light": 80,
+    "standard": 150,
+    "heavy": 80,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "Weak to light and heavy ranged."
+     },
+     "MAGIC": {
+      "text": "Extremely high magic defence.",
+      "avoid": true
+     }
+    },
+    "element": "earth",
+    "severity": 85,
+    "note": "Use Protect from Missiles, and Protect from Magic against their potions."
+   }
+  },
+  {
+   "id": "tfa-moia",
+   "name": "TFA: Moia",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 195,
+    "magic": 350,
+    "magicAttack": 300,
+    "hp": 1900,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 20,
+    "slash": 110,
+    "crush": 15,
+    "magicBonus": 30,
+    "light": 60,
+    "standard": 120,
+    "heavy": 140,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "Light ranged works best while her binders live. A Venator bow hits them too."
+     },
+     "MELEE": {
+      "text": "Once the last binder is dead. Weakest to crush."
+     }
+    },
+    "element": "air",
+    "severity": 80,
+    "note": "Kill the undead binders: each one that lives makes her explosion hit harder. A serpentine helm or Sanfew serum helps against the cough."
+   }
+  },
+  {
+   "id": "tfa-dreadnoth",
+   "name": "TFA: Dreadnoth the Jellied",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "demon"
+    ],
+    "defence": 125,
+    "magic": 220,
+    "magicAttack": 0,
+    "hp": 2100,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 25,
+    "stab": 15,
+    "slash": 20,
+    "crush": 5,
+    "magicBonus": 20,
+    "light": 100,
+    "standard": 80,
+    "heavy": 80,
+    "size": 5,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "The usual style."
+     },
+     "MELEE": {
+      "text": "Only possible near the end."
+     },
+     "MAGIC": {
+      "text": "Very weak to fire spells."
+     }
+    },
+    "element": "fire",
+    "severity": 85,
+    "note": "Bind him with ice spells or the special of the Scorching bow. Kill the jellies before the end, or he heals from them. Demonbane weapons do little extra here."
+   }
+  },
+  {
+   "id": "tfa-dagonhai",
+   "name": "TFA: The Dagon'hai",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 100,
+    "magic": 290,
+    "magicAttack": 250,
+    "hp": 640,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 50,
+    "slash": 50,
+    "crush": 50,
+    "magicBonus": 100,
+    "light": 80,
+    "standard": 80,
+    "heavy": 80,
+    "size": 2,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "A Venator bow is the best when two of them stand next to each other."
+     }
+    },
+    "note": "Stop their channeling with a spell of the same element. You need 75 magic attack bonus for that, and the standard spellbook. After three misses the team usually dies."
+   }
+  },
+  {
+   "id": "tfa-xarth",
+   "name": "TFA: Xarth",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "demon"
+    ],
+    "defence": 170,
+    "magic": 350,
+    "magicAttack": 250,
+    "hp": 2600,
+    "flat": 0,
+    "floor": 102,
+    "demonbane": 80,
+    "stab": 60,
+    "slash": 105,
+    "crush": 20,
+    "magicBonus": 205,
+    "light": 125,
+    "standard": 230,
+    "heavy": 155,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Works well in the first phase, on crush."
+     },
+     "MAGIC": {
+      "text": "Very weak to water spells."
+     },
+     "RANGED": {
+      "text": "The style for the second phase, mostly light ranged."
+     }
+    },
+    "element": "water",
+    "severity": 85,
+    "note": "Stop the corpses with ice, water or Undead Grasp spells, or they heal him. Do not use fire spells: they make more corpses."
+   }
+  },
+  {
+   "id": "tfa-ocellus-1",
+   "name": "TFA: Ocellus, phase 1",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "demon"
+    ],
+    "defence": 215,
+    "magic": 350,
+    "magicAttack": 150,
+    "hp": 2500,
+    "flat": 0,
+    "floor": 129,
+    "demonbane": 100,
+    "stab": 150,
+    "slash": 95,
+    "crush": 60,
+    "magicBonus": 100,
+    "light": 50,
+    "standard": 135,
+    "heavy": 50,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "Light and heavy ranged work best."
+     }
+    },
+    "note": "Step on the energy cracks to block his energy. He blocks melee when he moves to another part."
+   }
+  },
+  {
+   "id": "tfa-ocellus-2",
+   "name": "TFA: Ocellus, phase 2",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 250,
+    "magic": 220,
+    "magicAttack": 0,
+    "hp": 1000,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 150,
+    "slash": 120,
+    "crush": 10,
+    "magicBonus": 100,
+    "light": 100,
+    "standard": 110,
+    "heavy": 80,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "The usual style, because you have to move."
+     },
+     "MELEE": {
+      "text": "Weakest to crush."
+     }
+    },
+    "note": "Dodge the purple projectiles, and take a portal when the pools appear."
+   }
+  },
+  {
+   "id": "tfa-ocellus-4",
+   "name": "TFA: Ocellus, last phase",
+   "group": "Raids",
+   "perHour": 2,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "demon"
+    ],
+    "defence": 166,
+    "magic": 300,
+    "magicAttack": 350,
+    "hp": 5250,
+    "flat": 0,
+    "floor": 150,
+    "demonbane": 100,
+    "stab": 150,
+    "slash": 100,
+    "crush": 30,
+    "magicBonus": 100,
+    "light": 100,
+    "standard": 100,
+    "heavy": 100,
+    "size": 3,
+    "raid": true,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "When he blocks melee and is in the air."
+     },
+     "MELEE": {
+      "text": "When he blocks ranged and is on the ground."
+     }
+    },
+    "note": "Pick up the piece of your soul after he drains it."
+   }
   }
  ],
  "supplies": {
@@ -28591,24 +29468,6 @@
    "quick": false
   },
   {
-   "item": 34715,
-   "name": "Obligator",
-   "where": "the Fractured Archive",
-   "quick": false
-  },
-  {
-   "item": 34725,
-   "name": "Zorya's tome",
-   "where": "the Fractured Archive",
-   "quick": false
-  },
-  {
-   "item": 34681,
-   "name": "Ascension crossbows",
-   "where": "the Fractured Archive",
-   "quick": false
-  },
-  {
    "item": 27655,
    "name": "Webweaver bow",
    "where": "revenants and Venenatis",
@@ -28794,8 +29653,8 @@
    ],
    "noPoints": 4,
    "quest": "A_PORCINE_OF_INTEREST",
-   "superior": true,
-   "note": "the same tasks as Turael, and sourhogs"
+   "note": "the same tasks as Turael, and sourhogs",
+   "aside": true
   },
   {
    "id": 2,
@@ -28917,8 +29776,16 @@
    "noPoints": 4,
    "slayer": 70,
    "quest": "FALLEN_FROM_GRACE",
-   "superior": true,
-   "note": "only superior monsters, and points only with some tasks"
+   "aside": true,
+   "partly": true,
+   "skip": 100,
+   "about": "You choose one of two tasks, each with a bonus of its own. They are normal monsters that also have a superior version. Only a task with the points bonus gives points: 5 to 40. His tasks count as a row of their own, without extra points for every tenth. Skipping one costs 100 points, and Turael cannot replace it.",
+   "unlocks": {
+    "15": "the clue scroll bonus",
+    "25": "the bonus for superior drops",
+    "40": "the Slayer XP bonus",
+    "50": "a third task to choose from"
+   }
   }
  ],
  "wearQuests": {

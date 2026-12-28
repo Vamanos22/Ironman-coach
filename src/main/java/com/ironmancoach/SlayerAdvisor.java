@@ -56,16 +56,18 @@ class SlayerAdvisor
 
 	private String cost(Verdict verdict)
 	{
+		final CoachData.Master master = data.masters.stream().filter(m -> m.id == state.slayerMaster).findFirst().orElse(new SlayerPoints(data, state).master());
 		if (verdict == Verdict.BLOCK)
 		{
-			final CoachData.Master master = data.masters.stream().filter(m -> m.id == state.slayerMaster).findFirst().orElse(new SlayerPoints(data, state).master());
 			return state.slayerPoints >= master.block ? " Blocking costs " + master.block + " points with " + new SlayerPoints(data, state).name(master) + "; you have " + state.slayerPoints + "."
 				: " You need " + master.block + " points to block it.";
 		}
 		if (verdict == Verdict.SKIP)
 		{
-			return state.slayerPoints >= SKIP_POINTS ? " Skipping costs " + SKIP_POINTS + " points; you have " + state.slayerPoints + "."
-				: " Too few points to skip; get a new task from Turael instead.";
+			final int skip = master.skip > 0 ? master.skip : SKIP_POINTS;
+			return state.slayerPoints >= skip ? " Skipping costs " + skip + " points; you have " + state.slayerPoints + "."
+				: master.skip > 0 ? " You need " + skip + " points to skip a task from " + master.name + ", and Turael cannot replace it."
+				: " Too few points to skip; Turael can give you another task, but then your row starts again.";
 		}
 		return "";
 	}
