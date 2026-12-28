@@ -123,6 +123,9 @@ class CoachPanel extends PluginPanel
 		}
 	}
 
+	/** The gear advice for the Fight Caves, the Inferno and the Colosseum is not good enough yet, so it is left out for now. */
+	private static final String HIDDEN_GROUP = "Waves";
+
 	private final CoachData data;
 	private final ItemEffects effects;
 	/** The style the player picked in the gear view, or null for the best one. */
@@ -139,7 +142,7 @@ class CoachPanel extends PluginPanel
 	private final JPanel content = new JPanel(new DynamicGridLayout(0, 1, 0, 5));
 	private final Map<View, JButton> viewButtons = new EnumMap<>(View.class);
 	private final JComboBox<Place> placeBox = new JComboBox<>();
-	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer", "Minigames"});
+	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Slayer", "Minigames"});
 	private final List<Place> places = new ArrayList<>();
 	private View view = View.NOW;
 	/** The place the player is going to, or null. */
@@ -176,6 +179,7 @@ class CoachPanel extends PluginPanel
 
 		data.sources.stream().filter(source -> source.target != null || source.outfit != null).forEach(source -> places.add(new Place(source)));
 		data.places.forEach(source -> places.add(new Place(source)));
+		places.removeIf(place -> HIDDEN_GROUP.equals(place.source.group));
 		places.sort(Comparator.comparing(Place::toString));
 		fillPlaces("Bosses");
 		groupBox.setFocusable(false);
@@ -1033,7 +1037,7 @@ class CoachPanel extends PluginPanel
 	private void addSupplies(Suggestion main)
 	{
 		final CoachData.Source source = main.source == null ? null : data.place(main.source);
-		if (source == null || source.target == null || source.kit == null)
+		if (source == null || source.target == null || source.kit == null || !hasGear(source.id))
 		{
 			return;
 		}
