@@ -139,7 +139,7 @@ class CoachPanel extends PluginPanel
 	private final JPanel content = new JPanel(new DynamicGridLayout(0, 1, 0, 5));
 	private final Map<View, JButton> viewButtons = new EnumMap<>(View.class);
 	private final JComboBox<Place> placeBox = new JComboBox<>();
-	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer"});
+	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer", "Minigames"});
 	private final List<Place> places = new ArrayList<>();
 	private View view = View.NOW;
 	/** The place the player is going to, or null. */
@@ -174,7 +174,7 @@ class CoachPanel extends PluginPanel
 		}
 		add(views);
 
-		data.sources.stream().filter(source -> source.target != null).forEach(source -> places.add(new Place(source)));
+		data.sources.stream().filter(source -> source.target != null || source.outfit != null).forEach(source -> places.add(new Place(source)));
 		data.places.forEach(source -> places.add(new Place(source)));
 		places.sort(Comparator.comparing(Place::toString));
 		fillPlaces("Bosses");
@@ -477,7 +477,7 @@ class CoachPanel extends PluginPanel
 			final boolean gear = hasGear(s.source);
 			if (gear)
 			{
-				buttons.add(button("Best gear", "Your best setup for this boss", () -> showGear(s.source)));
+				buttons.add(button(gearLabel(s.source), "Your best setup for this", () -> showGear(s.source)));
 			}
 			buttons.add(button("Wiki", "Open on the OSRS Wiki", () -> openWiki(s)));
 			final JButton map = button("Map", "Show or hide it on the world map", () -> actions.showOnMap(s));
@@ -613,7 +613,7 @@ class CoachPanel extends PluginPanel
 		addItem(menu, s.key.equals(state.pinned) ? "Unset goal" : "Set as goal", () -> actions.pin(s.key));
 		if (hasGear(s.source))
 		{
-			addItem(menu, "Best gear for this boss", () -> showGear(s.source));
+			addItem(menu, gearLabel(s.source), () -> showGear(s.source));
 		}
 		if (s.map != null)
 		{
@@ -636,13 +636,45 @@ class CoachPanel extends PluginPanel
 		return places.stream().anyMatch(place -> place.source.id.equals(source));
 	}
 
+	private String gearLabel(String source)
+	{
+		return data.place(source).outfit == null ? "Best gear" : "What to bring";
+	}
+
+	/** What to wear and bring to a minigame, with the same button to show it in the bank. */
+	private void fillMinigame(CoachData.Source source)
+	{
+		final OutfitAdvisor outfit = new OutfitAdvisor(state, source);
+		final List<Equip> worn = GearAdvisor.worn(outfit.setup);
+		if (!worn.isEmpty())
+		{
+			content.add(header("WHAT TO WEAR"));
+			final JPanel list = box();
+			worn.forEach(item -> list.add(itemLine(item.id, item.name, null, GOOD)));
+			content.add(list);
+		}
+		if (!outfit.missing.isEmpty())
+		{
+			content.add(text("Would also help: " + String.join(", ", outfit.missing) + ".", SOFT, FULL_TEXT));
+		}
+		addInventory(source, outfit.setup, new InventoryAdvisor(data, state, source, null, outfit.setup).minigame());
+	}
+
 	private void fillGear()
 	{
 		final CoachData.Source source = ((Place) placeBox.getSelectedItem()).source;
+		if (source.outfit != null)
+		{
+			fillMinigame(source);
+			return;
+		}
 		final List<StyleAdvisor.Option> options = StyleAdvisor.compare(state, source);
 		final StyleAdvisor.Option shown = options.stream()
 			.filter(option -> option.choice == chosen && option.setup != null).findFirst().orElse(StyleAdvisor.first(options));
-		content.add(text(weakness(source.target), Color.WHITE, FULL_TEXT));
+		if (source.unit == null)
+		{
+			content.add(text(weakness(source.target), Color.WHITE, FULL_TEXT));
+		}
 		addStyles(options, shown);
 		if (shown == null)
 		{
@@ -693,7 +725,10 @@ class CoachPanel extends PluginPanel
 			content.add(text(source.target.note, WARN, FULL_TEXT));
 		}
 
-		addInventory(gear, source, shown.choice, setup);
+		if (source.kit != null)
+		{
+			addInventory(source, setup, inventory(gear, source, shown.choice, setup));
+		}
 		addSpecials(gear, source, setup);
 		addCombos(setup, gear.wearable(state.gear));
 
@@ -711,13 +746,8 @@ class CoachPanel extends PluginPanel
 	}
 
 	/** The 28 slots like they look in the game, with what is missing under it. */
-	private void addInventory(GearAdvisor gear, CoachData.Source source, GearAdvisor.Choice choice, GearAdvisor.Setup setup)
+	private void addInventory(CoachData.Source source, GearAdvisor.Setup setup, InventoryAdvisor.Plan plan)
 	{
-		if (source.kit == null)
-		{
-			return;
-		}
-		final InventoryAdvisor.Plan plan = inventory(gear, source, choice, setup);
 		content.add(header("INVENTORY (" + plan.slots.size() + "/" + InventoryAdvisor.SIZE + ")"));
 		final JPanel grid = new JPanel(new GridLayout(0, 4, 2, 2));
 		grid.setBackground(ColorScheme.DARKER_GRAY_COLOR);
@@ -744,7 +774,7 @@ class CoachPanel extends PluginPanel
 		content.add(grid);
 		if (plan.nothingFound)
 		{
-			content.add(text("Open your bank once, so your potions and food are counted.", WARN, FULL_TEXT));
+			content.add(text("Open your bank once, so your items are counted.", WARN, FULL_TEXT));
 		}
 		else if (!plan.missing.isEmpty())
 		{
@@ -890,6 +920,8 @@ class CoachPanel extends PluginPanel
 	private void addUpgrades(GearAdvisor gear, GearAdvisor.Setup setup, String place)
 	{
 		final Map<String, Equip> candidates = new HashMap<>(state.goalGear);
+		// Some goals are in both lists; the other one knows that they are quick to get.
+		candidates.values().removeIf(item -> state.extraGear.values().stream().anyMatch(extra -> extra.id == item.id));
 		candidates.putAll(state.extraGear);
 		final Map<String, String> where = new HashMap<>();
 		final Set<String> quick = new HashSet<>();

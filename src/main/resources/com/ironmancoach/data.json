@@ -3116,6 +3116,1239 @@
     "solo": false
    },
    "achievements": "fortis colosseum"
+  },
+  {
+   "id": "pest",
+   "name": "Pest Control",
+   "group": "Minigames",
+   "perHour": 65,
+   "unit": "commendation points",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "map": [
+    2659,
+    2676
+   ],
+   "target": {
+    "traits": [],
+    "defence": 100,
+    "magic": 100,
+    "magicAttack": 0,
+    "hp": 250,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 50,
+    "slash": 50,
+    "crush": 50,
+    "magicBonus": 50,
+    "light": 50,
+    "standard": 50,
+    "heavy": 50,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "For the yellow portal (stab or slash) and the red portal (crush)."
+     },
+     "RANGED": {
+      "text": "For the purple portal, and handy against everything else."
+     },
+     "MAGIC": {
+      "text": "For the blue portal."
+     }
+    },
+    "note": "Every portal is weak to something else. The damage is counted against an average monster, so use it only to compare."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 1,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 4,
+    "items": [],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Your Hitpoints, Prayer and special attack are restored after every game."
+   }
+  },
+  {
+   "id": "wintertodt",
+   "name": "Wintertodt",
+   "group": "Minigames",
+   "perHour": 15,
+   "unit": "reward searches",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "skills": {
+    "FIREMAKING": 50
+   },
+   "map": [
+    1624,
+    3938
+   ],
+   "outfit": [
+    {
+     "name": "Bruma torch",
+     "items": [
+      20720
+     ]
+    },
+    {
+     "name": "Tome of Fire or bruma torch (off-hand)",
+     "items": [
+      20714,
+      20716,
+      29777
+     ]
+    },
+    {
+     "name": "Pyromancer hood or another warm hat",
+     "items": [
+      20708,
+      1050,
+      13343,
+      13344,
+      12887,
+      6856,
+      4166,
+      9806
+     ]
+    },
+    {
+     "name": "Warm cape, such as a fire cape or clue hunter cloak",
+     "items": [
+      9805,
+      9804,
+      6570,
+      10566,
+      13329,
+      20445,
+      20447,
+      21186,
+      21284,
+      21285,
+      21287,
+      21289,
+      21295,
+      21297,
+      23622,
+      24133,
+      24134,
+      24223,
+      24224,
+      33496,
+      33498,
+      33500,
+      33502,
+      21284,
+      21285,
+      21287,
+      21289,
+      21295,
+      21297,
+      23622,
+      24133,
+      24224,
+      33496,
+      33498,
+      33500,
+      33502,
+      19697
+     ]
+    },
+    {
+     "name": "Pyromancer garb or clue hunter garb",
+     "items": [
+      20704,
+      19689,
+      12888
+     ]
+    },
+    {
+     "name": "Pyromancer robe or clue hunter trousers",
+     "items": [
+      20706,
+      19693,
+      12889
+     ]
+    },
+    {
+     "name": "Warm gloves or clue hunter gloves",
+     "items": [
+      20712,
+      19691,
+      12890
+     ]
+    },
+    {
+     "name": "Pyromancer boots or clue hunter boots",
+     "items": [
+      20710,
+      19695,
+      12891
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "woodaxe",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "knife",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "hammer",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "firestarter",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "warmfood",
+      "count": 8,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Wear at least four warm items. Food that heals 4 or more all gives the same warmth, so bring the cheapest."
+   }
+  },
+  {
+   "id": "tempoross",
+   "name": "Tempoross",
+   "group": "Minigames",
+   "perHour": 20,
+   "unit": "reward permits",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "skills": {
+    "FISHING": 35
+   },
+   "map": [
+    3136,
+    2840
+   ],
+   "outfit": [
+    {
+     "name": "Spirit angler headband",
+     "items": [
+      25592,
+      31252,
+      13258
+     ]
+    },
+    {
+     "name": "Spirit angler top",
+     "items": [
+      25594,
+      13259
+     ]
+    },
+    {
+     "name": "Spirit angler waders",
+     "items": [
+      25596,
+      13260
+     ]
+    },
+    {
+     "name": "Spirit angler boots",
+     "items": [
+      25598,
+      13261
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "harpoon",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "rope",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "hammer",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Rope, hammer and harpoon can also be taken from the crates on the ship. Leave the other slots empty for fish."
+   }
+  },
+  {
+   "id": "gotr",
+   "name": "Guardians of the Rift",
+   "group": "Minigames",
+   "perHour": 18,
+   "unit": "reward searches",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "skills": {
+    "RUNECRAFT": 27
+   },
+   "quests": [
+    "TEMPLE_OF_THE_EYE"
+   ],
+   "outfit": [
+    {
+     "name": "Hat of the Eye",
+     "items": [
+      26850,
+      26858,
+      26864,
+      26870
+     ]
+    },
+    {
+     "name": "Robe top of the Eye",
+     "items": [
+      26852,
+      26860,
+      26866,
+      26872
+     ]
+    },
+    {
+     "name": "Robe bottoms of the Eye",
+     "items": [
+      26854,
+      26862,
+      26868,
+      26874
+     ]
+    },
+    {
+     "name": "Boots of the Eye",
+     "items": [
+      26856
+     ]
+    },
+    {
+     "name": "Abyssal lantern",
+     "items": [
+      26822,
+      26824,
+      26826,
+      26828,
+      26830,
+      26832,
+      26834,
+      26836,
+      26838,
+      26840,
+      26842,
+      26844,
+      26846,
+      26848
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "minepick",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "chisel",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "pouch-colossal",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "pouch-giant",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "pouch-large",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "pouch-medium",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "pouch-small",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "pouch",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Take runes for NPC Contact in your rune pouch, to repair your essence pouches."
+   }
+  },
+  {
+   "id": "sepulchre",
+   "name": "Hallowed Sepulchre",
+   "group": "Minigames",
+   "perHour": 7,
+   "unit": "grand coffins",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "skills": {
+    "AGILITY": 52
+   },
+   "quests": [
+    "SINS_OF_THE_FATHER"
+   ],
+   "map": [
+    3653,
+    3386
+   ],
+   "outfit": [
+    {
+     "name": "Graceful hood",
+     "items": [
+      11850,
+      11851,
+      13579,
+      13580,
+      13591,
+      13592,
+      13603,
+      13604,
+      13615,
+      13616,
+      13627,
+      13628,
+      13667,
+      13668,
+      21061,
+      21063,
+      24743,
+      24745,
+      25069,
+      25071,
+      27444,
+      27446,
+      30045,
+      30047,
+      35039,
+      35041
+     ]
+    },
+    {
+     "name": "Graceful cape",
+     "items": [
+      11852,
+      11853,
+      13581,
+      13582,
+      13593,
+      13594,
+      13605,
+      13606,
+      13617,
+      13618,
+      13629,
+      13630,
+      13669,
+      13670,
+      21064,
+      21066,
+      24746,
+      24748,
+      25072,
+      25074,
+      27447,
+      27449,
+      30048,
+      30050,
+      35042,
+      35044
+     ]
+    },
+    {
+     "name": "Graceful top",
+     "items": [
+      11854,
+      11855,
+      13583,
+      13584,
+      13595,
+      13596,
+      13607,
+      13608,
+      13619,
+      13620,
+      13631,
+      13632,
+      13671,
+      13672,
+      21067,
+      21069,
+      24749,
+      24751,
+      25075,
+      25077,
+      27450,
+      27452,
+      30051,
+      30053,
+      35045,
+      35047
+     ]
+    },
+    {
+     "name": "Graceful legs",
+     "items": [
+      11856,
+      11857,
+      13585,
+      13586,
+      13597,
+      13598,
+      13609,
+      13610,
+      13621,
+      13622,
+      13633,
+      13634,
+      13673,
+      13674,
+      21070,
+      21072,
+      24752,
+      24754,
+      25078,
+      25080,
+      27453,
+      27455,
+      30054,
+      30056,
+      35048,
+      35050
+     ]
+    },
+    {
+     "name": "Graceful gloves",
+     "items": [
+      11858,
+      11859,
+      13587,
+      13588,
+      13599,
+      13600,
+      13611,
+      13612,
+      13623,
+      13624,
+      13635,
+      13636,
+      13675,
+      13676,
+      21073,
+      21075,
+      24755,
+      24757,
+      25081,
+      25083,
+      27456,
+      27458,
+      30057,
+      30059,
+      35051,
+      35053
+     ]
+    },
+    {
+     "name": "Graceful boots",
+     "items": [
+      11860,
+      11861,
+      13589,
+      13590,
+      13601,
+      13602,
+      13613,
+      13614,
+      13625,
+      13626,
+      13637,
+      13638,
+      13677,
+      13678,
+      21076,
+      21078,
+      24758,
+      24760,
+      25084,
+      25086,
+      27459,
+      27461,
+      30060,
+      30062,
+      35054,
+      35056
+     ]
+    },
+    {
+     "name": "Hallowed ring",
+     "items": [
+      24731,
+      24736
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 4,
+    "items": [
+     {
+      "supply": "lockpick",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "hallowed-grapple",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "hallowed-hammer",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "hallowed-focus",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "hallowed-symbol",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "hallowed-token",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "stamina",
+      "count": 2,
+      "optional": true
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "The hallowed tools open the way to more coffins. You buy them with hallowed marks."
+   }
+  },
+  {
+   "id": "tithe",
+   "name": "Tithe Farm",
+   "group": "Minigames",
+   "perHour": 110,
+   "unit": "points",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "skills": {
+    "FARMING": 34
+   },
+   "map": [
+    1800,
+    3501
+   ],
+   "outfit": [
+    {
+     "name": "Farmer's strawhat",
+     "items": [
+      13646,
+      13647,
+      11850,
+      11851,
+      13579,
+      13580,
+      13591,
+      13592,
+      13603,
+      13604,
+      13615,
+      13616,
+      13627,
+      13628,
+      13667,
+      13668,
+      21061,
+      21063,
+      24743,
+      24745,
+      25069,
+      25071,
+      27444,
+      27446,
+      30045,
+      30047,
+      35039,
+      35041
+     ]
+    },
+    {
+     "name": "Graceful cape",
+     "items": [
+      11852,
+      11853,
+      13581,
+      13582,
+      13593,
+      13594,
+      13605,
+      13606,
+      13617,
+      13618,
+      13629,
+      13630,
+      13669,
+      13670,
+      21064,
+      21066,
+      24746,
+      24748,
+      25072,
+      25074,
+      27447,
+      27449,
+      30048,
+      30050,
+      35042,
+      35044
+     ]
+    },
+    {
+     "name": "Farmer's jacket or shirt",
+     "items": [
+      13642,
+      13643,
+      11854,
+      11855,
+      13583,
+      13584,
+      13595,
+      13596,
+      13607,
+      13608,
+      13619,
+      13620,
+      13631,
+      13632,
+      13671,
+      13672,
+      21067,
+      21069,
+      24749,
+      24751,
+      25075,
+      25077,
+      27450,
+      27452,
+      30051,
+      30053,
+      35045,
+      35047
+     ]
+    },
+    {
+     "name": "Farmer's boro trousers",
+     "items": [
+      13640,
+      13641,
+      11856,
+      11857,
+      13585,
+      13586,
+      13597,
+      13598,
+      13609,
+      13610,
+      13621,
+      13622,
+      13633,
+      13634,
+      13673,
+      13674,
+      21070,
+      21072,
+      24752,
+      24754,
+      25078,
+      25080,
+      27453,
+      27455,
+      30054,
+      30056,
+      35048,
+      35050
+     ]
+    },
+    {
+     "name": "Graceful gloves",
+     "items": [
+      11858,
+      11859,
+      13587,
+      13588,
+      13599,
+      13600,
+      13611,
+      13612,
+      13623,
+      13624,
+      13635,
+      13636,
+      13675,
+      13676,
+      21073,
+      21075,
+      24755,
+      24757,
+      25081,
+      25083,
+      27456,
+      27458,
+      30057,
+      30059,
+      35051,
+      35053
+     ]
+    },
+    {
+     "name": "Farmer's boots",
+     "items": [
+      13644,
+      13645,
+      11860,
+      11861,
+      13589,
+      13590,
+      13601,
+      13602,
+      13613,
+      13614,
+      13625,
+      13626,
+      13637,
+      13638,
+      13677,
+      13678,
+      21076,
+      21078,
+      24758,
+      24760,
+      25084,
+      25086,
+      27459,
+      27461,
+      30060,
+      30062,
+      35054,
+      35056
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "gricoller",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "watercan",
+      "count": 8,
+      "optional": false,
+      "unless": "gricoller"
+     },
+     {
+      "supply": "spade",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "dibber",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Fill your watering cans first. You take the seeds from the table inside."
+   }
+  },
+  {
+   "id": "homes",
+   "name": "Mahogany Homes",
+   "group": "Minigames",
+   "perHour": 180,
+   "unit": "carpenter points",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "adviceSkills": {
+    "CONSTRUCTION": 50
+   },
+   "map": [
+    2989,
+    3363
+   ],
+   "outfit": [
+    {
+     "name": "Carpenter's helmet",
+     "items": [
+      24872
+     ]
+    },
+    {
+     "name": "Carpenter's shirt",
+     "items": [
+      24874
+     ]
+    },
+    {
+     "name": "Carpenter's trousers",
+     "items": [
+      24876
+     ]
+    },
+    {
+     "name": "Carpenter's boots",
+     "items": [
+      24878
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "saw",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "hammer",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "planksack",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "steelbar",
+      "count": 3,
+      "optional": false
+     },
+     {
+      "supply": "planks",
+      "count": 20,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Fill your plank sack as well. Also handy: teleports to Falador, Varrock, Ardougne and Hosidius, and NPC Contact for a new contract."
+   }
+  },
+  {
+   "id": "motherlode",
+   "name": "Motherlode Mine",
+   "group": "Minigames",
+   "perHour": 13,
+   "unit": "golden nuggets",
+   "mode": "AFK",
+   "taskOnly": false,
+   "skills": {
+    "MINING": 30
+   },
+   "map": [
+    3059,
+    9764
+   ],
+   "outfit": [
+    {
+     "name": "Prospector helmet",
+     "items": [
+      12013,
+      29472,
+      25549
+     ]
+    },
+    {
+     "name": "Prospector jacket",
+     "items": [
+      12014,
+      29474,
+      25551
+     ]
+    },
+    {
+     "name": "Prospector legs",
+     "items": [
+      12015,
+      29476,
+      25553
+     ]
+    },
+    {
+     "name": "Prospector boots",
+     "items": [
+      12016,
+      29478,
+      25555
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "minepick",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "hammer",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "gembag",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "The hammer is for the water wheels. Leave the other slots empty for pay-dirt."
+   }
+  },
+  {
+   "id": "foundry",
+   "name": "Giants' Foundry",
+   "group": "Minigames",
+   "perHour": 1600,
+   "unit": "reputation",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "skills": {
+    "SMITHING": 15
+   },
+   "quests": [
+    "SLEEPING_GIANTS"
+   ],
+   "map": [
+    3360,
+    3150
+   ],
+   "outfit": [
+    {
+     "name": "Smiths tunic",
+     "items": [
+      27023
+     ]
+    },
+    {
+     "name": "Smiths trousers",
+     "items": [
+      27025
+     ]
+    },
+    {
+     "name": "Smiths gloves (i) or ice gloves",
+     "items": [
+      27031,
+      1580,
+      27029
+     ]
+    },
+    {
+     "name": "Smiths boots",
+     "items": [
+      27027
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "foundry-best",
+      "count": 10,
+      "optional": false
+     },
+     {
+      "supply": "foundry-second",
+      "count": 18,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "From level 85, 19 adamantite and 9 runite bars are faster, but cost a lot more. Without ice gloves you use a bucket of water, that you can get inside."
+   }
+  },
+  {
+   "id": "mta",
+   "name": "Mage Training Arena",
+   "group": "Minigames",
+   "perHour": 1,
+   "unit": "points",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "skills": {
+    "MAGIC": 33
+   },
+   "map": [
+    3363,
+    3298
+   ],
+   "outfit": [],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 3,
+    "items": [
+     {
+      "supply": "naturerune",
+      "count": 300,
+      "optional": false
+     },
+     {
+      "supply": "cosmicrune",
+      "count": 200,
+      "optional": false
+     },
+     {
+      "supply": "lawrune",
+      "count": 150,
+      "optional": false
+     },
+     {
+      "supply": "staff-fire",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "staff-earth",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "staff-water",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "staff-air",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "This is for all four rooms. Without the staves, bring the elemental runes themselves. Leave coins behind for the Alchemist's Playground, and bananas and peaches for the Creature Graveyard."
+   }
   }
  ],
  "goals": [
@@ -5759,6 +6992,612 @@
    "needs": [
     "diary-western-hard"
    ]
+  },
+  {
+   "id": "void",
+   "name": "Void Knight set",
+   "icon": 11664,
+   "value": 50,
+   "why": "More damage and accuracy with every style, for one set and a helm.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "pest",
+   "parts": [
+    {
+     "items": [
+      11664,
+      24184,
+      26475,
+      27006,
+      11665,
+      24185,
+      26477,
+      27007,
+      11663,
+      24183,
+      26473,
+      27005
+     ],
+     "rate": 200
+    },
+    {
+     "items": [
+      8839,
+      24177,
+      26463,
+      27000,
+      13072,
+      24178,
+      26469,
+      27003
+     ],
+     "rate": 250
+    },
+    {
+     "items": [
+      8840,
+      24179,
+      26465,
+      27001,
+      13073,
+      24180,
+      26471,
+      27004
+     ],
+     "rate": 250
+    },
+    {
+     "items": [
+      8842,
+      24182,
+      26467,
+      27002
+     ],
+     "rate": 150
+    }
+   ],
+   "tip": "This counts one helm. The other two cost 200 points each.",
+   "wear": {
+    "ATTACK": 42,
+    "STRENGTH": 42,
+    "DEFENCE": 42,
+    "HITPOINTS": 42,
+    "RANGED": 42,
+    "MAGIC": 42,
+    "PRAYER": 22
+   }
+  },
+  {
+   "id": "elite-void",
+   "name": "Elite Void set",
+   "icon": 13072,
+   "value": 35,
+   "why": "Even more ranged and magic damage than the normal set.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "pest",
+   "parts": [
+    {
+     "items": [
+      13072,
+      24178,
+      26469,
+      27003
+     ],
+     "rate": 200
+    },
+    {
+     "items": [
+      13073,
+      24180,
+      26471,
+      27004
+     ],
+     "rate": 200
+    }
+   ],
+   "tip": "You upgrade the normal top and robe with points.",
+   "wear": {
+    "ATTACK": 42,
+    "STRENGTH": 42,
+    "DEFENCE": 42,
+    "HITPOINTS": 42,
+    "RANGED": 42,
+    "MAGIC": 42,
+    "PRAYER": 22
+   },
+   "needs": [
+    "void",
+    "diary-western-hard"
+   ]
+  },
+  {
+   "id": "pyromancer",
+   "name": "Pyromancer outfit",
+   "icon": 20704,
+   "value": 25,
+   "why": "More Firemaking XP, and it keeps you warm at the Wintertodt.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "wintertodt",
+   "parts": [
+    {
+     "items": [
+      20708
+     ],
+     "rate": 37.5
+    },
+    {
+     "items": [
+      20704
+     ],
+     "rate": 37.5
+    },
+    {
+     "items": [
+      20706
+     ],
+     "rate": 37.5
+    },
+    {
+     "items": [
+      20710
+     ],
+     "rate": 37.5
+    }
+   ],
+   "tip": "You always get a piece you have the fewest of.",
+   "training": "FIREMAKING"
+  },
+  {
+   "id": "tome-of-fire",
+   "name": "Tome of Fire",
+   "icon": 20714,
+   "value": 35,
+   "why": "More damage with fire spells, and no fire runes needed.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "wintertodt",
+   "parts": [
+    {
+     "items": [
+      20714,
+      20716
+     ],
+     "rate": 1000
+    }
+   ],
+   "tip": "Ignisia also trades one for 250 burnt pages.",
+   "wear": {
+    "MAGIC": 50
+   }
+  },
+  {
+   "id": "fish-barrel",
+   "name": "Fish barrel",
+   "icon": 25582,
+   "value": 30,
+   "why": "Holds 28 extra fish, so you bank half as often.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "tempoross",
+   "parts": [
+    {
+     "items": [
+      25582,
+      25584,
+      25585,
+      25587
+     ],
+     "rate": 400
+    }
+   ],
+   "training": "FISHING"
+  },
+  {
+   "id": "tome-of-water",
+   "name": "Tome of Water",
+   "icon": 25574,
+   "value": 25,
+   "why": "Stronger water spells and more accurate binds.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "tempoross",
+   "parts": [
+    {
+     "items": [
+      25574,
+      25576
+     ],
+     "rate": 1600
+    }
+   ],
+   "wear": {
+    "MAGIC": 50
+   }
+  },
+  {
+   "id": "raiments",
+   "name": "Raiments of the Eye",
+   "icon": 26852,
+   "value": 40,
+   "why": "60% more runes from Runecraft with the full set.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "gotr",
+   "parts": [
+    {
+     "items": [
+      26850,
+      26858,
+      26864,
+      26870
+     ],
+     "rate": 187
+    },
+    {
+     "items": [
+      26852,
+      26860,
+      26866,
+      26872
+     ],
+     "rate": 164
+    },
+    {
+     "items": [
+      26854,
+      26862,
+      26868,
+      26874
+     ],
+     "rate": 164
+    },
+    {
+     "items": [
+      26856
+     ],
+     "rate": 117
+    }
+   ],
+   "tip": "You buy it with abyssal pearls: 1,350 for the whole set.",
+   "training": "RUNECRAFT"
+  },
+  {
+   "id": "needle",
+   "name": "Abyssal needle",
+   "icon": 26813,
+   "value": 30,
+   "why": "Turns your essence pouches into one colossal pouch.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "gotr",
+   "parts": [
+    {
+     "items": [
+      26813,
+      26784,
+      26786
+     ],
+     "rate": 300
+    }
+   ],
+   "tip": "You can also buy it for 750 abyssal pearls.",
+   "training": "RUNECRAFT",
+   "skills": {
+    "CRAFTING": 56
+   }
+  },
+  {
+   "id": "endurance",
+   "name": "Ring of endurance",
+   "icon": 24736,
+   "value": 25,
+   "why": "Your run energy lasts longer, and stamina potions last twice as long.",
+   "hours": 0,
+   "inOrder": false,
+   "source": "sepulchre",
+   "parts": [
+    {
+     "items": [
+      24736,
+      24735,
+      24844
+     ],
+     "rate": 200
+    }
+   ],
+   "tip": "Only from the Grand Hallowed Coffin at the end of floor 5.",
+   "skills": {
+    "AGILITY": 92,
+    "THIEVING": 84
+   }
+  },
+  {
+   "id": "seed-box",
+   "name": "Seed box",
+   "icon": 13639,
+   "value": 30,
+   "why": "Keeps six kinds of seeds in one slot.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "tithe",
+   "parts": [
+    {
+     "items": [
+      13639,
+      24482
+     ],
+     "rate": 250
+    }
+   ],
+   "training": "FARMING"
+  },
+  {
+   "id": "farmer",
+   "name": "Farmer's outfit",
+   "icon": 13646,
+   "value": 20,
+   "why": "2.5% more Farming XP.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "tithe",
+   "parts": [
+    {
+     "items": [
+      13646,
+      13647
+     ],
+     "rate": 75
+    },
+    {
+     "items": [
+      13642,
+      13643
+     ],
+     "rate": 150
+    },
+    {
+     "items": [
+      13640,
+      13641
+     ],
+     "rate": 125
+    },
+    {
+     "items": [
+      13644,
+      13645
+     ],
+     "rate": 50
+    }
+   ],
+   "training": "FARMING"
+  },
+  {
+   "id": "plank-sack",
+   "name": "Plank sack",
+   "icon": 24882,
+   "value": 35,
+   "why": "Holds 28 planks, so Mahogany Homes goes a lot faster.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "homes",
+   "parts": [
+    {
+     "items": [
+      24882
+     ],
+     "rate": 350
+    }
+   ],
+   "tip": "Buy this before the outfit.",
+   "training": "CONSTRUCTION"
+  },
+  {
+   "id": "carpenter",
+   "name": "Carpenter's outfit",
+   "icon": 24874,
+   "value": 25,
+   "why": "2.5% more Construction XP.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "homes",
+   "parts": [
+    {
+     "items": [
+      24872
+     ],
+     "rate": 400
+    },
+    {
+     "items": [
+      24874
+     ],
+     "rate": 800
+    },
+    {
+     "items": [
+      24876
+     ],
+     "rate": 600
+    },
+    {
+     "items": [
+      24878
+     ],
+     "rate": 200
+    }
+   ],
+   "training": "CONSTRUCTION"
+  },
+  {
+   "id": "coal-bag",
+   "name": "Coal bag",
+   "icon": 12019,
+   "value": 40,
+   "why": "Holds 27 coal, which makes the Blast Furnace a lot faster.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "motherlode",
+   "parts": [
+    {
+     "items": [
+      12019,
+      24480
+     ],
+     "rate": 100
+    }
+   ],
+   "training": "SMITHING"
+  },
+  {
+   "id": "prospector",
+   "name": "Prospector kit",
+   "icon": 12014,
+   "value": 30,
+   "why": "2.5% more Mining XP.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "motherlode",
+   "parts": [
+    {
+     "items": [
+      12013,
+      29472,
+      25549
+     ],
+     "rate": 40
+    },
+    {
+     "items": [
+      12014,
+      29474,
+      25551
+     ],
+     "rate": 60
+    },
+    {
+     "items": [
+      12015,
+      29476,
+      25553
+     ],
+     "rate": 50
+    },
+    {
+     "items": [
+      12016,
+      29478,
+      25555
+     ],
+     "rate": 30
+    }
+   ],
+   "training": "MINING"
+  },
+  {
+   "id": "gem-bag",
+   "name": "Gem bag",
+   "icon": 12020,
+   "value": 15,
+   "why": "Keeps your uncut gems together while mining.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "motherlode",
+   "parts": [
+    {
+     "items": [
+      12020,
+      24481
+     ],
+     "rate": 100
+    }
+   ],
+   "training": "MINING"
+  },
+  {
+   "id": "smiths",
+   "name": "Smiths' Uniform",
+   "icon": 27023,
+   "value": 30,
+   "why": "Faster smithing, and more progress per action at the Giants' Foundry.",
+   "hours": 0,
+   "inOrder": true,
+   "source": "foundry",
+   "parts": [
+    {
+     "items": [
+      27023
+     ],
+     "rate": 4000
+    },
+    {
+     "items": [
+      27025
+     ],
+     "rate": 4000
+    },
+    {
+     "items": [
+      27029,
+      27031
+     ],
+     "rate": 3500
+    },
+    {
+     "items": [
+      27027
+     ],
+     "rate": 3500
+    }
+   ],
+   "tip": "Buy five or six good moulds first, then the uniform.",
+   "training": "SMITHING"
+  },
+  {
+   "id": "mages-book",
+   "name": "Mage's book",
+   "icon": 6889,
+   "value": 30,
+   "why": "Strong shield slot for magic until you get a ward.",
+   "hours": 7,
+   "inOrder": true,
+   "source": "mta",
+   "parts": [
+    {
+     "items": [
+      6889,
+      25985,
+      27251,
+      27253,
+      33176
+     ],
+     "rate": 0
+    }
+   ],
+   "tip": "Costs 500 Telekinetic, 500 Graveyard, 6,000 Enchantment and 550 Alchemist points.",
+   "wear": {
+    "MAGIC": 60
+   },
+   "exact": true
+  },
+  {
+   "id": "bones-to-peaches",
+   "name": "Bones to Peaches",
+   "icon": 6883,
+   "value": 15,
+   "why": "Turns bones into food, for long trips without a bank.",
+   "hours": 2.5,
+   "inOrder": true,
+   "source": "mta",
+   "tip": "Costs 200 Telekinetic, 200 Graveyard, 2,000 Enchantment and 300 Alchemist points.",
+   "skills": {
+    "MAGIC": 60
+   },
+   "varbits": [
+    1505
+   ]
   }
  ],
  "skills": [
@@ -5956,7 +7795,8 @@
      "map": [
       3653,
       3386
-     ]
+     ],
+     "source": "sepulchre"
     },
     {
      "level": 82,
@@ -5968,7 +7808,8 @@
      "map": [
       3653,
       3386
-     ]
+     ],
+     "source": "sepulchre"
     },
     {
      "level": 92,
@@ -5980,7 +7821,8 @@
      "map": [
       3653,
       3386
-     ]
+     ],
+     "source": "sepulchre"
     }
    ],
    "milestones": [
@@ -6052,7 +7894,8 @@
      "xph": 50000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "TEMPLE_OF_THE_EYE"
+     "quest": "TEMPLE_OF_THE_EYE",
+     "source": "gotr"
     },
     {
      "level": 77,
@@ -6116,7 +7959,8 @@
      "map": [
       2989,
       3363
-     ]
+     ],
+     "source": "homes"
     },
     {
      "level": 70,
@@ -6152,7 +7996,8 @@
      "map": [
       2989,
       3363
-     ]
+     ],
+     "source": "homes"
     },
     {
      "level": 1,
@@ -6164,7 +8009,8 @@
       2989,
       3363
      ],
-     "until": 49
+     "until": 49,
+     "source": "homes"
     }
    ],
    "milestones": [
@@ -6756,7 +8602,8 @@
      "map": [
       3059,
       9764
-     ]
+     ],
+     "source": "motherlode"
     },
     {
      "level": 10,
@@ -6795,7 +8642,8 @@
       3360,
       3150
      ],
-     "until": 69
+     "until": 69,
+     "source": "foundry"
     },
     {
      "level": 70,
@@ -6836,7 +8684,8 @@
      "map": [
       3360,
       3150
-     ]
+     ],
+     "source": "foundry"
     },
     {
      "level": 85,
@@ -6877,7 +8726,8 @@
      "map": [
       3360,
       3150
-     ]
+     ],
+     "source": "foundry"
     },
     {
      "level": 40,
@@ -6913,7 +8763,8 @@
      "name": "Tempoross",
      "xph": 65000,
      "mode": "ACTIVE",
-     "xp": 0
+     "xp": 0,
+     "source": "tempoross"
     },
     {
      "level": 82,
@@ -6991,7 +8842,8 @@
      "map": [
       1624,
       3938
-     ]
+     ],
+     "source": "wintertodt"
     }
    ],
    "milestones": []
@@ -19602,6 +21454,789 @@
     "name": "Lobster",
     "ids": [
      379
+    ]
+   }
+  ],
+  "woodaxe": [
+   {
+    "name": "Crystal axe",
+    "ids": [
+     23673
+    ],
+    "needs": {
+     "WOODCUTTING": 71
+    }
+   },
+   {
+    "name": "Infernal axe",
+    "ids": [
+     13241,
+     25066,
+     30347,
+     13242,
+     25371,
+     30348
+    ],
+    "needs": {
+     "WOODCUTTING": 61
+    }
+   },
+   {
+    "name": "Dragon axe",
+    "ids": [
+     6739,
+     25378,
+     30352
+    ],
+    "needs": {
+     "WOODCUTTING": 61
+    }
+   },
+   {
+    "name": "Rune axe",
+    "ids": [
+     1359
+    ],
+    "needs": {
+     "WOODCUTTING": 41
+    },
+    "usual": true
+   },
+   {
+    "name": "Adamant axe",
+    "ids": [
+     1357
+    ],
+    "needs": {
+     "WOODCUTTING": 31
+    }
+   },
+   {
+    "name": "Mithril axe",
+    "ids": [
+     1355
+    ],
+    "needs": {
+     "WOODCUTTING": 21
+    }
+   },
+   {
+    "name": "Steel axe",
+    "ids": [
+     1353
+    ],
+    "needs": {
+     "WOODCUTTING": 6
+    }
+   }
+  ],
+  "minepick": [
+   {
+    "name": "Crystal pickaxe",
+    "ids": [
+     23680
+    ],
+    "needs": {
+     "MINING": 71
+    }
+   },
+   {
+    "name": "Infernal pickaxe",
+    "ids": [
+     13243,
+     25063,
+     30345,
+     13244,
+     25369,
+     30346
+    ],
+    "needs": {
+     "MINING": 61
+    }
+   },
+   {
+    "name": "Dragon pickaxe",
+    "ids": [
+     11920,
+     12797,
+     23677,
+     25376,
+     30351
+    ],
+    "needs": {
+     "MINING": 61
+    }
+   },
+   {
+    "name": "Rune pickaxe",
+    "ids": [
+     1275
+    ],
+    "needs": {
+     "MINING": 41
+    },
+    "usual": true
+   },
+   {
+    "name": "Adamant pickaxe",
+    "ids": [
+     1271
+    ],
+    "needs": {
+     "MINING": 31
+    }
+   },
+   {
+    "name": "Mithril pickaxe",
+    "ids": [
+     1273
+    ],
+    "needs": {
+     "MINING": 21
+    }
+   },
+   {
+    "name": "Steel pickaxe",
+    "ids": [
+     1269
+    ],
+    "needs": {
+     "MINING": 6
+    }
+   }
+  ],
+  "harpoon": [
+   {
+    "name": "Crystal harpoon",
+    "ids": [
+     23762
+    ],
+    "needs": {
+     "FISHING": 71
+    }
+   },
+   {
+    "name": "Infernal harpoon",
+    "ids": [
+     21031
+    ],
+    "needs": {
+     "FISHING": 75
+    }
+   },
+   {
+    "name": "Dragon harpoon",
+    "ids": [
+     21028
+    ],
+    "needs": {
+     "FISHING": 61
+    }
+   },
+   {
+    "name": "Harpoon",
+    "ids": [
+     311
+    ],
+    "usual": true
+   }
+  ],
+  "hammer": [
+   {
+    "name": "Imcando hammer",
+    "ids": [
+     25644,
+     29775
+    ]
+   },
+   {
+    "name": "Hammer",
+    "ids": [
+     2347
+    ],
+    "usual": true
+   }
+  ],
+  "saw": [
+   {
+    "name": "Amy's saw",
+    "ids": [
+     24880,
+     29774
+    ]
+   },
+   {
+    "name": "Crystal saw",
+    "ids": [
+     9625
+    ]
+   },
+   {
+    "name": "Saw",
+    "ids": [
+     8794
+    ],
+    "usual": true
+   }
+  ],
+  "knife": [
+   {
+    "name": "Knife",
+    "ids": [
+     946
+    ]
+   }
+  ],
+  "chisel": [
+   {
+    "name": "Chisel",
+    "ids": [
+     1755
+    ]
+   }
+  ],
+  "firestarter": [
+   {
+    "name": "Bruma torch",
+    "ids": [
+     20720
+    ]
+   },
+   {
+    "name": "Bruma torch (off-hand)",
+    "ids": [
+     29777
+    ]
+   },
+   {
+    "name": "Tinderbox",
+    "ids": [
+     590
+    ],
+    "usual": true
+   }
+  ],
+  "warmfood": [
+   {
+    "name": "Jug of wine",
+    "ids": [
+     1993
+    ],
+    "usual": true
+   },
+   {
+    "name": "Cake",
+    "ids": [
+     1891
+    ]
+   },
+   {
+    "name": "Lobster",
+    "ids": [
+     379
+    ]
+   },
+   {
+    "name": "Swordfish",
+    "ids": [
+     373
+    ]
+   },
+   {
+    "name": "Monkfish",
+    "ids": [
+     7946
+    ]
+   },
+   {
+    "name": "Pineapple pizza",
+    "ids": [
+     2301
+    ]
+   },
+   {
+    "name": "Summer pie",
+    "ids": [
+     7218
+    ]
+   },
+   {
+    "name": "Shark",
+    "ids": [
+     385
+    ]
+   },
+   {
+    "name": "Cooked sunlight antelope",
+    "ids": [
+     29140
+    ]
+   },
+   {
+    "name": "Sea turtle",
+    "ids": [
+     397
+    ]
+   },
+   {
+    "name": "Halibut",
+    "ids": [
+     32336
+    ]
+   },
+   {
+    "name": "Tuna potato",
+    "ids": [
+     7060
+    ]
+   },
+   {
+    "name": "Manta ray",
+    "ids": [
+     391
+    ]
+   },
+   {
+    "name": "Dark crab",
+    "ids": [
+     11936
+    ]
+   },
+   {
+    "name": "Cooked moonlight antelope",
+    "ids": [
+     29143
+    ]
+   },
+   {
+    "name": "Marlin",
+    "ids": [
+     32352
+    ]
+   },
+   {
+    "name": "Anglerfish",
+    "ids": [
+     13441
+    ]
+   }
+  ],
+  "pouch-colossal": [
+   {
+    "name": "Colossal pouch",
+    "ids": [
+     26784,
+     26786
+    ]
+   }
+  ],
+  "pouch-giant": [
+   {
+    "name": "Giant pouch",
+    "ids": [
+     5514,
+     5515
+    ]
+   }
+  ],
+  "pouch-large": [
+   {
+    "name": "Large pouch",
+    "ids": [
+     5512,
+     5513
+    ]
+   }
+  ],
+  "pouch-medium": [
+   {
+    "name": "Medium pouch",
+    "ids": [
+     5510,
+     5511
+    ]
+   }
+  ],
+  "pouch-small": [
+   {
+    "name": "Small pouch",
+    "ids": [
+     5509
+    ]
+   }
+  ],
+  "lockpick": [
+   {
+    "name": "Strange old lockpick",
+    "ids": [
+     24740,
+     24738
+    ]
+   },
+   {
+    "name": "Lockpick",
+    "ids": [
+     1523
+    ],
+    "usual": true
+   }
+  ],
+  "hallowed-grapple": [
+   {
+    "name": "Hallowed grapple",
+    "ids": [
+     24721
+    ]
+   }
+  ],
+  "hallowed-hammer": [
+   {
+    "name": "Hallowed hammer",
+    "ids": [
+     24727
+    ]
+   }
+  ],
+  "hallowed-focus": [
+   {
+    "name": "Hallowed focus",
+    "ids": [
+     24723
+    ]
+   }
+  ],
+  "hallowed-symbol": [
+   {
+    "name": "Hallowed symbol",
+    "ids": [
+     24725
+    ]
+   }
+  ],
+  "hallowed-token": [
+   {
+    "name": "Hallowed token",
+    "ids": [
+     24719
+    ]
+   }
+  ],
+  "gricoller": [
+   {
+    "name": "Gricoller's can",
+    "ids": [
+     13353
+    ]
+   }
+  ],
+  "watercan": [
+   {
+    "name": "Watering can(8)",
+    "ids": [
+     5340,
+     5339,
+     5338,
+     5337,
+     5336,
+     5335,
+     5334,
+     5333,
+     5331
+    ]
+   }
+  ],
+  "planksack": [
+   {
+    "name": "Plank sack",
+    "ids": [
+     24882
+    ]
+   }
+  ],
+  "planks": [
+   {
+    "name": "Mahogany plank",
+    "ids": [
+     8782
+    ],
+    "needs": {
+     "CONSTRUCTION": 70
+    }
+   },
+   {
+    "name": "Teak plank",
+    "ids": [
+     8780
+    ],
+    "needs": {
+     "CONSTRUCTION": 50
+    }
+   },
+   {
+    "name": "Oak plank",
+    "ids": [
+     8778
+    ],
+    "needs": {
+     "CONSTRUCTION": 20
+    }
+   },
+   {
+    "name": "Plank",
+    "ids": [
+     960
+    ]
+   }
+  ],
+  "steelbar": [
+   {
+    "name": "Steel bar",
+    "ids": [
+     2353
+    ]
+   }
+  ],
+  "gembag": [
+   {
+    "name": "Gem bag",
+    "ids": [
+     12020,
+     24481
+    ]
+   }
+  ],
+  "foundry-best": [
+   {
+    "name": "Adamantite bar",
+    "ids": [
+     2361
+    ],
+    "needs": {
+     "SMITHING": 70
+    }
+   },
+   {
+    "name": "Mithril bar",
+    "ids": [
+     2359
+    ],
+    "needs": {
+     "SMITHING": 50
+    }
+   },
+   {
+    "name": "Steel bar",
+    "ids": [
+     2353
+    ],
+    "needs": {
+     "SMITHING": 30
+    }
+   },
+   {
+    "name": "Iron bar",
+    "ids": [
+     2351
+    ],
+    "needs": {
+     "SMITHING": 15
+    }
+   }
+  ],
+  "foundry-second": [
+   {
+    "name": "Mithril bar",
+    "ids": [
+     2359
+    ],
+    "needs": {
+     "SMITHING": 70
+    }
+   },
+   {
+    "name": "Steel bar",
+    "ids": [
+     2353
+    ],
+    "needs": {
+     "SMITHING": 50
+    }
+   },
+   {
+    "name": "Iron bar",
+    "ids": [
+     2351
+    ],
+    "needs": {
+     "SMITHING": 30
+    }
+   },
+   {
+    "name": "Bronze bar",
+    "ids": [
+     2349
+    ],
+    "needs": {
+     "SMITHING": 15
+    }
+   }
+  ],
+  "naturerune": [
+   {
+    "name": "Nature rune",
+    "ids": [
+     561
+    ],
+    "stacks": true
+   }
+  ],
+  "cosmicrune": [
+   {
+    "name": "Cosmic rune",
+    "ids": [
+     564
+    ],
+    "stacks": true
+   }
+  ],
+  "lawrune": [
+   {
+    "name": "Law rune",
+    "ids": [
+     563
+    ],
+    "stacks": true
+   }
+  ],
+  "staff-fire": [
+   {
+    "name": "Lava battlestaff",
+    "ids": [
+     3053,
+     21198
+    ]
+   },
+   {
+    "name": "Steam battlestaff",
+    "ids": [
+     11787,
+     12795
+    ]
+   },
+   {
+    "name": "Smoke battlestaff",
+    "ids": [
+     11998
+    ]
+   },
+   {
+    "name": "Fire battlestaff",
+    "ids": [
+     1393
+    ]
+   },
+   {
+    "name": "Staff of fire",
+    "ids": [
+     1387
+    ]
+   }
+  ],
+  "staff-earth": [
+   {
+    "name": "Lava battlestaff",
+    "ids": [
+     3053,
+     21198
+    ]
+   },
+   {
+    "name": "Mud battlestaff",
+    "ids": [
+     6562
+    ]
+   },
+   {
+    "name": "Dust battlestaff",
+    "ids": [
+     20736
+    ]
+   },
+   {
+    "name": "Earth battlestaff",
+    "ids": [
+     1399
+    ]
+   },
+   {
+    "name": "Staff of earth",
+    "ids": [
+     1385
+    ]
+   }
+  ],
+  "staff-water": [
+   {
+    "name": "Mud battlestaff",
+    "ids": [
+     6562
+    ]
+   },
+   {
+    "name": "Steam battlestaff",
+    "ids": [
+     11787,
+     12795
+    ]
+   },
+   {
+    "name": "Mist battlestaff",
+    "ids": [
+     20730
+    ]
+   },
+   {
+    "name": "Water battlestaff",
+    "ids": [
+     1395
+    ]
+   },
+   {
+    "name": "Staff of water",
+    "ids": [
+     1383
+    ]
+   }
+  ],
+  "staff-air": [
+   {
+    "name": "Smoke battlestaff",
+    "ids": [
+     11998
+    ]
+   },
+   {
+    "name": "Mist battlestaff",
+    "ids": [
+     20730
+    ]
+   },
+   {
+    "name": "Dust battlestaff",
+    "ids": [
+     20736
+    ]
+   },
+   {
+    "name": "Air battlestaff",
+    "ids": [
+     1397
+    ]
+   },
+   {
+    "name": "Staff of air",
+    "ids": [
+     1381
     ]
    }
   ]

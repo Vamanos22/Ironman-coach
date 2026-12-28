@@ -26,6 +26,8 @@ class Advisor
 	private static final double OFF_TASK = 0.4;
 	private static final double PINNED = 3;
 	private static final double PER_ADVICE_MISSING = 0.85;
+	/** What an item for training is still worth when the skill is nearly done. */
+	private static final double TRAINED = 0.05;
 	private static final int BASE_SKILL_VALUE = 25;
 	private static final int MAX_METHODS = 3;
 
@@ -133,7 +135,12 @@ class Advisor
 
 	private static double value(CoachData.Goal goal, PlayerState state)
 	{
-		return goal.value * (key(goal).equals(state.pinned) ? PINNED : 1);
+		if (key(goal).equals(state.pinned))
+		{
+			return goal.value * PINNED;
+		}
+		return goal.training == null ? goal.value
+			: goal.value * Math.max(TRAINED, 1 - (double) state.xp.getOrDefault(goal.training, 0) / xpFor(99));
 	}
 
 	/** Passes the value of a goal on to what blocks it. Returns whether anything does. */
@@ -286,7 +293,7 @@ class Advisor
 			{
 				s.hours += kills / (own != null ? own : source.perHour);
 				final Integer kc = state.killCounts.get(source.id);
-				s.kills = "About " + number(kills) + " kills on average" + (kc == null ? "" : " (your count: " + number(kc) + ")") + luck(goal, left, kc);
+				s.kills = "About " + number(kills) + " " + (source.unit == null ? "kills" : source.unit) + (goal.inOrder && source.unit != null ? " to go" : " on average") + (kc == null ? "" : " (your count: " + number(kc) + ")") + luck(goal, left, kc);
 			}
 			factor = checkAdvice(source, state, s) * checkTask(source, state, s);
 		}
@@ -492,6 +499,7 @@ class Advisor
 		}
 		s.wiki = skillName(plan.skill) + " training";
 		s.map = best.map;
+		s.source = best.source;
 		s.hours = hours(best, xpLeft, state);
 		addGathering(best, xpLeft, state, s);
 		s.score = score(value * (s.key.equals(state.pinned) ? PINNED : 1), s.hours);

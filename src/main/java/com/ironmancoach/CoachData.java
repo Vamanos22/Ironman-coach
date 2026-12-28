@@ -73,6 +73,10 @@ class CoachData
 		String achievements;
 		/** What to bring in the inventory. */
 		Kit kit;
+		/** What to wear for a minigame where fighting is not the point, the best item first for every slot; null elsewhere. */
+		List<Gear> outfit;
+		/** What the goals here are counted in, or null for kills. */
+		String unit;
 
 		String label()
 		{
@@ -106,6 +110,8 @@ class CoachData
 		int count;
 		/** True to leave it out when the player does not have it. */
 		boolean optional;
+		/** Not needed when the player has this supply, or null. */
+		String unless;
 	}
 
 	/** Gear for another style or another boss on the same trip. */
@@ -124,6 +130,8 @@ class CoachData
 		boolean doses;
 		boolean stacks;
 		boolean usual;
+		/** Levels to use it, or null. */
+		Map<String, Integer> needs;
 		/** How to get more, or null. */
 		String make;
 	}
@@ -255,6 +263,8 @@ class CoachData
 		List<Integer> varbits;
 		/** True when some of the items are better ones that make this goal pointless; only the icon is the goal itself. */
 		boolean exact;
+		/** Skill this helps to train; it is worth less when there is less left to train. Null for everything else. */
+		String training;
 		int value;
 		/** Time for goals without drop rates, and extra time on top for those with. */
 		double hours;
@@ -353,6 +363,8 @@ class CoachData
 		Map<String, Integer> skills;
 		/** Xp for one action, 0 when it varies too much to count materials. */
 		double xp;
+		/** Id of the minigame, or null. */
+		String source;
 		/** What one action is called, for example "golems". */
 		String unit;
 		/** True when xph already counts gathering. */

@@ -15,6 +15,7 @@ Tells you which item, quest or skill to go for next on your ironman, and what yo
 - **Special attacks.** Shows which special attacks to open with at each boss, for example lowering its Defence first.
 - **Inventory setup.** For every boss, raid and Slayer monster it fills the 28 slots with what you own: switches, special attack weapons, potions, tools and food. What you are missing is marked in red. Potions in your potion storage count too.
 - **Show in bank.** One click shows only that gear and inventory in your bank, laid out like your equipment and inventory. When you close the bank without something you own, or without the right runes, you get a warning.
+- **Minigames.** Rewards such as Void, the coal bag and the skilling outfits are goals too. Pick a minigame in the Gear tab to see what to wear and bring, and show just that in your bank. Rewards for training count for less when there is less of that skill left to train.
 - **Supplies for how many trips.** Shows how long your potions and food last, what runs out first, and how to make more of it.
 - **Combat Achievements.** Shows which ones are still open at each boss, the easiest first.
 - **Drop luck.** Next to the average number of kills you see how many players would have had the drop by now.

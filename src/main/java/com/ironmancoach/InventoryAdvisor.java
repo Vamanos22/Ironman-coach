@@ -98,10 +98,7 @@ class InventoryAdvisor
 		}
 
 		// Things this place asks for.
-		for (CoachData.KitItem item : kit.items)
-		{
-			supply(item.supply, item.count, item.optional, "Needed or useful here");
-		}
+		kit.items.forEach(this::bring);
 		final boolean thralls = kit.thralls && (!casts || arceuus) && state.level("MAGIC") >= 38
 			&& state.finishedQuests.contains("A_KINGDOM_DIVIDED") && has("book");
 		if (thralls)
@@ -129,6 +126,26 @@ class InventoryAdvisor
 		}
 		fillWithFood("food" + wild, Math.min(kit.food, SIZE - plan.slots.size()));
 		return plan;
+	}
+
+	/** What to bring to a minigame where fighting is not the point. */
+	Plan minigame()
+	{
+		GearAdvisor.worn(main).forEach(item -> packed.add(item.name));
+		source.kit.items.forEach(this::bring);
+		if (source.kit.food > 0)
+		{
+			fillWithFood("food", Math.min(source.kit.food, SIZE - plan.slots.size()));
+		}
+		return plan;
+	}
+
+	private void bring(CoachData.KitItem item)
+	{
+		if (item.unless == null || !has(item.unless))
+		{
+			supply(item.supply, item.count, item.optional, "Needed or useful here");
+		}
 	}
 
 	private static String boost(GearAdvisor.Choice choice)
@@ -217,6 +234,12 @@ class InventoryAdvisor
 		}
 	}
 
+	/** True when the player has the levels for it. */
+	private boolean usable(CoachData.Supply item)
+	{
+		return item.needs == null || item.needs.entrySet().stream().allMatch(need -> state.level(need.getKey()) >= need.getValue());
+	}
+
 	private boolean has(String supply)
 	{
 		return data.supplies.get(supply).stream().anyMatch(item -> amount(item) > 0);
@@ -243,8 +266,8 @@ class InventoryAdvisor
 
 	private void supply(String key, int count, boolean optional, String why)
 	{
-		final List<CoachData.Supply> kinds = data.supplies.get(key);
-		if (count <= 0 || kinds.stream().anyMatch(item -> packed.contains(item.name)))
+		final List<CoachData.Supply> kinds = data.supplies.get(key).stream().filter(this::usable).collect(Collectors.toList());
+		if (count <= 0 || kinds.isEmpty() || kinds.stream().anyMatch(item -> packed.contains(item.name)))
 		{
 			return;
 		}
