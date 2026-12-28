@@ -7,8 +7,8 @@
    "mode": "ACTIVE",
    "taskOnly": true,
    "map": [
-    1308,
-    3807
+    1311,
+    3806
    ],
    "kc": "alchemical hydra",
    "skills": {
@@ -331,8 +331,8 @@
    "mode": "AFK",
    "taskOnly": true,
    "map": [
-    2277,
-    3611
+    2278,
+    3610
    ],
    "kc": "kraken",
    "skills": {
@@ -410,8 +410,8 @@
    "mode": "AFK",
    "taskOnly": true,
    "map": [
-    2411,
-    3061
+    2412,
+    3060
    ],
    "kc": "thermonuclear smoke devil",
    "skills": {
@@ -490,8 +490,8 @@
    "mode": "ACTIVE",
    "taskOnly": true,
    "map": [
-    3656,
-    3409
+    3657,
+    3407
    ],
    "kc": "araxxor",
    "skills": {
@@ -855,7 +855,7 @@
    "mode": "AFK",
    "taskOnly": false,
    "map": [
-    1306,
+    1305,
     3574
    ],
    "npc": "lizardman shaman",
@@ -1405,7 +1405,7 @@
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
-    2917,
+    2916,
     3747
    ],
    "kc": "general graardor",
@@ -1514,7 +1514,7 @@
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
-    2917,
+    2916,
     3747
    ],
    "kc": "nex",
@@ -1626,7 +1626,7 @@
    "taskOnly": false,
    "map": [
     1435,
-    3131
+    3128
    ],
    "kc": "lunar chest",
    "quests": [
@@ -1747,7 +1747,7 @@
    "taskOnly": false,
    "map": [
     1232,
-    3573
+    3572
    ],
    "kc": "chambers of xeric",
    "adviceSkills": {
@@ -2308,7 +2308,7 @@
    "taskOnly": false,
    "map": [
     3357,
-    2711
+    2713
    ],
    "kc": "tombs of amascut",
    "quests": [
@@ -3861,7 +3861,7 @@
     "FISHING": 35
    },
    "map": [
-    3136,
+    3137,
     2840
    ],
    "outfit": [
@@ -4065,8 +4065,8 @@
     "SINS_OF_THE_FATHER"
    ],
    "map": [
-    3653,
-    3386
+    3654,
+    3384
    ],
    "outfit": [
     {
@@ -4326,8 +4326,8 @@
     "FARMING": 34
    },
    "map": [
-    1800,
-    3501
+    1799,
+    3500
    ],
    "outfit": [
     {
@@ -4574,8 +4574,8 @@
     "CONSTRUCTION": 50
    },
    "map": [
-    2989,
-    3363
+    2990,
+    3365
    ],
    "outfit": [
     {
@@ -4656,8 +4656,8 @@
     "MINING": 30
    },
    "map": [
-    3059,
-    9764
+    3060,
+    9766
    ],
    "outfit": [
     {
@@ -4739,8 +4739,8 @@
     "SLEEPING_GIANTS"
    ],
    "map": [
-    3360,
-    3150
+    3361,
+    3149
    ],
    "outfit": [
     {
@@ -4889,8 +4889,8 @@
     "RECIPE_FOR_DISASTER"
    ],
    "map": [
-    3209,
-    3214
+    3208,
+    3213
    ]
   },
   {
@@ -5176,8 +5176,8 @@
    "mode": "ACTIVE",
    "where": "Barbarian Assault.",
    "map": [
-    2531,
-    3569
+    2530,
+    3570
    ],
    "wear": {
     "DEFENCE": 40
@@ -8925,8 +8925,8 @@
      "xp": 0,
      "quest": "SINS_OF_THE_FATHER",
      "map": [
-      3653,
-      3386
+      3654,
+      3384
      ],
      "source": "sepulchre"
     },
@@ -8938,8 +8938,8 @@
      "xp": 0,
      "quest": "SINS_OF_THE_FATHER",
      "map": [
-      3653,
-      3386
+      3654,
+      3384
      ],
      "source": "sepulchre"
     },
@@ -8951,8 +8951,8 @@
      "xp": 0,
      "quest": "SINS_OF_THE_FATHER",
      "map": [
-      3653,
-      3386
+      3654,
+      3384
      ],
      "source": "sepulchre"
     }
@@ -9081,8 +9081,8 @@
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
-      2989,
-      3363
+      2990,
+      3365
      ],
      "until": 19,
      "source": "homes"
@@ -9119,8 +9119,8 @@
       }
      ],
      "map": [
-      2989,
-      3363
+      2990,
+      3365
      ],
      "source": "homes"
     },
@@ -9156,8 +9156,8 @@
       }
      ],
      "map": [
-      2989,
-      3363
+      2990,
+      3365
      ],
      "source": "homes"
     },
@@ -9168,8 +9168,8 @@
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
-      2989,
-      3363
+      2990,
+      3365
      ],
      "until": 49,
      "source": "homes"
@@ -9291,8 +9291,8 @@
        "where": "hunt goats on Wyrmscraig, about 1 fur per 4 goats",
        "perHour": 0,
        "map": [
-        2571,
-        2195
+        2570,
+        2194
        ]
       }
      ],
@@ -9394,8 +9394,8 @@
        "where": "chop magic trees",
        "perHour": 90,
        "map": [
-        1580,
-        3485
+        1579,
+        3484
        ]
       }
      ],
@@ -9422,8 +9422,8 @@
        "where": "chop redwoods in the Woodcutting Guild",
        "perHour": 220,
        "map": [
-        1572,
-        3482
+        1575,
+        3479
        ]
       }
      ],
@@ -9470,8 +9470,8 @@
        "where": "chop magic trees",
        "perHour": 90,
        "map": [
-        1580,
-        3485
+        1579,
+        3484
        ]
       }
      ]
@@ -9698,8 +9698,8 @@
       }
      ],
      "map": [
-      3764,
-      3869
+      3766,
+      3867
      ],
      "allIn": true
     },
@@ -9730,8 +9730,8 @@
       }
      ],
      "map": [
-      3764,
-      3869
+      3766,
+      3867
      ],
      "allIn": true
     },
@@ -9756,14 +9756,14 @@
        "where": "chop magic trees",
        "perHour": 90,
        "map": [
-        1580,
-        3485
+        1579,
+        3484
        ]
       }
      ],
      "map": [
-      3764,
-      3869
+      3766,
+      3867
      ],
      "allIn": true
     },
@@ -9788,14 +9788,14 @@
        "where": "chop redwoods in the Woodcutting Guild",
        "perHour": 220,
        "map": [
-        1572,
-        3482
+        1575,
+        3479
        ]
       }
      ],
      "map": [
-      3764,
-      3869
+      3766,
+      3867
      ],
      "allIn": true
     },
@@ -9808,7 +9808,7 @@
      "quest": "CHILDREN_OF_THE_SUN",
      "map": [
       1557,
-      3049
+      3047
      ]
     }
    ],
@@ -9848,8 +9848,8 @@
      "mode": "AFK",
      "xp": 0,
      "map": [
-      3059,
-      9764
+      3060,
+      9766
      ],
      "source": "motherlode"
     },
@@ -9895,8 +9895,8 @@
      "xp": 0,
      "quest": "SLEEPING_GIANTS",
      "map": [
-      3360,
-      3150
+      3361,
+      3149
      ],
      "until": 69,
      "source": "foundry"
@@ -9938,8 +9938,8 @@
       }
      ],
      "map": [
-      3360,
-      3150
+      3361,
+      3149
      ],
      "source": "foundry"
     },
@@ -9980,8 +9980,8 @@
       }
      ],
      "map": [
-      3360,
-      3150
+      3361,
+      3149
      ],
      "source": "foundry"
     },
@@ -10177,8 +10177,8 @@
      "mode": "AFK",
      "xp": 0,
      "map": [
-      1572,
-      3482
+      1575,
+      3479
      ]
     }
    ],
