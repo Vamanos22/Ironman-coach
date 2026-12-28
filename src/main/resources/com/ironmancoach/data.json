@@ -486,7 +486,7 @@
   {
    "id": "araxxor",
    "name": "Araxxor",
-   "perHour": 25,
+   "perHour": 30,
    "mode": "ACTIVE",
    "taskOnly": true,
    "map": [
@@ -851,7 +851,7 @@
   {
    "id": "shamans",
    "name": "Lizardman shamans",
-   "perHour": 80,
+   "perHour": 110,
    "mode": "AFK",
    "taskOnly": false,
    "map": [
@@ -977,7 +977,7 @@
   {
    "id": "zulrah",
    "name": "Zulrah",
-   "perHour": 26,
+   "perHour": 20,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -1401,7 +1401,7 @@
   {
    "id": "graardor",
    "name": "General Graardor",
-   "perHour": 15,
+   "perHour": 18,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -1510,7 +1510,7 @@
   {
    "id": "nex",
    "name": "Nex",
-   "perHour": 8,
+   "perHour": 6,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -1621,7 +1621,7 @@
   {
    "id": "moons",
    "name": "Moons of Peril",
-   "perHour": 6,
+   "perHour": 8,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -2929,7 +2929,7 @@
   {
    "id": "yama",
    "name": "Yama",
-   "perHour": 9,
+   "perHour": 8,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -3021,7 +3021,7 @@
   {
    "id": "doom",
    "name": "Doom of Mokhaiotl",
-   "perHour": 2,
+   "perHour": 4,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -5035,7 +5035,8 @@
     "HITPOINTS": 60
    },
    "points": 400,
-   "bought": 3202
+   "bought": 3202,
+   "tip": "Imbuing costs 500 Soul Wars tokens or 1,250,000 Nightmare Zone points, and half of that with the hard Combat Achievements."
   },
   {
    "id": "god-cape",
@@ -5081,7 +5082,7 @@
    ],
    "mode": "ACTIVE",
    "where": "Mage Arena II, in the Wilderness.",
-   "tip": "This is in the Wilderness: only bring what you can afford to lose.",
+   "tip": "Cast each of the three god spells 100 times in the Mage Arena first. This is in the Wilderness: only bring what you can afford to lose.",
    "quests": [
     "MAGE_ARENA_II"
    ],
@@ -5213,7 +5214,8 @@
     "STRENGTH": 55,
     "DEFENCE": 45,
     "HITPOINTS": 55
-   }
+   },
+   "tip": "Costs 375 honour points in each of the four roles, and you need a Penance Queen kill."
   },
   {
    "id": "fire-cape",
@@ -8398,7 +8400,7 @@
    "icon": 11850,
    "value": 55,
    "why": "Your run energy lasts a lot longer, and that helps with everything.",
-   "hours": 14,
+   "hours": 16,
    "inOrder": false,
    "parts": [
     {
@@ -8596,7 +8598,8 @@
    "map": [
     2906,
     3537
-   ]
+   ],
+   "tip": "Canifis gives the most marks for a long time: 16 to 18 per hour."
   },
   {
    "id": "dragon-scimitar",
@@ -9005,7 +9008,10 @@
      "mode": "AFK",
      "xp": 0,
      "until": 75,
-     "quest": "PERILOUS_MOONS"
+     "quest": "PERILOUS_MOONS",
+     "skills": {
+      "SLAYER": 48
+     }
     },
     {
      "level": 50,
@@ -9143,7 +9149,10 @@
      "mode": "AFK",
      "xp": 0,
      "until": 75,
-     "quest": "PERILOUS_MOONS"
+     "quest": "PERILOUS_MOONS",
+     "skills": {
+      "SLAYER": 48
+     }
     },
     {
      "level": 50,
@@ -9281,7 +9290,10 @@
      "mode": "AFK",
      "xp": 0,
      "until": 75,
-     "quest": "PERILOUS_MOONS"
+     "quest": "PERILOUS_MOONS",
+     "skills": {
+      "SLAYER": 48
+     }
     },
     {
      "level": 50,
@@ -9491,7 +9503,7 @@
     {
      "level": 20,
      "name": "Finding books in the Arceuus Library",
-     "xph": 30000,
+     "xph": 25000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 29,
@@ -9503,7 +9515,7 @@
     {
      "level": 30,
      "name": "Finding books in the Arceuus Library",
-     "xph": 45000,
+     "xph": 38000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 39,
@@ -9515,7 +9527,7 @@
     {
      "level": 40,
      "name": "Finding books in the Arceuus Library",
-     "xph": 60000,
+     "xph": 50500,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 49,
@@ -9527,7 +9539,7 @@
     {
      "level": 50,
      "name": "Finding books in the Arceuus Library",
-     "xph": 75000,
+     "xph": 63000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 59,
@@ -9539,7 +9551,7 @@
     {
      "level": 60,
      "name": "Finding books in the Arceuus Library",
-     "xph": 90000,
+     "xph": 75500,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
@@ -9551,7 +9563,7 @@
     {
      "level": 70,
      "name": "Finding books in the Arceuus Library",
-     "xph": 105000,
+     "xph": 88000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 79,
@@ -9563,7 +9575,7 @@
     {
      "level": 80,
      "name": "Finding books in the Arceuus Library",
-     "xph": 120000,
+     "xph": 101000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 89,
@@ -9575,7 +9587,7 @@
     {
      "level": 90,
      "name": "Finding books in the Arceuus Library",
-     "xph": 135000,
+     "xph": 113500,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
@@ -11170,7 +11182,7 @@
      "name": "Vale Totems with oak logs",
      "xph": 22500,
      "mode": "ACTIVE",
-     "xp": 217.3,
+     "xp": 254.8,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11195,7 +11207,7 @@
      "name": "Vale Totems with willow logs",
      "xph": 55000,
      "mode": "ACTIVE",
-     "xp": 539.3,
+     "xp": 634.4,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11319,7 +11331,7 @@
      "name": "Vale Totems with maple logs",
      "xph": 87500,
      "mode": "ACTIVE",
-     "xp": 854.8,
+     "xp": 1007.2,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11343,7 +11355,7 @@
      "name": "Vale Totems with yew logs",
      "xph": 140000,
      "mode": "ACTIVE",
-     "xp": 1387.4,
+     "xp": 1635.2,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11371,7 +11383,7 @@
      "name": "Vale Totems with magic logs",
      "xph": 265000,
      "mode": "ACTIVE",
-     "xp": 2635.3,
+     "xp": 3103.6,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11399,7 +11411,7 @@
      "name": "Vale Totems with redwood logs",
      "xph": 325000,
      "mode": "ACTIVE",
-     "xp": 3123.3,
+     "xp": 3787.2,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11823,7 +11835,7 @@
     {
      "level": 81,
      "name": "Mastering Mixology",
-     "xph": 40000,
+     "xph": 45000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "CHILDREN_OF_THE_SUN",
@@ -12855,8 +12867,8 @@
     },
     {
      "level": 70,
-     "name": "Zalcano in Prifddinas",
-     "xph": 85000,
+     "name": "Zalcano in Prifddinas, with her resource drops turned off",
+     "xph": 50000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "SONG_OF_THE_ELVES"
@@ -14318,7 +14330,7 @@
    "match": "dark beast",
    "level": 90,
    "verdict": "DO",
-   "why": "Recommended for ironmen."
+   "why": "Rare, but good: herbs, gems, and crystal shards in the Iorwerth Dungeon."
   },
   {
    "name": "Fire giants",
@@ -14403,7 +14415,7 @@
    "match": "aquanite",
    "level": 78,
    "verdict": "SKIP",
-   "why": "Only for seeds."
+   "why": "Only for the aquanite tendon and seeds."
   },
   {
    "name": "Araxytes",
@@ -14498,6 +14510,20 @@
    "verdict": "FINE",
    "why": "Good XP with barrage at the warped jellies in the Catacombs.",
    "barrage": true
+  },
+  {
+   "name": "Gryphons",
+   "match": "gryphon",
+   "level": 51,
+   "verdict": "FINE",
+   "why": "Quick with a cannon and Venator bow. Poor drops, apart from the Horn of Plenty."
+  },
+  {
+   "name": "Frost dragons",
+   "match": "frost dragon",
+   "level": 1,
+   "verdict": "DO",
+   "why": "Good drops: dragon metal sheets and bones for Prayer. You need 87 Sailing to get there."
   }
  ],
  "effects": [
@@ -15227,6 +15253,10 @@
   {
    "match": "slayer's staff \\(e\\)",
    "passive": "Makes Magic Dart a lot stronger on task."
+  },
+  {
+   "match": "hallowfell.*",
+   "passive": "Every swing can also hit two other enemies, each for up to half of your max hit."
   }
  ],
  "combos": [
@@ -15400,7 +15430,7 @@
    "id": "kree",
    "name": "Kree'arra",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 18,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -15478,7 +15508,7 @@
    "id": "zilyana",
    "name": "Commander Zilyana",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 18,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -15549,7 +15579,7 @@
    "id": "kril",
    "name": "K'ril Tsutsaroth",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 18,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -15627,7 +15657,7 @@
    "id": "rex",
    "name": "Dagannoth Rex",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 20,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -15882,7 +15912,7 @@
    "id": "kq1",
    "name": "Kalphite Queen (crawling)",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 16,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -15964,7 +15994,7 @@
    "id": "kq2",
    "name": "Kalphite Queen (airborne)",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 16,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -16042,7 +16072,7 @@
    "id": "corp",
    "name": "Corporeal Beast",
    "group": "Bosses",
-   "perHour": 6,
+   "perHour": 7,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -16478,7 +16508,7 @@
    "id": "phosani",
    "name": "Phosani's Nightmare",
    "group": "Bosses",
-   "perHour": 5,
+   "perHour": 6,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -16552,7 +16582,7 @@
    "id": "hueycoatl",
    "name": "The Hueycoatl",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 5,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -16815,7 +16845,7 @@
    "id": "dusk",
    "name": "Grotesque Guardians: Dusk",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 17,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -16905,7 +16935,7 @@
    "id": "dawn",
    "name": "Grotesque Guardians: Dawn",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 17,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -16995,7 +17025,7 @@
    "id": "artio",
    "name": "Artio",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 35,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -17077,7 +17107,7 @@
    "id": "callisto",
    "name": "Callisto",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 18,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -17161,7 +17191,7 @@
    "id": "spindel",
    "name": "Spindel",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 35,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -17409,7 +17439,7 @@
    "id": "vetion",
    "name": "Vet'ion",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 25,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -17827,7 +17857,7 @@
    "id": "barrows-dharok",
    "name": "Barrows: Dharok",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 12,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -17916,7 +17946,7 @@
    "id": "barrows-guthan",
    "name": "Barrows: Guthan",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 12,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -18005,7 +18035,7 @@
    "id": "barrows-torag",
    "name": "Barrows: Torag",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 12,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -18094,7 +18124,7 @@
    "id": "barrows-verac",
    "name": "Barrows: Verac",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 12,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -18183,7 +18213,7 @@
    "id": "barrows-karil",
    "name": "Barrows: Karil",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 12,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -18275,7 +18305,7 @@
    "id": "barrows-ahrim",
    "name": "Barrows: Ahrim",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 12,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -21672,7 +21702,7 @@
     "choices": {},
     "element": "fire",
     "severity": 100,
-    "note": "You need dragonfire protection: a shield, or an antifire."
+    "note": "Their icy breath needs a super antifire, or a normal antifire together with an anti-dragon shield."
    },
    "tasks": [
     "frost dragon"
@@ -22354,7 +22384,7 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "Cannons do not work here."
+    "note": "Use Protect from Magic. Cannons do not work here."
    },
    "tasks": [
     "aquanite"
@@ -22419,7 +22449,7 @@
     },
     "element": "air",
     "severity": 50,
-    "note": "Quickest with a cannon and Venator bow. Bring a Tortugan shield for the superior."
+    "note": "Wear 30 kg or more, or their special attack hurts. Quickest with a cannon and Venator bow. Bring a Tortugan shield for the superior."
    },
    "tasks": [
     "gryphon"
@@ -22442,6 +22472,9 @@
     "wild": false,
     "thralls": true,
     "solo": false
+   },
+   "skills": {
+    "SLAYER": 51
    }
   },
   {
@@ -23711,7 +23744,7 @@
    "id": "sire",
    "name": "Abyssal Sire",
    "group": "Bosses",
-   "perHour": 20,
+   "perHour": 28,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -23797,7 +23830,7 @@
    "id": "maggot",
    "name": "Maggot King",
    "group": "Bosses",
-   "perHour": 20,
+   "perHour": 18,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -23822,17 +23855,18 @@
     "auguryVarbit": 5452,
     "choices": {
      "MELEE": {
-      "text": "Weakest to crush."
+      "text": "Only needed in the second phase. Weakest to crush."
      },
      "RANGED": {
       "text": "Heavy ranged works: use a crossbow."
      },
      "MAGIC": {
-      "text": "Use fire spells, he is very weak to them."
+      "text": "The guide prefers fire spells: he is very weak to them."
      }
     },
     "element": "fire",
-    "severity": 80
+    "severity": 80,
+    "note": "Bring a normal bow for the larvae, and an anti-venom. Move away from the shadows after every screech."
    },
    "kit": {
     "boost": 1,
@@ -23894,6 +23928,9 @@
      "MAGIC": {
       "text": "For the elementals, not for the Titans.",
       "avoid": true
+     },
+     "RANGED": {
+      "text": "Use it when the Titan is out of melee range: you hit much more often then."
      }
     },
     "element": "water",
@@ -23972,6 +24009,9 @@
      "MAGIC": {
       "text": "For the elementals, not for the Titans.",
       "avoid": true
+     },
+     "RANGED": {
+      "text": "Use it when the Titan is out of melee range: you hit much more often then."
      }
     },
     "element": "fire",
@@ -24152,6 +24192,127 @@
     "solo": false
    },
    "achievements": "mimic"
+  },
+  {
+   "id": "brutus",
+   "name": "Brutus",
+   "group": "Bosses",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 10,
+    "magic": 8,
+    "magicAttack": 0,
+    "hp": 58,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": -7,
+    "slash": -7,
+    "crush": -7,
+    "magicBonus": -3,
+    "light": -7,
+    "standard": -7,
+    "heavy": -7,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MAGIC": {
+      "text": "The best style at low levels. Weak to earth spells."
+     },
+     "MELEE": {
+      "text": "The strongest style once your levels are higher."
+     }
+    },
+    "element": "earth",
+    "severity": 25,
+    "note": "You can fight him from the quest The Ides of Milk on, so also on a new account. When he prepares his special attack, step diagonally away from him."
+   },
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 20,
+    "items": [],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false
+   },
+   "achievements": "brutus",
+   "map": [
+    3262,
+    3294
+   ]
+  },
+  {
+   "id": "mad-angel",
+   "name": "Mad Angel",
+   "group": "Bosses",
+   "perHour": 28,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "golem"
+    ],
+    "defence": 175,
+    "magic": 150,
+    "magicAttack": 280,
+    "hp": 755,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 60,
+    "slash": 80,
+    "crush": 40,
+    "magicBonus": 185,
+    "light": 205,
+    "standard": 185,
+    "heavy": 165,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "The recommended style. A granite hammer is very strong, because she is a golem. Other crush weapons work too."
+     }
+    },
+    "element": "earth",
+    "severity": 15,
+    "note": "You need the quest Fallen From Grace. Use Protect from Melee, and Protect from Magic for the lightning. Turn off auto retaliate, and stand where the ball lands to send it back."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 8,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 20,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "mad angel",
+   "map": [
+    2540,
+    2215
+   ]
   },
   {
    "id": "obor",
@@ -28204,37 +28365,37 @@
   {
    "item": 26770,
    "name": "Berserker ring (i)",
-   "where": "Dagannoth Rex, then imbue it with points from the Nightmare Zone or Soul Wars",
+   "where": "Dagannoth Rex, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
    "quick": true
   },
   {
    "item": 26768,
    "name": "Archers ring (i)",
-   "where": "Dagannoth Supreme, then imbue it with points from the Nightmare Zone or Soul Wars",
+   "where": "Dagannoth Supreme, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
    "quick": true
   },
   {
    "item": 26767,
    "name": "Seers ring (i)",
-   "where": "Dagannoth Prime, then imbue it with points from the Nightmare Zone or Soul Wars",
+   "where": "Dagannoth Prime, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
    "quick": true
   },
   {
    "item": 26769,
    "name": "Warrior ring (i)",
-   "where": "Dagannoth Rex, then imbue it with points from the Nightmare Zone or Soul Wars",
+   "where": "Dagannoth Rex, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
    "quick": true
   },
   {
    "item": 26765,
    "name": "Tyrannical ring (i)",
-   "where": "Callisto or Artio, then imbue it with points from the Nightmare Zone or Soul Wars",
+   "where": "Callisto or Artio, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
    "quick": true
   },
   {
    "item": 26782,
    "name": "Salve amulet(ei)",
-   "where": "the Haunted Mine quest, then imbue it with points from the Nightmare Zone or Soul Wars",
+   "where": "the Haunted Mine quest, then imbue it for 320 Soul Wars tokens or 800,000 Nightmare Zone points",
    "quick": true
   },
   {
@@ -28482,6 +28643,12 @@
    "name": "Virtus robe bottom",
    "where": "the four Desert Treasure II bosses",
    "quick": false
+  },
+  {
+   "item": 34027,
+   "name": "Hallowfell",
+   "where": "the Mad Angel, after the quest Fallen From Grace",
+   "quick": true
   }
  ],
  "consumables": {
