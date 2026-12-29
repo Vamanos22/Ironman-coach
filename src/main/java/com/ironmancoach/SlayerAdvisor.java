@@ -85,7 +85,8 @@ class SlayerAdvisor
 	private List<String> goals(String task)
 	{
 		return data.goals.stream()
-			.filter(goal -> goal.source != null && !Advisor.isDone(goal, state) && !state.hidden.contains("goal:" + goal.id))
+			// An item that only helps to train a skill is no reason to do a slow task.
+			.filter(goal -> goal.source != null && goal.training == null && !Advisor.isDone(goal, state) && !state.hidden.contains("goal:" + goal.id))
 			.filter(goal ->
 			{
 				final CoachData.Source source = data.sources.stream().filter(s -> s.id.equals(goal.source)).findFirst().orElseThrow(IllegalStateException::new);

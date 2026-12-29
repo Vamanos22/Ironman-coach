@@ -49,7 +49,7 @@ class Week
 		boolean changed = false;
 		for (CoachData.Goal goal : goals)
 		{
-			if (!isChecked(goal) && (goal.varbits != null || state.bankOpened))
+			if (!isChecked(goal) && (!Advisor.needsBank(goal) || state.bankOpened))
 			{
 				(Advisor.isDone(goal, state) ? done : open).add(goal.id);
 				changed = true;
@@ -83,7 +83,7 @@ class Week
 	/** True while there are items that can only be checked in the bank. */
 	boolean needsBank(Collection<CoachData.Goal> goals)
 	{
-		return goals.stream().anyMatch(goal -> goal.varbits == null && !isChecked(goal));
+		return goals.stream().anyMatch(goal -> Advisor.needsBank(goal) && !isChecked(goal));
 	}
 
 	/** The goals the player got since they were first checked this week. */

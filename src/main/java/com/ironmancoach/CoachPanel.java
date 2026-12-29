@@ -571,7 +571,7 @@ class CoachPanel extends PluginPanel
 			lines.add(text((s.type == Suggestion.Type.SKILL ? "Or: " : "Also from here: ") + String.join(s.type == Suggestion.Type.SKILL ? ". Or: " : ", ", s.also) + ".", SOFT, WIDE_TEXT));
 		}
 		s.materials.forEach(line -> lines.add(text("- " + line, Color.WHITE, WIDE_TEXT)));
-		s.gathering.forEach(line -> lines.add(text("Get " + line + ".", SOFT, WIDE_TEXT)));
+		s.gathering.forEach(line -> lines.add(text(line + ".", SOFT, WIDE_TEXT)));
 		if (s.checked && s.advised.isEmpty() && s.waiting == null)
 		{
 			lines.add(text("You meet the requirements.", GOOD, WIDE_TEXT));
@@ -643,7 +643,7 @@ class CoachPanel extends PluginPanel
 			html.append("<br><br>").append(does);
 		}
 		appendList(html, s.type == Suggestion.Type.SKILL ? "Other ways" : "Also from here", s.also);
-		appendList(html, "Still to get", s.gathering);
+		appendList(html, "What you still need", s.gathering);
 		appendList(html, "Missing", s.missing);
 		appendList(html, "Recommended first", s.advised);
 		if (s.kills != null)

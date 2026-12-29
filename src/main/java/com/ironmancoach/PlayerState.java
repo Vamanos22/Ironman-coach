@@ -59,6 +59,9 @@ class PlayerState
 	final Set<Integer> achieved = new HashSet<>();
 	/** Number of Combat Achievement tiers with the rewards unlocked, from easy up. */
 	int achievementTiers;
+	int achievementPoints;
+	/** Points every tier takes, from easy up; empty until they are read. */
+	final List<Integer> achievementThresholds = new ArrayList<>();
 	/** The account at the start of this week, or null. */
 	Week week;
 

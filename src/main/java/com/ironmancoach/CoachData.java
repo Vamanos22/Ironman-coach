@@ -336,6 +336,8 @@ class CoachData
 		boolean guaranteed;
 		/** Unlocks that are not items; every varbit has to be 1. */
 		List<Integer> varbits;
+		/** Combat Achievement tier that gives it, 1 for easy; 0 when it does not come from there. */
+		int tier;
 		/** Unlock that is better and makes this goal pointless, 0 when there is none. */
 		int better;
 		/** 1 for the first unlocks up to 5 for the end, or 0 for what only helps with one skill. */
@@ -433,6 +435,32 @@ class CoachData
 		String skill;
 		List<Method> methods;
 		List<Milestone> milestones;
+		/** Things that still give XP when you finish them, or null. */
+		List<HalfMade> halfMade;
+	}
+
+	/** Something the player may have that only needs one more step, such as arrow shafts. */
+	static class HalfMade
+	{
+		String name;
+		List<Integer> items;
+		/** What it becomes. */
+		int product;
+		/** XP for finishing one, and about how much that gives per hour. */
+		double xp;
+		int xph;
+		int level;
+		String quest;
+		/** What to do with them, for example "Put feathers on". */
+		String how;
+		List<Material> materials;
+	}
+
+	/** Part of what it takes to make a material. An item id that is in the list more than once is worth that many. */
+	static class Ingredient
+	{
+		List<Integer> items;
+		double amount;
 	}
 
 	/** Items that need an achievement diary to wield, which a varbit tells. */
@@ -489,6 +517,9 @@ class CoachData
 		int until;
 		String name;
 		int xph;
+		/** Item that makes this faster, and the XP per hour with it; null and 0 when there is none. */
+		List<Integer> tool;
+		int toolXph;
 		/** Page of the wiki with this rate, or null when it is our own estimate. */
 		String wiki;
 		String mode;
@@ -521,6 +552,14 @@ class CoachData
 		/** How to get it, and about how many per hour; 0 when it comes from runs or shops. */
 		String where;
 		int perHour;
+		/** Skill and level it takes to gather this yourself, or null and 0 when there is none or another way to get it. */
+		String skill;
+		int level;
+		/** What to make one from, and how, when the player already has that; null when there is nothing. */
+		List<Ingredient> from;
+		String how;
+		/** About how many he makes per hour that way; 0 when it takes no time worth counting. */
+		int makePerHour;
 		/** Coins for one in a shop, and who sells it; 0 when it cannot be bought. */
 		int price;
 		String shop;

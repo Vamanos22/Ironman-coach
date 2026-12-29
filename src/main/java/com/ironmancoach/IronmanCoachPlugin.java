@@ -106,6 +106,8 @@ public class IronmanCoachPlugin extends Plugin
 	/** From easy up; 2 means that the rewards are unlocked. */
 	private static final int[] ACHIEVEMENT_TIERS = {VarbitID.CA_TIER_STATUS_EASY, VarbitID.CA_TIER_STATUS_MEDIUM, VarbitID.CA_TIER_STATUS_HARD,
 		VarbitID.CA_TIER_STATUS_ELITE, VarbitID.CA_TIER_STATUS_MASTER, VarbitID.CA_TIER_STATUS_GRANDMASTER};
+	private static final int[] ACHIEVEMENT_THRESHOLDS = {VarbitID.CA_THRESHOLD_EASY, VarbitID.CA_THRESHOLD_MEDIUM, VarbitID.CA_THRESHOLD_HARD,
+		VarbitID.CA_THRESHOLD_ELITE, VarbitID.CA_THRESHOLD_MASTER, VarbitID.CA_THRESHOLD_GRANDMASTER};
 	/** Each of these holds 32 achievements. */
 	private static final int[] ACHIEVED = {
 		VarPlayerID.CA_TASK_COMPLETED_0, VarPlayerID.CA_TASK_COMPLETED_1, VarPlayerID.CA_TASK_COMPLETED_2,
@@ -407,9 +409,34 @@ public class IronmanCoachPlugin extends Plugin
 				}
 				if (method.materials != null)
 				{
-					method.materials.forEach(material -> relevantItems.addAll(material.items));
+					method.materials.forEach(this::addMaterial);
+				}
+				if (method.tool != null)
+				{
+					relevantItems.addAll(method.tool);
 				}
 			}
+			if (plan.halfMade != null)
+			{
+				plan.halfMade.forEach(half ->
+				{
+					relevantItems.addAll(half.items);
+					half.materials.forEach(this::addMaterial);
+					if (half.quest != null)
+					{
+						relevantQuests.add(Quest.valueOf(half.quest));
+					}
+				});
+			}
+		}
+	}
+
+	private void addMaterial(CoachData.Material material)
+	{
+		relevantItems.addAll(material.items);
+		if (material.from != null)
+		{
+			material.from.forEach(part -> relevantItems.addAll(part.items));
 		}
 	}
 
@@ -947,6 +974,11 @@ public class IronmanCoachPlugin extends Plugin
 		while (state.achievementTiers < ACHIEVEMENT_TIERS.length && client.getVarbitValue(ACHIEVEMENT_TIERS[state.achievementTiers]) == 2)
 		{
 			state.achievementTiers++;
+		}
+		state.achievementPoints = client.getVarbitValue(VarbitID.CA_POINTS);
+		for (int threshold : ACHIEVEMENT_THRESHOLDS)
+		{
+			state.achievementThresholds.add(client.getVarbitValue(threshold));
 		}
 		state.achievements = List.copyOf(achievements);
 		for (Achievement task : achievements)

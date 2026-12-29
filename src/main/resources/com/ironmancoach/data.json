@@ -488,6 +488,135 @@
    "wiki": "Money making guide/Killing the Thermonuclear smoke devil"
   },
   {
+   "id": "sl-wyrm",
+   "name": "Wyrms",
+   "group": "Slayer",
+   "perHour": 150,
+   "mode": "ACTIVE",
+   "taskOnly": true,
+   "target": {
+    "traits": [
+     "dragon"
+    ],
+    "defence": 80,
+    "magic": 80,
+    "magicAttack": 0,
+    "hp": 120,
+    "flat": 1,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 10,
+    "slash": 50,
+    "crush": 50,
+    "magicBonus": 50,
+    "light": 20,
+    "standard": 20,
+    "heavy": 10,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MAGIC": {
+      "text": "Weak to earth spells."
+     }
+    },
+    "element": "earth",
+    "severity": 50,
+    "note": "For a quick task, kill wyrmlings with a cannon on Wyrmscraig. Otherwise you need boots for the hot floor in Karuulm."
+   },
+   "tasks": [
+    "wyrm"
+   ],
+   "skills": {
+    "SLAYER": 62
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 4,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 8,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "wyrm"
+  },
+  {
+   "id": "sl-smoke",
+   "name": "Smoke devils",
+   "group": "Slayer",
+   "perHour": 400,
+   "mode": "ACTIVE",
+   "taskOnly": true,
+   "target": {
+    "traits": [],
+    "defence": 275,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 185,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 600,
+    "light": 44,
+    "standard": 44,
+    "heavy": 44,
+    "size": 1,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "element": "air",
+    "severity": 30,
+    "note": "Wear a slayer helmet or facemask.",
+    "barrage": "In the Smoke Devil Dungeon. A cannon in the middle helps to lure them."
+   },
+   "tasks": [
+    "smoke devil"
+   ],
+   "skills": {
+    "SLAYER": 93
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 4,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 8,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "goading",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   }
+  },
+  {
    "id": "araxxor",
    "name": "Araxxor",
    "perHour": 43,
@@ -954,6 +1083,24 @@
     "solo": false
    },
    "achievements": "lizardman shaman"
+  },
+  {
+   "id": "spiritual",
+   "name": "Spiritual mages in the God Wars Dungeon",
+   "group": "Slayer",
+   "perHour": 110,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "tasks": [
+    "spiritual"
+   ],
+   "skills": {
+    "SLAYER": 83
+   },
+   "map": [
+    2916,
+    3747
+   ]
   },
   {
    "id": "zombies",
@@ -1963,6 +2110,240 @@
    },
    "achievements": "moons of peril",
    "wiki": "Money making guide/Moons of Peril"
+  },
+  {
+   "id": "barrows",
+   "name": "Barrows",
+   "group": "Bosses",
+   "perHour": 12,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "unit": "chests",
+   "kc": "barrows chests",
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "map": [
+    3564,
+    3291
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
+  },
+  {
+   "id": "hueycoatl",
+   "name": "The Hueycoatl",
+   "group": "Bosses",
+   "perHour": 6,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "dragon"
+    ],
+    "defence": 125,
+    "magic": 50,
+    "magicAttack": 200,
+    "hp": 2500,
+    "flat": 0,
+    "floor": 120,
+    "demonbane": 100,
+    "stab": 100,
+    "slash": 100,
+    "crush": 0,
+    "magicBonus": 200,
+    "light": 350,
+    "standard": 350,
+    "heavy": 350,
+    "size": 7,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Crush works best. A dragon hunter lance on crush is very strong."
+     }
+    },
+    "element": "earth",
+    "severity": 60,
+    "note": "This is for the head. Bring a crush weapon with two hits, such as the dual macuahuitl or Glacial temotli, for the tail. Lowering its Defence hardly works."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 4,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 28,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "hueycoatl",
+   "map": [
+    1524,
+    3290
+   ],
+   "kc": "hueycoatl",
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "RANGED": 70,
+    "PRAYER": 70
+   }
+  },
+  {
+   "id": "crazy",
+   "name": "Crazy archaeologist",
+   "group": "Bosses",
+   "perHour": 50,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 240,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 225,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 5,
+    "slash": 5,
+    "crush": 30,
+    "magicBonus": 250,
+    "light": 250,
+    "standard": 250,
+    "heavy": 250,
+    "size": 1,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MAGIC": {
+      "text": "The usual style, from a distance."
+     }
+    },
+    "wilderness": true,
+    "note": "In the Wilderness: only bring what you can afford to lose."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 4,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 28,
+    "items": [
+     {
+      "supply": "stamina",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "pod",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "loot",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [],
+    "restore": true,
+    "wild": true,
+    "thralls": false,
+    "solo": false
+   },
+   "achievements": "crazy archaeologist",
+   "kc": "crazy archaeologist",
+   "adviceSkills": {
+    "RANGED": 50,
+    "DEFENCE": 50,
+    "PRAYER": 43
+   }
+  },
+  {
+   "id": "scurrius",
+   "name": "Scurrius",
+   "group": "Bosses",
+   "perHour": 40,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "rat"
+    ],
+    "defence": 60,
+    "magic": 50,
+    "magicAttack": 150,
+    "hp": 500,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 20,
+    "slash": 20,
+    "crush": 20,
+    "magicBonus": 10,
+    "light": 20,
+    "standard": 20,
+    "heavy": 20,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "note": "Use Protect from Melee until 30% health."
+   },
+   "kit": {
+    "boost": 2,
+    "prayer": 8,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 28,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "scurrius",
+   "map": [
+    3236,
+    3458
+   ],
+   "kc": "scurrius",
+   "adviceSkills": {
+    "ATTACK": 50,
+    "STRENGTH": 50,
+    "DEFENCE": 50,
+    "PRAYER": 43
+   }
   },
   {
    "id": "sl-basilisk",
@@ -4795,6 +5176,15 @@
    ]
   },
   {
+   "id": "clues",
+   "name": "Medium clue scrolls",
+   "group": "Minigames",
+   "perHour": 5,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "unit": "caskets"
+  },
+  {
    "id": "rumours",
    "name": "Hunters' Rumours, Adept or higher",
    "group": "Minigames",
@@ -5616,6 +6006,34 @@
    }
   },
   {
+   "id": "totems",
+   "name": "Vale Totems",
+   "group": "Minigames",
+   "perHour": 15,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "unit": "times 100 vale offerings",
+   "skills": {
+    "FLETCHING": 20
+   },
+   "quests": [
+    "VALE_TOTEMS"
+   ],
+   "map": [
+    1411,
+    3361
+   ]
+  },
+  {
+   "id": "forestry",
+   "name": "Forestry events, while you cut trees",
+   "group": "Minigames",
+   "perHour": 1000,
+   "mode": "AFK",
+   "taskOnly": false,
+   "unit": "anima-infused bark"
+  },
+  {
    "id": "motherlode",
    "name": "Motherlode Mine",
    "group": "Minigames",
@@ -5693,6 +6111,18 @@
     "thralls": false,
     "solo": false,
     "note": "The hammer is for the water wheels. Leave the other slots empty for pay-dirt."
+   }
+  },
+  {
+   "id": "stars",
+   "name": "Shooting stars",
+   "group": "Minigames",
+   "perHour": 500,
+   "mode": "AFK",
+   "taskOnly": false,
+   "unit": "stardust",
+   "skills": {
+    "MINING": 10
    }
   },
   {
@@ -5787,6 +6217,26 @@
     "note": "From level 85, 19 adamantite and 9 runite bars are faster, but cost a lot more. Without ice gloves you use a bucket of water, that you can get inside."
    },
    "wiki": "Smithing training"
+  },
+  {
+   "id": "mixology",
+   "name": "Mastering Mixology",
+   "group": "Minigames",
+   "perHour": 8000,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "unit": "resin",
+   "skills": {
+    "HERBLORE": 60
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "wiki": "Mastering Mixology",
+   "map": [
+    1388,
+    2920
+   ]
   },
   {
    "id": "mta",
@@ -5933,10 +6383,31 @@
    "phase": 2
   },
   {
+   "id": "ghommal",
+   "name": "Ghommal's hilt 2",
+   "icon": 25928,
+   "value": 55,
+   "why": "No Prayer drain at Barrows, more Warriors' Guild tokens and Void points, and teleports to the God Wars Dungeon.",
+   "hours": 12,
+   "inOrder": false,
+   "tier": 2,
+   "where": "Earn points with easy and medium Combat Achievements, then claim it from Ghommal at the Warriors' Guild.",
+   "tip": "The Gear tab shows which achievements you still miss at each boss.",
+   "adviceSkills": {
+    "ATTACK": 65,
+    "STRENGTH": 65,
+    "DEFENCE": 60,
+    "RANGED": 65,
+    "PRAYER": 43
+   },
+   "phase": 2,
+   "mode": "ACTIVE"
+  },
+  {
    "id": "neitiznot",
    "name": "Helm of Neitiznot",
    "icon": 10828,
-   "value": 50,
+   "value": 60,
    "why": "The best melee helmet for a long time.",
    "hours": 0.5,
    "inOrder": false,
@@ -6601,6 +7072,62 @@
    "phase": 3
   },
   {
+   "id": "dragon-boots",
+   "name": "Dragon boots",
+   "icon": 11840,
+   "value": 45,
+   "why": "The best melee boots for a long time, and you need them for Primordial boots.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      11840,
+      22234,
+      28055,
+      34621,
+      13231,
+      13239,
+      31091,
+      31094,
+      31095,
+      31097,
+      33172
+     ],
+     "rate": 128
+    }
+   ],
+   "source": "spiritual",
+   "exact": true,
+   "wear": {
+    "DEFENCE": 60
+   },
+   "tip": "You need 60 Agility or 60 Strength to get in.",
+   "phase": 3
+  },
+  {
+   "id": "dragon-hunter-wand",
+   "name": "Dragon hunter wand",
+   "icon": 30070,
+   "value": 50,
+   "why": "75% more accurate and 40% more damage with spells against dragons.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      30070
+     ],
+     "rate": 105
+    }
+   ],
+   "source": "hueycoatl",
+   "wear": {
+    "MAGIC": 65
+   },
+   "phase": 3
+  },
+  {
    "id": "tentacle",
    "name": "Abyssal tentacle",
    "icon": 12006,
@@ -6913,7 +7440,7 @@
    "skills": {
     "CRAFTING": 87
    },
-   "tip": "Needs 92 Crafting; with a +5 boost you can make it from 87. After that, cast Lvl-7 Enchant.",
+   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 92 Crafting, or 87 with a +5 boost, and 93 Magic to enchant it.",
    "steps": [
     {
      "name": "zenyte shard",
@@ -6968,7 +7495,7 @@
    "skills": {
     "CRAFTING": 93
    },
-   "tip": "Needs 98 Crafting; with a +5 boost you can make it from 93. After that, cast Lvl-7 Enchant.",
+   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 98 Crafting, or 93 with a +5 boost, and 93 Magic to enchant it.",
    "steps": [
     {
      "name": "zenyte shard",
@@ -7024,7 +7551,7 @@
    "skills": {
     "CRAFTING": 90
    },
-   "tip": "Needs 95 Crafting; with a +5 boost you can make it from 90. After that, cast Lvl-7 Enchant.",
+   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 95 Crafting, or 90 with a +5 boost, and 93 Magic to enchant it.",
    "steps": [
     {
      "name": "zenyte shard",
@@ -7084,7 +7611,7 @@
    "skills": {
     "CRAFTING": 84
    },
-   "tip": "Needs 89 Crafting; with a +5 boost you can make it from 84. After that, cast Lvl-7 Enchant.",
+   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 89 Crafting, or 84 with a +5 boost, and 93 Magic to enchant it.",
    "needs": [
     "anguish",
     "torture",
@@ -7226,7 +7753,10 @@
     "MAGIC": 60
    },
    "tip": "Also needs dragon boots, 60 Runecraft and 60 Magic.",
-   "phase": 4
+   "phase": 4,
+   "needs": [
+    "dragon-boots"
+   ]
   },
   {
    "id": "pegasians",
@@ -7260,7 +7790,10 @@
     "MAGIC": 60
    },
    "tip": "Also needs ranger boots, 60 Runecraft and 60 Magic.",
-   "phase": 4
+   "phase": 4,
+   "needs": [
+    "ranger-boots"
+   ]
   },
   {
    "id": "eternals",
@@ -7295,7 +7828,40 @@
     "MAGIC": 60
    },
    "tip": "Also needs infinity boots, 60 Runecraft and 60 Magic.",
-   "phase": 4
+   "phase": 4,
+   "needs": [
+    "infinity-boots"
+   ]
+  },
+  {
+   "id": "ranger-boots",
+   "name": "Ranger boots",
+   "icon": 2577,
+   "value": 10,
+   "why": "You need them for Pegasian boots.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      2577,
+      13229,
+      13237,
+      31092,
+      31094,
+      31096,
+      31097,
+      33172
+     ],
+     "rate": 283
+    }
+   ],
+   "source": "clues",
+   "exact": true,
+   "wear": {
+    "RANGED": 40
+   },
+   "phase": 5
   },
   {
    "id": "noxious",
@@ -7533,6 +8099,548 @@
    "phase": 3
   },
   {
+   "id": "eclipse",
+   "name": "Eclipse Moon set",
+   "icon": 29004,
+   "value": 45,
+   "why": "Good ranged armour with its own weapon, the Eclipse atlatl.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      29010,
+      29035,
+      29055,
+      29842,
+      23971,
+      23973,
+      27705,
+      27707,
+      27717,
+      27719,
+      27729,
+      27731,
+      27741,
+      27743,
+      27753,
+      27755,
+      27765,
+      27767,
+      27777,
+      27779,
+      33031,
+      33033,
+      33170,
+      11826,
+      26714,
+      27226,
+      27235
+     ],
+     "rate": 56
+    },
+    {
+     "items": [
+      29004,
+      29031,
+      29049,
+      29840,
+      23975,
+      23977,
+      27697,
+      27699,
+      27709,
+      27711,
+      27721,
+      27723,
+      27733,
+      27735,
+      27745,
+      27747,
+      27757,
+      27759,
+      27769,
+      27771,
+      33023,
+      33025,
+      33166,
+      11828,
+      26715,
+      27229,
+      27238,
+      33190
+     ],
+     "rate": 56
+    },
+    {
+     "items": [
+      29007,
+      29033,
+      29052,
+      29841,
+      23979,
+      23981,
+      27701,
+      27703,
+      27713,
+      27715,
+      27725,
+      27727,
+      27737,
+      27739,
+      27749,
+      27751,
+      27761,
+      27763,
+      27773,
+      27775,
+      33027,
+      33029,
+      33168,
+      11830,
+      26716,
+      27232,
+      27241,
+      33192
+     ],
+     "rate": 56
+    },
+    {
+     "items": [
+      29000,
+      29851,
+      20997,
+      25862,
+      25865,
+      25867,
+      25869,
+      25884,
+      25886,
+      25888,
+      25890,
+      25892,
+      25894,
+      25896,
+      27187,
+      33021,
+      12922,
+      12924,
+      12926,
+      28687,
+      28688,
+      20997,
+      34681
+     ],
+     "rate": 56
+    }
+   ],
+   "source": "moons",
+   "exact": true,
+   "wear": {
+    "DEFENCE": 50,
+    "RANGED": 75
+   },
+   "phase": 3
+  },
+  {
+   "id": "blue-moon",
+   "name": "Blue Moon set",
+   "icon": 29013,
+   "value": 30,
+   "why": "Magic armour from the same chests as the other Moon sets.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      29019,
+      29041,
+      29064,
+      29845,
+      21018,
+      24664,
+      25518,
+      26241
+     ],
+     "rate": 56
+    },
+    {
+     "items": [
+      29013,
+      29037,
+      29058,
+      29843,
+      4712,
+      4868,
+      4869,
+      4870,
+      4871,
+      4872,
+      20598,
+      21021,
+      24666,
+      27193,
+      26243,
+      33196
+     ],
+     "rate": 56
+    },
+    {
+     "items": [
+      29016,
+      29039,
+      29061,
+      29844,
+      4714,
+      4874,
+      4875,
+      4876,
+      4877,
+      4878,
+      20599,
+      21024,
+      24668,
+      27194,
+      26245,
+      33198
+     ],
+     "rate": 56
+    },
+    {
+     "items": [
+      28988,
+      29849,
+      11905,
+      11907,
+      11908,
+      12899,
+      12900,
+      22288,
+      22290,
+      22292,
+      22294,
+      22323,
+      22481,
+      25731,
+      25733,
+      27275,
+      27277,
+      28547,
+      28549,
+      31113,
+      31115,
+      33314,
+      33316,
+      33318,
+      33320,
+      33322,
+      33323,
+      33326,
+      33328,
+      33434,
+      34725,
+      34727,
+      12899,
+      12900,
+      12932,
+      22292,
+      22294,
+      22323,
+      22481,
+      25731,
+      25733,
+      27275,
+      27277,
+      28547,
+      28549,
+      33314,
+      33316,
+      33318,
+      33320,
+      34725,
+      34727
+     ],
+     "rate": 56
+    }
+   ],
+   "source": "moons",
+   "exact": true,
+   "wear": {
+    "DEFENCE": 50,
+    "MAGIC": 75
+   },
+   "phase": 3
+  },
+  {
+   "id": "barrows-legs",
+   "name": "Dharok's platelegs",
+   "icon": 4722,
+   "value": 30,
+   "why": "Strong legs for tanking. Those of Torag, Verac and Guthan are just as good.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      4722,
+      4730,
+      4751,
+      4759,
+      4898,
+      4899,
+      4900,
+      4901,
+      4902,
+      4922,
+      4923,
+      4924,
+      4925,
+      4926,
+      4970,
+      4971,
+      4972,
+      4973,
+      4974,
+      4994,
+      4995,
+      4996,
+      4997,
+      4998,
+      23633,
+      23634,
+      23635,
+      29025,
+      29045,
+      29070,
+      29847,
+      11834,
+      23646,
+      26380,
+      26386,
+      26719,
+      28258,
+      30304,
+      33194,
+      30756,
+      30781,
+      22328
+     ],
+     "rate": 88
+    }
+   ],
+   "source": "barrows",
+   "exact": true,
+   "wear": {
+    "DEFENCE": 70
+   },
+   "phase": 3
+  },
+  {
+   "id": "ahrims",
+   "name": "Ahrim's robes",
+   "icon": 4712,
+   "value": 35,
+   "why": "Strong magic armour that lasts you until the raids.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      4712,
+      4868,
+      4869,
+      4870,
+      4871,
+      4872,
+      20598,
+      21021,
+      24666,
+      27193,
+      26243,
+      33196
+     ],
+     "rate": 350
+    },
+    {
+     "items": [
+      4714,
+      4874,
+      4875,
+      4876,
+      4877,
+      4878,
+      20599,
+      21024,
+      24668,
+      27194,
+      26245,
+      33198
+     ],
+     "rate": 350
+    }
+   ],
+   "source": "barrows",
+   "exact": true,
+   "wear": {
+    "DEFENCE": 70,
+    "MAGIC": 70
+   },
+   "phase": 3
+  },
+  {
+   "id": "karils",
+   "name": "Karil's armour",
+   "icon": 4736,
+   "value": 25,
+   "why": "Ranged armour that also protects you well against magic.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      4736,
+      4940,
+      4941,
+      4942,
+      4943,
+      4944,
+      23632,
+      23975,
+      23977,
+      27697,
+      27699,
+      27709,
+      27711,
+      27721,
+      27723,
+      27733,
+      27735,
+      27745,
+      27747,
+      27757,
+      27759,
+      27769,
+      27771,
+      33023,
+      33025,
+      33166,
+      11828,
+      26715,
+      27229,
+      27238,
+      33190
+     ],
+     "rate": 350
+    },
+    {
+     "items": [
+      4738,
+      4946,
+      4947,
+      4948,
+      4949,
+      4950,
+      34609,
+      23979,
+      23981,
+      27701,
+      27703,
+      27713,
+      27715,
+      27725,
+      27727,
+      27737,
+      27739,
+      27749,
+      27751,
+      27761,
+      27763,
+      27773,
+      27775,
+      33027,
+      33029,
+      33168,
+      11830,
+      26716,
+      27232,
+      27241,
+      33192
+     ],
+     "rate": 350
+    }
+   ],
+   "source": "barrows",
+   "exact": true,
+   "wear": {
+    "DEFENCE": 70,
+    "RANGED": 70
+   },
+   "phase": 3
+  },
+  {
+   "id": "salve",
+   "name": "Salve amulet(ei)",
+   "icon": 12018,
+   "value": 55,
+   "why": "20% more accuracy and damage against undead such as Vorkath, with every combat style.",
+   "hours": 1.5,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      12018,
+      25278,
+      26782
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Use Tarn's diary on your salve amulet, then imbue it for 800,000 Nightmare Zone points or 320 Soul Wars tokens.",
+   "quests": [
+    "LAIR_OF_TARN_RAZORLOR"
+   ],
+   "tip": "The salve amulet comes from the quest Haunted Mine. Its bonus does not add up with that of a Slayer helmet.",
+   "phase": 3,
+   "mode": "ACTIVE"
+  },
+  {
+   "id": "fury",
+   "name": "Amulet of fury",
+   "icon": 6585,
+   "value": 30,
+   "why": "A good amulet for every style, until your zenyte jewellery.",
+   "hours": 7,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      6585,
+      12436,
+      23640,
+      24780,
+      19553,
+      20366,
+      27173,
+      29801,
+      29804,
+      29799,
+      29801,
+      29804
+     ],
+     "rate": 0
+    }
+   ],
+   "exact": true,
+   "where": "Buy an uncut onyx in Mor Ul Rek for 300,000 Tokkul, or 260,000 with Karamja gloves on.",
+   "skills": {
+    "CRAFTING": 85,
+    "MAGIC": 87
+   },
+   "tip": "Needs 90 Crafting, or 85 with a +5 boost. Then cast Lvl-6 Enchant. Zulrah can also drop an onyx.",
+   "phase": 3,
+   "mode": "ACTIVE"
+  },
+  {
    "id": "dragon-pickaxe",
    "name": "Dragon pickaxe",
    "icon": 11920,
@@ -7762,6 +8870,43 @@
    "phase": 4
   },
   {
+   "id": "staff-of-the-dead",
+   "name": "Staff of the dead",
+   "icon": 11791,
+   "value": 35,
+   "why": "15% more magic damage, and its special attack halves the melee damage you take.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      11791,
+      23613,
+      22296,
+      24144,
+      12902,
+      12904,
+      33035,
+      33036,
+      21006,
+      23626,
+      24422,
+      24423,
+      24424,
+      24425
+     ],
+     "rate": 508
+    }
+   ],
+   "source": "kril",
+   "exact": true,
+   "wear": {
+    "ATTACK": 75,
+    "MAGIC": 75
+   },
+   "phase": 4
+  },
+  {
    "id": "acb",
    "name": "Armadyl crossbow",
    "icon": 11785,
@@ -7884,6 +9029,59 @@
    "wear": {
     "RANGED": 80
    },
+   "phase": 4
+  },
+  {
+   "id": "ancient-sceptre",
+   "name": "Ancient sceptre",
+   "icon": 27624,
+   "value": 35,
+   "why": "Ancient spells work 10% better: longer freezes and more healing.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      25489,
+      25490,
+      25491,
+      25492,
+      27624,
+      27626,
+      27627,
+      28238,
+      28240,
+      28242,
+      28244,
+      28260,
+      28262,
+      28264,
+      28266,
+      28473,
+      28474,
+      28475,
+      28476,
+      33504,
+      33506,
+      33508,
+      33510,
+      33512,
+      33514,
+      33516,
+      33518,
+      33827,
+      33829
+     ],
+     "rate": 50
+    }
+   ],
+   "source": "muspah",
+   "wear": {
+    "MAGIC": 70,
+    "STRENGTH": 60,
+    "ATTACK": 50
+   },
+   "tip": "Bring the ancient icon and an ancient staff to Eblis.",
    "phase": 4
   },
   {
@@ -9669,6 +10867,40 @@
    "tip": "Or buy it for 200 Molch pearls from aerial fishing."
   },
   {
+   "id": "dragon-harpoon",
+   "name": "Dragon harpoon",
+   "icon": 21028,
+   "value": 30,
+   "why": "Catches 20% more fish than a normal harpoon.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      21028,
+      21031,
+      21033,
+      23762,
+      23764,
+      23864,
+      25059,
+      25367,
+      25373,
+      30342,
+      30343,
+      30349
+     ],
+     "rate": 2000
+    }
+   ],
+   "source": "sl-wyrm",
+   "training": "FISHING",
+   "skills": {
+    "FISHING": 61
+   },
+   "tip": "This chance is on a Slayer task. Tempoross gives one in 8,000 reward permits."
+  },
+  {
    "id": "tome-of-water",
    "name": "Tome of Water",
    "icon": 25574,
@@ -9900,6 +11132,47 @@
    "training": "FARMING"
   },
   {
+   "id": "goggles",
+   "name": "Prescription goggles",
+   "icon": 29974,
+   "value": 45,
+   "why": "10% chance to save the second ingredient of every potion you mix.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      29974,
+      29976
+     ],
+     "rate": 24950
+    }
+   ],
+   "source": "mixology",
+   "training": "HERBLORE"
+  },
+  {
+   "id": "alchemists-amulet",
+   "name": "Alchemist's amulet",
+   "icon": 29988,
+   "value": 30,
+   "why": "15% chance that a potion gets a fourth dose.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      29988,
+      29990,
+      29992
+     ],
+     "rate": 19950
+    }
+   ],
+   "source": "mixology",
+   "training": "HERBLORE"
+  },
+  {
    "id": "bottomless-bucket",
    "name": "Bottomless compost bucket",
    "icon": 22994,
@@ -10039,6 +11312,29 @@
    "training": "SMITHING"
   },
   {
+   "id": "celestial-ring",
+   "name": "Celestial ring",
+   "icon": 25541,
+   "value": 35,
+   "why": "You mine as if you were 4 levels higher.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      25539,
+      25541,
+      25543,
+      25545
+     ],
+     "rate": 2000
+    }
+   ],
+   "source": "stars",
+   "training": "MINING",
+   "tip": "Buy it at Dusuri's Star Shop in Falador. The boost also works without charges."
+  },
+  {
    "id": "dragon-axe",
    "name": "Dragon axe",
    "icon": 6739,
@@ -10079,44 +11375,87 @@
    "icon": 10941,
    "value": 25,
    "why": "2.5% more Woodcutting XP.",
-   "hours": 6,
-   "inOrder": false,
+   "hours": 0,
+   "inOrder": true,
    "parts": [
     {
      "items": [
       10941,
       28173
      ],
-     "rate": 0
+     "rate": 1200
     },
     {
      "items": [
       10939,
       28169
      ],
-     "rate": 0
+     "rate": 1500
     },
     {
      "items": [
       10940,
       28171
      ],
-     "rate": 0
+     "rate": 1300
     },
     {
      "items": [
       10933,
       28175
      ],
-     "rate": 0
+     "rate": 1000
     }
    ],
    "training": "WOODCUTTING",
    "skills": {
     "WOODCUTTING": 44
    },
-   "where": "Buy it in the Forestry shop for 5,000 anima-infused bark, logs and coins, or get it from the undead lumberjacks of Temple Trekking.",
-   "mode": "ACTIVE"
+   "source": "forestry",
+   "tip": "It also costs logs and coins. The undead lumberjacks of Temple Trekking give the pieces too."
+  },
+  {
+   "id": "log-basket",
+   "name": "Log basket",
+   "icon": 28140,
+   "value": 30,
+   "why": "Holds 28 extra logs, so you bank half as often.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      28140,
+      28142,
+      28143,
+      28145
+     ],
+     "rate": 5000
+    }
+   ],
+   "source": "forestry",
+   "training": "WOODCUTTING",
+   "tip": "It also costs 300 oak logs and 300 willow logs."
+  },
+  {
+   "id": "fletching-knife",
+   "name": "Fletching knife",
+   "icon": 31043,
+   "value": 45,
+   "why": "Everything you fletch goes faster: about 2,700 bows per hour instead of 1,800.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      31043
+     ],
+     "rate": 217
+    }
+   ],
+   "source": "totems",
+   "training": "FLETCHING",
+   "tip": "Every 100 offerings give one research point and one chance at the knife. For 350 points you can also buy it. Better logs give more offerings: 20 per totem with oak, 30 with willow, 40 with maple."
   },
   {
    "id": "crystal-pickaxe",
@@ -10294,6 +11633,39 @@
     1505
    ],
    "phase": 3
+  },
+  {
+   "id": "infinity-boots",
+   "name": "Infinity boots",
+   "icon": 6920,
+   "value": 10,
+   "why": "You need them for Eternal boots.",
+   "hours": 1.7,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      6920,
+      27170,
+      13227,
+      13235,
+      23644,
+      31093,
+      31095,
+      31096,
+      31097,
+      33172
+     ],
+     "rate": 0
+    }
+   ],
+   "source": "mta",
+   "exact": true,
+   "wear": {
+    "DEFENCE": 25,
+    "MAGIC": 50
+   },
+   "phase": 4
   },
   {
    "id": "graceful",
@@ -10543,6 +11915,61 @@
    "phase": 1
   },
   {
+   "id": "dragon-dagger",
+   "name": "Dragon dagger",
+   "icon": 1215,
+   "value": 40,
+   "why": "Your first strong special attack: two quick hits.",
+   "hours": 0.25,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      1215,
+      1231,
+      5680,
+      5698,
+      20407,
+      28019,
+      28021,
+      28023,
+      28025,
+      11804,
+      13576,
+      13652,
+      20370,
+      20782,
+      20784,
+      20785,
+      21003,
+      21060,
+      21205,
+      26708,
+      26710,
+      27100,
+      28035,
+      28039,
+      29577,
+      33200,
+      27681,
+      27690,
+      27869
+     ],
+     "rate": 0
+    }
+   ],
+   "exact": true,
+   "quests": [
+    "LOST_CITY"
+   ],
+   "wear": {
+    "ATTACK": 60
+   },
+   "where": "Buy it from Jukat in Zanaris.",
+   "phase": 2,
+   "mode": "ACTIVE"
+  },
+  {
    "id": "ibans-staff",
    "name": "Iban's staff",
    "icon": 1409,
@@ -10720,6 +12147,28 @@
    "phase": 1
   },
   {
+   "id": "ardougne-cloak",
+   "name": "Ardougne cloak 1",
+   "icon": 13121,
+   "value": 35,
+   "why": "Free teleports to the monastery near Ardougne, as often as you like.",
+   "hours": 1,
+   "inOrder": false,
+   "where": "Finish the easy Ardougne Diary.",
+   "varbits": [
+    4458
+   ],
+   "skills": {
+    "THIEVING": 5
+   },
+   "quests": [
+    "RUNE_MYSTERIES",
+    "BIOHAZARD"
+   ],
+   "phase": 1,
+   "mode": "ACTIVE"
+  },
+  {
    "id": "secateurs",
    "name": "Magic secateurs",
    "icon": 7409,
@@ -10793,6 +12242,30 @@
    "phase": 3
   },
   {
+   "id": "imbued-heart",
+   "name": "Imbued heart",
+   "icon": 20724,
+   "value": 50,
+   "why": "Boosts your Magic again and again, without potions.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      20724,
+      27641
+     ],
+     "rate": 39620
+    }
+   ],
+   "source": "sl-smoke",
+   "needs": [
+    "bigger-and-badder"
+   ],
+   "tip": "Every superior can give it. Smoke devils give the best chance: 1 in 198 superiors, and one appears in about 200 kills, or 150 with the elite Combat Achievements.",
+   "phase": 5
+  },
+  {
    "id": "broad-bolts",
    "name": "Broad bolts",
    "icon": 11875,
@@ -10822,6 +12295,96 @@
     "DEFENCE": 40
    },
    "phase": 2
+  },
+  {
+   "id": "rune-crossbow",
+   "name": "Rune crossbow",
+   "icon": 9185,
+   "value": 40,
+   "why": "Fires broad bolts, and is your main ranged weapon for a long time.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      9185,
+      21012,
+      21902,
+      21921,
+      23601,
+      25916,
+      25918,
+      26486,
+      28053,
+      33460,
+      11785,
+      23611,
+      26374,
+      27186,
+      20997,
+      25862,
+      25865,
+      25867,
+      25869,
+      25884,
+      25886,
+      25888,
+      25890,
+      25892,
+      25894,
+      25896,
+      27187,
+      33021,
+      12922,
+      12924,
+      12926,
+      28687,
+      28688,
+      20997,
+      34681
+     ],
+     "rate": 26
+    }
+   ],
+   "source": "crazy",
+   "exact": true,
+   "wear": {
+    "RANGED": 61
+   },
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Or make one yourself with 69 Fletching, from a yew stock, runite limbs and a crossbow string.",
+   "phase": 2
+  },
+  {
+   "id": "bone-weapons",
+   "name": "Rat bone weapons",
+   "icon": 28792,
+   "value": 45,
+   "why": "They hit rats for 10 more damage, so training at Scurrius goes a lot faster.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      28792
+     ],
+     "rate": 33
+    },
+    {
+     "items": [
+      28794
+     ],
+     "rate": 33
+    },
+    {
+     "items": [
+      28796
+     ],
+     "rate": 33
+    }
+   ],
+   "source": "scurrius",
+   "training": "STRENGTH",
+   "tip": "Each one takes a spine: add it to a rune mace (35 Smithing), a yew shortbow (35 Fletching) or a battlestaff with 1,000 chaos runes (35 Crafting). Without the level, Historian Aldo does it for 50,000 coins."
   }
  ],
  "skills": [
@@ -12767,7 +14330,17 @@
         960
        ],
        "where": "chop normal trees and use the sawmill",
-       "perHour": 400
+       "perHour": 400,
+       "from": [
+        {
+         "items": [
+          1511
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "take your logs to the sawmill",
+       "makePerHour": 3000
       },
       {
        "name": "steel bars",
@@ -12776,7 +14349,23 @@
         2353
        ],
        "where": "your own iron and coal",
-       "perHour": 400
+       "perHour": 400,
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 2
+        }
+       ],
+       "how": "smelt your iron ore and coal",
+       "makePerHour": 1200
       }
      ],
      "wiki": "Construction training"
@@ -12802,7 +14391,19 @@
         8778
        ],
        "where": "chop oaks and use the sawmill",
-       "perHour": 400
+       "perHour": 400,
+       "skill": "WOODCUTTING",
+       "level": 15,
+       "from": [
+        {
+         "items": [
+          1521
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "take your oak logs to the sawmill",
+       "makePerHour": 3000
       },
       {
        "name": "steel bars",
@@ -12815,7 +14416,23 @@
        "map": [
         2931,
         10197
-       ]
+       ],
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 2
+        }
+       ],
+       "how": "smelt your iron ore and coal",
+       "makePerHour": 1200
       }
      ],
      "wiki": "Construction training"
@@ -12835,7 +14452,19 @@
         8780
        ],
        "where": "chop teak and use the sawmill",
-       "perHour": 350
+       "perHour": 350,
+       "skill": "WOODCUTTING",
+       "level": 35,
+       "from": [
+        {
+         "items": [
+          6333
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "take your teak logs to the sawmill",
+       "makePerHour": 3000
       },
       {
        "name": "steel bars",
@@ -12848,7 +14477,23 @@
        "map": [
         2931,
         10197
-       ]
+       ],
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 2
+        }
+       ],
+       "how": "smelt your iron ore and coal",
+       "makePerHour": 1200
       }
      ],
      "map": [
@@ -12873,7 +14518,17 @@
         8782
        ],
        "where": "Kingdom of Miscellania or chop mahogany, then the sawmill",
-       "perHour": 250
+       "perHour": 250,
+       "from": [
+        {
+         "items": [
+          6332
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "take your mahogany logs to the sawmill",
+       "makePerHour": 3000
       },
       {
        "name": "steel bars",
@@ -12886,7 +14541,23 @@
        "map": [
         2931,
         10197
-       ]
+       ],
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 2
+        }
+       ],
+       "how": "smelt your iron ore and coal",
+       "makePerHour": 1200
       }
      ],
      "map": [
@@ -12958,7 +14629,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
-       "perHour": 700
+       "perHour": 700,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "melt your sand with soda ash or seaweed in a furnace",
+       "makePerHour": 1500
       }
      ],
      "wiki": "Crafting training"
@@ -12979,7 +14673,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
-       "perHour": 700
+       "perHour": 700,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "melt your sand with soda ash or seaweed in a furnace",
+       "makePerHour": 1500
       }
      ],
      "wiki": "Crafting training"
@@ -13000,7 +14717,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
-       "perHour": 700
+       "perHour": 700,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "melt your sand with soda ash or seaweed in a furnace",
+       "makePerHour": 1500
       }
      ],
      "wiki": "Crafting training"
@@ -13021,7 +14761,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
-       "perHour": 700
+       "perHour": 700,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "melt your sand with soda ash or seaweed in a furnace",
+       "makePerHour": 1500
       }
      ],
      "wiki": "Crafting training"
@@ -13042,7 +14805,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
-       "perHour": 700
+       "perHour": 700,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "melt your sand with soda ash or seaweed in a furnace",
+       "makePerHour": 1500
       }
      ],
      "wiki": "Crafting training"
@@ -13061,7 +14847,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
-       "perHour": 700
+       "perHour": 700,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "melt your sand with soda ash or seaweed in a furnace",
+       "makePerHour": 1500
       }
      ],
      "wiki": "Crafting training"
@@ -13081,7 +14890,17 @@
         2509
        ],
        "where": "kill black dragons and tan the hides",
-       "perHour": 90
+       "perHour": 90,
+       "from": [
+        {
+         "items": [
+          1747
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "let a tanner tan your black dragonhides",
+       "makePerHour": 8000
       }
      ],
      "wiki": "Crafting training"
@@ -13148,7 +14967,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then Superglass Make",
-       "perHour": 4100
+       "perHour": 4100,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "cast Superglass Make on your sand and seaweed",
+       "makePerHour": 4000
       }
      ],
      "quest": "LUNAR_DIPLOMACY",
@@ -13172,7 +15014,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then Superglass Make",
-       "perHour": 4400
+       "perHour": 4400,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "cast Superglass Make on your sand and seaweed",
+       "makePerHour": 4000
       }
      ],
      "quest": "LUNAR_DIPLOMACY",
@@ -13201,7 +15066,30 @@
         1775
        ],
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
-       "perHour": 700
+       "perHour": 700,
+       "from": [
+        {
+         "items": [
+          1783
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          1781,
+          401,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504,
+          21504
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "melt your sand with soda ash or seaweed in a furnace",
+       "makePerHour": 1500
       }
      ]
     }
@@ -13238,7 +15126,46 @@
        "where": "buy them in a fishing shop, or kill chickens",
        "perHour": 0
       }
-     ]
+     ],
+     "tool": [
+      31043
+     ],
+     "toolXph": 30000
+    },
+    {
+     "level": 15,
+     "name": "Arrow shafts from oak logs, made into headless arrows",
+     "xph": 34000,
+     "mode": "AFK",
+     "xp": 40,
+     "until": 24,
+     "unit": "logs",
+     "materials": [
+      {
+       "name": "oak logs",
+       "items": [
+        1521
+       ],
+       "amount": 1,
+       "where": "chop oak trees",
+       "perHour": 450,
+       "skill": "WOODCUTTING",
+       "level": 15
+      },
+      {
+       "name": "feathers",
+       "amount": 30,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ],
+     "tool": [
+      31043
+     ],
+     "toolXph": 40000
     },
     {
      "level": 20,
@@ -13256,7 +15183,9 @@
        ],
        "amount": 5,
        "where": "chop oak trees",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "WOODCUTTING",
+       "level": 15
       }
      ],
      "map": [
@@ -13264,7 +15193,11 @@
       3361
      ],
      "until": 34,
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 37000
     },
     {
      "level": 35,
@@ -13282,7 +15215,9 @@
        ],
        "amount": 5,
        "where": "chop willow trees",
-       "perHour": 500
+       "perHour": 500,
+       "skill": "WOODCUTTING",
+       "level": 30
       }
      ],
      "map": [
@@ -13290,7 +15225,11 @@
       3361
      ],
      "until": 49,
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 87000
     },
     {
      "level": 25,
@@ -13308,10 +15247,16 @@
        ],
        "amount": 1,
        "where": "chop oaks",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "WOODCUTTING",
+       "level": 15
       }
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 68000
     },
     {
      "level": 35,
@@ -13329,10 +15274,16 @@
        ],
        "amount": 1,
        "where": "chop willows",
-       "perHour": 500
+       "perHour": 500,
+       "skill": "WOODCUTTING",
+       "level": 30
       }
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 90000
     },
     {
      "level": 40,
@@ -13350,10 +15301,16 @@
        ],
        "amount": 1,
        "where": "chop willows",
-       "perHour": 500
+       "perHour": 500,
+       "skill": "WOODCUTTING",
+       "level": 30
       }
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 112000
     },
     {
      "level": 50,
@@ -13371,10 +15328,16 @@
        ],
        "amount": 1,
        "where": "chop maples",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "WOODCUTTING",
+       "level": 45
       }
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 135000
     },
     {
      "level": 55,
@@ -13391,10 +15354,16 @@
        ],
        "amount": 1,
        "where": "chop maples",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "WOODCUTTING",
+       "level": 45
       }
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 157000
     },
     {
      "level": 50,
@@ -13412,14 +15381,20 @@
         1517
        ],
        "where": "chop maples",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "WOODCUTTING",
+       "level": 45
       }
      ],
      "map": [
       1411,
       3361
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 139000
     },
     {
      "level": 65,
@@ -13441,14 +15416,20 @@
        "map": [
         1591,
         3485
-       ]
+       ],
+       "skill": "WOODCUTTING",
+       "level": 60
       }
      ],
      "map": [
       1411,
       3361
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 219000
     },
     {
      "level": 80,
@@ -13470,14 +15451,20 @@
        "map": [
         1579,
         3484
-       ]
+       ],
+       "skill": "WOODCUTTING",
+       "level": 75
       }
      ],
      "map": [
       1411,
       3361
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 395000
     },
     {
      "level": 90,
@@ -13499,13 +15486,19 @@
        "map": [
         1575,
         3479
-       ]
+       ],
+       "skill": "WOODCUTTING",
+       "level": 90
       }
      ],
      "map": [
       1411,
       3361
-     ]
+     ],
+     "tool": [
+      31043
+     ],
+     "toolXph": 431000
     },
     {
      "level": 70,
@@ -13525,10 +15518,16 @@
        "map": [
         1591,
         3485
-       ]
+       ],
+       "skill": "WOODCUTTING",
+       "level": 60
       }
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 202000
     },
     {
      "level": 85,
@@ -13548,10 +15547,16 @@
        "map": [
         1579,
         3484
-       ]
+       ],
+       "skill": "WOODCUTTING",
+       "level": 75
       }
      ],
-     "wiki": "Fletching training"
+     "wiki": "Fletching training",
+     "tool": [
+      31043
+     ],
+     "toolXph": 248000
     },
     {
      "level": 22,
@@ -13573,7 +15578,19 @@
         2351
        ],
        "where": "your own iron ore",
-       "perHour": 800
+       "perHour": 800,
+       "skill": "MINING",
+       "level": 15,
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "smelt your iron ore",
+       "makePerHour": 1200
       },
       {
        "name": "feathers",
@@ -13612,7 +15629,23 @@
        ],
        "perHour": 0,
        "price": 8,
-       "shop": "a fishing shop (feathers) and the Ranging Guild (shafts)"
+       "shop": "a fishing shop (feathers) and the Ranging Guild (shafts)",
+       "from": [
+        {
+         "items": [
+          52
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          314
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "put feathers on your arrow shafts",
+       "makePerHour": 40000
       }
      ],
      "unlock": "broader-fletching",
@@ -13645,7 +15678,23 @@
        ],
        "perHour": 0,
        "price": 8,
-       "shop": "a fishing shop (feathers) and the Ranging Guild (shafts)"
+       "shop": "a fishing shop (feathers) and the Ranging Guild (shafts)",
+       "from": [
+        {
+         "items": [
+          52
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          314
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "put feathers on your arrow shafts",
+       "makePerHour": 40000
       }
      ],
      "unlock": "broader-fletching",
@@ -13695,6 +15744,168 @@
      "text": "redwood logs at Vale Totems",
      "value": 30
     }
+   ],
+   "halfMade": [
+    {
+     "name": "arrow shafts",
+     "items": [
+      52
+     ],
+     "product": 53,
+     "xp": 1,
+     "xph": 45000,
+     "level": 1,
+     "how": "Put feathers on",
+     "materials": [
+      {
+       "name": "feathers",
+       "amount": 1,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "name": "bronze dart tips",
+     "items": [
+      819
+     ],
+     "product": 0,
+     "xp": 1.8,
+     "xph": 32000,
+     "level": 10,
+     "quest": "THE_TOURIST_TRAP",
+     "how": "Put feathers on",
+     "materials": [
+      {
+       "name": "feathers",
+       "amount": 1,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "name": "iron dart tips",
+     "items": [
+      820
+     ],
+     "product": 0,
+     "xp": 3.8,
+     "xph": 68000,
+     "level": 22,
+     "quest": "THE_TOURIST_TRAP",
+     "how": "Put feathers on",
+     "materials": [
+      {
+       "name": "feathers",
+       "amount": 1,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "name": "steel dart tips",
+     "items": [
+      821
+     ],
+     "product": 0,
+     "xp": 7.5,
+     "xph": 135000,
+     "level": 37,
+     "quest": "THE_TOURIST_TRAP",
+     "how": "Put feathers on",
+     "materials": [
+      {
+       "name": "feathers",
+       "amount": 1,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "name": "mithril dart tips",
+     "items": [
+      822
+     ],
+     "product": 0,
+     "xp": 11.2,
+     "xph": 202000,
+     "level": 52,
+     "quest": "THE_TOURIST_TRAP",
+     "how": "Put feathers on",
+     "materials": [
+      {
+       "name": "feathers",
+       "amount": 1,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "name": "adamant dart tips",
+     "items": [
+      823
+     ],
+     "product": 0,
+     "xp": 15,
+     "xph": 270000,
+     "level": 67,
+     "quest": "THE_TOURIST_TRAP",
+     "how": "Put feathers on",
+     "materials": [
+      {
+       "name": "feathers",
+       "amount": 1,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ]
+    },
+    {
+     "name": "rune dart tips",
+     "items": [
+      824
+     ],
+     "product": 0,
+     "xp": 18.8,
+     "xph": 338000,
+     "level": 81,
+     "quest": "THE_TOURIST_TRAP",
+     "how": "Put feathers on",
+     "materials": [
+      {
+       "name": "feathers",
+       "amount": 1,
+       "items": [
+        314
+       ],
+       "where": "buy them in a fishing shop, or kill chickens",
+       "perHour": 0
+      }
+     ]
+    }
    ]
   },
   {
@@ -13715,7 +15926,8 @@
        "amount": 1,
        "items": [
         249,
-        199
+        199,
+        91
        ],
        "where": "herb runs, or drops from monsters",
        "perHour": 400
@@ -13747,7 +15959,8 @@
        "amount": 1,
        "items": [
         253,
-        203
+        203,
+        95
        ],
        "where": "herb runs, or drops from monsters",
        "perHour": 400
@@ -13779,7 +15992,8 @@
        "amount": 1,
        "items": [
         255,
-        205
+        205,
+        97
        ],
        "where": "herb runs, or drops from monsters",
        "perHour": 400
@@ -13791,7 +16005,17 @@
         1975
        ],
        "where": "the Culinaromancer's Chest, or grind chocolate bars",
-       "perHour": 0
+       "perHour": 0,
+       "from": [
+        {
+         "items": [
+          1973
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "grind your chocolate bars",
+       "makePerHour": 2500
       }
      ],
      "wiki": "Herblore training"
@@ -13808,10 +16032,13 @@
        "amount": 1,
        "items": [
         257,
+        207,
         99
        ],
        "where": "herb runs",
-       "perHour": 400
+       "perHour": 400,
+       "skill": "FARMING",
+       "level": 32
       },
       {
        "name": "snape grass",
@@ -13840,7 +16067,8 @@
        "amount": 1,
        "items": [
         259,
-        209
+        209,
+        101
        ],
        "where": "herb runs, or drops from monsters",
        "perHour": 400
@@ -13871,7 +16099,8 @@
        "amount": 1,
        "items": [
         263,
-        213
+        213,
+        105
        ],
        "where": "herb runs, or drops from monsters",
        "perHour": 400
@@ -13942,10 +16171,13 @@
        "amount": 1,
        "items": [
         3000,
+        3051,
         3004
        ],
        "where": "herb runs",
-       "perHour": 350
+       "perHour": 350,
+       "skill": "FARMING",
+       "level": 62
       },
       {
        "name": "red spiders' eggs",
@@ -13974,7 +16206,8 @@
        "amount": 1,
        "items": [
         267,
-        217
+        217,
+        109
        ],
        "where": "herb runs, or drops from monsters",
        "perHour": 300
@@ -14003,10 +16236,13 @@
        "amount": 1,
        "items": [
         2998,
+        3049,
         3002
        ],
        "where": "herb runs",
-       "perHour": 400
+       "perHour": 400,
+       "skill": "FARMING",
+       "level": 38
       },
       {
        "name": "crushed nests",
@@ -14015,7 +16251,17 @@
         6693
        ],
        "where": "nests from birdhouse runs",
-       "perHour": 0
+       "perHour": 0,
+       "from": [
+        {
+         "items": [
+          5075
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "crush your empty bird nests",
+       "makePerHour": 3000
       }
      ],
      "quest": "DRUIDIC_RITUAL",
@@ -14368,7 +16614,8 @@
       {
        "name": "normal logs",
        "items": [
-        1511
+        1511,
+        21512
        ],
        "amount": 1,
        "where": "chop normal trees",
@@ -14398,11 +16645,14 @@
       {
        "name": "oak logs",
        "items": [
-        1521
+        1521,
+        21515
        ],
        "amount": 1,
        "where": "chop oak trees",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "WOODCUTTING",
+       "level": 15
       }
      ],
      "wiki": "Hunter training"
@@ -14428,11 +16678,14 @@
       {
        "name": "willow logs",
        "items": [
-        1519
+        1519,
+        21518
        ],
        "amount": 1,
        "where": "chop willow trees",
-       "perHour": 500
+       "perHour": 500,
+       "skill": "WOODCUTTING",
+       "level": 30
       }
      ],
      "wiki": "Hunter training"
@@ -14458,11 +16711,14 @@
       {
        "name": "teak logs",
        "items": [
-        6333
+        6333,
+        21521
        ],
        "amount": 1,
        "where": "chop teak trees",
-       "perHour": 400
+       "perHour": 400,
+       "skill": "WOODCUTTING",
+       "level": 35
       }
      ],
      "wiki": "Hunter training"
@@ -14488,11 +16744,14 @@
       {
        "name": "maple logs",
        "items": [
-        1517
+        1517,
+        22192
        ],
        "amount": 1,
        "where": "chop maple trees",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "WOODCUTTING",
+       "level": 45
       }
      ],
      "wiki": "Hunter training"
@@ -14513,10 +16772,13 @@
        "name": "mahogany logs",
        "amount": 1,
        "items": [
-        6332
+        6332,
+        22195
        ],
        "where": "chop mahogany",
-       "perHour": 250
+       "perHour": 250,
+       "skill": "WOODCUTTING",
+       "level": 50
       }
      ],
      "map": [
@@ -14542,14 +16804,17 @@
        "name": "yew logs",
        "amount": 1,
        "items": [
-        1515
+        1515,
+        22198
        ],
        "where": "chop yews",
        "perHour": 250,
        "map": [
         1591,
         3485
-       ]
+       ],
+       "skill": "WOODCUTTING",
+       "level": 60
       }
      ],
      "map": [
@@ -14575,14 +16840,17 @@
        "name": "magic logs",
        "amount": 1,
        "items": [
-        1513
+        1513,
+        22201
        ],
        "where": "chop magic trees",
        "perHour": 90,
        "map": [
         1579,
         3484
-       ]
+       ],
+       "skill": "WOODCUTTING",
+       "level": 75
       }
      ],
      "map": [
@@ -14608,14 +16876,17 @@
        "name": "redwood logs",
        "amount": 1,
        "items": [
-        19669
+        19669,
+        22204
        ],
        "where": "chop redwoods in the Woodcutting Guild",
        "perHour": 150,
        "map": [
         1575,
         3479
-       ]
+       ],
+       "skill": "WOODCUTTING",
+       "level": 90
       }
      ],
      "map": [
@@ -15102,7 +17373,23 @@
        "where": "mine the ore and smelt it yourself",
        "perHour": 400,
        "price": 8,
-       "shop": "Ordan at the Blast Furnace, as ore to smelt"
+       "shop": "Ordan at the Blast Furnace, as ore to smelt",
+       "from": [
+        {
+         "items": [
+          436
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          438
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "smelt your copper and tin ore",
+       "makePerHour": 1200
       },
       {
        "name": "iron bars",
@@ -15113,7 +17400,19 @@
        "where": "mine the ore and smelt it yourself",
        "perHour": 800,
        "price": 25,
-       "shop": "Ordan at the Blast Furnace, as ore to smelt"
+       "shop": "Ordan at the Blast Furnace, as ore to smelt",
+       "skill": "MINING",
+       "level": 15,
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "smelt your iron ore",
+       "makePerHour": 1200
       }
      ],
      "wiki": "Ironman Guide/Smithing"
@@ -15142,7 +17441,19 @@
        "where": "mine the ore and smelt it yourself",
        "perHour": 800,
        "price": 25,
-       "shop": "Ordan at the Blast Furnace, as ore to smelt"
+       "shop": "Ordan at the Blast Furnace, as ore to smelt",
+       "skill": "MINING",
+       "level": 15,
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "smelt your iron ore",
+       "makePerHour": 1200
       },
       {
        "name": "steel bars",
@@ -15153,7 +17464,25 @@
        "where": "mine the ore and smelt it yourself",
        "perHour": 300,
        "price": 92,
-       "shop": "Ordan at the Blast Furnace, as ore to smelt"
+       "shop": "Ordan at the Blast Furnace, as ore to smelt",
+       "skill": "MINING",
+       "level": 30,
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 2
+        }
+       ],
+       "how": "smelt your iron ore and coal",
+       "makePerHour": 1200
       }
      ],
      "wiki": "Ironman Guide/Smithing"
@@ -15182,7 +17511,25 @@
        "where": "mine the ore and smelt it yourself",
        "perHour": 300,
        "price": 92,
-       "shop": "Ordan at the Blast Furnace, as ore to smelt"
+       "shop": "Ordan at the Blast Furnace, as ore to smelt",
+       "skill": "MINING",
+       "level": 30,
+       "from": [
+        {
+         "items": [
+          440
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 2
+        }
+       ],
+       "how": "smelt your iron ore and coal",
+       "makePerHour": 1200
       },
       {
        "name": "mithril bars",
@@ -15193,7 +17540,25 @@
        "where": "mine the ore and smelt it yourself",
        "perHour": 120,
        "price": 377,
-       "shop": "Ordan at the Blast Furnace, as ore to smelt"
+       "shop": "Ordan at the Blast Furnace, as ore to smelt",
+       "skill": "MINING",
+       "level": 55,
+       "from": [
+        {
+         "items": [
+          447
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 4
+        }
+       ],
+       "how": "smelt your mithril ore and coal",
+       "makePerHour": 1200
       }
      ],
      "wiki": "Ironman Guide/Smithing"
@@ -15216,7 +17581,25 @@
        "where": "mine the ore and smelt it yourself",
        "perHour": 120,
        "price": 377,
-       "shop": "Ordan at the Blast Furnace, as ore to smelt"
+       "shop": "Ordan at the Blast Furnace, as ore to smelt",
+       "skill": "MINING",
+       "level": 55,
+       "from": [
+        {
+         "items": [
+          447
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 4
+        }
+       ],
+       "how": "smelt your mithril ore and coal",
+       "makePerHour": 1200
       },
       {
        "name": "adamantite bars",
@@ -15229,7 +17612,23 @@
        "map": [
         2931,
         10197
-       ]
+       ],
+       "from": [
+        {
+         "items": [
+          449
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 6
+        }
+       ],
+       "how": "smelt your adamantite ore and coal",
+       "makePerHour": 1200
       }
      ],
      "map": [
@@ -15259,7 +17658,23 @@
        "map": [
         2931,
         10197
-       ]
+       ],
+       "from": [
+        {
+         "items": [
+          449
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 6
+        }
+       ],
+       "how": "smelt your adamantite ore and coal",
+       "makePerHour": 1200
       },
       {
        "name": "runite bars",
@@ -15272,7 +17687,23 @@
        "map": [
         2931,
         10197
-       ]
+       ],
+       "from": [
+        {
+         "items": [
+          451
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          453
+         ],
+         "amount": 8
+        }
+       ],
+       "how": "smelt your runite ore and coal",
+       "makePerHour": 1200
       }
      ],
      "map": [
@@ -15303,7 +17734,9 @@
        "where": "mine it yourself",
        "perHour": 1000,
        "price": 25,
-       "shop": "Ordan at the Blast Furnace"
+       "shop": "Ordan at the Blast Furnace",
+       "skill": "MINING",
+       "level": 15
       },
       {
        "name": "coal",
@@ -15314,7 +17747,9 @@
        "where": "mine it yourself",
        "perHour": 400,
        "price": 67,
-       "shop": "Ordan at the Blast Furnace"
+       "shop": "Ordan at the Blast Furnace",
+       "skill": "MINING",
+       "level": 30
       }
      ],
      "wiki": "Smithing training"
@@ -15341,7 +17776,9 @@
        "where": "mine it yourself",
        "perHour": 500,
        "price": 225,
-       "shop": "Ordan at the Blast Furnace"
+       "shop": "Ordan at the Blast Furnace",
+       "skill": "MINING",
+       "level": 40
       }
      ],
      "wiki": "Ironman Guide/Smithing"
@@ -15721,7 +18158,9 @@
         335
        ],
        "where": "your fishing training",
-       "perHour": 300
+       "perHour": 300,
+       "skill": "FISHING",
+       "level": 20
       }
      ]
     },
@@ -15742,7 +18181,9 @@
         335
        ],
        "where": "your fishing training",
-       "perHour": 350
+       "perHour": 350,
+       "skill": "FISHING",
+       "level": 20
       }
      ]
     },
@@ -15789,7 +18230,9 @@
         377
        ],
        "where": "your fishing training",
-       "perHour": 180
+       "perHour": 180,
+       "skill": "FISHING",
+       "level": 40
       }
      ],
      "wiki": "Cooking training"
@@ -15844,7 +18287,9 @@
         3142
        ],
        "where": "fish them near Tai Bwo Wannai",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "FISHING",
+       "level": 65
       }
      ],
      "wiki": "Cooking training"
@@ -15866,7 +18311,9 @@
         3142
        ],
        "where": "fish them near Tai Bwo Wannai",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "FISHING",
+       "level": 65
       }
      ],
      "wiki": "Cooking training"
@@ -15888,7 +18335,9 @@
         3142
        ],
        "where": "fish them near Tai Bwo Wannai",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "FISHING",
+       "level": 65
       }
      ],
      "wiki": "Cooking training"
@@ -15910,7 +18359,9 @@
         3142
        ],
        "where": "fish them near Tai Bwo Wannai",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "FISHING",
+       "level": 65
       }
      ],
      "wiki": "Cooking training"
@@ -15932,7 +18383,9 @@
         3142
        ],
        "where": "fish them near Tai Bwo Wannai",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "FISHING",
+       "level": 65
       }
      ],
      "wiki": "Cooking training"
@@ -15954,7 +18407,9 @@
         3142
        ],
        "where": "fish them near Tai Bwo Wannai",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "FISHING",
+       "level": 65
       }
      ],
      "wiki": "Cooking training"
@@ -15975,7 +18430,9 @@
         3142
        ],
        "where": "fish them near Tai Bwo Wannai",
-       "perHour": 450
+       "perHour": 450,
+       "skill": "FISHING",
+       "level": 65
       }
      ],
      "wiki": "Cooking training"
@@ -16029,7 +18486,19 @@
        "map": [
         2611,
         3390
-       ]
+       ],
+       "skill": "FISHING",
+       "level": 82,
+       "from": [
+        {
+         "items": [
+          21356
+         ],
+         "amount": 40
+        }
+       ],
+       "how": "trade your minnows for sharks in the Fishing Guild",
+       "makePerHour": 0
       }
      ],
      "wiki": "Cooking training"
@@ -16045,32 +18514,78 @@
      "name": "Cutting and burning normal logs",
      "xph": 10000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 14
+     "xp": 40,
+     "until": 14,
+     "materials": [
+      {
+       "name": "normal logs",
+       "items": [
+        1511
+       ],
+       "amount": 1,
+       "perHour": 0
+      }
+     ]
     },
     {
      "level": 15,
      "name": "Cutting and burning oak logs",
      "xph": 20000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 29
+     "xp": 60,
+     "until": 29,
+     "materials": [
+      {
+       "name": "oak logs",
+       "items": [
+        1521
+       ],
+       "amount": 1,
+       "perHour": 0,
+       "skill": "WOODCUTTING",
+       "level": 15
+      }
+     ]
     },
     {
      "level": 30,
      "name": "Cutting and burning willow logs",
      "xph": 33000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 34
+     "xp": 90,
+     "until": 34,
+     "materials": [
+      {
+       "name": "willow logs",
+       "items": [
+        1519
+       ],
+       "amount": 1,
+       "perHour": 0,
+       "skill": "WOODCUTTING",
+       "level": 30
+      }
+     ]
     },
     {
      "level": 35,
      "name": "Cutting and burning teak logs",
      "xph": 38000,
      "mode": "AFK",
-     "xp": 0,
-     "until": 49
+     "xp": 105,
+     "until": 49,
+     "materials": [
+      {
+       "name": "teak logs",
+       "items": [
+        6333
+       ],
+       "amount": 1,
+       "perHour": 0,
+       "skill": "WOODCUTTING",
+       "level": 35
+      }
+     ]
     },
     {
      "level": 50,
@@ -18635,69 +21150,6 @@
    ]
   },
   {
-   "id": "hueycoatl",
-   "name": "The Hueycoatl",
-   "group": "Bosses",
-   "perHour": 5,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [
-     "dragon"
-    ],
-    "defence": 125,
-    "magic": 50,
-    "magicAttack": 200,
-    "hp": 2500,
-    "flat": 0,
-    "floor": 120,
-    "demonbane": 100,
-    "stab": 100,
-    "slash": 100,
-    "crush": 0,
-    "magicBonus": 200,
-    "light": 350,
-    "standard": 350,
-    "heavy": 350,
-    "size": 7,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "MELEE": {
-      "text": "Crush works best. A dragon hunter lance on crush is very strong."
-     }
-    },
-    "element": "earth",
-    "severity": 60,
-    "note": "This is for the head. Bring a crush weapon with two hits, such as the dual macuahuitl or Glacial temotli, for the tail. Lowering its Defence hardly works."
-   },
-   "kit": {
-    "boost": 1,
-    "prayer": 4,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 28,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [],
-    "restore": false,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "hueycoatl",
-   "map": [
-    1524,
-    3290
-   ]
-  },
-  {
    "id": "amoxliatl",
    "name": "Amoxliatl",
    "group": "Bosses",
@@ -18766,63 +21218,6 @@
    "map": [
     1642,
     3222
-   ]
-  },
-  {
-   "id": "scurrius",
-   "name": "Scurrius",
-   "group": "Bosses",
-   "perHour": 30,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [
-     "rat"
-    ],
-    "defence": 60,
-    "magic": 50,
-    "magicAttack": 150,
-    "hp": 500,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 20,
-    "slash": 20,
-    "crush": 20,
-    "magicBonus": 10,
-    "light": 20,
-    "standard": 20,
-    "heavy": 20,
-    "size": 3,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {},
-    "note": "Use Protect from Melee until 30% health."
-   },
-   "kit": {
-    "boost": 2,
-    "prayer": 8,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 28,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [],
-    "restore": false,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "scurrius",
-   "map": [
-    3236,
-    3458
    ]
   },
   {
@@ -19783,72 +22178,6 @@
     "solo": false
    },
    "achievements": "chaos fanatic"
-  },
-  {
-   "id": "crazy",
-   "name": "Crazy archaeologist",
-   "group": "Bosses",
-   "perHour": 15,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [],
-    "defence": 240,
-    "magic": 1,
-    "magicAttack": 0,
-    "hp": 225,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 5,
-    "slash": 5,
-    "crush": 30,
-    "magicBonus": 250,
-    "light": 250,
-    "standard": 250,
-    "heavy": 250,
-    "size": 1,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "MAGIC": {
-      "text": "The usual style, from a distance."
-     }
-    },
-    "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose."
-   },
-   "kit": {
-    "boost": 1,
-    "prayer": 4,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 28,
-    "items": [
-     {
-      "supply": "stamina",
-      "count": 1,
-      "optional": false
-     },
-     {
-      "supply": "pod",
-      "count": 1,
-      "optional": true
-     },
-     {
-      "supply": "loot",
-      "count": 1,
-      "optional": true
-     }
-    ],
-    "swaps": [],
-    "restore": true,
-    "wild": true,
-    "thralls": false,
-    "solo": false
-   },
-   "achievements": "crazy archaeologist"
   },
   {
    "id": "deranged",
@@ -21972,70 +24301,6 @@
    }
   },
   {
-   "id": "sl-smoke",
-   "name": "Smoke devils",
-   "group": "Slayer",
-   "perHour": 120,
-   "mode": "ACTIVE",
-   "taskOnly": true,
-   "target": {
-    "traits": [],
-    "defence": 275,
-    "magic": 1,
-    "magicAttack": 0,
-    "hp": 185,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 0,
-    "slash": 0,
-    "crush": 0,
-    "magicBonus": 600,
-    "light": 44,
-    "standard": 44,
-    "heavy": 44,
-    "size": 1,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {},
-    "element": "air",
-    "severity": 30,
-    "note": "Wear a slayer helmet or facemask.",
-    "barrage": "In the Smoke Devil Dungeon. A cannon in the middle helps to lure them."
-   },
-   "tasks": [
-    "smoke devil"
-   ],
-   "skills": {
-    "SLAYER": 93
-   },
-   "kit": {
-    "boost": 1,
-    "prayer": 4,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 8,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     },
-     {
-      "supply": "goading",
-      "count": 1,
-      "optional": true
-     }
-    ],
-    "swaps": [],
-    "restore": false,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   }
-  },
-  {
    "id": "sl-jelly",
    "name": "Warped jellies",
    "group": "Slayer",
@@ -22936,71 +25201,6 @@
     "thralls": true,
     "solo": false
    }
-  },
-  {
-   "id": "sl-wyrm",
-   "name": "Wyrms",
-   "group": "Slayer",
-   "perHour": 120,
-   "mode": "ACTIVE",
-   "taskOnly": true,
-   "target": {
-    "traits": [
-     "dragon"
-    ],
-    "defence": 80,
-    "magic": 80,
-    "magicAttack": 0,
-    "hp": 120,
-    "flat": 1,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 10,
-    "slash": 50,
-    "crush": 50,
-    "magicBonus": 50,
-    "light": 20,
-    "standard": 20,
-    "heavy": 10,
-    "size": 3,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "MAGIC": {
-      "text": "Weak to earth spells."
-     }
-    },
-    "element": "earth",
-    "severity": 50,
-    "note": "For a quick task, kill wyrmlings with a cannon on Wyrmscraig. Otherwise you need boots for the hot floor in Karuulm."
-   },
-   "tasks": [
-    "wyrm"
-   ],
-   "skills": {
-    "SLAYER": 62
-   },
-   "kit": {
-    "boost": 1,
-    "prayer": 4,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 8,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [],
-    "restore": false,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "wyrm"
   },
   {
    "id": "sl-araxyte",
@@ -30648,18 +32848,6 @@
    "quick": true
   },
   {
-   "item": 26782,
-   "name": "Salve amulet(ei)",
-   "where": "the Haunted Mine quest, then imbue it for 320 Soul Wars tokens or 800,000 Nightmare Zone points",
-   "quick": true
-  },
-  {
-   "item": 29000,
-   "name": "Eclipse atlatl",
-   "where": "the Moons of Peril",
-   "quick": true
-  },
-  {
    "item": 29889,
    "name": "Glacial temotli",
    "where": "Amoxliatl or frost nagua",
@@ -30783,12 +32971,6 @@
    "item": 21012,
    "name": "Dragon hunter crossbow",
    "where": "the Chambers of Xeric",
-   "quick": false
-  },
-  {
-   "item": 30070,
-   "name": "Dragon hunter wand",
-   "where": "The Hueycoatl",
    "quick": false
   },
   {

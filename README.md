@@ -25,7 +25,7 @@ Tells you which item, quest or skill to go for next on your ironman, and what yo
 - **Slayer help.** Tells you which tasks to do, skip or block, based on the goals you still have.
 - **Weekly progress.** Shows your XP, levels, kills and reached goals since Monday.
 - **Learns your pace.** After a few kills, times are based on your own kills per hour, banking included. While you train a skill, its time follows the XP per hour you get at that moment.
-- **Counts materials.** Skills show the method, how many materials you need, how many you already have, and where to get the rest.
+- **Counts materials.** Skills show the method, how many materials you need, how many you already have, and where to get the rest. Half-made things count too, such as arrow shafts, ore for bars and logs for planks. It picks materials you have the level to gather.
 - **Plans your session.** Say how much time you have and get a plan with your runs in it.
 - **Slayer aware.** Bosses that need a task move to the top when you are on that task.
 - **Run timers.** Shows when your herb run and birdhouses are ready, with an optional notification.
