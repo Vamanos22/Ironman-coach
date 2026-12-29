@@ -1054,8 +1054,10 @@ class Advisor
 		{
 			final double kills = kills(goal, left);
 			final Double own = state.pace.get(source.id);
+			final double pace = own != null ? own : Damage.perHour(source, state);
 			s.ownPace = own != null;
-			s.wikiPace = source.wiki != null && goal.hours == 0;
+			s.gearPace = own == null && Damage.isLimit(source, state);
+			s.wikiPace = source.wiki != null && goal.hours == 0 && !s.gearPace;
 			if (kills > 0 && goal.inOrder && source.currency != null)
 			{
 				final int price = (int) Math.round(kills / source.currency.worth);
@@ -1069,14 +1071,14 @@ class Advisor
 				}
 				else
 				{
-					s.hours += (kills - have * source.currency.worth) / (own != null ? own : source.perHour);
+					s.hours += (kills - have * source.currency.worth) / pace;
 				}
 			}
 			else if (kills > 0)
 			{
 				final int points = source.pointsPerWin(state);
 				final Road road = own == null && source.trains != null && source.trains.each ? road(source, kills, state) : null;
-				s.hours += road != null ? road.hours : kills / (own != null ? own : source.perHour * points);
+				s.hours += road != null ? road.hours : kills / (own != null ? own : pace * points);
 				s.after = road == null ? 0 : road.level;
 				s.wikiPace &= road == null;
 				final Integer kc = state.killCounts.get(source.id);
@@ -1086,6 +1088,10 @@ class Advisor
 				{
 					s.kills += ": " + number(Math.ceil(kills / points)) + " wins on the " + level.name + ", " + points + " points each"
 						+ (points > level.points ? " with your Combat Achievements" : "");
+				}
+				if (s.gearPace)
+				{
+					s.kills += ". With your gear about " + (pace < 9.5 ? String.format(Locale.ENGLISH, "%.1f", pace) : number(pace)) + " per hour";
 				}
 			}
 			factor = checkAdvice(goal, source, state, s) * checkTask(source, state, s);
@@ -1182,6 +1188,10 @@ class Advisor
 			{
 				s.advised.add(gear.name);
 			}
+		}
+		if (source != null && !state.pace.containsKey(source.id) && Damage.isTooSlow(source, state))
+		{
+			s.advised.add("better gear");
 		}
 		return Math.pow(PER_ADVICE_MISSING, s.advised.size());
 	}

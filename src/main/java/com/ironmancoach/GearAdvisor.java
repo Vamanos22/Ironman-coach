@@ -225,6 +225,17 @@ class GearAdvisor
 		this.spells = spells();
 	}
 
+	/** The same for another form of the target. */
+	private GearAdvisor(GearAdvisor other, CoachData.Target target)
+	{
+		this.choice = other.choice;
+		this.state = other.state;
+		this.source = other.source;
+		this.target = target;
+		this.onTask = other.onTask;
+		this.spells = other.spells;
+	}
+
 	/** The best spells the player can cast. Runes are not looked at. */
 	private List<Spell> spells()
 	{
@@ -1219,19 +1230,7 @@ class GearAdvisor
 		{
 			return choice == Choice.BARRAGE ? setup.dps * barrageTargets() : setup.dps;
 		}
-		final int light = target.light;
-		final int standard = target.standard;
-		final int heavy = target.heavy;
-		double total = 0;
-		for (CoachData.Form form : target.forms)
-		{
-			target.light = target.standard = target.heavy = form.ranged;
-			total += dps(setup, target.defence, form.magicBonus);
-		}
-		target.light = light;
-		target.standard = standard;
-		target.heavy = heavy;
-		return total / target.forms.size();
+		return target.forms.stream().mapToDouble(form -> new GearAdvisor(this, target.as(form)).dps(setup, target.defence, form.magicBonus)).average().orElse(0);
 	}
 
 	/**

@@ -117,6 +117,8 @@ class CoachData
 		List<Gear> adviceGear;
 		/** What the player fights here, or null when gear cannot be chosen. */
 		Target target;
+		/** How many times the hitpoints of the target have to be taken for one completion, or 0 when there is more to it. */
+		int fights;
 		/** World map x and y. */
 		List<Integer> map;
 		/** Name of the monster in the Combat Achievements, in lower case, or null. */
@@ -291,7 +293,7 @@ class CoachData
 	}
 
 	/** Defence of a boss, for choosing gear. */
-	static class Target
+	static class Target implements Cloneable
 	{
 		/** What to know about melee, ranged and magic here, by the name of the choice. */
 		Map<String, Choice> choices;
@@ -351,6 +353,21 @@ class CoachData
 		boolean is(String trait)
 		{
 			return traits != null && traits.contains(trait);
+		}
+
+		/** The same target in another form. */
+		Target as(Form form)
+		{
+			try
+			{
+				final Target other = (Target) clone();
+				other.light = other.standard = other.heavy = form.ranged;
+				return other;
+			}
+			catch (CloneNotSupportedException e)
+			{
+				throw new IllegalStateException(e);
+			}
 		}
 	}
 

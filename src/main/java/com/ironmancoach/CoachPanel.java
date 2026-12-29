@@ -171,6 +171,10 @@ class CoachPanel extends PluginPanel
 	private RunResult lastRun;
 	/** What the gear for a whole run is being worked out for at the moment, or null. */
 	private List<Object> workingOn;
+	/** The last damage in every place, what that depends on, and the same for what is being worked out now. */
+	private Map<String, Double> lastDamage = Collections.emptyMap();
+	private List<Object> lastDamageFor;
+	private List<Object> damageFor;
 	private PlayerState state;
 
 	/** The gear for a whole run with its upgrades, and everything that depends on. */
@@ -247,6 +251,9 @@ class CoachPanel extends PluginPanel
 			going = null;
 			lastRun = null;
 			workingOn = null;
+			lastDamage = Collections.emptyMap();
+			lastDamageFor = null;
+			damageFor = null;
 		}
 		if (active)
 		{
@@ -363,6 +370,7 @@ class CoachPanel extends PluginPanel
 	private void fill()
 	{
 		addNow();
+		findDamage();
 
 		final List<Suggestion> all = advisor.advise(state, (Mode) modeBox.getSelectedItem());
 		final List<Suggestion> playable = all.stream()
@@ -759,7 +767,7 @@ class CoachPanel extends PluginPanel
 		}
 		else if (s.type != Suggestion.Type.QUEST && s.type != Suggestion.Type.LOCKED && modeBox.getSelectedItem() != Mode.QUICK)
 		{
-			lines.add(text(time(s.hours) + (s.ownPace ? " at your pace" : s.wikiPace ? " (wiki)" : " (estimate)"), GOOD, width));
+			lines.add(text(time(s.hours) + (s.ownPace ? " at your pace" : s.gearPace ? " with your gear (estimate)" : s.wikiPace ? " (wiki)" : " (estimate)"), GOOD, width));
 		}
 	}
 
@@ -1032,6 +1040,59 @@ class CoachPanel extends PluginPanel
 					return;
 				}
 				if (active)
+				{
+					rebuild();
+				}
+			}
+		}.execute();
+	}
+
+	/**
+	 * Gives the account its damage in every place, for the time that drops take. That takes a while, so it happens in the
+	 * background, and the last ones are used until then. Without the bank there is no telling what the player has.
+	 */
+	private void findDamage()
+	{
+		if (!state.bankKnown || state.gear.isEmpty())
+		{
+			return;
+		}
+		final List<Object> reasons = reasons("", Collections.emptySet());
+		state.damage.putAll(lastDamage);
+		if (reasons.equals(lastDamageFor) || reasons.equals(damageFor))
+		{
+			return;
+		}
+		damageFor = reasons;
+		final PlayerState account = state;
+		new SwingWorker<Map<String, Double>, Void>()
+		{
+			@Override
+			protected Map<String, Double> doInBackground()
+			{
+				return Damage.of(data, account);
+			}
+
+			@Override
+			protected void done()
+			{
+				if (damageFor != reasons)
+				{
+					// Something changed in the meantime.
+					return;
+				}
+				damageFor = null;
+				lastDamageFor = reasons;
+				try
+				{
+					lastDamage = get();
+				}
+				catch (InterruptedException | ExecutionException e)
+				{
+					log.warn("Could not work out the damage", e);
+					return;
+				}
+				if (active && view == View.NOW)
 				{
 					rebuild();
 				}

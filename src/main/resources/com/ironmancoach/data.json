@@ -171,7 +171,8 @@
    },
    "achievements": "alchemical hydra",
    "wiki": "Money making guide/Killing the Alchemical Hydra",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "cerberus",
@@ -325,7 +326,8 @@
    },
    "achievements": "cerberus",
    "wiki": "Money making guide/Killing Cerberus",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "kraken",
@@ -405,7 +407,8 @@
    },
    "achievements": "kraken",
    "wiki": "Money making guide/Killing the Kraken",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "thermy",
@@ -486,7 +489,8 @@
    },
    "achievements": "thermonuclear smoke devil",
    "wiki": "Money making guide/Killing the Thermonuclear smoke devil",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "sl-wyrm",
@@ -551,7 +555,8 @@
     "solo": false
    },
    "achievements": "wyrm",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "sl-smoke",
@@ -718,7 +723,8 @@
    },
    "achievements": "araxxor",
    "wiki": "Money making guide/Killing Araxxor",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "abyssal",
@@ -795,7 +801,8 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "gorillas",
@@ -889,7 +896,8 @@
    },
    "achievements": "demonic gorilla",
    "wiki": "Money making guide/Killing demonic gorillas",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "tds",
@@ -982,7 +990,8 @@
     "note": "They change their prayer, so bring two styles."
    },
    "achievements": "tormented demon",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "shamans",
@@ -1083,7 +1092,8 @@
     "solo": false
    },
    "achievements": "lizardman shaman",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "spiritual",
@@ -1325,7 +1335,8 @@
    },
    "achievements": "zulrah",
    "wiki": "Money making guide/Killing Zulrah",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "vorkath",
@@ -1444,7 +1455,8 @@
    },
    "achievements": "vorkath",
    "wiki": "Money making guide/Killing Vorkath (Dragon hunter lance)",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "wildy3",
@@ -1602,7 +1614,8 @@
    },
    "achievements": "phantom muspah",
    "wiki": "Money making guide/Killing Phantom Muspah (Twisted bow)",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "graardor",
@@ -1715,7 +1728,8 @@
    "quests": [
     "TROLL_STRONGHOLD"
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "zilyana",
@@ -1800,7 +1814,8 @@
    "quests": [
     "TROLL_STRONGHOLD"
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "kril",
@@ -1892,7 +1907,8 @@
    "quests": [
     "TROLL_STRONGHOLD"
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "nex",
@@ -2127,7 +2143,8 @@
    },
    "achievements": "moons of peril",
    "wiki": "Money making guide/Moons of Peril",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 3
   },
   {
    "id": "barrows",
@@ -2298,7 +2315,8 @@
     "DEFENCE": 50,
     "PRAYER": 43
    },
-   "death": "WILD"
+   "death": "WILD",
+   "fights": 1
   },
   {
    "id": "scurrius",
@@ -2361,7 +2379,8 @@
     "DEFENCE": 50,
     "PRAYER": 43
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "sl-basilisk",
@@ -2440,7 +2459,8 @@
     "STRENGTH": 75,
     "DEFENCE": 75
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "branda",
@@ -2532,7 +2552,8 @@
     "PRAYER": 70,
     "MAGIC": 75
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "mad-angel",
@@ -2607,7 +2628,8 @@
     "PRAYER": 70,
     "MAGIC": 76
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "rex",
@@ -2703,7 +2725,8 @@
     "HITPOINTS": 70,
     "PRAYER": 43
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "cox",
@@ -3858,7 +3881,8 @@
    },
    "achievements": "vardorvis",
    "wiki": "Money making guide/Killing Vardorvis",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "duke",
@@ -3953,7 +3977,8 @@
    },
    "achievements": "duke sucellus",
    "wiki": "Money making guide/Killing Duke Sucellus",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "leviathan",
@@ -4035,7 +4060,8 @@
    },
    "achievements": "leviathan",
    "wiki": "Money making guide/Killing The Leviathan",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "whisperer",
@@ -4155,7 +4181,8 @@
    },
    "achievements": "whisperer",
    "wiki": "Money making guide/Killing The Whisperer",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "yama",
@@ -4248,7 +4275,8 @@
    },
    "achievements": "yama",
    "wiki": "Money making guide/Killing Yama (solo)",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "fights": 1
   },
   {
    "id": "doom",
@@ -6511,7 +6539,7 @@
    "icon": 7462,
    "value": 100,
    "why": "The best gloves for every style until very late in the game.",
-   "hours": 2,
+   "hours": 0.2,
    "inOrder": false,
    "parts": [
     {
@@ -6862,7 +6890,7 @@
    "icon": 10828,
    "value": 60,
    "why": "The best melee helmet for a long time.",
-   "hours": 0.5,
+   "hours": 0.2,
    "inOrder": false,
    "parts": [
     {
@@ -11770,7 +11798,7 @@
    "icon": 4587,
    "value": 45,
    "why": "The best training weapon until the abyssal whip.",
-   "hours": 1,
+   "hours": 0.3,
    "inOrder": false,
    "parts": [
     {
@@ -11866,7 +11894,7 @@
    "icon": 1409,
    "value": 40,
    "why": "Strong magic early on, with its own spell.",
-   "hours": 1,
+   "hours": 0.3,
    "inOrder": false,
    "parts": [
     {
@@ -11927,7 +11955,7 @@
    "icon": 10499,
    "value": 45,
    "why": "Picks up your arrows and makes you more accurate.",
-   "hours": 1,
+   "hours": 0.3,
    "inOrder": false,
    "parts": [
     {
@@ -11991,7 +12019,7 @@
    "icon": 4251,
    "value": 25,
    "why": "A free teleport to Morytania that never runs out.",
-   "hours": 0.5,
+   "hours": 0.2,
    "inOrder": false,
    "parts": [
     {
@@ -12043,7 +12071,7 @@
    "icon": 7409,
    "value": 60,
    "why": "10% more herbs from every herb patch, forever.",
-   "hours": 1,
+   "hours": 0.25,
    "inOrder": false,
    "parts": [
     {
