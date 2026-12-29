@@ -602,7 +602,7 @@ class Advisor
 				break;
 			}
 			final double value = (PATH_VALUE - PATH_STEP * (path.size() + waiting)) * youth;
-			final double levels = PATH_VALUE * PASS_ON * youth * (PATH_AHEAD - ahead) / PATH_AHEAD;
+			final double levels = PATH_VALUE * PASS_ON * youth * Math.max(1, PATH_AHEAD - ahead) / PATH_AHEAD;
 			if (!work.log.finished(quest) && !work.state.hidden.contains("quest:" + quest))
 			{
 				if (work.log.ready(quest))
@@ -618,7 +618,8 @@ class Advisor
 				}
 				ahead++;
 			}
-			if (path.size() < PATH && ahead < PATH_AHEAD)
+			// Once the quest before it is done a diary is due, however many other quests are left behind.
+			if (path.size() < PATH && (ahead < PATH_AHEAD || work.log.finished(quest)))
 			{
 				for (CoachData.Goal goal : diaries.getOrDefault(quest, Collections.emptyList()))
 				{
