@@ -17,6 +17,7 @@ import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -44,6 +45,7 @@ import net.runelite.api.events.GameTick;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.ScriptPreFired;
 import net.runelite.api.events.StatChanged;
+import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.events.WidgetClosed;
 import net.runelite.api.gameval.DBTableID;
 import net.runelite.api.gameval.InterfaceID;
@@ -140,7 +142,14 @@ public class IronmanCoachPlugin extends Plugin
 	private static final String KILL_COUNT = "killcount";
 	private static final String SHORTEST_PATH = "shortestpath";
 	/** Ticks between checks; quests and run times are read every tenth check. */
+	/** Ticks between two times that the advice is worked out, and the same after something that changes a lot, such as a quest or a level. */
 	private static final int REFRESH_TICKS = 10;
+	private static final int SOON_TICKS = 2;
+	private static final int MINUTE_TICKS = 100;
+	/** Quests to look at in one tick, which gives all of them in a few seconds without a hitch. */
+	private static final int QUESTS_PER_TICK = 20;
+	/** Ticks to look at every quest after the quest points changed, because the quest itself can follow a little later. */
+	private static final int AFTER_QUEST_TICKS = 3;
 	/** Varbits that do not mean done yet when they are 1: the Knight Waves, and three diaries where that means started. */
 	private static final Map<Integer, Integer> DONE_FROM = Map.of(VarbitID.KR_KNIGHTWAVES_STATE, 8, VarbitID.ATJUN_EASY_DONE, 2,
 		VarbitID.ATJUN_MED_DONE, 2, VarbitID.ATJUN_HARD_DONE, 2);
@@ -196,6 +205,8 @@ public class IronmanCoachPlugin extends Plugin
 	private final Set<Integer> relevantItems = new HashSet<>();
 	private final Set<Quest> relevantQuests = new HashSet<>();
 	private final Set<Integer> relevantVarbits = new HashSet<>();
+	/** Those that count the tasks of the diaries. */
+	private final Set<Integer> diaryVarbits = new HashSet<>();
 
 	private Map<Integer, Integer> bankItems;
 	/** Doses in the potion storage, by the id of the potion with one dose. */
@@ -234,8 +245,15 @@ public class IronmanCoachPlugin extends Plugin
 	/** Runs that were still growing at the last check, so a notification comes only once. */
 	private final Set<String> growing = new HashSet<>();
 	private boolean profileLoaded;
+	/** True when something changed since the last refresh, and when that should not wait. */
 	private boolean dirty;
+	private boolean urgent;
 	private int ticks;
+	private int lastRefresh;
+	/** Ticks left to look at every quest, and where the usual round is. */
+	private int allQuests;
+	private Iterator<Quest> questRound = Collections.emptyIterator();
+	private final Map<Skill, Integer> levels = new EnumMap<>(Skill.class);
 
 	@Provides
 	IronmanCoachConfig provideConfig(ConfigManager configManager)
@@ -328,6 +346,7 @@ public class IronmanCoachPlugin extends Plugin
 		relevantItems.clear();
 		relevantQuests.clear();
 		relevantVarbits.clear();
+		diaryVarbits.clear();
 		equipment.clear();
 		wearLevels.clear();
 		resetSession();
@@ -417,6 +436,14 @@ public class IronmanCoachPlugin extends Plugin
 			if (goal.diary != null)
 			{
 				relevantVarbits.add(goal.diary.complete);
+				if (goal.diary.each == null)
+				{
+					diaryVarbits.add(goal.diary.count);
+				}
+				else
+				{
+					diaryVarbits.addAll(goal.diary.each.keySet());
+				}
 			}
 			addQuests(goal.quests);
 			addQuests(goal.started);
@@ -500,7 +527,12 @@ public class IronmanCoachPlugin extends Plugin
 		goals.clear();
 		profileLoaded = false;
 		dirty = false;
+		urgent = false;
 		ticks = 0;
+		lastRefresh = 0;
+		allQuests = AFTER_QUEST_TICKS;
+		questRound = Collections.emptyIterator();
+		levels.clear();
 	}
 
 	@Subscribe
@@ -523,7 +555,23 @@ public class IronmanCoachPlugin extends Plugin
 	public void onStatChanged(StatChanged event)
 	{
 		dirty = true;
+		final Integer before = levels.put(event.getSkill(), event.getLevel());
+		urgent |= before != null && before != event.getLevel();
 		xpPaces.computeIfAbsent(event.getSkill(), skill -> new XpPace()).update(event.getXp(), Instant.now().getEpochSecond());
+	}
+
+	@Subscribe
+	public void onVarbitChanged(VarbitChanged event)
+	{
+		if (event.getVarpId() == VarPlayerID.QP)
+		{
+			allQuests = AFTER_QUEST_TICKS;
+		}
+		if (event.getVarpId() == VarPlayerID.SLAYER_TARGET || relevantVarbits.contains(event.getVarbitId()) || diaryVarbits.contains(event.getVarbitId()))
+		{
+			dirty = true;
+			urgent = true;
+		}
 	}
 
 	@Subscribe
@@ -583,9 +631,10 @@ public class IronmanCoachPlugin extends Plugin
 			loadProfile();
 		}
 
-		if (ticks % (REFRESH_TICKS * 10) == 0)
+		readQuests();
+		if (ticks % MINUTE_TICKS == 0)
 		{
-			readQuests();
+			// The run timers go on, whatever the player does.
 			dirty = true;
 		}
 		if (potionsChanged && client.getWidget(InterfaceID.Bankmain.UNIVERSE) != null)
@@ -599,7 +648,7 @@ public class IronmanCoachPlugin extends Plugin
 			groupChanged = false;
 			readGroupStorage();
 		}
-		if (dirty && ticks % REFRESH_TICKS == 0)
+		if (dirty && (ticks == 0 || ticks - lastRefresh >= (urgent ? SOON_TICKS : REFRESH_TICKS)))
 		{
 			refresh();
 		}
@@ -753,24 +802,40 @@ public class IronmanCoachPlugin extends Plugin
 		}
 	}
 
+	/** Looks at every quest after one is done, and otherwise at some of them each tick, for those that are started and for miniquests. */
 	private void readQuests()
 	{
-		for (Quest quest : relevantQuests)
+		if (allQuests > 0)
 		{
-			if (finishedQuests.contains(quest.name()))
+			allQuests--;
+			relevantQuests.forEach(this::readQuest);
+			return;
+		}
+		for (int i = 0; i < QUESTS_PER_TICK; i++)
+		{
+			if (!questRound.hasNext())
 			{
-				continue;
+				questRound = relevantQuests.iterator();
 			}
-			final QuestState progress = quest.getState(client);
-			if (progress == QuestState.FINISHED)
-			{
-				finishedQuests.add(quest.name());
-				startedQuests.remove(quest.name());
-			}
-			else if (progress == QuestState.IN_PROGRESS)
-			{
-				startedQuests.add(quest.name());
-			}
+			readQuest(questRound.next());
+		}
+	}
+
+	private void readQuest(Quest quest)
+	{
+		if (finishedQuests.contains(quest.name()))
+		{
+			return;
+		}
+		final QuestState progress = quest.getState(client);
+		if (progress == QuestState.FINISHED ? finishedQuests.add(quest.name()) : progress == QuestState.IN_PROGRESS && startedQuests.add(quest.name()))
+		{
+			dirty = true;
+			urgent = true;
+		}
+		if (progress == QuestState.FINISHED)
+		{
+			startedQuests.remove(quest.name());
 		}
 	}
 
@@ -974,6 +1039,8 @@ public class IronmanCoachPlugin extends Plugin
 	private void refresh()
 	{
 		dirty = false;
+		urgent = false;
+		lastRefresh = ticks;
 
 		final PlayerState state = new PlayerState();
 		state.account = account();
