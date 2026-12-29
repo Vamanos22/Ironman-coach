@@ -2,7 +2,7 @@
 
 Tells you which item, quest or skill to go for next on your ironman, and what you still need for it.
 
-![The Now page: what to do now, the next quests, and what you are not ready for yet](docs/now.png)
+![The Now page: what to do now, the quests and diaries you can do, and what you are not ready for yet](docs/now.png)
 
 It also picks your best gear and inventory for every boss, and finds them in your bank.
 
