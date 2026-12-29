@@ -250,7 +250,8 @@ class Training
 			}
 			final String buy = material.price == 0 ? null : "buy from " + material.shop + ", " + Advisor.number(material.price) + " coins each, "
 				+ Advisor.number(need.missing() * material.price) + " in total (you have " + Advisor.number(state.count(COINS)) + ")";
-			final String gather = material.where == null ? null : material.where
+			final String where = state.account == Account.ULTIMATE && material.whereUltimate != null ? material.whereUltimate : material.where;
+			final String gather = where == null ? null : where
 				+ (tooLow(material) ? ", which takes " + material.level + " " + Advisor.skillName(material.skill) : "")
 				+ (material.perHour > 0 ? ", " + CoachPanel.time(need.missing() / material.perHour) + " (estimate)" : "");
 			lines.add("Get " + count(need.missing(), material.name) + ": " + (buy == null ? gather : gather == null ? buy : gather + ". Or " + buy));

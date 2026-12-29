@@ -38,6 +38,16 @@ class CoachData
 	/** Strong items that are not a goal of their own. */
 	List<Extra> extras;
 
+	/** What dying means for a hardcore. */
+	enum Death
+	{
+		/** Nothing, except for a hardcore group. */
+		SAFE,
+		UNSAFE,
+		/** As unsafe as that, and other players can attack. */
+		WILD
+	}
+
 	/** A boss or monster that gear can be chosen for, or null. */
 	Source place(String id)
 	{
@@ -62,6 +72,8 @@ class CoachData
 		/** Experience it gives, the most first. */
 		Map<String, Integer> xp;
 		String tip;
+		/** For what takes the player into the Wilderness, otherwise null. */
+		Death death;
 	}
 
 	/** The contents of wear.json: item ids by the levels they need. */
@@ -96,6 +108,8 @@ class CoachData
 		List<String> tasks;
 		/** True when it can only be done on such a task. */
 		boolean taskOnly;
+		/** Null when there is nothing to die from. */
+		Death death;
 		/** Sensible stats and items; not needed to get in. */
 		Map<String, Integer> adviceSkills;
 		List<Gear> adviceGear;
@@ -412,6 +426,12 @@ class CoachData
 		List<String> started;
 		List<String> needs;
 		List<Step> steps;
+		/** For goals without a source, or null when there is nothing to die from. */
+		Death death;
+		/** The kinds of account it is for, or null for all of them. */
+		List<Account> accounts;
+		/** How much more or less it is worth without a bank, 0 when that makes no difference. */
+		double ultimate;
 		/** Only for an achievement diary. */
 		Diary diary;
 		/** Only for goals without a source. */
@@ -481,6 +501,13 @@ class CoachData
 		Map<String, Integer> skills;
 		/** Ids of goals that players keep in there. */
 		List<String> goals;
+		/** The kinds of account that keep things in there for long, or null for all of them. */
+		List<Account> accounts;
+
+		boolean isFor(PlayerState state)
+		{
+			return accounts == null || accounts.contains(state.account);
+		}
 	}
 
 	/** Owned when any of its item ids is owned. */
@@ -663,6 +690,8 @@ class CoachData
 		double amount;
 		/** How to get it, and about how many per hour; 0 when it comes from runs or shops. */
 		String where;
+		/** The same without what an ultimate ironman cannot do, or null when he can do all of it. */
+		String whereUltimate;
 		int perHour;
 		/** Skill and level it takes to gather this yourself, or null and 0 when there is none or another way to get it. */
 		String skill;

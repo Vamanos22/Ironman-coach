@@ -135,7 +135,8 @@
   ],
   "xp": {
    "RUNECRAFT": 1000
-  }
+  },
+  "death": "WILD"
  },
  "TEMPLE_OF_THE_EYE": {
   "name": "Temple of the Eye",
@@ -1855,7 +1856,8 @@
  },
  "CURSE_OF_THE_EMPTY_LORD": {
   "name": "Curse of the Empty Lord",
-  "hours": 1.5
+  "hours": 1.5,
+  "death": "WILD"
  },
  "THE_GENERALS_SHADOW": {
   "name": "The General's Shadow",
@@ -2798,7 +2800,8 @@
   "hours": 0.75,
   "skills": {
    "MAGIC": 60
-  }
+  },
+  "death": "WILD"
  },
  "MAGE_ARENA_II": {
   "name": "Mage Arena II",
@@ -2809,7 +2812,8 @@
   "quests": [
    "MAGE_ARENA_I"
   ],
-  "combat": 80
+  "combat": 80,
+  "death": "WILD"
  },
  "THE_FROZEN_DOOR": {
   "name": "The Frozen Door",

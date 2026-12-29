@@ -46,6 +46,10 @@ class Suggestion
 	String saved;
 	/** Kill count and expected kills, otherwise null. */
 	String kills;
+	/** What dying here costs a hardcore, otherwise null. */
+	String risk;
+	/** True when that is nothing. */
+	boolean safe;
 	/** What to wait for before this can be done, otherwise null. */
 	String waiting;
 	/** World map x and y, or null. */

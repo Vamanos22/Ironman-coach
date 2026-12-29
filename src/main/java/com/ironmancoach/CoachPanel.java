@@ -330,6 +330,8 @@ class CoachPanel extends PluginPanel
 			{
 				content.add(text("Open your bank once, so the plugin knows which items you have.", WARN, FULL_TEXT));
 			}
+			data.stores.stream().filter(store -> store.accounts != null && store.isFor(state) && state.owns(store.items) && !state.opened.contains(store.name))
+				.forEach(store -> content.add(text("Check your " + store.name + " once, so the plugin knows what is in it.", WARN, FULL_TEXT)));
 			switch (view)
 			{
 				case GEAR:
@@ -381,7 +383,14 @@ class CoachPanel extends PluginPanel
 		addList("NOT READY YET", all, Suggestion.Type.LOCKED);
 
 		addHidden();
-		content.add(text("Right-click a card for more. Times are averages; drops can take much longer.", ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+		content.add(text("Right-click a card for more. Times are averages; drops can take much longer." + forAccount(), ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+	}
+
+	/** What is different in the advice for this kind of account, or an empty text. */
+	private String forAccount()
+	{
+		return state.account == Account.ULTIMATE ? "<br>You are an ultimate ironman: the times are for players with a bank, so most things take longer for you."
+			: state.account.isHardcore() ? "<br>You are a hardcore ironman: fights wait until you have every recommended level, and the Wilderness comes last." : "";
 	}
 
 	/** What the player has hidden, to bring back one by one or all at once. */
@@ -594,6 +603,10 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text("You can do this, but recommended first: " + String.join(", ", s.advised) + ".", WARN, WIDE_TEXT));
 		}
+		if (s.risk != null)
+		{
+			lines.add(text(s.risk, s.safe ? GOOD : BAD, WIDE_TEXT));
+		}
 		if (s.tip != null)
 		{
 			lines.add(text(s.tip, SOFT, WIDE_TEXT));
@@ -642,6 +655,10 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text("Recommended first: " + s.advised.size(), WARN, NARROW_TEXT));
 		}
+		if (s.risk != null && !s.safe && s.type != Suggestion.Type.LOCKED)
+		{
+			lines.add(text(s.risk, BAD, NARROW_TEXT));
+		}
 	}
 
 	private void addTime(JPanel lines, Suggestion s, int width)
@@ -678,6 +695,10 @@ class CoachPanel extends PluginPanel
 		appendList(html, "What you still need", s.gathering);
 		appendList(html, "Missing", s.missing);
 		appendList(html, "Recommended first", s.advised);
+		if (s.risk != null)
+		{
+			html.append("<br><br>").append(s.risk);
+		}
 		if (s.kills != null)
 		{
 			html.append("<br><br>").append(s.kills).append('.');
@@ -762,6 +783,7 @@ class CoachPanel extends PluginPanel
 		{
 			content.add(text("Would also help: " + String.join(", ", outfit.missing) + ".", SOFT, FULL_TEXT));
 		}
+		addRisk(source);
 		addInventory(source, outfit.setup, new InventoryAdvisor(data, state, source, null, outfit.setup).minigame());
 		addAchievements(source);
 	}
@@ -796,7 +818,7 @@ class CoachPanel extends PluginPanel
 		addStyles(options, shown);
 		if (shown == null)
 		{
-			content.add(text("No suitable weapon found in your bank for this boss.", WARN, FULL_TEXT));
+			content.add(text("You have no suitable weapon for this boss yet.", WARN, FULL_TEXT));
 			return;
 		}
 		final GearAdvisor gear = new GearAdvisor(state, source, shown.choice);
@@ -843,6 +865,7 @@ class CoachPanel extends PluginPanel
 		{
 			content.add(text(source.target.note, WARN, FULL_TEXT));
 		}
+		addRisk(source);
 
 		if (source.kit != null)
 		{
@@ -926,6 +949,16 @@ class CoachPanel extends PluginPanel
 			new HashSet<>(candidates), new HashSet<>(state.finishedQuests), new HashSet<>(state.varbits), String.valueOf(state.slayerTask));
 	}
 
+	/** What dying costs a hardcore in this place. */
+	private void addRisk(CoachData.Source source)
+	{
+		final String risk = Advisor.risk(source.death, state);
+		if (risk != null)
+		{
+			content.add(text(risk, state.account.risks(source.death == CoachData.Death.SAFE) ? BAD : GOOD, FULL_TEXT));
+		}
+	}
+
 	/** One set of gear and switches for a whole raid or all waves. */
 	private void fillRun(CoachData.Source source)
 	{
@@ -938,7 +971,7 @@ class CoachPanel extends PluginPanel
 		final RunAdvisor run = result.run;
 		if (run.start == null)
 		{
-			content.add(text("No suitable weapons found in your bank for this.", WARN, FULL_TEXT));
+			content.add(text("You have no suitable weapons for this yet.", WARN, FULL_TEXT));
 			return;
 		}
 		content.add(text("One setup for the whole run: this is what you wear at the start, and what you switch to.", SOFT, FULL_TEXT));
@@ -987,6 +1020,7 @@ class CoachPanel extends PluginPanel
 		{
 			content.add(text(source.target.note, WARN, FULL_TEXT));
 		}
+		addRisk(source);
 		// Upgrades for the longest fights, counted for the share of the run they help in.
 		lastUpgrades = result.upgrades;
 		lastUpgradesFor = null;
@@ -1057,7 +1091,7 @@ class CoachPanel extends PluginPanel
 		content.add(grid);
 		if (plan.nothingFound)
 		{
-			content.add(text("Open your bank once, so your items are counted.", WARN, FULL_TEXT));
+			content.add(text(state.account == Account.ULTIMATE ? "You have none of this with you." : "Open your bank once, so your items are counted.", WARN, FULL_TEXT));
 		}
 		else if (!plan.missing.isEmpty())
 		{
@@ -1069,7 +1103,7 @@ class CoachPanel extends PluginPanel
 		{
 			content.add(button("Stop showing in bank", "Shows your whole bank again", () -> go(null)));
 		}
-		else
+		else if (state.account != Account.ULTIMATE)
 		{
 			content.add(button("Show in bank", "Shows only this gear and inventory each time you open your bank, and warns you when you forget something",
 				() -> go(new Trip(source.label(), setup, plan, data.runes))));
@@ -1310,8 +1344,9 @@ class CoachPanel extends PluginPanel
 	/** How long the supplies last, and what to make first. */
 	private void addTrips(InventoryAdvisor.Plan plan)
 	{
-		if (plan.trips < 0 || plan.nothingFound)
+		if (plan.trips < 0 || plan.nothingFound || state.account == Account.ULTIMATE)
 		{
+			// Without a bank there is only what the player has with him.
 			return;
 		}
 		content.add(text(plan.trips == 0 ? "Not enough " + plan.first + " for a full trip." : "Supplies for " + (plan.trips > 99 ? "more than 99" : "about " + plan.trips)

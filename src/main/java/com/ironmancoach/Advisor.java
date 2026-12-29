@@ -73,6 +73,8 @@ class Advisor
 	private static final int TOO_EARLY = 12;
 	/** How far one combat level can be below the advice before a fight has to wait for it. */
 	private static final int TOO_WEAK = 8;
+	/** What is left of the value of something in the Wilderness for a hardcore. */
+	private static final double WILD_FOR_HARDCORE = 0.2;
 	/** The prayers that block damage come up to this level, so those have to be there. */
 	private static final int PROTECTION = 43;
 	private static final List<String> COMBAT = Arrays.asList("ATTACK", "STRENGTH", "DEFENCE", "RANGED", "MAGIC", "HITPOINTS", "PRAYER");
@@ -345,7 +347,7 @@ class Advisor
 		while (phase < LAST_PHASE)
 		{
 			final int now = phase;
-			final int all = data.goals.stream().filter(goal -> goal.phase == now && goal.diary == null).mapToInt(goal -> goal.value).sum();
+			final int all = data.goals.stream().filter(goal -> goal.phase == now && goal.diary == null && isFor(goal, work.state)).mapToInt(goal -> goal.value).sum();
 			final IntSummaryStatistics open = work.open.values().stream().filter(goal -> goal.phase == now && goal.diary == null).mapToInt(goal -> goal.value).summaryStatistics();
 			if (open.getSum() > all * LEFT_BEHIND || open.getMax() > SMALL)
 			{
@@ -373,15 +375,48 @@ class Advisor
 		return goal.source == null ? goal.mode : sources.get(goal.source).mode;
 	}
 
-	private static double value(CoachData.Goal goal, Work work)
+	private double value(CoachData.Goal goal, Work work)
 	{
 		final PlayerState state = work.state;
 		if (key(goal).equals(state.pinned))
 		{
 			return goal.value * PINNED;
 		}
-		return goal.training == null ? goal.value * (goal.phase == 0 ? 1 : Math.pow(LATER, Math.max(0, goal.phase - work.phase)))
-			: goal.value * Math.max(TRAINED, 1 - (double) state.xp.getOrDefault(goal.training, 0) / xpFor(99));
+		final double value = goal.value * (state.account == Account.ULTIMATE && goal.ultimate > 0 ? goal.ultimate : 1)
+			* (isAvoided(death(goal, sources.get(goal.source)), state) ? WILD_FOR_HARDCORE : 1);
+		return goal.training == null ? value * (goal.phase == 0 ? 1 : Math.pow(LATER, Math.max(0, goal.phase - work.phase)))
+			: value * Math.max(TRAINED, 1 - (double) state.xp.getOrDefault(goal.training, 0) / xpFor(99));
+	}
+
+	/** A hardcore only goes to the Wilderness for something he needs. */
+	private static boolean isAvoided(CoachData.Death death, PlayerState state)
+	{
+		return death == CoachData.Death.WILD && state.account.isHardcore();
+	}
+
+	private static CoachData.Death death(CoachData.Goal goal, CoachData.Source source)
+	{
+		return goal.death != null || source == null ? goal.death : source.death;
+	}
+
+	/** What dying costs a hardcore here, or null when that does not matter. */
+	static String risk(CoachData.Death death, PlayerState state)
+	{
+		if (death == null || !state.account.isHardcore())
+		{
+			return null;
+		}
+		if (!state.account.risks(death == CoachData.Death.SAFE))
+		{
+			return "Dying here is safe: you keep your hardcore status.";
+		}
+		return (death == CoachData.Death.WILD ? "Other players can attack you here, and dying " : "Dying here ") + state.account.price() + ".";
+	}
+
+	private static void addRisk(CoachData.Death death, PlayerState state, Suggestion s)
+	{
+		s.risk = risk(death, state);
+		s.safe = s.risk != null && !state.account.risks(death == CoachData.Death.SAFE);
 	}
 
 	private static void addOwn(CoachData.Goal goal, Work work)
@@ -421,7 +456,7 @@ class Advisor
 		final Map<String, Integer> sum = goal.sum == null ? Collections.emptyMap() : goal.sum.missing(state);
 		sum.forEach((skill, level) -> all.merge(skill, level, Math::max));
 		final boolean early = tooEarly(all, state);
-		final boolean weak = tooWeak(advice, state);
+		final boolean weak = tooWeak(advice, death(goal, source), state);
 		final boolean pinned = work.own.contains(goal.id);
 		final Rank rank = pinned ? Rank.OWN : goal.diary == null ? Rank.OTHER : Rank.DIARY;
 		// Something that is still far away should not decide what a young account does now, unless the player wants it.
@@ -547,6 +582,7 @@ class Advisor
 			s.kills = new SlayerPoints(data, state).text(goal.points);
 		}
 		s.checked = true;
+		addRisk(death(goal, source), state, s);
 		// Closest first: fewer things missing beats more value.
 		s.score = value / (1.0 + missing.size() + distance) / 100;
 		work.locked.add(s);
@@ -557,7 +593,7 @@ class Advisor
 	private String tip(CoachData.Goal goal, PlayerState state)
 	{
 		final String places = data.stores.stream()
-			.filter(store -> store.goals.contains(goal.id) && !state.opened.contains(store.name))
+			.filter(store -> store.goals.contains(goal.id) && !state.opened.contains(store.name) && store.isFor(state))
 			.filter(store -> store.items == null || state.owns(store.items))
 			.filter(store -> orEmpty(store.skills).entrySet().stream().allMatch(needed -> state.level(needed.getKey()) >= needed.getValue()))
 			.map(store -> store.name).collect(Collectors.joining(" or "));
@@ -578,7 +614,7 @@ class Advisor
 	static boolean tooSoon(CoachData.Goal goal, CoachData.Source source, PlayerState state)
 	{
 		final Map<String, Integer> advice = advice(goal, source);
-		return tooEarly(advice, state) || tooWeak(advice, state);
+		return tooEarly(advice, state) || tooWeak(advice, death(goal, source), state);
 	}
 
 	/** True when the account is on average a lot of levels away from what is sensible. */
@@ -587,11 +623,15 @@ class Advisor
 		return advice.entrySet().stream().mapToInt(e -> Math.max(0, e.getValue() - state.level(e.getKey()))).average().orElse(0) > TOO_EARLY;
 	}
 
-	/** True when one combat level is so far below the advice that a fight makes no sense yet, however good the others are. */
-	private static boolean tooWeak(Map<String, Integer> advice, PlayerState state)
+	/**
+	 * True when one combat level is so far below the advice that a fight makes no sense yet, however good the others are.
+	 * Who has something to lose by dying waits until he has all of them.
+	 */
+	private static boolean tooWeak(Map<String, Integer> advice, CoachData.Death death, PlayerState state)
 	{
+		final int margin = death != null && state.account.risks(death == CoachData.Death.SAFE) ? 0 : TOO_WEAK;
 		return advice.entrySet().stream().filter(e -> COMBAT.contains(e.getKey()))
-			.anyMatch(e -> state.level(e.getKey()) < e.getValue() - (e.getKey().equals("PRAYER") && e.getValue() <= PROTECTION ? 0 : TOO_WEAK));
+			.anyMatch(e -> state.level(e.getKey()) < e.getValue() - (e.getKey().equals("PRAYER") && e.getValue() <= PROTECTION ? 0 : margin));
 	}
 
 	/** Returns true when this made the quest more wanted. */
@@ -726,7 +766,7 @@ class Advisor
 			{
 				if (work.log.ready(quest))
 				{
-					if (path.size() < PATH)
+					if (path.size() < PATH && !isAvoided(work.log.info(quest).death, work.state))
 					{
 						path.put(quest, value);
 					}
@@ -743,7 +783,7 @@ class Advisor
 			{
 				for (CoachData.Goal goal : diaries.getOrDefault(quest, Collections.emptyList()))
 				{
-					if (work.open.containsKey(goal.id) && addDiary(work, goal, due ? Math.max(value, DUE_VALUE) : value, levels))
+					if (work.open.containsKey(goal.id) && !isAvoided(goal.death, work.state) && addDiary(work, goal, due ? Math.max(value, DUE_VALUE) : value, levels))
 					{
 						// However many there are, together they come before the next quests as one step.
 						waiting = 1;
@@ -814,8 +854,18 @@ class Advisor
 		s.hours *= 1 - (double) done / goal.diary.tasks;
 	}
 
+	private static boolean isFor(CoachData.Goal goal, PlayerState state)
+	{
+		return goal.accounts == null || goal.accounts.contains(state.account);
+	}
+
+	/** True when there is nothing left to do for it; also for what this kind of account does not need. */
 	static boolean isDone(CoachData.Goal goal, PlayerState state)
 	{
+		if (!isFor(goal, state))
+		{
+			return true;
+		}
 		if (goal.tier > 0)
 		{
 			return state.achievementTiers >= goal.tier;
@@ -984,6 +1034,7 @@ class Advisor
 			}
 		}
 
+		addRisk(death(goal, source), state, s);
 		double factor = progress(goal, state);
 		if (goal.diary != null)
 		{
@@ -1208,6 +1259,7 @@ class Advisor
 		s.why = (pathValue > 0 ? "A good next step for your account. " : "") + (demand == null ? "" : "Needed for: " + demand.text() + ". ")
 			+ work.log.rewards(quest);
 		s.tip = work.log.info(quest).tip;
+		addRisk(work.log.info(quest).death, work.state, s);
 		s.wiki = name;
 		s.hours = work.log.info(quest).hours;
 		s.score = score(Math.max(pathValue, demand == null ? 0 : demand.value), s.hours) + first(s.key, demand != null && demand.rank == Rank.OWN, work.state);

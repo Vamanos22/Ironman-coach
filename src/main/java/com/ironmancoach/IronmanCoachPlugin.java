@@ -31,6 +31,7 @@ import net.runelite.api.EnumComposition;
 import net.runelite.api.EnumID;
 import net.runelite.api.GameState;
 import net.runelite.api.Item;
+import net.runelite.api.ItemComposition;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.Quest;
 import net.runelite.api.QuestState;
@@ -543,7 +544,8 @@ public class IronmanCoachPlugin extends Plugin
 		}
 		else
 		{
-			data.stores.stream().filter(store -> store.container == (event.getContainerId() & ~OTHER_CONTAINER)).findFirst()
+			data.stores.stream().filter(store -> store.container == (event.getContainerId() & ~OTHER_CONTAINER))
+				.filter(store -> store.accounts == null || store.accounts.contains(account())).findFirst()
 				.ifPresent(store -> readStore(store, event.getItemContainer()));
 		}
 	}
@@ -639,7 +641,7 @@ public class IronmanCoachPlugin extends Plugin
 		for (CoachData.Store store : data.stores)
 		{
 			// An empty one was opened as well.
-			if (!stores.containsKey(store.name) && configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_STORE + store.container) != null)
+			if ((store.accounts == null || store.accounts.contains(account())) && !stores.containsKey(store.name) && configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_STORE + store.container) != null)
 			{
 				final Map<Integer, Integer> items = new HashMap<>();
 				loadQuantities(KEY_STORE + store.container, items);
@@ -760,20 +762,39 @@ public class IronmanCoachPlugin extends Plugin
 		}
 	}
 
+	private Account account()
+	{
+		return Account.of(client.getVarbitValue(VarbitID.IRONMAN));
+	}
+
 	private Map<Integer, Integer> relevantIn(ItemContainer container)
 	{
 		final Map<Integer, Integer> found = new HashMap<>();
 		if (container != null)
 		{
+			// Only the bank never has notes in it.
+			final boolean notes = container.getId() != InventoryID.BANK;
 			for (Item item : container.getItems())
 			{
-				if (item.getQuantity() > 0 && relevantItems.contains(item.getId()))
+				final int id = notes ? unnoted(item.getId()) : item.getId();
+				if (item.getQuantity() > 0 && relevantItems.contains(id))
 				{
-					found.merge(item.getId(), item.getQuantity(), Integer::sum);
+					found.merge(id, item.getQuantity(), Integer::sum);
 				}
 			}
 		}
 		return found;
+	}
+
+	/** The item itself for a noted one, because those count as well. */
+	private int unnoted(int id)
+	{
+		if (id <= 0)
+		{
+			return id;
+		}
+		final ItemComposition item = itemManager.getItemComposition(id);
+		return item.getNote() == -1 ? id : item.getLinkedNoteId();
 	}
 
 	private Set<Integer> wearableIn(ItemContainer container)
@@ -943,6 +964,7 @@ public class IronmanCoachPlugin extends Plugin
 		dirty = false;
 
 		final PlayerState state = new PlayerState();
+		state.account = account();
 		for (Skill skill : Skill.values())
 		{
 			state.levels.put(skill.name(), client.getRealSkillLevel(skill));
@@ -983,7 +1005,10 @@ public class IronmanCoachPlugin extends Plugin
 		addStored(state, leprechaun(), "with the tool leprechaun");
 		stores.forEach((name, items) -> addStored(state, items, "in your " + name));
 		state.opened.addAll(stores.keySet());
-		state.bankOpened = bankOpened;
+		// An ultimate ironman has no bank, so there is nothing to wait for.
+		final boolean noBank = state.account == Account.ULTIMATE;
+		state.bankKnown |= noBank;
+		state.bankOpened = bankOpened || noBank;
 		for (int varbit : relevantVarbits)
 		{
 			if (client.getVarbitValue(varbit) >= DONE_FROM.getOrDefault(varbit, 1))

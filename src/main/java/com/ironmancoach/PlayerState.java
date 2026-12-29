@@ -11,6 +11,7 @@ import java.util.Set;
 /** A snapshot of the account. Skills and quests are keyed by their enum name. */
 class PlayerState
 {
+	Account account = Account.IRONMAN;
 	final Map<String, Integer> xp = new HashMap<>();
 	final Map<String, Integer> levels = new HashMap<>();
 	final Set<String> finishedQuests = new HashSet<>();

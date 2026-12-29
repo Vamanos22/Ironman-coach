@@ -114,7 +114,7 @@ class SlayerPoints
 		}
 		for (CoachData.Master other : data.masters)
 		{
-			if ((other.places || other.wilderness) && missing(other).isEmpty() && state.combatLevel() >= other.sensible)
+			if ((other.places || other.wilderness && !state.account.isHardcore()) && missing(other).isEmpty() && state.combatLevel() >= other.sensible)
 			{
 				text.append(". Or ").append(count(tasks(points, other, other))).append(" from ").append(name(other)).append(", ").append(other.note);
 			}

@@ -170,7 +170,8 @@
     "solo": false
    },
    "achievements": "alchemical hydra",
-   "wiki": "Money making guide/Killing the Alchemical Hydra"
+   "wiki": "Money making guide/Killing the Alchemical Hydra",
+   "death": "UNSAFE"
   },
   {
    "id": "cerberus",
@@ -323,7 +324,8 @@
     "solo": false
    },
    "achievements": "cerberus",
-   "wiki": "Money making guide/Killing Cerberus"
+   "wiki": "Money making guide/Killing Cerberus",
+   "death": "UNSAFE"
   },
   {
    "id": "kraken",
@@ -402,7 +404,8 @@
     "solo": false
    },
    "achievements": "kraken",
-   "wiki": "Money making guide/Killing the Kraken"
+   "wiki": "Money making guide/Killing the Kraken",
+   "death": "UNSAFE"
   },
   {
    "id": "thermy",
@@ -482,7 +485,8 @@
     "solo": false
    },
    "achievements": "thermonuclear smoke devil",
-   "wiki": "Money making guide/Killing the Thermonuclear smoke devil"
+   "wiki": "Money making guide/Killing the Thermonuclear smoke devil",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-wyrm",
@@ -546,7 +550,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "wyrm"
+   "achievements": "wyrm",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-smoke",
@@ -609,7 +614,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "araxxor",
@@ -711,7 +717,8 @@
     "solo": false
    },
    "achievements": "araxxor",
-   "wiki": "Money making guide/Killing Araxxor"
+   "wiki": "Money making guide/Killing Araxxor",
+   "death": "UNSAFE"
   },
   {
    "id": "abyssal",
@@ -787,7 +794,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "gorillas",
@@ -880,7 +888,8 @@
     "note": "They change their prayer, so bring two styles."
    },
    "achievements": "demonic gorilla",
-   "wiki": "Money making guide/Killing demonic gorillas"
+   "wiki": "Money making guide/Killing demonic gorillas",
+   "death": "UNSAFE"
   },
   {
    "id": "tds",
@@ -972,7 +981,8 @@
     "solo": false,
     "note": "They change their prayer, so bring two styles."
    },
-   "achievements": "tormented demon"
+   "achievements": "tormented demon",
+   "death": "UNSAFE"
   },
   {
    "id": "shamans",
@@ -1072,7 +1082,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "lizardman shaman"
+   "achievements": "lizardman shaman",
+   "death": "UNSAFE"
   },
   {
    "id": "spiritual",
@@ -1093,7 +1104,8 @@
    ],
    "quests": [
     "TROLL_STRONGHOLD"
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "zombies",
@@ -1113,7 +1125,8 @@
     "ATTACK": 60,
     "STRENGTH": 60,
     "DEFENCE": 60
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "cg",
@@ -1139,7 +1152,8 @@
     "PRAYER": 77
    },
    "group": "Bosses",
-   "wiki": "Money making guide/Completing The Corrupted Gauntlet"
+   "wiki": "Money making guide/Completing The Corrupted Gauntlet",
+   "death": "UNSAFE"
   },
   {
    "id": "zulrah",
@@ -1310,7 +1324,8 @@
     "solo": true
    },
    "achievements": "zulrah",
-   "wiki": "Money making guide/Killing Zulrah"
+   "wiki": "Money making guide/Killing Zulrah",
+   "death": "UNSAFE"
   },
   {
    "id": "vorkath",
@@ -1428,7 +1443,8 @@
     "note": "Put runes for Crumble Undead in the rune pouch, for the zombified spawn."
    },
    "achievements": "vorkath",
-   "wiki": "Money making guide/Killing Vorkath (Dragon hunter lance)"
+   "wiki": "Money making guide/Killing Vorkath (Dragon hunter lance)",
+   "death": "UNSAFE"
   },
   {
    "id": "wildy3",
@@ -1449,7 +1465,8 @@
     "HITPOINTS": 80,
     "RANGED": 80,
     "PRAYER": 70
-   }
+   },
+   "death": "WILD"
   },
   {
    "id": "muspah",
@@ -1584,7 +1601,8 @@
     "solo": true
    },
    "achievements": "phantom muspah",
-   "wiki": "Money making guide/Killing Phantom Muspah (Twisted bow)"
+   "wiki": "Money making guide/Killing Phantom Muspah (Twisted bow)",
+   "death": "UNSAFE"
   },
   {
    "id": "graardor",
@@ -1696,7 +1714,8 @@
    "wiki": "Money making guide/Killing General Graardor",
    "quests": [
     "TROLL_STRONGHOLD"
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "zilyana",
@@ -1780,7 +1799,8 @@
    },
    "quests": [
     "TROLL_STRONGHOLD"
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "kril",
@@ -1871,7 +1891,8 @@
    },
    "quests": [
     "TROLL_STRONGHOLD"
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "nex",
@@ -1982,7 +2003,8 @@
     "solo": false
    },
    "achievements": "nex",
-   "wiki": "Money making guide/Killing Nex (Duo)"
+   "wiki": "Money making guide/Killing Nex (Duo)",
+   "death": "UNSAFE"
   },
   {
    "id": "moons",
@@ -2104,7 +2126,8 @@
     "note": "Make the potions and food inside the dungeon: you do not need to bring them. The herbs, fish and lizards are all there."
    },
    "achievements": "moons of peril",
-   "wiki": "Money making guide/Moons of Peril"
+   "wiki": "Money making guide/Moons of Peril",
+   "death": "UNSAFE"
   },
   {
    "id": "barrows",
@@ -2128,7 +2151,8 @@
     "DEFENCE": 70,
     "MAGIC": 50,
     "PRAYER": 43
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "hueycoatl",
@@ -2201,7 +2225,8 @@
     "DEFENCE": 70,
     "RANGED": 70,
     "PRAYER": 70
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "crazy",
@@ -2272,7 +2297,8 @@
     "RANGED": 50,
     "DEFENCE": 50,
     "PRAYER": 43
-   }
+   },
+   "death": "WILD"
   },
   {
    "id": "scurrius",
@@ -2334,7 +2360,8 @@
     "STRENGTH": 50,
     "DEFENCE": 50,
     "PRAYER": 43
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-basilisk",
@@ -2412,7 +2439,8 @@
     "ATTACK": 75,
     "STRENGTH": 75,
     "DEFENCE": 75
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "branda",
@@ -2503,7 +2531,8 @@
     "RANGED": 70,
     "PRAYER": 70,
     "MAGIC": 75
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "mad-angel",
@@ -2577,7 +2606,8 @@
     "STRENGTH": 60,
     "PRAYER": 70,
     "MAGIC": 76
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "rex",
@@ -2672,7 +2702,8 @@
     "DEFENCE": 60,
     "HITPOINTS": 70,
     "PRAYER": 43
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "cox",
@@ -3001,7 +3032,8 @@
      ],
      "share": 60
     }
-   ]
+   ],
+   "death": "SAFE"
   },
   {
    "id": "tob",
@@ -3233,7 +3265,8 @@
      ],
      "share": 35
     }
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "toa",
@@ -3480,7 +3513,8 @@
      ],
      "share": 88
     }
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "archive",
@@ -3738,7 +3772,8 @@
      "noSpecial": true
     }
    ],
-   "wiki": "Money making guide/The Fractured Archive (Duo)"
+   "wiki": "Money making guide/The Fractured Archive (Duo)",
+   "death": "UNSAFE"
   },
   {
    "id": "vardorvis",
@@ -3822,7 +3857,8 @@
     "solo": false
    },
    "achievements": "vardorvis",
-   "wiki": "Money making guide/Killing Vardorvis"
+   "wiki": "Money making guide/Killing Vardorvis",
+   "death": "UNSAFE"
   },
   {
    "id": "duke",
@@ -3916,7 +3952,8 @@
     "solo": false
    },
    "achievements": "duke sucellus",
-   "wiki": "Money making guide/Killing Duke Sucellus"
+   "wiki": "Money making guide/Killing Duke Sucellus",
+   "death": "UNSAFE"
   },
   {
    "id": "leviathan",
@@ -3997,7 +4034,8 @@
     "solo": false
    },
    "achievements": "leviathan",
-   "wiki": "Money making guide/Killing The Leviathan"
+   "wiki": "Money making guide/Killing The Leviathan",
+   "death": "UNSAFE"
   },
   {
    "id": "whisperer",
@@ -4116,7 +4154,8 @@
     "solo": false
    },
    "achievements": "whisperer",
-   "wiki": "Money making guide/Killing The Whisperer"
+   "wiki": "Money making guide/Killing The Whisperer",
+   "death": "UNSAFE"
   },
   {
    "id": "yama",
@@ -4208,7 +4247,8 @@
     "solo": true
    },
    "achievements": "yama",
-   "wiki": "Money making guide/Killing Yama (solo)"
+   "wiki": "Money making guide/Killing Yama (solo)",
+   "death": "UNSAFE"
   },
   {
    "id": "doom",
@@ -4337,7 +4377,8 @@
     "solo": false
    },
    "achievements": "doom of mokhaiotl",
-   "wiki": "Money making guide/Killing the Doom of Mokhaiotl (Delve 1-8)"
+   "wiki": "Money making guide/Killing the Doom of Mokhaiotl (Delve 1-8)",
+   "death": "UNSAFE"
   },
   {
    "id": "caves",
@@ -4432,7 +4473,8 @@
      "share": 15,
      "noSpecial": true
     }
-   ]
+   ],
+   "death": "SAFE"
   },
   {
    "id": "inferno",
@@ -4631,7 +4673,8 @@
      "share": 4,
      "noSpecial": true
     }
-   ]
+   ],
+   "death": "SAFE"
   },
   {
    "id": "colosseum",
@@ -4819,7 +4862,8 @@
      "share": 30,
      "noSpecial": true
     }
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "pest",
@@ -4899,7 +4943,8 @@
      "mostExtra": 3
     }
    ],
-   "wiki": "Pay-to-play Ranged training"
+   "wiki": "Pay-to-play Ranged training",
+   "death": "SAFE"
   },
   {
    "id": "wintertodt",
@@ -5065,7 +5110,8 @@
     "methods": {
      "Wintertodt": 1
     }
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tempoross",
@@ -5163,7 +5209,8 @@
    "map": [
     2667,
     3163
-   ]
+   ],
+   "death": "SAFE"
   },
   {
    "id": "clues",
@@ -5946,7 +5993,8 @@
    "kc": "hespori",
    "skills": {
     "FARMING": 65
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "homes",
@@ -6235,7 +6283,8 @@
     "methods": {
      "Zalcano": 1
     }
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "foundry",
@@ -6412,7 +6461,8 @@
     "thralls": false,
     "solo": false,
     "note": "This is for all four rooms. Without the staves, bring the elemental runes themselves. Leave coins behind for the Alchemist's Playground, and bananas and peaches for the Creature Graveyard."
-   }
+   },
+   "death": "SAFE"
   },
   {
    "id": "rooftops",
@@ -6781,7 +6831,8 @@
      "hours": 0.6667,
      "where": "Warriors' Guild: show Kamfreena the one you have, then kill the cyclopes on the top floor."
     }
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "ghommal",
@@ -6866,7 +6917,8 @@
     3503
    ],
    "mode": "ACTIVE",
-   "phase": 2
+   "phase": 2,
+   "death": "SAFE"
   },
   {
    "id": "berserker",
@@ -7286,7 +7338,8 @@
     "DEFENCE": 60,
     "HITPOINTS": 70
    },
-   "phase": 2
+   "phase": 2,
+   "death": "WILD"
   },
   {
    "id": "rune-pouch",
@@ -7312,7 +7365,8 @@
    ],
    "phase": 2,
    "source": "mta",
-   "tip": "Costs 150 Telekinetic, 150 Graveyard, 1,500 Enchantment and 200 Alchemist points, once. Any Slayer master sells one as well, for 750 points."
+   "tip": "Costs 150 Telekinetic, 150 Graveyard, 1,500 Enchantment and 200 Alchemist points, once. Any Slayer master sells one as well, for 750 points.",
+   "ultimate": 2
   },
   {
    "id": "herb-sack",
@@ -7338,7 +7392,8 @@
    },
    "phase": 3,
    "source": "tithe",
-   "tip": "Any Slayer master sells one as well, for 750 points."
+   "tip": "Any Slayer master sells one as well, for 750 points.",
+   "ultimate": 0.5
   },
   {
    "id": "torso",
@@ -7393,7 +7448,8 @@
     "HITPOINTS": 55
    },
    "tip": "Costs 375 honour points in each of the four roles, and you need a Penance Queen kill.",
-   "phase": 2
+   "phase": 2,
+   "death": "SAFE"
   },
   {
    "id": "fire-cape",
@@ -10956,7 +11012,8 @@
      "rate": 250
     }
    ],
-   "training": "FARMING"
+   "training": "FARMING",
+   "ultimate": 2
   },
   {
    "id": "goggles",
@@ -14245,7 +14302,8 @@
     "npc": "the Lesser Fanatic in Edgeville",
     "count": 6323,
     "after": "A_NEW_LEAF"
-   }
+   },
+   "death": "WILD"
   },
   {
    "id": "diary-wilderness-medium",
@@ -14287,7 +14345,8 @@
     "npc": "the Lesser Fanatic in Edgeville",
     "count": 6324,
     "after": "DEFENDER_OF_VARROCK"
-   }
+   },
+   "death": "WILD"
   },
   {
    "id": "diary-wilderness-hard",
@@ -14330,7 +14389,8 @@
     "complete": 4468,
     "npc": "the Lesser Fanatic in Edgeville",
     "count": 6325
-   }
+   },
+   "death": "WILD"
   },
   {
    "id": "diary-wilderness-elite",
@@ -14374,7 +14434,8 @@
     "complete": 4469,
     "npc": "the Lesser Fanatic in Edgeville",
     "count": 6326
-   }
+   },
+   "death": "WILD"
   },
   {
    "id": "mith-grapple",
@@ -14399,6 +14460,32 @@
    },
    "tip": "The monsters in the Ancient Cavern drop one too, in about 1 of 50 kills. You get in there with the firemaking part of Barbarian Training.",
    "phase": 2
+  },
+  {
+   "id": "looting-bag",
+   "name": "Looting bag",
+   "icon": 11941,
+   "value": 90,
+   "why": "Room for 28 more kinds of items. The most important thing to have for an ultimate ironman, who has no bank.",
+   "hours": 0.3,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      11941,
+      22586
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "Kill monsters in the Wilderness: from combat level 50 on they drop one in 1 of 3 kills.",
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Slayer masters sell one as well, for 10 points.",
+   "phase": 1,
+   "death": "WILD",
+   "accounts": [
+    "ULTIMATE"
+   ]
   }
  ],
  "skills": [
@@ -16541,7 +16628,8 @@
         }
        ],
        "how": "take your mahogany logs to the sawmill",
-       "makePerHour": 3000
+       "makePerHour": 3000,
+       "whereUltimate": "chop mahogany, then the sawmill"
       },
       {
        "name": "steel bars",
@@ -22400,7 +22488,8 @@
    ],
    "quests": [
     "TROLL_STRONGHOLD"
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "prime",
@@ -22484,7 +22573,8 @@
    "map": [
     1911,
     4366
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "supreme",
@@ -22568,7 +22658,8 @@
    "map": [
     1911,
     4366
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "kq1",
@@ -22649,7 +22740,8 @@
    "map": [
     3226,
     3109
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "kq2",
@@ -22725,7 +22817,8 @@
    "map": [
     3226,
     3109
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "corp",
@@ -22790,7 +22883,8 @@
    "map": [
     3206,
     3681
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "kbd",
@@ -22866,7 +22960,8 @@
    "map": [
     3016,
     3849
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "mole",
@@ -22943,7 +23038,8 @@
    "map": [
     2989,
     3378
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "sarachnis",
@@ -23009,7 +23105,8 @@
    "map": [
     1702,
     3575
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "skotizo",
@@ -23088,7 +23185,8 @@
    "map": [
     1662,
     10047
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "nightmare",
@@ -23155,7 +23253,8 @@
    "map": [
     3727,
     3299
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "phosani",
@@ -23228,7 +23327,8 @@
    "map": [
     3727,
     3299
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "amoxliatl",
@@ -23298,7 +23398,8 @@
    "map": [
     1642,
     3222
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "shellbane",
@@ -23369,7 +23470,8 @@
    "map": [
     3175,
     2478
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "dusk",
@@ -23458,7 +23560,8 @@
    "map": [
     3428,
     3537
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "dawn",
@@ -23547,7 +23650,8 @@
    "map": [
     3428,
     3537
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "artio",
@@ -23628,7 +23732,8 @@
    "map": [
     3114,
     3676
-   ]
+   ],
+   "death": "WILD"
   },
   {
    "id": "callisto",
@@ -23711,7 +23816,8 @@
    "map": [
     3291,
     3849
-   ]
+   ],
+   "death": "WILD"
   },
   {
    "id": "spindel",
@@ -23794,7 +23900,8 @@
    "map": [
     3182,
     3745
-   ]
+   ],
+   "death": "WILD"
   },
   {
    "id": "venenatis",
@@ -23877,7 +23984,8 @@
    "map": [
     3319,
     3798
-   ]
+   ],
+   "death": "WILD"
   },
   {
    "id": "calvarion",
@@ -23956,7 +24064,8 @@
    "map": [
     3179,
     3684
-   ]
+   ],
+   "death": "WILD"
   },
   {
    "id": "vetion",
@@ -24035,7 +24144,8 @@
    "map": [
     3220,
     3788
-   ]
+   ],
+   "death": "WILD"
   },
   {
    "id": "chaosele",
@@ -24109,7 +24219,8 @@
    "map": [
     3263,
     3918
-   ]
+   ],
+   "death": "WILD"
   },
   {
    "id": "scorpia",
@@ -24185,7 +24296,8 @@
    "map": [
     3231,
     3938
-   ]
+   ],
+   "death": "WILD"
   },
   {
    "id": "fanatic",
@@ -24245,7 +24357,8 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "chaos fanatic"
+   "achievements": "chaos fanatic",
+   "death": "WILD"
   },
   {
    "id": "deranged",
@@ -24303,7 +24416,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "deranged archaeologist"
+   "achievements": "deranged archaeologist",
+   "death": "UNSAFE"
   },
   {
    "id": "barrows-dharok",
@@ -24391,7 +24505,8 @@
    "map": [
     3575,
     3299
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "barrows-guthan",
@@ -24479,7 +24594,8 @@
    "map": [
     3578,
     3281
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "barrows-torag",
@@ -24567,7 +24683,8 @@
    "map": [
     3553,
     3281
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "barrows-verac",
@@ -24655,7 +24772,8 @@
    "map": [
     3556,
     3297
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "barrows-karil",
@@ -24746,7 +24864,8 @@
    "map": [
     3567,
     3274
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "barrows-ahrim",
@@ -24834,7 +24953,8 @@
    "map": [
     3564,
     3291
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "blue-moon",
@@ -24942,7 +25062,8 @@
    "map": [
     1435,
     3128
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "eclipse-moon",
@@ -25051,7 +25172,8 @@
    "map": [
     1435,
     3128
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "muspah-melee",
@@ -25133,7 +25255,8 @@
    "map": [
     2977,
     3872
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "zebak",
@@ -25209,7 +25332,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "tombs of amascut"
+   "achievements": "tombs of amascut",
+   "death": "UNSAFE"
   },
   {
    "id": "kephri",
@@ -25293,7 +25417,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "tombs of amascut"
+   "achievements": "tombs of amascut",
+   "death": "UNSAFE"
   },
   {
    "id": "akkha",
@@ -25361,7 +25486,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "tombs of amascut"
+   "achievements": "tombs of amascut",
+   "death": "UNSAFE"
   },
   {
    "id": "baba",
@@ -25435,7 +25561,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "tombs of amascut"
+   "achievements": "tombs of amascut",
+   "death": "UNSAFE"
   },
   {
    "id": "maiden",
@@ -25495,7 +25622,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "theatre of blood"
+   "achievements": "theatre of blood",
+   "death": "UNSAFE"
   },
   {
    "id": "bloat",
@@ -25565,7 +25693,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "theatre of blood"
+   "achievements": "theatre of blood",
+   "death": "UNSAFE"
   },
   {
    "id": "vasilias",
@@ -25623,7 +25752,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "theatre of blood"
+   "achievements": "theatre of blood",
+   "death": "UNSAFE"
   },
   {
    "id": "sotetseg",
@@ -25683,7 +25813,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "theatre of blood"
+   "achievements": "theatre of blood",
+   "death": "UNSAFE"
   },
   {
    "id": "xarpus",
@@ -25745,7 +25876,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "theatre of blood"
+   "achievements": "theatre of blood",
+   "death": "UNSAFE"
   },
   {
    "id": "olm-left",
@@ -25830,7 +25962,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "olm-right",
@@ -25910,7 +26043,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "tekton",
@@ -25994,7 +26128,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "vasa",
@@ -26070,7 +26205,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "vespula",
@@ -26150,7 +26286,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-ankou",
@@ -26216,7 +26353,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-dust",
@@ -26283,7 +26421,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-nech",
@@ -26352,7 +26491,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-jelly",
@@ -26418,7 +26558,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-tzhaar",
@@ -26477,7 +26618,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-dag",
@@ -26531,7 +26673,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-bloodveld",
@@ -26589,7 +26732,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "bloodveld"
+   "achievements": "bloodveld",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-hellhound",
@@ -26646,7 +26790,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "hellhound"
+   "achievements": "hellhound",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-gargoyle",
@@ -26718,7 +26863,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "gargoyle"
+   "achievements": "gargoyle",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-spectre",
@@ -26779,7 +26925,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "aberrant spectre"
+   "achievements": "aberrant spectre",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-deviant",
@@ -26839,7 +26986,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-kurask",
@@ -26907,7 +27055,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "kurask"
+   "achievements": "kurask",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-turoth",
@@ -26974,7 +27123,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-dark",
@@ -27035,7 +27185,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-kraken",
@@ -27110,7 +27261,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-hydra",
@@ -27169,7 +27321,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-drake",
@@ -27240,7 +27393,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-araxyte",
@@ -27304,7 +27458,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-kalphite",
@@ -27364,7 +27519,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-blackdemon",
@@ -27426,7 +27582,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-greater",
@@ -27489,7 +27646,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "greater demon"
+   "achievements": "greater demon",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-black",
@@ -27552,7 +27710,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "black dragon"
+   "achievements": "black dragon",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-blue",
@@ -27614,7 +27773,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-red",
@@ -27676,7 +27836,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-steel",
@@ -27745,7 +27906,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-mith",
@@ -27814,7 +27976,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-addy",
@@ -27883,7 +28046,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-rune",
@@ -27952,7 +28116,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-frost",
@@ -28014,7 +28179,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-skel",
@@ -28087,7 +28253,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "skeletal wyvern"
+   "achievements": "skeletal wyvern",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-fossil",
@@ -28159,7 +28326,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-fire",
@@ -28215,7 +28383,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "fire giant"
+   "achievements": "fire giant",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-troll",
@@ -28272,7 +28441,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-elf",
@@ -28323,7 +28493,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-suqah",
@@ -28377,7 +28548,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-water",
@@ -28439,7 +28611,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-horror",
@@ -28503,7 +28676,8 @@
    },
    "quests": [
     "CABIN_FEVER"
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "sl-zygo",
@@ -28565,7 +28739,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-aqua",
@@ -28620,7 +28795,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-gryphon",
@@ -28684,7 +28860,8 @@
    },
    "skills": {
     "SLAYER": 51
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-lizard",
@@ -28736,7 +28913,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-aviansie",
@@ -28800,7 +28978,8 @@
    },
    "quests": [
     "TROLL_STRONGHOLD"
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "sl-smage",
@@ -28858,7 +29037,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "vanguard-melee",
@@ -28931,7 +29111,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "vanguard-ranged",
@@ -29004,7 +29185,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "vanguard-magic",
@@ -29077,7 +29259,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "muttadile-big",
@@ -29153,7 +29336,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "muttadile-small",
@@ -29229,7 +29413,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "jal-zek",
@@ -29304,7 +29489,8 @@
     "solo": false,
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
-   "achievements": "tzkal-zuk"
+   "achievements": "tzkal-zuk",
+   "death": "UNSAFE"
   },
   {
    "id": "jal-xil",
@@ -29378,7 +29564,8 @@
     "solo": false,
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
-   "achievements": "tzkal-zuk"
+   "achievements": "tzkal-zuk",
+   "death": "UNSAFE"
   },
   {
    "id": "jal-imkot",
@@ -29453,7 +29640,8 @@
     "solo": false,
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
-   "achievements": "tzkal-zuk"
+   "achievements": "tzkal-zuk",
+   "death": "UNSAFE"
   },
   {
    "id": "jal-ak",
@@ -29528,7 +29716,8 @@
     "solo": false,
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
-   "achievements": "tzkal-zuk"
+   "achievements": "tzkal-zuk",
+   "death": "UNSAFE"
   },
   {
    "id": "jaltok",
@@ -29603,7 +29792,8 @@
     "solo": false,
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
-   "achievements": "tzkal-zuk"
+   "achievements": "tzkal-zuk",
+   "death": "UNSAFE"
   },
   {
    "id": "col-serpent-shaman",
@@ -29657,7 +29847,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "fortis colosseum"
+   "achievements": "fortis colosseum",
+   "death": "UNSAFE"
   },
   {
    "id": "col-javelin-colossus",
@@ -29711,7 +29902,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "fortis colosseum"
+   "achievements": "fortis colosseum",
+   "death": "UNSAFE"
   },
   {
    "id": "col-manticore",
@@ -29765,7 +29957,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "fortis colosseum"
+   "achievements": "fortis colosseum",
+   "death": "UNSAFE"
   },
   {
    "id": "col-shockwave-colossus",
@@ -29819,7 +30012,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "fortis colosseum"
+   "achievements": "fortis colosseum",
+   "death": "UNSAFE"
   },
   {
    "id": "col-minotaur-(fortis-colosseum)",
@@ -29878,7 +30072,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "fortis colosseum"
+   "achievements": "fortis colosseum",
+   "death": "UNSAFE"
   },
   {
    "id": "col-jaguar-warrior",
@@ -29936,7 +30131,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "fortis colosseum"
+   "achievements": "fortis colosseum",
+   "death": "UNSAFE"
   },
   {
    "id": "sire",
@@ -30021,7 +30217,8 @@
    "map": [
     3037,
     4763
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "maggot",
@@ -30089,7 +30286,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "maggot king"
+   "achievements": "maggot king",
+   "death": "UNSAFE"
   },
   {
    "id": "eldric",
@@ -30169,7 +30367,8 @@
    "map": [
     2952,
     9574
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "mimic",
@@ -30223,7 +30422,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "mimic"
+   "achievements": "mimic",
+   "death": "UNSAFE"
   },
   {
    "id": "brutus",
@@ -30280,7 +30480,8 @@
    "map": [
     3262,
     3294
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "obor",
@@ -30340,7 +30541,8 @@
    "map": [
     3096,
     9833
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "bryophyta",
@@ -30401,7 +30603,8 @@
    "map": [
     3174,
     9898
-   ]
+   ],
+   "death": "UNSAFE"
   },
   {
    "id": "ice-demon",
@@ -30478,7 +30681,8 @@
     "solo": false,
     "note": "This is for the whole raid."
    },
-   "achievements": "chambers of xeric"
+   "achievements": "chambers of xeric",
+   "death": "UNSAFE"
   },
   {
    "id": "sl-bandits",
@@ -30536,7 +30740,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-banshees",
@@ -30593,7 +30798,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-basilisks",
@@ -30646,7 +30852,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-brine-rats",
@@ -30699,7 +30906,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-bronze-dragons",
@@ -30761,7 +30969,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-iron-dragons",
@@ -30823,7 +31032,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-cave-crawlers",
@@ -30880,7 +31090,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-cave-slimes",
@@ -30933,7 +31144,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-cockatrices",
@@ -30985,7 +31197,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-crocodiles",
@@ -31038,7 +31251,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-earth-warriors",
@@ -31089,7 +31303,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-ghouls",
@@ -31140,7 +31355,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-green-dragons",
@@ -31202,7 +31418,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-hill-giants",
@@ -31255,7 +31472,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-ice-giants",
@@ -31308,7 +31526,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-moss-giants",
@@ -31361,7 +31580,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-infernal-mages",
@@ -31412,7 +31632,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-lesser-demons",
@@ -31467,7 +31688,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-lesser-nagua",
@@ -31522,7 +31744,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-mogres",
@@ -31580,7 +31803,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-ogres",
@@ -31633,7 +31857,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-pyrefiends",
@@ -31689,7 +31914,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-rockslugs",
@@ -31748,7 +31974,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-skeletons",
@@ -31809,7 +32036,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-warped-creatures",
@@ -31860,7 +32088,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-zombies",
@@ -31915,7 +32144,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "sl-custodian-stalkers",
@@ -31968,7 +32198,8 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "vasa-crystal",
@@ -32009,7 +32240,8 @@
       "factor": 0.34
      }
     }
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "mystic",
@@ -32041,7 +32273,8 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "cox-shaman",
@@ -32072,7 +32305,8 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "vespula-portal",
@@ -32110,7 +32344,8 @@
     },
     "element": "fire",
     "severity": 50
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "toa-obelisk",
@@ -32140,7 +32375,8 @@
     "auguryVarbit": 5452,
     "choices": {},
     "tombs": true
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "toa-core",
@@ -32173,7 +32409,8 @@
     "element": "earth",
     "severity": 50,
     "maxHits": true
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "toa-swarm",
@@ -32205,7 +32442,8 @@
     "tombs": true,
     "element": "fire",
     "severity": 40
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "nylocas",
@@ -32236,7 +32474,8 @@
     "choices": {},
     "element": "fire",
     "severity": 15
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "verzik-2",
@@ -32266,7 +32505,8 @@
     "auguryVarbit": 5452,
     "choices": {},
     "note": "Specials that lower Defence do nothing here. Hit the purple nylocas with poison or venom, and it damages her."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "jal-nib",
@@ -32298,7 +32538,8 @@
     "element": "water",
     "severity": 40,
     "fireproof": true
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "jal-mejjak",
@@ -32334,7 +32575,8 @@
     },
     "element": "water",
     "severity": 40
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tok-xil",
@@ -32365,7 +32607,8 @@
     "choices": {},
     "element": "water",
     "severity": 40
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "ket-zek",
@@ -32396,7 +32639,8 @@
     "choices": {},
     "element": "water",
     "severity": 40
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-guardian-air",
@@ -32440,7 +32684,8 @@
     },
     "element": "fire",
     "severity": 80
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-guardian",
@@ -32479,7 +32724,8 @@
     "element": "fire",
     "severity": 80,
     "note": "The mushrooms poison you: bring an antipoison or a serpentine helm."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-ezekiel",
@@ -32523,7 +32769,8 @@
     "element": "earth",
     "severity": 25,
     "note": "Make his flying swords hit him, or he heals."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-bork",
@@ -32566,7 +32813,8 @@
     "element": "earth",
     "severity": 40,
     "note": "Every hit does 8 less, and up to 14 less once the Smorks are weaker. Stun him with the big cannon: then he has no armour and melee always hits. Do not kill the Smorks before him: then his stomp can kill the whole team."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-smorks",
@@ -32605,7 +32853,8 @@
     },
     "element": "earth",
     "severity": 85
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-moia",
@@ -32644,7 +32893,8 @@
     "element": "air",
     "severity": 80,
     "note": "Kill the undead binders: each one that lives makes her explosion hit harder. A serpentine helm or Sanfew serum helps against the cough."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-dreadnoth",
@@ -32688,7 +32938,8 @@
     "element": "fire",
     "severity": 85,
     "note": "Bind him with ice spells or the special of the Scorching bow. Kill the jellies before the end, or he heals from them. Demonbane weapons do little extra here."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-dagonhai",
@@ -32722,7 +32973,8 @@
      }
     },
     "note": "Stop their channeling with a spell of the same element. You need 75 magic attack bonus for that, and the standard spellbook. After three misses the team usually dies."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-xarth",
@@ -32766,7 +33018,8 @@
     "element": "water",
     "severity": 85,
     "note": "Stop the corpses with ice, water or Undead Grasp spells, or they heal him. Do not use fire spells: they make more corpses."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-ocellus-1",
@@ -32802,7 +33055,8 @@
      }
     },
     "note": "Step on the energy cracks to block his energy. He blocks melee when he moves to another part."
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-ocellus-2",
@@ -32838,7 +33092,8 @@
       "text": "Weakest to crush."
      }
     }
-   }
+   },
+   "death": "UNSAFE"
   },
   {
    "id": "tfa-ocellus-4",
@@ -32877,7 +33132,8 @@
      }
     },
     "note": "Pick up the piece of your soul after he drains it."
-   }
+   },
+   "death": "UNSAFE"
   }
  ],
  "supplies": {
@@ -35386,6 +35642,18 @@
   }
  ],
  "stores": [
+  {
+   "name": "looting bag",
+   "container": 516,
+   "items": [
+    11941,
+    22586
+   ],
+   "goals": [],
+   "accounts": [
+    "ULTIMATE"
+   ]
+  },
   {
    "name": "costume room",
    "container": 637,
