@@ -1,6 +1,7 @@
 package com.ironmancoach;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -164,6 +165,6 @@ class SlayerPoints
 
 	private static String number(int value)
 	{
-		return String.format("%,d", value);
+		return String.format(Locale.ENGLISH, "%,d", value);
 	}
 }

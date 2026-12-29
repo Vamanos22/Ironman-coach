@@ -11,10 +11,6 @@ import java.util.stream.Collectors;
 /** One way to train a skill from where the player stands: what he has, what he can make from it, what is missing and how long it takes. */
 class Training
 {
-	/** What a young account earns in an hour, for things that can only be bought. */
-	private static final double COINS_PER_HOUR = 200_000;
-	private static final List<Integer> COINS = Collections.singletonList(Advisor.COINS);
-
 	/** A material, and where the amount it takes comes from. */
 	private static class Need
 	{
@@ -43,7 +39,7 @@ class Training
 
 		private double gatherHours()
 		{
-			return material.perHour > 0 ? gather / material.perHour : gather * material.price / COINS_PER_HOUR;
+			return material.perHour > 0 ? gather / material.perHour : 0;
 		}
 	}
 
@@ -59,6 +55,10 @@ class Training
 	private final int xp;
 	private final PlayerState state;
 	private final List<Need> needs = new ArrayList<>();
+	/** Coins for the sawmill or the furnace. */
+	private double fees;
+	/** Coins the player does not have, for that and for what can only be bought. */
+	private double shortage;
 	/** What is used up, or made on the way, while dividing what the player has. */
 	private final Map<Integer, Integer> change = new HashMap<>();
 
@@ -82,7 +82,7 @@ class Training
 		divide();
 		tool = method.tool != null && state.owns(method.tool);
 		hours = (double) rest / (tool ? method.toolXph : method.xph) + (pieces == 0 ? 0 : done / half.xph)
-			+ (method.allIn ? 0 : needs.stream().mapToDouble(Need::hours).sum());
+			+ (method.allIn ? 0 : needs.stream().mapToDouble(Need::hours).sum() + (shortage > 0 ? shortage / state.earner.perHour : 0));
 	}
 
 	private long actions()
@@ -113,19 +113,30 @@ class Training
 			take(half.items, pieces);
 			change.merge(half.product, pieces, Integer::sum);
 		}
-		double coins = state.count(COINS);
+		for (Need need : needs)
+		{
+			final double left = need.amount - take(need.material.items, need.amount);
+			need.make = make(need.material.from, left);
+			need.gather = left - need.make;
+			fees += left * need.material.fee;
+		}
+		if (method.fee != null)
+		{
+			fees += method.fee.ceilingEntry(Math.min(99, state.level("SMITHING"))).getValue() * (double) rest / method.xph;
+		}
+		// What cannot be done without coins comes first, and the rest is for buying.
+		double coins = Math.max(0, state.coins() - fees);
+		shortage = Math.max(0, fees - state.coins());
 		for (Need need : needs)
 		{
 			final CoachData.Material material = need.material;
-			double left = need.amount - take(material.items, need.amount);
-			need.make = make(material.from, left);
-			left -= need.make;
 			if (material.price > 0)
 			{
-				need.buy = Math.min(left, Math.floor(coins / material.price));
+				need.buy = Math.min(need.gather, Math.floor(coins / material.price));
+				need.gather -= need.buy;
 				coins -= need.buy * material.price;
+				shortage += material.perHour > 0 ? 0 : need.gather * material.price;
 			}
-			need.gather = left - need.buy;
 		}
 	}
 
@@ -172,7 +183,7 @@ class Training
 	/** True when a part of the time goes to getting materials; how fast that goes is always an estimate. */
 	boolean gathers()
 	{
-		return rest > 0 && method.allIn || needs.stream().anyMatch(need -> need.hours() > 0);
+		return rest > 0 && method.allIn || shortage > 0 || needs.stream().anyMatch(need -> need.hours() > 0);
 	}
 
 	/** The levels the player still needs to gather what is missing, or an empty text. */
@@ -249,12 +260,20 @@ class Training
 				continue;
 			}
 			final String buy = material.price == 0 ? null : "buy from " + material.shop + ", " + Advisor.number(material.price) + " coins each, "
-				+ Advisor.number(need.missing() * material.price) + " in total (you have " + Advisor.number(state.count(COINS)) + ")";
+				+ Advisor.number(need.missing() * material.price) + " in total (you have " + Advisor.number(state.coins()) + ")";
 			final String where = state.account == Account.ULTIMATE && material.whereUltimate != null ? material.whereUltimate : material.where;
 			final String gather = where == null ? null : where
 				+ (tooLow(material) ? ", which takes " + material.level + " " + Advisor.skillName(material.skill) : "")
 				+ (material.perHour > 0 ? ", " + CoachPanel.time(need.missing() / material.perHour) + " (estimate)" : "");
 			lines.add("Get " + count(need.missing(), material.name) + ": " + (buy == null ? gather : gather == null ? buy : gather + ". Or " + buy));
+		}
+		if (fees > 0)
+		{
+			lines.add("Takes " + Advisor.number(fees) + " coins for the " + (method.fee == null ? "sawmill" : "furnace") + " (you have " + Advisor.number(state.coins()) + ")");
+		}
+		if (shortage > 0)
+		{
+			lines.add(Advisor.earn(shortage, state));
 		}
 		return lines;
 	}

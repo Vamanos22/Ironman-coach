@@ -512,6 +512,10 @@ class CoachPanel extends PluginPanel
 			{
 				lines.add(text("and " + (now.missing.size() - most) + " more", BAD, GOAL_TEXT));
 			}
+			if (now.costs != null)
+			{
+				lines.add(text(now.costs, now.earn == null ? Color.WHITE : WARN, GOAL_TEXT));
+			}
 			if (now.type == Suggestion.Type.QUEST)
 			{
 				lines.add(text("You can do it now.", GOOD, GOAL_TEXT));
@@ -696,6 +700,10 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text(s.saved, Color.WHITE, WIDE_TEXT));
 		}
+		if (s.costs != null)
+		{
+			lines.add(text(s.earn == null ? s.costs : s.costs + " " + s.earn, s.earn == null ? Color.WHITE : WARN, WIDE_TEXT));
+		}
 	}
 
 	private static void addSummary(JPanel lines, Suggestion s)
@@ -711,6 +719,11 @@ class CoachPanel extends PluginPanel
 		if (s.saved != null)
 		{
 			lines.add(text(s.saved, Color.WHITE, NARROW_TEXT));
+		}
+		if (s.costs != null)
+		{
+			// Where to get the coins is in the tooltip.
+			lines.add(text(s.costs, s.earn == null ? Color.WHITE : WARN, NARROW_TEXT));
 		}
 		if (s.type == Suggestion.Type.DIARY)
 		{
@@ -783,6 +796,10 @@ class CoachPanel extends PluginPanel
 		if (s.saved != null)
 		{
 			html.append("<br><br>").append(s.saved);
+		}
+		if (s.costs != null)
+		{
+			html.append("<br><br>").append(s.costs).append(s.earn == null ? "" : " " + s.earn);
 		}
 		if (s.together != null)
 		{

@@ -33,6 +33,8 @@ class CoachData
 	Map<String, String> consumables;
 	/** Runes for one cast, by spell: item id and amount. */
 	Map<String, Map<Integer, Integer>> runes;
+	/** Ways to get coins, for what cannot be had without them. */
+	List<Earner> earners;
 	/** Every quest in the order that suits a growing account, from quests.json. */
 	Map<String, QuestInfo> quests = new LinkedHashMap<>();
 	/** Strong items that are not a goal of their own. */
@@ -263,6 +265,22 @@ class CoachData
 		String make;
 	}
 
+	/** A way to get coins. */
+	static class Earner
+	{
+		/** Reads well after "coins: ". */
+		String how;
+		int perHour;
+		Map<String, Integer> skills;
+		String quest;
+
+		boolean isOpen(PlayerState state)
+		{
+			return (quest == null || state.finishedQuests.contains(quest))
+				&& (skills == null || skills.entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue()));
+		}
+	}
+
 	static class Extra
 	{
 		int item;
@@ -401,6 +419,8 @@ class CoachData
 		int better;
 		/** 1 for the first unlocks up to 5 for the end, or 0 for what only helps with one skill. */
 		int phase;
+		/** Coins it costs, 0 when that is nothing. */
+		int coins;
 		/** Slayer points it costs, until the varbit says it was bought; 0 when it is not for points. */
 		int points;
 		int bought;
@@ -669,6 +689,8 @@ class CoachData
 		/** Id of the goal that has to be reached first, or null. */
 		String unlock;
 		Map<String, Integer> skills;
+		/** Coins an hour of this takes, by the last level for which that counts; null when it is free. */
+		TreeMap<Integer, Integer> fee;
 		/** Xp for one action, 0 when it varies too much to count materials. */
 		double xp;
 		/** Id of the minigame, or null. */
@@ -701,6 +723,8 @@ class CoachData
 		String how;
 		/** About how many he makes per hour that way; 0 when it takes no time worth counting. */
 		int makePerHour;
+		/** Coins to have one made at the sawmill, whoever gathers it; 0 when that is not how it is made. */
+		int fee;
 		/** Coins for one in a shop, and who sells it; 0 when it cannot be bought. */
 		int price;
 		String shop;

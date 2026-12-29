@@ -12,6 +12,7 @@ import java.util.IntSummaryStatistics;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -257,6 +258,7 @@ class Advisor
 
 	List<Suggestion> advise(PlayerState state, Mode mode)
 	{
+		state.earner = data.earners.stream().filter(way -> way.isOpen(state)).max(Comparator.comparingInt(way -> way.perHour)).orElse(data.earners.get(0));
 		final Work work = new Work(data, state, mode);
 		for (CoachData.Goal goal : data.goals)
 		{
@@ -590,6 +592,7 @@ class Advisor
 		}
 		s.checked = true;
 		addRisk(death(goal, source), state, s);
+		addCosts(goal, state, s);
 		// Closest first: fewer things missing beats more value.
 		s.score = value / (1.0 + missing.size() + distance) / 100;
 		work.locked.add(s);
@@ -1041,6 +1044,7 @@ class Advisor
 		}
 
 		addRisk(death(goal, source), state, s);
+		addCosts(goal, state, s);
 		double factor = progress(goal, state);
 		if (goal.diary != null)
 		{
@@ -1108,6 +1112,27 @@ class Advisor
 			putFirst(s, work.own.getOrDefault(goal.id, OTHER), state);
 		}
 		return s;
+	}
+
+	/** What a goal costs in coins, with the time it takes to get what the player does not have. */
+	private static void addCosts(CoachData.Goal goal, PlayerState state, Suggestion s)
+	{
+		if (goal.coins == 0)
+		{
+			return;
+		}
+		final int left = Math.max(0, goal.coins - state.coins());
+		s.costs = "Costs " + number(goal.coins) + " coins (you have " + number(state.coins()) + ").";
+		s.earn = left == 0 ? null : earn(left, state) + ".";
+		s.hours += (double) left / state.earner.perHour;
+	}
+
+	/** How to get this many coins. */
+	static String earn(double coins, PlayerState state)
+	{
+		final CoachData.Earner way = state.earner;
+		return "For the " + number(coins) + " coins you do not have: " + way.how + (way.isOpen(state) ? "" : ", after " + questName(way.quest))
+			+ ", " + CoachPanel.time(coins / way.perHour) + " (wiki)";
 	}
 
 	/** How many players would have had it by now, or an empty text when that says nothing. */
@@ -1697,7 +1722,7 @@ class Advisor
 
 	static String number(double value)
 	{
-		return String.format("%,d", Math.round(value));
+		return String.format(Locale.ENGLISH, "%,d", Math.round(value));
 	}
 
 	private static String shortList(List<String> names)

@@ -6532,7 +6532,8 @@
     3208,
     3213
    ],
-   "phase": 2
+   "phase": 2,
+   "coins": 130000
   },
   {
    "id": "defender",
@@ -9317,11 +9318,12 @@
    "wear": {
     "ATTACK": 60
    },
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Without the hard diary you only get in on a boss Slayer task. Outside it, the Kalphite Queen gives one in 400 kills.",
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Without the hard diary you only get in on a boss Slayer task. The door takes 50,000 coins, and 10,000 less for every kill. Outside it, the Kalphite Queen gives one in 400 kills.",
    "phase": 3,
    "needs": [
     "diary-wilderness-hard"
-   ]
+   ],
+   "coins": 50000
   },
   {
    "id": "twinflame",
@@ -9518,7 +9520,8 @@
    },
    "quests": [
     "TAI_BWO_WANNAI_TRIO"
-   ]
+   ],
+   "coins": 300000
   },
   {
    "id": "staff-of-the-dead",
@@ -9620,11 +9623,12 @@
    "wear": {
     "ATTACK": 75
    },
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Without the hard diary you only get in on a boss Slayer task. Callisto, Venenatis and Vet'ion give the parts in 1 of 360 kills, but there other players can attack you more easily. Putting it together costs 500,000 coins.",
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Without the hard diary you only get in on a boss Slayer task. The door takes 50,000 coins, and 10,000 less for every kill. Callisto, Venenatis and Vet'ion give the parts in 1 of 360 kills, but there other players can attack you more easily. Putting it together costs 500,000 coins.",
    "phase": 4,
    "needs": [
     "diary-wilderness-hard"
-   ]
+   ],
+   "coins": 550000
   },
   {
    "id": "faceguard",
@@ -11797,7 +11801,8 @@
     "ATTACK": 60
    },
    "exact": true,
-   "phase": 1
+   "phase": 1,
+   "coins": 100000
   },
   {
    "id": "dragon-dagger",
@@ -11852,7 +11857,8 @@
    },
    "where": "Buy it from Jukat in Zanaris.",
    "phase": 2,
-   "mode": "ACTIVE"
+   "mode": "ACTIVE",
+   "coins": 30000
   },
   {
    "id": "ibans-staff",
@@ -16440,7 +16446,8 @@
         }
        ],
        "how": "take your logs to the sawmill",
-       "makePerHour": 3000
+       "makePerHour": 3000,
+       "fee": 100
       },
       {
        "name": "steel bars",
@@ -16503,7 +16510,8 @@
         }
        ],
        "how": "take your oak logs to the sawmill",
-       "makePerHour": 3000
+       "makePerHour": 3000,
+       "fee": 250
       },
       {
        "name": "steel bars",
@@ -16564,7 +16572,8 @@
         }
        ],
        "how": "take your teak logs to the sawmill",
-       "makePerHour": 3000
+       "makePerHour": 3000,
+       "fee": 500
       },
       {
        "name": "steel bars",
@@ -16629,7 +16638,8 @@
        ],
        "how": "take your mahogany logs to the sawmill",
        "makePerHour": 3000,
-       "whereUltimate": "chop mahogany, then the sawmill"
+       "whereUltimate": "chop mahogany, then the sawmill",
+       "fee": 1500
       },
       {
        "name": "steel bars",
@@ -19863,7 +19873,11 @@
        "level": 30
       }
      ],
-     "wiki": "Smithing training"
+     "wiki": "Smithing training",
+     "fee": {
+      "59": 87000,
+      "99": 72000
+     }
     },
     {
      "level": 40,
@@ -19892,7 +19906,11 @@
        "level": 40
       }
      ],
-     "wiki": "Ironman Guide/Smithing"
+     "wiki": "Ironman Guide/Smithing",
+     "fee": {
+      "59": 87000,
+      "99": 72000
+     }
     }
    ],
    "milestones": [
@@ -35803,5 +35821,68 @@
   21948,
   21950,
   4740
+ ],
+ "earners": [
+  {
+   "how": "pick up Eclipse red in the Hunter Guild (top of the south building), and sell it to Moonrise Wines in Aldarin",
+   "quest": "CHILDREN_OF_THE_SUN",
+   "perHour": 175000
+  },
+  {
+   "how": "run the Agility Pyramid, which trains Agility as well",
+   "skills": {
+    "AGILITY": 70
+   },
+   "perHour": 200000
+  },
+  {
+   "how": "pickpocket the Knights of Ardougne in a Rogue outfit",
+   "skills": {
+    "THIEVING": 95
+   },
+   "perHour": 270000
+  },
+  {
+   "how": "craft blood runes, and sell them to Ali Morrisane in Al Kharid",
+   "skills": {
+    "RUNECRAFT": 77,
+    "AGILITY": 73
+   },
+   "perHour": 330000
+  },
+  {
+   "how": "do the Corrupted Gauntlet, and use High Level Alchemy on the loot",
+   "skills": {
+    "ATTACK": 80,
+    "STRENGTH": 85,
+    "DEFENCE": 80,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "MAGIC": 80,
+    "PRAYER": 77
+   },
+   "quest": "SONG_OF_THE_ELVES",
+   "perHour": 900000
+  },
+  {
+   "how": "run all five floors of the Hallowed Sepulchre, which trains Agility as well",
+   "skills": {
+    "AGILITY": 87
+   },
+   "quest": "SINS_OF_THE_FATHER",
+   "perHour": 990000
+  },
+  {
+   "how": "kill Vorkath, and use High Level Alchemy on the loot",
+   "skills": {
+    "DEFENCE": 75,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "PRAYER": 70,
+    "MAGIC": 55
+   },
+   "quest": "DRAGON_SLAYER_II",
+   "perHour": 1500000
+  }
  ]
 }

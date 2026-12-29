@@ -49,6 +49,8 @@ class PlayerState
 	final Map<String, Integer> killCounts = new HashMap<>();
 	final List<RunStatus> runs = new ArrayList<>();
 	int questPoints;
+	/** The best way for this account to get coins. */
+	CoachData.Earner earner;
 	boolean bankKnown;
 	/** True when the bank has been opened since logging in, so its contents are up to date. */
 	boolean bankOpened;
@@ -95,6 +97,11 @@ class PlayerState
 	boolean isGoal(String key)
 	{
 		return key.equals(pinned) || extraGoals.contains(key);
+	}
+
+	int coins()
+	{
+		return items.getOrDefault(Advisor.COINS, 0);
 	}
 
 	int level(String skill)

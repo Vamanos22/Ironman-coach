@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -126,7 +127,7 @@ class QuestLog
 			return "";
 		}
 		final List<String> parts = new ArrayList<>();
-		xp.forEach((skill, amount) -> parts.add(String.format("%,d %s", amount, Advisor.skillName(skill))));
+		xp.forEach((skill, amount) -> parts.add(String.format(Locale.ENGLISH, "%,d %s", amount, Advisor.skillName(skill))));
 		final int more = parts.size() - 3;
 		return "Gives " + String.join(", ", parts.subList(0, Math.min(3, parts.size()))) + " XP" + (more > 0 ? " and more" : "") + ".";
 	}

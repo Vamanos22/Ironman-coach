@@ -44,6 +44,10 @@ class Suggestion
 	int after;
 	/** How much of the price the player has saved up, otherwise null. */
 	String saved;
+	/** What it takes in coins, otherwise null. */
+	String costs;
+	/** How to get the coins the player does not have, or null when he has enough. */
+	String earn;
 	/** Kill count and expected kills, otherwise null. */
 	String kills;
 	/** What dying here costs a hardcore, otherwise null. */
