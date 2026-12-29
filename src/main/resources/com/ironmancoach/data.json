@@ -1090,6 +1090,9 @@
    "map": [
     2916,
     3747
+   ],
+   "quests": [
+    "TROLL_STRONGHOLD"
    ]
   },
   {
@@ -1690,7 +1693,10 @@
     "solo": false
    },
    "achievements": "general graardor",
-   "wiki": "Money making guide/Killing General Graardor"
+   "wiki": "Money making guide/Killing General Graardor",
+   "quests": [
+    "TROLL_STRONGHOLD"
+   ]
   },
   {
    "id": "zilyana",
@@ -1771,7 +1777,10 @@
     "HITPOINTS": 85,
     "RANGED": 90,
     "PRAYER": 74
-   }
+   },
+   "quests": [
+    "TROLL_STRONGHOLD"
+   ]
   },
   {
    "id": "kril",
@@ -1859,7 +1868,10 @@
     "HITPOINTS": 85,
     "RANGED": 85,
     "PRAYER": 70
-   }
+   },
+   "quests": [
+    "TROLL_STRONGHOLD"
+   ]
   },
   {
    "id": "nex",
@@ -6020,18 +6032,22 @@
    "trains": {
     "skill": "CONSTRUCTION",
     "methods": {
-     "Mahogany Homes": 1
-    }
+     "Beginner contracts": 2,
+     "Novice contracts": 3,
+     "Adept contracts": 4,
+     "Expert contracts": 5
+    },
+    "each": true
    }
   },
   {
    "id": "totems",
    "name": "Vale Totems",
    "group": "Minigames",
-   "perHour": 15,
+   "perHour": 1500,
    "mode": "ACTIVE",
    "taskOnly": false,
-   "unit": "times 100 vale offerings",
+   "unit": "vale offerings",
    "skills": {
     "FLETCHING": 20
    },
@@ -6045,8 +6061,14 @@
    "trains": {
     "skill": "FLETCHING",
     "methods": {
-     "Vale Totems": 1
-    }
+     "Vale Totems with oak": 20,
+     "Vale Totems with willow": 30,
+     "Vale Totems with maple": 40,
+     "Vale Totems with yew": 65,
+     "Vale Totems with magic": 90,
+     "Vale Totems with redwood": 105
+    },
+    "each": true
    }
   },
   {
@@ -6290,8 +6312,13 @@
    "trains": {
     "skill": "SMITHING",
     "methods": {
-     "Giants' Foundry": 1
-    }
+     "Giants' Foundry, bronze and iron": 79,
+     "Giants' Foundry, iron and steel": 98,
+     "Giants' Foundry, steel and mithril": 123,
+     "Giants' Foundry, mithril and adamant": 153,
+     "Giants' Foundry, adamant and rune": 188
+    },
+    "each": true
    }
   },
   {
@@ -6463,7 +6490,7 @@
    "icon": 12954,
    "value": 90,
    "why": "Best melee off-hand until the Avernic defender.",
-   "hours": 5,
+   "hours": 6,
    "inOrder": false,
    "parts": [
     {
@@ -6486,7 +6513,7 @@
     }
    ],
    "mode": "AFK",
-   "where": "Warriors' Guild: tokens first, then cyclopes.",
+   "where": "Warriors' Guild: show your rune defender to Lorelai in the basement, then kill the cyclopes there.",
    "map": [
     2883,
     3549
@@ -6496,12 +6523,265 @@
     "DEFENCE": 60
    },
    "adviceSkills": {
-    "ATTACK": 65,
-    "STRENGTH": 65,
     "DEFENCE": 60,
     "HITPOINTS": 60
    },
-   "phase": 2
+   "phase": 2,
+   "sum": {
+    "skills": [
+     "ATTACK",
+     "STRENGTH"
+    ],
+    "level": 130
+   },
+   "tip": "You get every defender by showing the one before it, about 450 cyclopes and 2,000 tokens in all. The reward for the easy Combat Achievements doubles your tokens, the one for the medium ones triples them.",
+   "steps": [
+    {
+     "name": "Bronze defender",
+     "items": [
+      8844,
+      20449,
+      24136,
+      8845,
+      20451,
+      24137,
+      8846,
+      20453,
+      24138,
+      8847,
+      20455,
+      24139,
+      8848,
+      20457,
+      24140,
+      8849,
+      20459,
+      24141,
+      8850,
+      20461,
+      23230,
+      24142,
+      27009,
+      27185,
+      12954,
+      19722,
+      20463,
+      22322,
+      22441,
+      23597,
+      24143,
+      24186,
+      27008,
+      27550,
+      27551,
+      27552,
+      27553
+     ],
+     "hours": 0.6667,
+     "where": "Warriors' Guild: get at least 100 tokens, then kill the cyclopes on the top floor."
+    },
+    {
+     "name": "Iron defender",
+     "items": [
+      8845,
+      20451,
+      24137,
+      8846,
+      20453,
+      24138,
+      8847,
+      20455,
+      24139,
+      8848,
+      20457,
+      24140,
+      8849,
+      20459,
+      24141,
+      8850,
+      20461,
+      23230,
+      24142,
+      27009,
+      27185,
+      12954,
+      19722,
+      20463,
+      22322,
+      22441,
+      23597,
+      24143,
+      24186,
+      27008,
+      27550,
+      27551,
+      27552,
+      27553
+     ],
+     "hours": 0.6667,
+     "where": "Warriors' Guild: show Kamfreena the one you have, then kill the cyclopes on the top floor."
+    },
+    {
+     "name": "Steel defender",
+     "items": [
+      8846,
+      20453,
+      24138,
+      8847,
+      20455,
+      24139,
+      8848,
+      20457,
+      24140,
+      8849,
+      20459,
+      24141,
+      8850,
+      20461,
+      23230,
+      24142,
+      27009,
+      27185,
+      12954,
+      19722,
+      20463,
+      22322,
+      22441,
+      23597,
+      24143,
+      24186,
+      27008,
+      27550,
+      27551,
+      27552,
+      27553
+     ],
+     "hours": 0.6667,
+     "where": "Warriors' Guild: show Kamfreena the one you have, then kill the cyclopes on the top floor."
+    },
+    {
+     "name": "Black defender",
+     "items": [
+      8847,
+      20455,
+      24139,
+      8848,
+      20457,
+      24140,
+      8849,
+      20459,
+      24141,
+      8850,
+      20461,
+      23230,
+      24142,
+      27009,
+      27185,
+      12954,
+      19722,
+      20463,
+      22322,
+      22441,
+      23597,
+      24143,
+      24186,
+      27008,
+      27550,
+      27551,
+      27552,
+      27553
+     ],
+     "hours": 0.6667,
+     "where": "Warriors' Guild: show Kamfreena the one you have, then kill the cyclopes on the top floor."
+    },
+    {
+     "name": "Mithril defender",
+     "items": [
+      8848,
+      20457,
+      24140,
+      8849,
+      20459,
+      24141,
+      8850,
+      20461,
+      23230,
+      24142,
+      27009,
+      27185,
+      12954,
+      19722,
+      20463,
+      22322,
+      22441,
+      23597,
+      24143,
+      24186,
+      27008,
+      27550,
+      27551,
+      27552,
+      27553
+     ],
+     "hours": 0.6667,
+     "where": "Warriors' Guild: show Kamfreena the one you have, then kill the cyclopes on the top floor."
+    },
+    {
+     "name": "Adamant defender",
+     "items": [
+      8849,
+      20459,
+      24141,
+      8850,
+      20461,
+      23230,
+      24142,
+      27009,
+      27185,
+      12954,
+      19722,
+      20463,
+      22322,
+      22441,
+      23597,
+      24143,
+      24186,
+      27008,
+      27550,
+      27551,
+      27552,
+      27553
+     ],
+     "hours": 0.6667,
+     "where": "Warriors' Guild: show Kamfreena the one you have, then kill the cyclopes on the top floor."
+    },
+    {
+     "name": "Rune defender",
+     "items": [
+      8850,
+      20461,
+      23230,
+      24142,
+      27009,
+      27185,
+      12954,
+      19722,
+      20463,
+      22322,
+      22441,
+      23597,
+      24143,
+      24186,
+      27008,
+      27550,
+      27551,
+      27552,
+      27553
+     ],
+     "hours": 0.6667,
+     "where": "Warriors' Guild: show Kamfreena the one you have, then kill the cyclopes on the top floor."
+    }
+   ]
   },
   {
    "id": "ghommal",
@@ -6690,7 +6970,7 @@
    "icon": 11865,
    "value": 100,
    "why": "More damage with every style while on task.",
-   "hours": 4,
+   "hours": 6.77,
    "inOrder": false,
    "parts": [
     {
@@ -6745,23 +7025,206 @@
     }
    ],
    "mode": "ACTIVE",
-   "where": "Unlock Malevolent Masquerade with any Slayer master, put the helmet together, then imbue it through Nightmare Zone or Soul Wars.",
+   "where": "Imbue your helmet through Nightmare Zone or Soul Wars.",
    "skills": {
-    "CRAFTING": 55
+    "CRAFTING": 55,
+    "SLAYER": 58
    },
    "wear": {
     "DEFENCE": 10
    },
    "adviceSkills": {
-    "SLAYER": 55,
     "ATTACK": 60,
     "STRENGTH": 60,
     "HITPOINTS": 60
    },
    "points": 400,
    "bought": 3202,
-   "tip": "Imbuing costs 500 Soul Wars tokens or 1,250,000 Nightmare Zone points, and half of that with the hard Combat Achievements.",
-   "phase": 2
+   "tip": "Imbuing costs 500 Soul Wars tokens, or 1,250,000 Nightmare Zone points (625,000 with the hard Combat Achievements).",
+   "phase": 2,
+   "quests": [
+    "CABIN_FEVER"
+   ],
+   "steps": [
+    {
+     "name": "black mask",
+     "items": [
+      8901,
+      8903,
+      8905,
+      8907,
+      8909,
+      8911,
+      8913,
+      8915,
+      8917,
+      8919,
+      8921,
+      11774,
+      11775,
+      11776,
+      11777,
+      11778,
+      11779,
+      11780,
+      11781,
+      11782,
+      11783,
+      11784,
+      25266,
+      25267,
+      25268,
+      25269,
+      25270,
+      25271,
+      25272,
+      25273,
+      25274,
+      25275,
+      25276,
+      26771,
+      26772,
+      26773,
+      26774,
+      26775,
+      26776,
+      26777,
+      26778,
+      26779,
+      26780,
+      26781,
+      11864,
+      19639,
+      19643,
+      19647,
+      21264,
+      21888,
+      23073,
+      24370,
+      25898,
+      25904,
+      25910,
+      29816,
+      33066,
+      33338,
+      33340,
+      11865,
+      19641,
+      19645,
+      19649,
+      21266,
+      21890,
+      23075,
+      24444,
+      25177,
+      25179,
+      25181,
+      25183,
+      25185,
+      25187,
+      25189,
+      25191,
+      25900,
+      25902,
+      25906,
+      25908,
+      25912,
+      25914,
+      26674,
+      26675,
+      26676,
+      26677,
+      26678,
+      26679,
+      26680,
+      26681,
+      26682,
+      26683,
+      26684,
+      29818,
+      29820,
+      29822,
+      33439,
+      33441,
+      33443,
+      33445,
+      33447,
+      33449,
+      33068,
+      33070,
+      33072
+     ],
+     "hours": 4.27,
+     "where": "Cave horrors on Mos Le'Harmless drop it, 1 in 512. Wear a witchwood icon and bring a light."
+    },
+    {
+     "name": "Slayer helmet",
+     "items": [
+      11864,
+      19639,
+      19643,
+      19647,
+      21264,
+      21888,
+      23073,
+      24370,
+      25898,
+      25904,
+      25910,
+      29816,
+      33066,
+      33338,
+      33340,
+      11865,
+      19641,
+      19645,
+      19649,
+      21266,
+      21890,
+      23075,
+      24444,
+      25177,
+      25179,
+      25181,
+      25183,
+      25185,
+      25187,
+      25189,
+      25191,
+      25900,
+      25902,
+      25906,
+      25908,
+      25912,
+      25914,
+      26674,
+      26675,
+      26676,
+      26677,
+      26678,
+      26679,
+      26680,
+      26681,
+      26682,
+      26683,
+      26684,
+      29818,
+      29820,
+      29822,
+      33439,
+      33441,
+      33443,
+      33445,
+      33447,
+      33449,
+      33068,
+      33070,
+      33072
+     ],
+     "hours": 0.5,
+     "where": "Unlock Malevolent Masquerade with any Slayer master, and put your black mask together with the other protective headgear they sell."
+    }
+   ]
   },
   {
    "id": "god-cape",
@@ -7559,9 +8022,10 @@
     }
    ],
    "skills": {
-    "CRAFTING": 87
+    "CRAFTING": 87,
+    "MAGIC": 89
    },
-   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 92 Crafting, or 87 with a +5 boost, and 93 Magic to enchant it.",
+   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 92 Crafting, or 87 with a +5 boost. Enchanting it takes 93 Magic, or 89 with a magic potion.",
    "steps": [
     {
      "name": "zenyte shard",
@@ -7614,9 +8078,10 @@
     }
    ],
    "skills": {
-    "CRAFTING": 93
+    "CRAFTING": 93,
+    "MAGIC": 89
    },
-   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 98 Crafting, or 93 with a +5 boost, and 93 Magic to enchant it.",
+   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 98 Crafting, or 93 with a +5 boost. Enchanting it takes 93 Magic, or 89 with a magic potion.",
    "steps": [
     {
      "name": "zenyte shard",
@@ -7670,9 +8135,10 @@
     }
    ],
    "skills": {
-    "CRAFTING": 90
+    "CRAFTING": 90,
+    "MAGIC": 89
    },
-   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 95 Crafting, or 90 with a +5 boost, and 93 Magic to enchant it.",
+   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 95 Crafting, or 90 with a +5 boost. Enchanting it takes 93 Magic, or 89 with a magic potion.",
    "steps": [
     {
      "name": "zenyte shard",
@@ -7730,9 +8196,10 @@
     }
    ],
    "skills": {
-    "CRAFTING": 84
+    "CRAFTING": 84,
+    "MAGIC": 89
    },
-   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 89 Crafting, or 84 with a +5 boost, and 93 Magic to enchant it.",
+   "tip": "Fuse the shard with a cut onyx at the wall of flame on Ape Atoll, with a zombie monkey greegree on. Making it takes 89 Crafting, or 84 with a +5 boost. Enchanting it takes 93 Magic, or 89 with a magic potion.",
    "needs": [
     "anguish",
     "torture",
@@ -8991,7 +9458,13 @@
     "ATTACK": 70
    },
    "tip": "He drops the spear. Otto turns it into a hasta for 300,000 coins, after the fishing and smithing parts of Barbarian Training.",
-   "phase": 4
+   "phase": 4,
+   "skills": {
+    "FISHING": 55
+   },
+   "quests": [
+    "TAI_BWO_WANNAI_TRIO"
+   ]
   },
   {
    "id": "staff-of-the-dead",
@@ -9209,7 +9682,10 @@
     "ATTACK": 50
    },
    "tip": "Bring the ancient icon and an ancient staff to Eblis.",
-   "phase": 4
+   "phase": 4,
+   "quests": [
+    "DESERT_TREASURE_I"
+   ]
   },
   {
    "id": "torva",
@@ -10795,7 +11271,7 @@
    "id": "fletching-knife",
    "name": "Fletching knife",
    "icon": 31043,
-   "value": 45,
+   "value": 30,
    "why": "Everything you fletch goes faster: about 2,700 bows per hour instead of 1,800.",
    "hours": 0,
    "inOrder": false,
@@ -10804,12 +11280,15 @@
      "items": [
       31043
      ],
-     "rate": 217
+     "rate": 21700
     }
    ],
    "source": "totems",
    "training": "FLETCHING",
-   "tip": "Every 100 offerings give one research point and one chance at the knife. For 350 points you can also buy it. Better logs give more offerings: 20 per totem with oak, 30 with willow, 40 with maple."
+   "tip": "Every 100 offerings give one research point and one chance at the knife. For 350 points you can also buy it. A totem brings 20 offerings with oak, 30 with willow, 40 with maple and 65 with yew.",
+   "adviceSkills": {
+    "FLETCHING": 50
+   }
   },
   {
    "id": "crystal-pickaxe",
@@ -12188,12 +12667,19 @@
    "needs": [
     "diary-falador-medium"
    ],
-   "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill, a prospector helmet, and Attack and Strength of 130 together to enter the Warriors' Guild.",
+   "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill and a prospector helmet.",
    "diary": {
     "tasks": 11,
     "complete": 4464,
     "npc": "Sir Rebral in the courtyard of the White Knights' Castle",
     "count": 6301
+   },
+   "sum": {
+    "skills": [
+     "ATTACK",
+     "STRENGTH"
+    ],
+    "level": 130
    }
   },
   {
@@ -16697,9 +17183,9 @@
     {
      "level": 20,
      "name": "Vale Totems with oak logs",
-     "xph": 34240,
+     "xph": 27150,
      "mode": "ACTIVE",
-     "xp": 320.8,
+     "xp": 271.6,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -16722,16 +17208,19 @@
      "until": 34,
      "wiki": "Fletching training",
      "tool": [
-      31043
+      28140,
+      28142,
+      28143,
+      28145
      ],
-     "toolXph": 37000
+     "toolXph": 34240
     },
     {
      "level": 35,
      "name": "Vale Totems with willow logs",
-     "xph": 81195,
+     "xph": 66130,
      "mode": "ACTIVE",
-     "xp": 761.3,
+     "xp": 661.4,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -16754,9 +17243,12 @@
      "until": 49,
      "wiki": "Fletching training",
      "tool": [
-      31043
+      28140,
+      28142,
+      28143,
+      28145
      ],
-     "toolXph": 87000
+     "toolXph": 81195
     },
     {
      "level": 25,
@@ -16895,9 +17387,9 @@
     {
      "level": 50,
      "name": "Vale Totems with maple logs",
-     "xph": 128853,
+     "xph": 105800,
      "mode": "ACTIVE",
-     "xp": 1208,
+     "xp": 1058,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -16919,16 +17411,19 @@
      ],
      "wiki": "Fletching training",
      "tool": [
-      31043
+      28140,
+      28142,
+      28143,
+      28145
      ],
-     "toolXph": 139000
+     "toolXph": 128853
     },
     {
      "level": 65,
      "name": "Vale Totems with yew logs",
-     "xph": 202880,
+     "xph": 171700,
      "mode": "ACTIVE",
-     "xp": 1902,
+     "xp": 1717,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -16952,18 +17447,20 @@
       1411,
       3361
      ],
-     "wiki": "Fletching training",
      "tool": [
-      31043
+      28140,
+      28142,
+      28143,
+      28145
      ],
-     "toolXph": 219000
+     "toolXph": 202880
     },
     {
      "level": 80,
      "name": "Vale Totems with magic logs",
-     "xph": 366592,
+     "xph": 325900,
      "mode": "ACTIVE",
-     "xp": 3436.8,
+     "xp": 3259,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -16987,18 +17484,20 @@
       1411,
       3361
      ],
-     "wiki": "Fletching training",
      "tool": [
-      31043
+      28140,
+      28142,
+      28143,
+      28145
      ],
-     "toolXph": 395000
+     "toolXph": 366592
     },
     {
      "level": 90,
      "name": "Vale Totems with redwood logs",
-     "xph": 400000,
+     "xph": 340000,
      "mode": "ACTIVE",
-     "xp": 3787.2,
+     "xp": 3977,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -17023,9 +17522,12 @@
       3361
      ],
      "tool": [
-      31043
+      28140,
+      28142,
+      28143,
+      28145
      ],
-     "toolXph": 431000
+     "toolXph": 355000
     },
     {
      "level": 70,
@@ -21851,6 +22353,9 @@
    "map": [
     2916,
     3747
+   ],
+   "quests": [
+    "TROLL_STRONGHOLD"
    ]
   },
   {
@@ -27951,7 +28456,10 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "quests": [
+    "CABIN_FEVER"
+   ]
   },
   {
    "id": "sl-zygo",
@@ -28245,7 +28753,10 @@
     "wild": false,
     "thralls": true,
     "solo": false
-   }
+   },
+   "quests": [
+    "TROLL_STRONGHOLD"
+   ]
   },
   {
    "id": "sl-smage",

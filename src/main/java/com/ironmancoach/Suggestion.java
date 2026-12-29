@@ -40,6 +40,8 @@ class Suggestion
 	final List<String> also = new ArrayList<>();
 	/** What the player gets at the same time, otherwise null. */
 	String together;
+	/** The level of the skill that comes along after an item for which the materials count, otherwise 0. */
+	int after;
 	/** How much of the price the player has saved up, otherwise null. */
 	String saved;
 	/** Kill count and expected kills, otherwise null. */

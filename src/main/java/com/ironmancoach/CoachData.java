@@ -1,5 +1,7 @@
 package com.ironmancoach;
 
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -150,8 +152,10 @@ class CoachData
 	static class Trains
 	{
 		String skill;
-		/** Parts of the names of its methods, and how fast the goals come along there: 1 is the pace of the place. */
+		/** Parts of the names of its methods, and how fast the goals come along there: 1 is the pace of the place. With each it is what one action brings. */
 		Map<String, Double> methods;
+		/** True where getting the materials takes a good part of the time, so everything is counted by the action. */
+		boolean each;
 		/** True when every method is a place of its own, so the card has to tell which one. */
 		boolean apart;
 	}
@@ -398,6 +402,8 @@ class CoachData
 		Map<String, Integer> wear;
 		/** Combat level that is needed, 0 when it does not matter. */
 		int combat;
+		/** Levels that have to add up to something, or null. */
+		Sum sum;
 		int questPoints;
 		List<String> quests;
 		/** Quests that only have to be started. */
@@ -414,6 +420,34 @@ class CoachData
 		List<Integer> map;
 		/** Page on the wiki, null when it is named after the goal. */
 		String wiki;
+	}
+
+	/** Skills that need a number of levels together, unless one of them is 99. */
+	static class Sum
+	{
+		List<String> skills;
+		int level;
+
+		int have(PlayerState state)
+		{
+			return skills.stream().mapToInt(state::level).sum();
+		}
+
+		/** The levels still to train to, where the lowest skill goes first because that is the fastest. Empty when there are enough. */
+		Map<String, Integer> missing(PlayerState state)
+		{
+			final Map<String, Integer> levels = new LinkedHashMap<>();
+			if (skills.stream().anyMatch(skill -> state.level(skill) >= 99))
+			{
+				return levels;
+			}
+			for (int left = level - have(state); left > 0; left--)
+			{
+				final String lowest = Collections.min(skills, Comparator.comparingInt(skill -> levels.getOrDefault(skill, state.level(skill))));
+				levels.merge(lowest, state.level(lowest) + 1, (now, first) -> now + 1);
+			}
+			return levels;
+		}
 	}
 
 	/** One tier of an achievement diary: tasks to do, and then a reward to collect. */

@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IntSummaryStatistics;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -42,8 +43,9 @@ class Advisor
 	/** What is left of the value of a goal for every phase it is too far ahead. */
 	private static final double LATER = 0.5;
 	private static final int LAST_PHASE = 5;
-	/** Part of the value of a phase that can be left behind when the next one starts. */
+	/** Part of the value of a phase that can be left behind when the next one starts, and the most that one goal in it can be worth. */
 	private static final double LEFT_BEHIND = 0.1;
+	private static final int SMALL = 60;
 	/** How much more the reward of a diary counts when only that is left to collect. */
 	private static final double COLLECT = 3;
 	private static final double HOURS_TO_COLLECT = 0.1;
@@ -141,22 +143,31 @@ class Advisor
 			{
 				if (method.name.contains(name))
 				{
-					spots.put(method, new Spot(source.id, share));
+					spots.put(method, source.trains.each ? new Spot(source.id, 1, share) : new Spot(source.id, share, 0));
 				}
 			})));
 	}
 
-	/** The place a method of training belongs to, and how fast its items come along that way. */
+	/** The place a method of training belongs to, how fast its items come along that way, and what one action brings when that is what counts. */
 	private static class Spot
 	{
 		final String source;
 		final double share;
+		final double brings;
 
-		Spot(String source, double share)
+		Spot(String source, double share, double brings)
 		{
 			this.source = source;
 			this.share = share;
+			this.brings = brings;
 		}
+	}
+
+	/** What it takes to get something in a place where the materials count, and the level after that. */
+	private static class Road
+	{
+		double hours;
+		int level;
 	}
 
 	/** Who asks for something. */
@@ -233,6 +244,8 @@ class Advisor
 		int phase;
 		final List<Suggestion> ready = new ArrayList<>();
 		final List<Suggestion> locked = new ArrayList<>();
+		/** Items by their place, that are not worth going for yet but come closer when the player trains there. */
+		final Map<String, String> along = new HashMap<>();
 		final QuestLog log;
 
 		Work(CoachData data, PlayerState state, Mode mode)
@@ -314,7 +327,7 @@ class Advisor
 			{
 				continue;
 			}
-			final Suggestion suggestion = skillSuggestion(plan, state, aim(plan, work), wanted, mode, items);
+			final Suggestion suggestion = skillSuggestion(plan, work, aim(plan, work), wanted, items);
 			if (suggestion != null)
 			{
 				result.add(suggestion);
@@ -333,8 +346,8 @@ class Advisor
 		{
 			final int now = phase;
 			final int all = data.goals.stream().filter(goal -> goal.phase == now && goal.diary == null).mapToInt(goal -> goal.value).sum();
-			final int open = work.open.values().stream().filter(goal -> goal.phase == now && goal.diary == null).mapToInt(goal -> goal.value).sum();
-			if (open > all * LEFT_BEHIND)
+			final IntSummaryStatistics open = work.open.values().stream().filter(goal -> goal.phase == now && goal.diary == null).mapToInt(goal -> goal.value).summaryStatistics();
+			if (open.getSum() > all * LEFT_BEHIND || open.getMax() > SMALL)
 			{
 				break;
 			}
@@ -405,6 +418,8 @@ class Advisor
 		final Map<String, Integer> all = new LinkedHashMap<>(advice);
 		skills.forEach((skill, level) -> all.merge(skill, level, Math::max));
 		orEmpty(goal.wear).forEach((skill, level) -> all.merge(skill, level, Math::max));
+		final Map<String, Integer> sum = goal.sum == null ? Collections.emptyMap() : goal.sum.missing(state);
+		sum.forEach((skill, level) -> all.merge(skill, level, Math::max));
 		final boolean early = tooEarly(all, state);
 		final boolean weak = tooWeak(advice, state);
 		final boolean pinned = work.own.contains(goal.id);
@@ -438,6 +453,11 @@ class Advisor
 				addLevel(work, skill, level, levels, goal.name, rank);
 			}
 		});
+		if (!sum.isEmpty())
+		{
+			missing.add(goal.sum.level + " " + goal.sum.skills.stream().map(Advisor::skillName).collect(Collectors.joining(" and ")) + " together (you have " + goal.sum.have(state) + ")");
+			sum.forEach((skill, level) -> addLevel(work, skill, level, levels, goal.name, rank));
+		}
 		orEmpty(goal.wear).forEach((skill, level) ->
 		{
 			if (state.level(skill) < level && skills.getOrDefault(skill, 0) < level)
@@ -449,6 +469,8 @@ class Advisor
 				addLevel(work, skill, level, levels, "using " + goal.name, rank);
 			}
 		});
+		// A quest that opens a place to train is of use as soon as the player has the levels to train there.
+		final boolean canTrain = source != null && source.trains != null && skills.entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue());
 		for (String quest : quests)
 		{
 			if (!state.finishedQuests.contains(quest))
@@ -456,7 +478,7 @@ class Advisor
 				final int first = work.log.chain(quest).size() - 1;
 				missing.add(work.log.name(quest) + (first > 0 ? ", with " + first + (first == 1 ? " quest" : " quests") + " to do first" : ""));
 				distance += first;
-				if (!early || pinned)
+				if (!early || pinned || canTrain)
 				{
 					addQuest(work, quest, passed, goal.name, rank);
 				}
@@ -497,6 +519,11 @@ class Advisor
 		if (missing.isEmpty())
 		{
 			return false;
+		}
+		if ((early || weak) && missing.size() == 1 && source != null)
+		{
+			// Nothing forbids it, so it does come along with training there.
+			work.along.merge(source.id, goal.name, (first, next) -> first + ", " + next);
 		}
 		if (easierFirst && missing.size() == 1 && !pinned)
 		{
@@ -980,7 +1007,10 @@ class Advisor
 			else if (kills > 0)
 			{
 				final int points = source.pointsPerWin(state);
-				s.hours += kills / (own != null ? own : source.perHour * points);
+				final Road road = own == null && source.trains != null && source.trains.each ? road(source, kills, state) : null;
+				s.hours += road != null ? road.hours : kills / (own != null ? own : source.perHour * points);
+				s.after = road == null ? 0 : road.level;
+				s.wikiPace &= road == null;
 				final Integer kc = state.killCounts.get(source.id);
 				s.kills = "About " + number(kills) + " " + (source.unit == null ? "kills" : source.unit) + (goal.inOrder && source.unit != null ? " to go" : " on average") + (kc == null ? "" : " (your count: " + number(kc) + ")") + luck(goal, left, kc);
 				final CoachData.Level level = source.level(state);
@@ -1005,7 +1035,7 @@ class Advisor
 				break;
 			}
 			s.hours = Math.max(1, s.hours - step.hours);
-			s.kills = null;
+			s.kills = costsPoints(goal, state) ? s.kills : null;
 		}
 
 		s.score = score(value(goal, work) + work.bonus.getOrDefault(goal.id, 0.0), s.hours) * factor;
@@ -1221,8 +1251,10 @@ class Advisor
 		}
 	}
 
-	private Suggestion skillSuggestion(CoachData.SkillPlan plan, PlayerState state, Aim aim, boolean isWanted, Mode mode, Map<String, Suggestion> items)
+	private Suggestion skillSuggestion(CoachData.SkillPlan plan, Work work, Aim aim, boolean isWanted, Map<String, Suggestion> items)
 	{
+		final PlayerState state = work.state;
+		final Mode mode = work.mode;
 		final int level = state.level(plan.skill);
 		if (level >= 99)
 		{
@@ -1344,10 +1376,9 @@ class Advisor
 		s.score = score(value, s.hours) + first(s.key, aim.pinned, state);
 		final Spot spot = spots.get(best.method);
 		final Suggestion item = spot == null ? null : items.get(spot.source);
-		if (item != null)
-		{
-			s.together = "You also get closer to: " + Stream.concat(Stream.of(item.title), item.also.stream()).map(title -> title.replaceFirst(COUNT, "")).collect(Collectors.joining(", ")) + ".";
-		}
+		final String closer = spot == null ? null : item == null ? work.along.get(spot.source)
+			: Stream.concat(Stream.of(item.title), item.also.stream()).map(title -> title.replaceFirst(COUNT, "")).collect(Collectors.joining(", "));
+		s.together = closer == null ? null : "You also get closer to: " + closer + ".";
 		if (!onlyTime)
 		{
 			// The slower way is only there for the item, so the skill itself does not become less urgent, or more.
@@ -1401,9 +1432,52 @@ class Advisor
 				item.where = way.method.name + ".";
 				item.map = way.method.map;
 			}
-			final int level = levelAfter(plan, spot, state, item.hours);
+			final int level = item.after > 0 ? item.after : levelAfter(plan, spot, state, item.hours);
 			item.together = "You also train " + skillName(plan.skill) + " here" + (level > state.level(plan.skill) ? ", to about level " + level : "") + ".";
 		});
+	}
+
+	/** The time to get this much in a place, materials and all, with better ones as the level goes up. Null when the player cannot train there. */
+	private Road road(CoachData.Source source, double amount, PlayerState state)
+	{
+		final String skill = source.trains.skill;
+		final CoachData.SkillPlan plan = data.skills.stream().filter(other -> other.skill.equals(skill)).findFirst().orElseThrow(IllegalStateException::new);
+		final List<CoachData.Method> here = plan.methods.stream().filter(method -> isIn(source, method) && opened(method, state)).collect(Collectors.toList());
+		final Road road = new Road();
+		road.level = state.level(skill);
+		int xp = Math.max(xpFor(road.level), state.xp.getOrDefault(skill, 0));
+		double left = amount;
+		while (left > 0)
+		{
+			final int level = road.level;
+			final List<CoachData.Method> open = here.stream().filter(method -> level >= method.level && (method.until == 0 || level <= method.until)).collect(Collectors.toList());
+			// Up to the level where something better opens.
+			final int next = here.stream().mapToInt(method -> method.level).filter(other -> other > level).min().orElse(100);
+			final int step = next > 99 ? xpFor(99) : xpFor(next) - xp;
+			final Training way = ways(plan, open, level, step, state, Mode.ALL).stream().filter(other -> isIn(source, other.method))
+				.max(Comparator.comparingDouble(other -> brings(other.method) / other.hours)).orElse(null);
+			if (way == null)
+			{
+				return null;
+			}
+			final int needed = (int) Math.ceil(Math.min(step, left / brings(way.method)));
+			road.hours += new Training(way.method, null, needed, state).hours;
+			left -= needed * brings(way.method);
+			xp += needed;
+			road.level = levelFor(xp);
+		}
+		return road;
+	}
+
+	private boolean isIn(CoachData.Source source, CoachData.Method method)
+	{
+		return spots.containsKey(method) && spots.get(method).source.equals(source.id);
+	}
+
+	/** What one XP of this method brings of the items of its place. */
+	private double brings(CoachData.Method method)
+	{
+		return spots.get(method).brings / method.xp;
 	}
 
 	/** The level after this many hours in one place, where training gets faster along the way. */
@@ -1585,6 +1659,11 @@ class Advisor
 		{
 			final CoachData.Source source = sources.get(part.source);
 			orEmpty(part.skills).forEach((skill, level) -> skills.merge(skill, level, Math::max));
+			orEmpty(part.wear).forEach((skill, level) -> skills.merge(skill, level, Math::max));
+			if (part.sum != null)
+			{
+				part.sum.missing(state).forEach((skill, level) -> skills.merge(skill, level, Math::max));
+			}
 			quests.addAll(orEmpty(part.quests));
 			orEmpty(part.started).stream().filter(quest -> !log.isStarted(quest)).forEach(quest -> quests.addAll(log.before(quest)));
 			if (source != null)
