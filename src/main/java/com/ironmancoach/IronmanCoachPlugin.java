@@ -650,7 +650,8 @@ public class IronmanCoachPlugin extends Plugin
 		for (CoachData.Store store : data.stores)
 		{
 			// An empty one was opened as well.
-			if ((store.accounts == null || store.accounts.contains(account())) && !stores.containsKey(store.name) && configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_STORE + store.container) != null)
+			if ((store.accounts == null || store.accounts.contains(account())) && !stores.containsKey(store.name)
+				&& configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_STORE + store.container) != null)
 			{
 				final Map<Integer, Integer> items = new HashMap<>();
 				loadQuantities(KEY_STORE + store.container, items);
