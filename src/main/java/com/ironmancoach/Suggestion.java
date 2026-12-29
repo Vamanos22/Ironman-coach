@@ -22,6 +22,8 @@ class Suggestion
 	int icon = -1;
 	/** Skill enum name for skills, otherwise null. */
 	String skill;
+	/** The level the card is for, 0 when it is not a skill. */
+	int level;
 	/** Hard requirements that are not met. */
 	final List<String> missing = new ArrayList<>();
 	/** Recommended stats and items that are not met. */

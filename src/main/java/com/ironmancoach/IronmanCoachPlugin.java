@@ -207,7 +207,7 @@ public class IronmanCoachPlugin extends Plugin
 	private final Map<Skill, XpPace> xpPaces = new EnumMap<>(Skill.class);
 	private WorldMapPoint mapPoint;
 	private BufferedImage icon;
-	private Set<String> hidden = new HashSet<>();
+	private Hidden hidden = new Hidden();
 	private final Set<String> finishedQuests = new HashSet<>();
 	/** Runs that were still growing at the last check, so a notification comes only once. */
 	private final Set<String> growing = new HashSet<>();
@@ -236,9 +236,15 @@ public class IronmanCoachPlugin extends Plugin
 		panel = new CoachPanel(data, advisor, itemManager, skillIconManager, new CoachPanel.Actions()
 		{
 			@Override
-			public void hide(String key)
+			public void hide(Suggestion suggestion)
 			{
-				clientThread.invoke(() -> IronmanCoachPlugin.this.hide(key));
+				clientThread.invoke(() -> IronmanCoachPlugin.this.hide(suggestion));
+			}
+
+			@Override
+			public void unhide(String key)
+			{
+				clientThread.invoke(() -> IronmanCoachPlugin.this.unhide(key));
 			}
 
 			@Override
@@ -421,7 +427,7 @@ public class IronmanCoachPlugin extends Plugin
 		bankGear = new HashSet<>();
 		week = null;
 		bankOpened = false;
-		hidden = new HashSet<>();
+		hidden = new Hidden();
 		finishedQuests.clear();
 		growing.clear();
 		paces.clear();
@@ -535,7 +541,7 @@ public class IronmanCoachPlugin extends Plugin
 	private void loadProfile()
 	{
 		profileLoaded = true;
-		hidden = new HashSet<>(load(KEY_HIDDEN));
+		hidden = Hidden.parse(load(KEY_HIDDEN));
 		if (bankItems != null)
 		{
 			saveBank();
@@ -814,7 +820,18 @@ public class IronmanCoachPlugin extends Plugin
 				state.varbits.add(varbit);
 			}
 		}
-		state.hidden.addAll(hidden);
+		if (profileLoaded && hidden.bringBack(state.levels))
+		{
+			save(KEY_HIDDEN, hidden.save());
+		}
+		hidden.all().forEach((key, level) ->
+		{
+			state.hidden.add(key);
+			if (level > 0)
+			{
+				state.hiddenUntil.put(key, level);
+			}
+		});
 		state.pinned = pinned;
 		for (CoachData.Source source : data.sources)
 		{
@@ -1076,11 +1093,29 @@ public class IronmanCoachPlugin extends Plugin
 		}
 	}
 
-	private void hide(String key)
+	private void hide(Suggestion suggestion)
 	{
-		if (profileLoaded && hidden.add(key))
+		if (!profileLoaded)
 		{
-			save(KEY_HIDDEN, hidden);
+			return;
+		}
+		hidden.add(suggestion.key, suggestion.level);
+		save(KEY_HIDDEN, hidden.save());
+		if (suggestion.key.equals(pinned))
+		{
+			// Something you do not want to see is no longer your goal; this refreshes as well.
+			pin(suggestion.key);
+			return;
+		}
+		refresh();
+	}
+
+	private void unhide(String key)
+	{
+		if (profileLoaded)
+		{
+			hidden.remove(key);
+			save(KEY_HIDDEN, hidden.save());
 			refresh();
 		}
 	}
@@ -1139,7 +1174,7 @@ public class IronmanCoachPlugin extends Plugin
 		if (profileLoaded)
 		{
 			hidden.clear();
-			save(KEY_HIDDEN, hidden);
+			save(KEY_HIDDEN, hidden.save());
 			refresh();
 		}
 	}

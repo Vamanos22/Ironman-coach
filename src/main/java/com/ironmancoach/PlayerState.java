@@ -21,6 +21,8 @@ class PlayerState
 	final Set<Integer> varbits = new HashSet<>();
 	/** Suggestions the player marked as done or not wanted. */
 	final Set<String> hidden = new HashSet<>();
+	/** The level at which a hidden skill comes back. */
+	final Map<String, Integer> hiddenUntil = new HashMap<>();
 	/** Key of the suggestion the player set as goal, or null. */
 	String pinned;
 	/** The player's own completions per hour, per source id. */

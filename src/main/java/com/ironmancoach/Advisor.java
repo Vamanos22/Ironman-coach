@@ -673,6 +673,26 @@ class Advisor
 		return new ArrayList<>(best.values());
 	}
 
+	/** What a hidden card is called, or null when it no longer exists or is done. */
+	String title(String key, PlayerState state)
+	{
+		final String id = key.substring(key.indexOf(':') + 1);
+		if (key.startsWith("skill:"))
+		{
+			return skillName(id);
+		}
+		if (key.startsWith("quest:"))
+		{
+			final CoachData.QuestInfo quest = data.quests.get(id);
+			if (quest == null || state.finishedQuests.contains(id))
+			{
+				return null;
+			}
+			return quest.name == null ? questName(id) : quest.name;
+		}
+		return data.goals.stream().filter(goal -> key(goal).equals(key) && !isDone(goal, state)).map(goal -> goal.name).findFirst().orElse(null);
+	}
+
 	private CoachData.Goal goal(String key)
 	{
 		return data.goals.stream().filter(goal -> key(goal).equals(key)).findFirst().orElseThrow(IllegalStateException::new);
@@ -713,7 +733,7 @@ class Advisor
 	/** True when this combat skill is better trained with Slayer tasks. */
 	private static boolean alongSlayer(String skill, Demand demand, PlayerState state)
 	{
-		return MELEE.contains(skill) && state.level(skill) >= SLAYER_FROM && state.level("SLAYER") < state.level(skill)
+		return MELEE.contains(skill) && state.level(skill) >= SLAYER_FROM && state.level("SLAYER") < state.level(skill) && !state.hidden.contains("skill:SLAYER")
 			&& first("skill:" + skill, demand, state) == 0;
 	}
 
@@ -814,6 +834,7 @@ class Advisor
 		s.type = Suggestion.Type.SKILL;
 		s.key = "skill:" + plan.skill;
 		s.skill = plan.skill;
+		s.level = target;
 		s.title = skillName(plan.skill) + " " + level + " to " + target;
 		s.where = first + name(best, state) + ", about " + rate(best, xpLeft, state) + ".";
 		s.why = why;

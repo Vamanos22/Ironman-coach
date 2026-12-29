@@ -50,6 +50,7 @@ class CoachPanel extends PluginPanel
 	private static final int FULL_TEXT = 155;
 	private static final int WIDE_TEXT = 112;
 	private static final int NARROW_TEXT = 98;
+	private static final int HIDDEN_TEXT = 110;
 	private static final int PER_LIST = 4;
 	/** From this number of trips the supplies are fine. */
 	private static final int FEW_TRIPS = 5;
@@ -62,7 +63,10 @@ class CoachPanel extends PluginPanel
 	/** What the buttons do. Called on the Swing thread. */
 	interface Actions
 	{
-		void hide(String key);
+		void hide(Suggestion suggestion);
+
+		/** Brings back one hidden card. */
+		void unhide(String key);
 
 		void unhideAll();
 
@@ -150,6 +154,7 @@ class CoachPanel extends PluginPanel
 	/** The place the player is going to, or null. */
 	private String going;
 	private boolean active;
+	private boolean showHidden;
 	/** The last upgrades, and everything they depend on. */
 	private List<GearAdvisor.Upgrade> lastUpgrades;
 	private List<Object> lastUpgradesFor;
@@ -365,11 +370,43 @@ class CoachPanel extends PluginPanel
 		}
 		addList("NOT READY YET", all, Suggestion.Type.LOCKED);
 
-		if (!state.hidden.isEmpty())
-		{
-			content.add(button("Show " + state.hidden.size() + " hidden", "Bring back everything you have hidden", actions::unhideAll));
-		}
+		addHidden();
 		content.add(text("Right-click a card for more. Times are averages; drops can take much longer.", ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+	}
+
+	/** What the player has hidden, to bring back one by one or all at once. */
+	private void addHidden()
+	{
+		final List<String> hidden = state.hidden.stream().filter(key -> advisor.title(key, state) != null)
+			.sorted(Comparator.comparing(key -> advisor.title(key, state))).collect(Collectors.toList());
+		if (hidden.isEmpty())
+		{
+			return;
+		}
+		content.add(button(showHidden ? "Close the hidden list" : hidden.size() + " hidden", "See what you have hidden, and bring it back", () ->
+		{
+			showHidden = !showHidden;
+			rebuild();
+		}));
+		if (!showHidden)
+		{
+			return;
+		}
+		final JPanel list = box();
+		for (String key : hidden)
+		{
+			final Integer level = state.hiddenUntil.get(key);
+			final JPanel row = new JPanel(new BorderLayout(4, 0));
+			row.setOpaque(false);
+			row.add(text(advisor.title(key, state) + (level == null ? "" : ", until level " + level), SOFT, HIDDEN_TEXT), BorderLayout.CENTER);
+			row.add(button("Show", "Bring this one back", () -> actions.unhide(key)), BorderLayout.EAST);
+			list.add(row);
+		}
+		content.add(list);
+		if (hidden.size() > 1)
+		{
+			content.add(button("Bring back all " + hidden.size(), "Bring back everything you have hidden", actions::unhideAll));
+		}
 	}
 
 	/** The current Slayer task and the runs, whatever the chosen mode is. */
@@ -505,13 +542,13 @@ class CoachPanel extends PluginPanel
 			map.setEnabled(s.map != null);
 			buttons.add(map);
 			buttons.add(button(goal ? "Unset goal" : "Set goal", "Goals come first", () -> actions.pin(s.key)));
-			buttons.add(button("Hide", "Already have it, or do not want it", () -> actions.hide(s.key)));
+			buttons.add(button("Hide", hideTip(s), () -> actions.hide(s)));
 			card.add(buttons, BorderLayout.SOUTH);
 		}
 		else
 		{
 			card.setToolTipText(tooltip(s, does(s)));
-			final JButton hide = button("x", "Already have it, or do not want it", () -> actions.hide(s.key));
+			final JButton hide = button("x", hideTip(s), () -> actions.hide(s));
 			hide.setPreferredSize(new Dimension(18, 18));
 			final JPanel corner = new JPanel(new BorderLayout());
 			corner.setOpaque(false);
@@ -628,6 +665,11 @@ class CoachPanel extends PluginPanel
 		}
 	}
 
+	private static String hideTip(Suggestion s)
+	{
+		return s.level > 0 ? "Hide until level " + s.level : "Already have it, or do not want it";
+	}
+
 	private JPopupMenu menu(Suggestion s)
 	{
 		final JPopupMenu menu = new JPopupMenu();
@@ -641,7 +683,7 @@ class CoachPanel extends PluginPanel
 			addItem(menu, "Show on world map", () -> actions.showOnMap(s));
 		}
 		addItem(menu, "Open on the OSRS Wiki", () -> openWiki(s));
-		addItem(menu, "Hide", () -> actions.hide(s.key));
+		addItem(menu, "Hide", () -> actions.hide(s));
 		return menu;
 	}
 
