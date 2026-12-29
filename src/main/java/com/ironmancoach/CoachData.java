@@ -100,6 +100,8 @@ class CoachData
 		double perHour;
 		/** Boss name in the game's kill count message, or null when loot has to be counted instead. */
 		String kc;
+		/** True when a whole world shares one chance on the best drops, so the kills of the player alone say nothing about when he gets them. */
+		boolean shared;
 		/** Name of the npc whose loot is counted. */
 		String npc;
 		String mode;

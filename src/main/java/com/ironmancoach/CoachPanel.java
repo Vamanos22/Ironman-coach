@@ -1271,7 +1271,7 @@ class CoachPanel extends PluginPanel
 		{
 			content.add(text(source.kit.note, SOFT, FULL_TEXT));
 		}
-		if (plan.slots.size() < InventoryAdvisor.SIZE)
+		if (plan.slots.size() < InventoryAdvisor.SIZE && (source.kit.note == null || !source.kit.note.contains("other slots")))
 		{
 			content.add(text("The empty slots are for loot, or more of the same.", SOFT, FULL_TEXT));
 		}

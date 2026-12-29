@@ -6290,7 +6290,7 @@
   {
    "id": "zalcano",
    "name": "Zalcano",
-   "group": "Minigames",
+   "group": "Bosses",
    "perHour": 48,
    "mode": "ACTIVE",
    "taskOnly": false,
@@ -6301,7 +6301,8 @@
    ],
    "wiki": "Money making guide/Killing Zalcano (Experience)",
    "skills": {
-    "MINING": 70
+    "MINING": 70,
+    "SMITHING": 70
    },
    "quests": [
     "SONG_OF_THE_ELVES"
@@ -6312,7 +6313,282 @@
      "Zalcano": 1
     }
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "achievements": "zalcano",
+   "shared": true,
+   "outfit": [
+    {
+     "name": "Pickaxe",
+     "items": [
+      23680,
+      13243,
+      25063,
+      30345,
+      13244,
+      25369,
+      30346,
+      11920,
+      12797,
+      23677,
+      25376,
+      30351,
+      1275
+     ]
+    },
+    {
+     "name": "Varrock armour",
+     "items": [
+      13107,
+      13106,
+      13105,
+      13104,
+      11854,
+      11855,
+      13583,
+      13584,
+      13595,
+      13596,
+      13607,
+      13608,
+      13619,
+      13620,
+      13631,
+      13632,
+      13671,
+      13672,
+      21067,
+      21069,
+      24749,
+      24751,
+      25075,
+      25077,
+      27450,
+      27452,
+      30051,
+      30053,
+      35045,
+      35047,
+      12014,
+      29474,
+      25551
+     ]
+    },
+    {
+     "name": "Celestial ring",
+     "items": [
+      25545,
+      25541,
+      25543,
+      25539
+     ]
+    },
+    {
+     "name": "Regen bracelet",
+     "items": [
+      11133,
+      11858,
+      11859,
+      13587,
+      13588,
+      13599,
+      13600,
+      13611,
+      13612,
+      13623,
+      13624,
+      13635,
+      13636,
+      13675,
+      13676,
+      21073,
+      21075,
+      24755,
+      24757,
+      25081,
+      25083,
+      27456,
+      27458,
+      30057,
+      30059,
+      35051,
+      35053
+     ]
+    },
+    {
+     "name": "Graceful hood",
+     "items": [
+      11850,
+      11851,
+      13579,
+      13580,
+      13591,
+      13592,
+      13603,
+      13604,
+      13615,
+      13616,
+      13627,
+      13628,
+      13667,
+      13668,
+      21061,
+      21063,
+      24743,
+      24745,
+      25069,
+      25071,
+      27444,
+      27446,
+      30045,
+      30047,
+      35039,
+      35041,
+      12013,
+      29472,
+      25549,
+      10828
+     ]
+    },
+    {
+     "name": "Graceful cape",
+     "items": [
+      13280,
+      13342,
+      9793,
+      9772,
+      11852,
+      11853,
+      13581,
+      13582,
+      13593,
+      13594,
+      13605,
+      13606,
+      13617,
+      13618,
+      13629,
+      13630,
+      13669,
+      13670,
+      21064,
+      21066,
+      24746,
+      24748,
+      25072,
+      25074,
+      27447,
+      27449,
+      30048,
+      30050,
+      35042,
+      35044
+     ]
+    },
+    {
+     "name": "Graceful legs",
+     "items": [
+      11856,
+      11857,
+      13585,
+      13586,
+      13597,
+      13598,
+      13609,
+      13610,
+      13621,
+      13622,
+      13633,
+      13634,
+      13673,
+      13674,
+      21070,
+      21072,
+      24752,
+      24754,
+      25078,
+      25080,
+      27453,
+      27455,
+      30054,
+      30056,
+      35048,
+      35050,
+      12015,
+      29476,
+      25553
+     ]
+    },
+    {
+     "name": "Graceful boots",
+     "items": [
+      11860,
+      11861,
+      13589,
+      13590,
+      13601,
+      13602,
+      13613,
+      13614,
+      13625,
+      13626,
+      13637,
+      13638,
+      13677,
+      13678,
+      21076,
+      21078,
+      24758,
+      24760,
+      25084,
+      25086,
+      27459,
+      27461,
+      30060,
+      30062,
+      35054,
+      35056,
+      88,
+      12016,
+      29478,
+      25555
+     ]
+    }
+   ],
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 8,
+    "items": [
+     {
+      "supply": "minepick",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "stamina",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "prifteleport",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "pouch",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Leave the other slots empty for tephra and loot. Saradomin brews are as good as food here. Crefydd in Prifddinas can set your respawn point there for free."
+   }
   },
   {
    "id": "foundry",
@@ -7959,7 +8235,7 @@
     "AGILITY": 50
    },
    "phase": 3,
-   "tip": "Making it takes 50 crystal shards per seed and 70 to 74 Smithing and Crafting. Conwenna and Reese do it for you for 60 shards more per piece."
+   "tip": "Making it takes 50 crystal shards per seed and 70 to 74 Smithing and Crafting. Conwenna and Reese do it for you for 60 shards more per piece. Zalcano gives 1 to 3 shards for every kill."
   },
   {
    "id": "blowpipe",
@@ -11274,7 +11550,8 @@
       28226,
       30347,
       30348,
-      30352
+      30352,
+      28223
      ],
      "rate": 128
     }
@@ -11384,7 +11661,7 @@
    "name": "Crystal pickaxe",
    "icon": 23680,
    "value": 30,
-   "why": "The fastest pickaxe.",
+   "why": "The fastest pickaxe, about 3% faster than a dragon one.",
    "hours": 0,
    "inOrder": false,
    "parts": [
@@ -11393,7 +11670,7 @@
       23680,
       23682
      ],
-     "rate": 820
+     "rate": 3077
     }
    ],
    "source": "zalcano",
@@ -11404,7 +11681,63 @@
    "skills": {
     "MINING": 71
    },
-   "tip": "You need a crystal tool seed. The whole team shares one chance of 1 in 205 per kill; this counts a team of four. Making the pickaxe takes 120 crystal shards with 76 Crafting and 76 Smithing, or 180 without."
+   "tip": "It takes a crystal tool seed. All players together share one chance of 1 in 205 per kill: this counts a busy world with 15 of them. In a small team your part is bigger, but a kill takes longer. Making the pickaxe takes 120 crystal shards with 76 Crafting and 76 Smithing, or 180 without. Wielding it takes 70 Attack and 50 Agility."
+  },
+  {
+   "id": "crystal-axe",
+   "name": "Crystal axe",
+   "icon": 23673,
+   "value": 30,
+   "why": "The fastest axe, about 4.5% faster than a dragon one.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      23673,
+      23675,
+      28220,
+      28223
+     ],
+     "rate": 3077
+    }
+   ],
+   "source": "zalcano",
+   "training": "WOODCUTTING",
+   "needs": [
+    "dragon-axe"
+   ],
+   "skills": {
+    "WOODCUTTING": 71
+   },
+   "tip": "It takes a crystal tool seed. All players together share one chance of 1 in 205 per kill: this counts a busy world with 15 of them. In a small team your part is bigger, but a kill takes longer. Making the axe takes 120 crystal shards with 76 Crafting and 76 Smithing, or 180 without. Wielding it takes 70 Attack and 50 Agility."
+  },
+  {
+   "id": "crystal-harpoon",
+   "name": "Crystal harpoon",
+   "icon": 23762,
+   "value": 30,
+   "why": "Catches 12.5% more than a dragon harpoon.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      23762,
+      23764
+     ],
+     "rate": 3077
+    }
+   ],
+   "source": "zalcano",
+   "training": "FISHING",
+   "needs": [
+    "dragon-harpoon"
+   ],
+   "skills": {
+    "FISHING": 71
+   },
+   "tip": "It takes a crystal tool seed. All players together share one chance of 1 in 205 per kill: this counts a busy world with 15 of them. In a small team your part is bigger, but a kill takes longer. Making the harpoon takes 120 crystal shards with 76 Crafting and 76 Smithing, or 180 without. Wielding it takes 70 Attack and 50 Agility."
   },
   {
    "id": "prospector",
@@ -19465,11 +19798,12 @@
     {
      "level": 70,
      "name": "Zalcano in Prifddinas, with her resource drops turned off",
-     "xph": 50000,
+     "xph": 52800,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "SONG_OF_THE_ELVES",
-     "wiki": "Zalcano/Strategies"
+     "wiki": "Money making guide/Killing Zalcano (Experience)",
+     "source": "zalcano"
     }
    ],
    "milestones": [
@@ -35077,6 +35411,25 @@
      1231,
      1215
     ]
+   }
+  ],
+  "prifteleport": [
+   {
+    "name": "Eternal teleport crystal",
+    "ids": [
+     23946
+    ]
+   },
+   {
+    "name": "Teleport crystal",
+    "ids": [
+     13102,
+     6099,
+     6100,
+     6101,
+     6102
+    ],
+    "usual": true
    }
   ]
  },

@@ -144,7 +144,12 @@ class InventoryAdvisor
 	/** What to bring to a minigame where fighting is not the point. */
 	Plan minigame()
 	{
-		GearAdvisor.worn(main).forEach(item -> packed.add(item.name));
+		// What is worn does not have to come along in the inventory as well, whatever version of it that is.
+		GearAdvisor.worn(main).forEach(item ->
+		{
+			packed.add(item.name);
+			data.supplies.values().forEach(kinds -> kinds.stream().filter(kind -> kind.ids.contains(item.id)).forEach(kind -> packed.add(kind.name)));
+		});
 		source.kit.items.forEach(this::bring);
 		if (source.kit.food > 0)
 		{

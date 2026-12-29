@@ -1052,7 +1052,7 @@ class Advisor
 		if (source != null)
 		{
 			final double kills = kills(goal, left);
-			final Double own = state.pace.get(source.id);
+			final Double own = source.shared ? null : state.pace.get(source.id);
 			final double pace = own != null ? own : Damage.perHour(source, state);
 			s.ownPace = own != null;
 			s.gearPace = own == null && Damage.isLimit(source, state);
@@ -1081,7 +1081,7 @@ class Advisor
 				s.after = road == null ? 0 : road.level;
 				s.wikiPace &= road == null;
 				final Integer kc = state.killCounts.get(source.id);
-				s.kills = "About " + number(kills) + " " + (source.unit == null ? "kills" : source.unit) + (goal.inOrder && source.unit != null ? " to go" : " on average") + (kc == null ? "" : " (your count: " + number(kc) + ")") + luck(goal, left, kc);
+				s.kills = "About " + number(kills) + " " + (source.unit == null ? "kills" : source.unit) + (goal.inOrder && source.unit != null ? " to go" : " on average") + (kc == null ? "" : " (your count: " + number(kc) + ")") + (source.shared ? "" : luck(goal, left, kc));
 				final CoachData.Level level = source.level(state);
 				if (level != null)
 				{
