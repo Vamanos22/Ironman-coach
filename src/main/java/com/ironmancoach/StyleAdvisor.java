@@ -12,7 +12,8 @@ class StyleAdvisor
 
 	enum Verdict
 	{
-		BEST("Best choice"), GOOD("Also good"), GROUP("Fastest on groups"), SLOWER("Works, but slower"), WEAK("Weak with your gear"), AVOID("Better not"), NO_WEAPON("You have no weapon for this"), BLOCKED("Does not work");
+		BEST("Best choice"), GOOD("Also good"), GROUP("Fastest on groups"), SLOWER("Works, but slower"), WEAK("Weak with your gear"), AVOID("Better not"), NO_AMMO("You have nothing to fire with your weapon"),
+		NO_WEAPON("You have no weapon for this"), BLOCKED("Does not work");
 
 		final String text;
 
@@ -55,7 +56,8 @@ class StyleAdvisor
 			option.text = choice == GearAdvisor.Choice.BARRAGE ? source.target.barrage : notes == null ? null : notes.text;
 			option.setup = gear.best(state.gear);
 			option.dps = option.setup == null ? 0 : gear.overall(option.setup);
-			option.verdict = notes != null && notes.blocked ? Verdict.BLOCKED : option.setup == null ? Verdict.NO_WEAPON
+			option.verdict = notes != null && notes.blocked ? Verdict.BLOCKED
+				: option.setup == null ? gear.lacksAmmo(state.gear) ? Verdict.NO_AMMO : Verdict.NO_WEAPON
 				: notes != null && notes.avoid ? Verdict.AVOID : null;
 			if (choice == GearAdvisor.Choice.BARRAGE && option.setup != null)
 			{

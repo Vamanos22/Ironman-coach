@@ -123,7 +123,6 @@
     "standard": 45,
     "heavy": 45,
     "size": 6,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Without the elite Kourend diary you need boots of stone, brimstone or granite here.",
@@ -275,7 +274,6 @@
     "standard": 100,
     "heavy": 100,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 600,
@@ -296,7 +294,8 @@
      }
     },
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "fireproof": true
    },
    "group": "Bosses",
    "kit": {
@@ -358,7 +357,6 @@
     "standard": 300,
     "heavy": 300,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 255,
@@ -440,7 +438,6 @@
     "standard": 900,
     "heavy": 900,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Wear a slayer helmet or face mask.",
@@ -513,7 +510,6 @@
     "standard": 20,
     "heavy": 10,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -576,7 +572,6 @@
     "standard": 44,
     "heavy": 44,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -657,7 +652,6 @@
     "standard": 218,
     "heavy": 218,
     "size": 7,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Bring an anti-venom.",
@@ -756,7 +750,6 @@
     "standard": 20,
     "heavy": 20,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -832,7 +825,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Bring a second style: they switch their protection prayer. This is your strongest one.",
@@ -925,10 +917,9 @@
     "standard": 150,
     "heavy": 90,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Bring a second style: they switch their protection prayer. This is your strongest one.",
+    "note": "Bring a second style: they switch their protection prayer. This is your strongest one. At the start and after every fire bomb its shield is down for one attack: a slow crush weapon, a ballista or crossbow on accurate, or a spell then does a lot more.",
     "hp": 600,
     "floor": 0,
     "demonbane": 100,
@@ -1014,7 +1005,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 150,
@@ -1243,7 +1233,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Bring magic for the green and red forms, and ranged for the blue form.",
@@ -1381,7 +1370,6 @@
     "standard": 26,
     "heavy": 26,
     "size": 7,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "You need dragonfire protection: a super antifire, or a shield with an antifire.",
@@ -1524,7 +1512,6 @@
     "standard": 56,
     "heavy": 56,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Bring magic for its melee form, and something that drains prayer for the shield.",
@@ -1659,7 +1646,6 @@
     "standard": 90,
     "heavy": 90,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Wear a Bandos item to stay safe from the minions.",
@@ -1730,7 +1716,6 @@
     "standard": 100,
     "heavy": 75,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -1814,7 +1799,6 @@
     "standard": 80,
     "heavy": 80,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -1944,7 +1928,6 @@
     "standard": 190,
     "heavy": 150,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Wear a Zaros item.",
@@ -2022,7 +2005,6 @@
     "standard": 500,
     "heavy": 500,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "This setup is for the Blood Moon (slash). Use crush for the Blue Moon and stab for the Eclipse Moon.",
@@ -2048,7 +2030,8 @@
     "severity": 15,
     "itemNotes": {
      "dragonfire shield": "Does 0 to 3% less damage than a dragon defender. Fully charged it can still be better, if its extra defence saves you from having to eat outside the special attack phases."
-    }
+    },
+    "neverBurns": true
    },
    "group": "Bosses",
    "gearName": "Moons of Peril: Blood Moon",
@@ -2161,7 +2144,6 @@
     "standard": 350,
     "heavy": 350,
     "size": 7,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -2233,7 +2215,6 @@
     "standard": 250,
     "heavy": 250,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -2307,7 +2288,6 @@
     "standard": 20,
     "heavy": 20,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -2368,7 +2348,6 @@
     "standard": 20,
     "heavy": -15,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -2448,7 +2427,6 @@
     "standard": 63,
     "heavy": 63,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -2541,7 +2519,6 @@
     "standard": 185,
     "heavy": 165,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -2551,7 +2528,8 @@
     },
     "element": "earth",
     "severity": 15,
-    "note": "You need the quest Fallen From Grace. Turn off auto retaliate."
+    "note": "You need the quest Fallen From Grace. Turn off auto retaliate.",
+    "neverBurns": true
    },
    "kit": {
     "boost": 1,
@@ -2613,7 +2591,6 @@
     "standard": 255,
     "heavy": 255,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -2798,7 +2775,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Which rooms you get is different every time, so leave the switches for rooms you do not have. The Guardians only take damage from a pickaxe. For the Ice demon a demonbane weapon or fire spells are much better than anything else. The Zamorak godsword freezes the big Muttadile, so that it cannot heal.",
@@ -2816,7 +2792,9 @@
       "text": "The style for the head."
      },
      "MAGIC": {
-      "text": "Mostly for the right hand."
+      "text": "For the right hand. The head only takes a third of the damage.",
+      "avoid": true,
+      "factor": 0.3333333333333333
      }
     },
     "element": "earth",
@@ -3091,7 +3069,7 @@
    "target": {
     "traits": [],
     "defence": 150,
-    "magic": 300,
+    "magic": 150,
     "stab": 70,
     "slash": 30,
     "crush": 70,
@@ -3100,14 +3078,13 @@
     "standard": 230,
     "heavy": 230,
     "size": 7,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Drop the salve amulet after Bloat. The Nylocas boss heals from the wrong style, so match its form. In phase 1 of Verzik you use the Dawnbringer from the room, or a melee weapon with many hits. Lowering her Defence does not work in phases 2 and 3. In phase 2, hit the purple nylocas with poison or venom, so that it damages her.",
     "hp": 3500,
     "floor": 150,
     "demonbane": 100,
-    "magicAttack": 80,
+    "magicAttack": 300,
     "flat": 0,
     "choices": {
      "MELEE": {
@@ -3343,11 +3320,10 @@
     "standard": 20,
     "heavy": 20,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Akkha blocks one style at a time, so go between melee and your other style. At the end only melee works. Every melee hit on the core is your highest, so use fast specials there, such as a Dragon dagger. The Wardens' siphons need melee too. Drink an antipoison before Kephri.",
-    "hp": 880,
+    "hp": 1940,
     "floor": 120,
     "demonbane": 100,
     "magicAttack": 230,
@@ -3556,7 +3532,7 @@
     "hp": 5250,
     "flat": 0,
     "floor": 150,
-    "demonbane": 100,
+    "demonbane": 80,
     "stab": 150,
     "slash": 100,
     "crush": 30,
@@ -3565,7 +3541,6 @@
     "standard": 250,
     "heavy": 250,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -3786,7 +3761,6 @@
     "standard": 580,
     "heavy": 580,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 700,
@@ -3873,7 +3847,6 @@
     "standard": 320,
     "heavy": 320,
     "size": 7,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 485,
@@ -3966,7 +3939,6 @@
     "standard": 50,
     "heavy": 25,
     "size": 7,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 900,
@@ -4083,7 +4055,6 @@
     "standard": 300,
     "heavy": 300,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 900,
@@ -4171,7 +4142,6 @@
     "standard": 220,
     "heavy": 333,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 2500,
@@ -4292,7 +4262,6 @@
     "standard": 160,
     "heavy": 160,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 625,
@@ -4386,7 +4355,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "hp": 250,
@@ -4530,7 +4498,6 @@
     "standard": 100,
     "heavy": 100,
     "size": 7,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Freeze the nibblers with Ice Barrage at the start of a wave. Kill the mager first when you can, because it revives others. Zuk is immune to melee.",
@@ -4549,7 +4516,8 @@
      }
     },
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "neverBurns": true
    },
    "group": "Waves",
    "kit": {
@@ -4709,7 +4677,6 @@
     "standard": 825,
     "heavy": 825,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "note": "Use the claws on the Serpent shamans, and save them for the last 10% of Sol Heredit. A dragon warhammer or Elder maul is not advised for a first quiver.",
@@ -4784,6 +4751,7 @@
      "name": "Jaguar warriors",
      "place": "col-jaguar-warrior",
      "styles": [
+      "MELEE",
       "RANGED",
       "MAGIC"
      ],
@@ -4870,7 +4838,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -5863,7 +5830,6 @@
     "standard": 80,
     "heavy": 80,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -19516,7 +19482,7 @@
   },
   {
    "match": "(silverlight|darklight).*",
-   "passive": "60% more damage against demons."
+   "passive": "60% more accuracy and damage against demons."
   },
   {
    "match": "osmumten's fang.*",
@@ -19579,6 +19545,14 @@
    "special": "Heals and restores Prayer. Only inside the Tombs of Amascut."
   },
   {
+   "match": "keris partisan of breaching.*",
+   "passive": "33% more accuracy and damage against kalphites and scabarites, with a small chance of triple damage."
+  },
+  {
+   "match": "keris partisan of amascut.*",
+   "passive": "15% more damage against kalphites and scabarites, with a small chance of triple damage. Weaker outside the Tombs of Amascut."
+  },
+  {
    "match": "keris.*",
    "passive": "33% more damage against kalphites and scabarites, with a small chance of triple damage."
   },
@@ -19596,7 +19570,7 @@
    "passive": "17.5% more damage against turoth and kurask."
   },
   {
-   "match": "(tzhaar-ket-om|toktz-xil-ak|toktz-xil-ek|tzhaar-ket-em).*",
+   "match": "(tzhaar-ket-om|toktz-xil-ak|toktz-xil-ek|tzhaar-ket-em|toktz-mej-tal).*",
    "passive": "Goes with obsidian armour and a berserker necklace."
   },
   {
@@ -19777,7 +19751,7 @@
   },
   {
    "match": "twinflame staff.*",
-   "passive": "10% more accuracy and damage with standard spells. Bolt, Blast and Wave spells hit a second time for 40%."
+   "passive": "10% more accuracy and damage with standard spells, but every cast takes a tick longer. Bolt, Blast and Wave spells hit a second time for 40%."
   },
   {
    "match": "purging staff.*",
@@ -19881,7 +19855,7 @@
   },
   {
    "match": "ahrim's.*",
-   "passive": "Full set: 25% chance to lower Strength."
+   "passive": "Full set: 25% chance to lower Strength. With an amulet of the damned: a chance of 30% more damage."
   },
   {
    "match": "elysian spirit shield.*",
@@ -19901,7 +19875,11 @@
   },
   {
    "match": "tome of water.*",
-   "passive": "Charged: stronger water spells, and more accurate binds and curses."
+   "passive": "Charged: 10% more damage and 20% more accuracy with water spells, and more accurate binds and curses."
+  },
+  {
+   "match": "tome of earth.*",
+   "passive": "Charged: 10% more damage with earth spells, and unlimited earth runes."
   },
   {
    "match": "salve amulet ?\\(ei\\).*",
@@ -20005,7 +19983,7 @@
   },
   {
    "match": "obligator.*",
-   "passive": "Rolls its damage two to four times and keeps the best. Up to 40% higher hits on targets larger than one tile."
+   "passive": "Thrust rolls its damage two to four times and keeps the best, with up to 40% higher hits on targets larger than one tile. Smash is faster, for small targets."
   },
   {
    "match": "ascension crossbows.*",
@@ -20061,6 +20039,18 @@
   {
    "match": "rondache",
    "passive": "Makes every hit you take a bit lower. The damage it blocks charges its special attack, Shield Slam."
+  },
+  {
+   "match": "iban's staff.*",
+   "passive": "Can cast Iban Blast from 50 Magic, with hits up to 25."
+  },
+  {
+   "match": "elemental amulet.*|amulet of (air|water|earth|fire).*",
+   "passive": "Matching elemental spells hit 2 higher."
+  },
+  {
+   "match": "barronite mace.*",
+   "passive": "15% more damage against golems."
   }
  ],
  "combos": [
@@ -20256,7 +20246,6 @@
     "standard": 200,
     "heavy": 200,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -20332,7 +20321,6 @@
     "standard": 10,
     "heavy": 10,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -20417,7 +20405,6 @@
     "standard": 550,
     "heavy": 550,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -20504,7 +20491,6 @@
     "standard": 100,
     "heavy": 100,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -20586,7 +20572,6 @@
     "standard": 10,
     "heavy": 10,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -20661,7 +20646,6 @@
     "standard": 230,
     "heavy": 100,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -20676,7 +20660,7 @@
     "element": "earth",
     "severity": 10,
     "halved": true,
-    "note": "Lower his stats with specials first. Only stabbing with a spear, hasta, halberd or fang, and magic, do full damage."
+    "note": "Lower his stats with specials first. Only stabbing with a spear, halberd or fang, and magic, do full damage. A hasta does half."
    },
    "kit": {
     "boost": 1,
@@ -20730,7 +20714,6 @@
     "standard": 70,
     "heavy": 40,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -20804,7 +20787,6 @@
     "standard": 60,
     "heavy": 60,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -20882,7 +20864,6 @@
     "standard": 300,
     "heavy": 300,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -20951,7 +20932,6 @@
     "standard": 130,
     "heavy": 130,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21029,7 +21009,6 @@
     "standard": 600,
     "heavy": 600,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21097,7 +21076,6 @@
     "standard": 600,
     "heavy": 600,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21173,7 +21151,6 @@
     "standard": 200,
     "heavy": 200,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21242,7 +21219,6 @@
     "standard": 60,
     "heavy": 60,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21316,7 +21292,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 6,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21407,7 +21382,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21494,7 +21468,6 @@
     "standard": 40,
     "heavy": 40,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21576,7 +21549,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21660,7 +21632,6 @@
     "standard": 103,
     "heavy": 103,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21744,7 +21715,6 @@
     "standard": 150,
     "heavy": 150,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21830,7 +21800,6 @@
     "standard": 211,
     "heavy": 211,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21910,7 +21879,6 @@
     "standard": 270,
     "heavy": 270,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -21988,7 +21956,6 @@
     "standard": 70,
     "heavy": 70,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22063,7 +22030,6 @@
     "standard": 284,
     "heavy": 284,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22140,7 +22106,6 @@
     "standard": 50,
     "heavy": 80,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22201,7 +22166,6 @@
     "standard": 300,
     "heavy": 300,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22262,7 +22226,6 @@
     "standard": 249,
     "heavy": 249,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22351,7 +22314,6 @@
     "standard": 250,
     "heavy": 250,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22440,7 +22402,6 @@
     "standard": 221,
     "heavy": 221,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22529,7 +22490,6 @@
     "standard": 225,
     "heavy": 225,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22618,7 +22578,6 @@
     "standard": 100,
     "heavy": 100,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22710,7 +22669,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22797,7 +22755,6 @@
     "standard": 500,
     "heavy": 500,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22817,7 +22774,8 @@
     "severity": 15,
     "itemNotes": {
      "dragonfire shield": "Does 0 to 3% less damage than a dragon defender. Fully charged it can still be better, if its extra defence saves you from having to eat outside the special attack phases."
-    }
+    },
+    "neverBurns": true
    },
    "kit": {
     "boost": 0,
@@ -22905,7 +22863,6 @@
     "standard": 500,
     "heavy": 500,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -22923,10 +22880,11 @@
     },
     "element": "air",
     "severity": 15,
-    "note": "During the clones, face each clone to parry. A parry always hits, so switch to a slow, strong weapon there, such as an elder maul, godsword or zombie axe. When the shield appears, walk along behind it.",
+    "note": "A parry against the clones always hits, so switch to a slow, strong weapon there, such as an elder maul, godsword or zombie axe.",
     "itemNotes": {
      "dragonfire shield": "Does 0 to 3% less damage than a dragon defender. Fully charged it can still be better, if its extra defence saves you from having to eat outside the special attack phases."
-    }
+    },
+    "neverBurns": true
    },
    "kit": {
     "boost": 0,
@@ -23016,7 +22974,6 @@
     "standard": 261,
     "heavy": 261,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23085,7 +23042,7 @@
     "defence": 70,
     "magic": 100,
     "magicAttack": 215,
-    "hp": 580,
+    "hp": 1280,
     "flat": 0,
     "floor": 50,
     "demonbane": 100,
@@ -23097,7 +23054,6 @@
     "standard": 110,
     "heavy": 110,
     "size": 9,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23164,7 +23120,7 @@
     "defence": 80,
     "magic": 125,
     "magicAttack": 125,
-    "hp": 150,
+    "hp": 330,
     "flat": 0,
     "floor": 60,
     "demonbane": 100,
@@ -23176,7 +23132,6 @@
     "standard": 300,
     "heavy": 300,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23247,7 +23202,7 @@
     "defence": 80,
     "magic": 100,
     "magicAttack": 115,
-    "hp": 400,
+    "hp": 880,
     "flat": 0,
     "floor": 70,
     "demonbane": 100,
@@ -23259,7 +23214,6 @@
     "standard": 60,
     "heavy": 60,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -23316,7 +23270,7 @@
     "defence": 80,
     "magic": 100,
     "magicAttack": 0,
-    "hp": 380,
+    "hp": 840,
     "flat": 0,
     "floor": 60,
     "demonbane": 100,
@@ -23328,7 +23282,6 @@
     "standard": 200,
     "heavy": 120,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23403,7 +23356,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 6,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23466,7 +23418,6 @@
     "standard": 800,
     "heavy": 800,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23535,7 +23486,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 4,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -23594,7 +23544,6 @@
     "standard": 150,
     "heavy": 150,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23655,7 +23604,6 @@
     "standard": 160,
     "heavy": 160,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23721,12 +23669,21 @@
     "standard": 200,
     "heavy": 200,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
      "MELEE": {
       "text": "The style for this hand."
+     },
+     "RANGED": {
+      "text": "Only a third of the damage gets through.",
+      "avoid": true,
+      "factor": 0.3333333333333333
+     },
+     "MAGIC": {
+      "text": "Only a third of the damage gets through.",
+      "avoid": true,
+      "factor": 0.3333333333333333
      }
     },
     "element": "earth",
@@ -23797,7 +23754,6 @@
     "standard": 200,
     "heavy": 200,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23805,7 +23761,9 @@
       "text": "The style for this hand."
      },
      "RANGED": {
-      "text": "Magic is the usual style for this hand."
+      "text": "Only a third of the damage gets through.",
+      "avoid": true,
+      "factor": 0.3333333333333333
      }
     },
     "element": "earth",
@@ -23875,7 +23833,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 4,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -23960,7 +23917,6 @@
     "standard": 40,
     "heavy": 30,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24038,7 +23994,6 @@
     "standard": 60,
     "heavy": 60,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24119,7 +24074,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24183,7 +24137,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24253,7 +24206,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24321,7 +24273,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24388,7 +24339,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -24448,7 +24398,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -24505,7 +24454,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -24564,7 +24512,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -24622,7 +24569,6 @@
     "standard": 20,
     "heavy": -20,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24696,7 +24642,6 @@
     "standard": -15,
     "heavy": 15,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -24758,7 +24703,6 @@
     "standard": 85,
     "heavy": 20,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -24818,7 +24762,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24887,7 +24830,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -24953,7 +24895,6 @@
     "standard": 100,
     "heavy": 100,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25015,7 +24956,6 @@
     "standard": 100,
     "heavy": 100,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25024,8 +24964,9 @@
       "blocked": true
      },
      "RANGED": {
-      "text": "Only part of the damage gets through.",
-      "avoid": true
+      "text": "Ranged only does one seventh of its damage here.",
+      "avoid": true,
+      "factor": 0.14285714285714285
      },
      "MAGIC": {
       "text": "The only good style. Weak to earth spells."
@@ -25092,7 +25033,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -25152,7 +25092,6 @@
     "standard": 100,
     "heavy": 0,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25222,7 +25161,6 @@
     "standard": 20,
     "heavy": 20,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -25289,7 +25227,6 @@
     "standard": 30,
     "heavy": 50,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25350,7 +25287,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25413,7 +25349,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25478,7 +25413,6 @@
     "standard": 50,
     "heavy": 10,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -25542,7 +25476,6 @@
     "standard": 50,
     "heavy": 10,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -25605,7 +25538,6 @@
     "standard": 50,
     "heavy": 10,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -25668,7 +25600,6 @@
     "standard": 90,
     "heavy": 10,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25738,7 +25669,6 @@
     "standard": 90,
     "heavy": 20,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25808,7 +25738,6 @@
     "standard": 95,
     "heavy": 65,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25878,7 +25807,6 @@
     "standard": 95,
     "heavy": 50,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -25948,7 +25876,6 @@
     "standard": 50,
     "heavy": 30,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26010,7 +25937,6 @@
     "standard": 140,
     "heavy": 140,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26084,7 +26010,6 @@
     "standard": 120,
     "heavy": 70,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26157,7 +26082,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26212,7 +26136,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -26270,7 +26193,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -26322,7 +26244,6 @@
     "standard": 30,
     "heavy": 50,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26379,7 +26300,6 @@
     "standard": 100,
     "heavy": 20,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -26440,7 +26360,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -26502,7 +26421,6 @@
     "standard": 20,
     "heavy": 20,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26565,7 +26483,6 @@
     "standard": 100,
     "heavy": 100,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26621,7 +26538,6 @@
     "standard": 60,
     "heavy": 60,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -26686,7 +26602,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26741,7 +26656,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -26803,7 +26717,6 @@
     "standard": 2,
     "heavy": 2,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -26862,7 +26775,6 @@
     "standard": 400,
     "heavy": 400,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -26936,7 +26848,6 @@
     "standard": 300,
     "heavy": 300,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27010,7 +26921,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27084,7 +26994,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27161,7 +27070,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27236,7 +27144,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27247,7 +27154,8 @@
     },
     "element": "water",
     "severity": 40,
-    "note": "Kill this one first when you can. It revives others."
+    "note": "Kill this one first when you can. It revives others.",
+    "fireproof": true
    },
    "kit": {
     "boost": 2,
@@ -27311,7 +27219,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27321,7 +27228,8 @@
      }
     },
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "fireproof": true
    },
    "kit": {
     "boost": 2,
@@ -27385,7 +27293,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27396,7 +27303,8 @@
     },
     "element": "water",
     "severity": 40,
-    "note": "It digs to you when it cannot reach you."
+    "note": "It digs to you when it cannot reach you.",
+    "fireproof": true
    },
    "kit": {
     "boost": 2,
@@ -27460,7 +27368,6 @@
     "standard": 25,
     "heavy": 25,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27471,7 +27378,8 @@
     },
     "element": "water",
     "severity": 40,
-    "note": "It splits into three when it dies."
+    "note": "It splits into three when it dies.",
+    "fireproof": true
    },
    "kit": {
     "boost": 2,
@@ -27535,7 +27443,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27546,7 +27453,8 @@
     },
     "element": "water",
     "severity": 40,
-    "note": "At half health healers come. Tag them."
+    "note": "At half health healers come. Tag them.",
+    "fireproof": true
    },
    "kit": {
     "boost": 2,
@@ -27610,7 +27518,6 @@
     "standard": 50,
     "heavy": 50,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -27665,7 +27572,6 @@
     "standard": 30,
     "heavy": 30,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -27720,7 +27626,6 @@
     "standard": 25,
     "heavy": 25,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -27775,7 +27680,6 @@
     "standard": 35,
     "heavy": 35,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -27830,7 +27734,6 @@
     "standard": 12,
     "heavy": 12,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27890,7 +27793,6 @@
     "standard": 45,
     "heavy": 45,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -27951,7 +27853,6 @@
     "standard": 60,
     "heavy": 60,
     "size": 6,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -28035,7 +27936,6 @@
     "standard": 158,
     "heavy": 43,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -28104,7 +28004,6 @@
     "standard": 63,
     "heavy": 63,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -28185,7 +28084,6 @@
     "standard": 145,
     "heavy": 145,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -28240,7 +28138,6 @@
     "standard": -7,
     "heavy": -7,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -28253,7 +28150,7 @@
     },
     "element": "earth",
     "severity": 25,
-    "note": "You can fight him from the quest The Ides of Milk on, so also on a new account. When he prepares his special attack, step diagonally away from him."
+    "note": "You can fight him from the quest The Ides of Milk on, so also on a new account."
    },
    "kit": {
     "boost": 0,
@@ -28298,7 +28195,6 @@
     "standard": 20,
     "heavy": 20,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28359,7 +28255,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28424,7 +28319,6 @@
     "standard": 140,
     "heavy": 140,
     "size": 2,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -28499,7 +28393,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28561,7 +28454,6 @@
     "standard": 15,
     "heavy": 15,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28616,7 +28508,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28672,7 +28563,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -28727,7 +28617,6 @@
     "standard": 90,
     "heavy": 10,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28790,7 +28679,6 @@
     "standard": 90,
     "heavy": 10,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28850,7 +28738,6 @@
     "standard": 10,
     "heavy": 10,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28908,7 +28795,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -28962,7 +28848,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29015,7 +28900,6 @@
     "standard": 20,
     "heavy": 20,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29069,7 +28953,6 @@
     "standard": 30,
     "heavy": 30,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -29121,7 +29004,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -29176,7 +29058,6 @@
     "standard": 50,
     "heavy": 10,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29236,7 +29117,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29290,7 +29170,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29344,7 +29223,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29398,7 +29276,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -29452,7 +29329,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29508,7 +29384,6 @@
     "standard": 200,
     "heavy": 200,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29562,7 +29437,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29621,7 +29495,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29678,7 +29551,6 @@
     "standard": 10,
     "heavy": 10,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29732,7 +29604,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29794,7 +29665,6 @@
     "standard": 5,
     "heavy": 5,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29854,7 +29724,6 @@
     "standard": 62,
     "heavy": 62,
     "size": 2,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -29908,7 +29777,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -29962,7 +29830,6 @@
     "standard": 5,
     "heavy": 30,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -30018,7 +29885,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 4,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30061,7 +29927,6 @@
     "standard": 115,
     "heavy": 75,
     "size": 2,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -30093,7 +29958,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {}
@@ -30125,10 +29989,14 @@
     "standard": 140,
     "heavy": 110,
     "size": 4,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {},
+    "choices": {
+     "MELEE": {
+      "text": "Immune.",
+      "blocked": true
+     }
+    },
     "element": "fire",
     "severity": 50
    }
@@ -30145,7 +30013,7 @@
     "defence": 100,
     "magic": 100,
     "magicAttack": 0,
-    "hp": 260,
+    "hp": 570,
     "flat": 0,
     "floor": 0,
     "demonbane": 100,
@@ -30157,7 +30025,6 @@
     "standard": 20,
     "heavy": 60,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -30176,7 +30043,7 @@
     "defence": 100,
     "magic": 190,
     "magicAttack": 225,
-    "hp": 4500,
+    "hp": 5850,
     "flat": 0,
     "floor": 0,
     "demonbane": 100,
@@ -30188,7 +30055,6 @@
     "standard": 70,
     "heavy": 70,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -30222,7 +30088,6 @@
     "standard": -100,
     "heavy": -100,
     "size": 1,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -30255,7 +30120,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 2,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -30273,8 +30137,8 @@
    "target": {
     "traits": [],
     "defence": 200,
-    "magic": 400,
-    "magicAttack": 80,
+    "magic": 200,
+    "magicAttack": 400,
     "hp": 3500,
     "flat": 0,
     "floor": 200,
@@ -30287,7 +30151,6 @@
     "standard": 250,
     "heavy": 250,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -30318,12 +30181,12 @@
     "standard": -20,
     "heavy": -20,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "fireproof": true
    }
   },
   {
@@ -30350,10 +30213,14 @@
     "standard": 0,
     "heavy": 0,
     "size": 1,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {},
+    "choices": {
+     "MELEE": {
+      "text": "Melee cannot reach them.",
+      "blocked": true
+     }
+    },
     "element": "water",
     "severity": 40
    }
@@ -30382,7 +30249,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 4,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -30414,7 +30280,6 @@
     "standard": 0,
     "heavy": 0,
     "size": 5,
-    "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
@@ -30448,7 +30313,6 @@
     "standard": 120,
     "heavy": 50,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30458,8 +30322,13 @@
      },
      "RANGED": {
       "text": "The usual style, until it falls down."
+     },
+     "MAGIC": {
+      "text": "Very weak to fire spells, but Ancient Magicks do nothing."
      }
-    }
+    },
+    "element": "fire",
+    "severity": 80
    }
   },
   {
@@ -30486,7 +30355,6 @@
     "standard": 115,
     "heavy": 50,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30526,7 +30394,6 @@
     "standard": 370,
     "heavy": 320,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30560,7 +30427,7 @@
     "magic": 90,
     "magicAttack": 0,
     "hp": 1500,
-    "flat": 0,
+    "flat": 8,
     "floor": 180,
     "demonbane": 100,
     "stab": 140,
@@ -30571,7 +30438,6 @@
     "standard": 50,
     "heavy": 5,
     "size": 4,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30588,7 +30454,7 @@
     },
     "element": "earth",
     "severity": 40,
-    "note": "Stun him with the big cannon, because that lowers his armour. Do not kill the Smorks before him: then his stomp can kill the whole team."
+    "note": "Every hit does 8 less, and up to 14 less once the Smorks are weaker. Stun him with the big cannon: then he has no armour and melee always hits. Do not kill the Smorks before him: then his stomp can kill the whole team."
    }
   },
   {
@@ -30615,7 +30481,6 @@
     "standard": 150,
     "heavy": 80,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30655,7 +30520,6 @@
     "standard": 120,
     "heavy": 140,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30697,7 +30561,6 @@
     "standard": 80,
     "heavy": 80,
     "size": 5,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30740,7 +30603,6 @@
     "standard": 80,
     "heavy": 80,
     "size": 2,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30777,7 +30639,6 @@
     "standard": 230,
     "heavy": 155,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30813,7 +30674,7 @@
     "hp": 2500,
     "flat": 0,
     "floor": 129,
-    "demonbane": 100,
+    "demonbane": 80,
     "stab": 150,
     "slash": 95,
     "crush": 60,
@@ -30822,7 +30683,6 @@
     "standard": 135,
     "heavy": 50,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30857,7 +30717,6 @@
     "standard": 110,
     "heavy": 80,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -30887,7 +30746,7 @@
     "hp": 5250,
     "flat": 0,
     "floor": 150,
-    "demonbane": 100,
+    "demonbane": 80,
     "stab": 150,
     "slash": 100,
     "crush": 30,
@@ -30896,7 +30755,6 @@
     "standard": 100,
     "heavy": 100,
     "size": 3,
-    "raid": true,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {
@@ -33144,6 +33002,67 @@
    "556": 5,
    "554": 7,
    "565": 1
+  },
+  "Wind Strike": {
+   "556": 1,
+   "558": 1
+  },
+  "Water Strike": {
+   "556": 1,
+   "555": 1,
+   "558": 1
+  },
+  "Earth Strike": {
+   "556": 1,
+   "557": 2,
+   "558": 1
+  },
+  "Fire Strike": {
+   "556": 2,
+   "554": 3,
+   "558": 1
+  },
+  "Wind Bolt": {
+   "556": 2,
+   "562": 1
+  },
+  "Water Bolt": {
+   "556": 2,
+   "555": 2,
+   "562": 1
+  },
+  "Earth Bolt": {
+   "556": 2,
+   "557": 3,
+   "562": 1
+  },
+  "Fire Bolt": {
+   "556": 3,
+   "554": 4,
+   "562": 1
+  },
+  "Wind Blast": {
+   "556": 3,
+   "560": 1
+  },
+  "Water Blast": {
+   "556": 3,
+   "555": 3,
+   "560": 1
+  },
+  "Earth Blast": {
+   "556": 3,
+   "557": 4,
+   "560": 1
+  },
+  "Fire Blast": {
+   "556": 4,
+   "554": 5,
+   "560": 1
+  },
+  "Iban Blast": {
+   "554": 5,
+   "560": 1
   }
  },
  "masters": [

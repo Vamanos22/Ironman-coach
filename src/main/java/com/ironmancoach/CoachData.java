@@ -235,6 +235,10 @@ class CoachData
 		boolean tombs;
 		/** True for the Corporeal Beast, that halves the damage of most weapons. */
 		boolean halved;
+		/** True for monsters that only the eclipse atlatl can set on fire. */
+		boolean fireproof;
+		/** True for monsters that nothing can set on fire. */
+		boolean neverBurns;
 		/** True for the Ice demon, that takes a third of the damage unless it is a fire spell or demonbane. */
 		boolean fireOnly;
 		/** Why an item is useful here: the start of its name, and the reason. */
@@ -267,7 +271,6 @@ class CoachData
 		boolean maxHits;
 		/** How well demonbane weapons work here, in percent. */
 		int demonbane;
-		boolean raid;
 		int rigourVarbit;
 		int auguryVarbit;
 		MustWear mustWear;

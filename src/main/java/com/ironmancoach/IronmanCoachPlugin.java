@@ -129,6 +129,8 @@ public class IronmanCoachPlugin extends Plugin
 	private static final int REFRESH_TICKS = 10;
 	/** State of the Knight Waves training grounds once Piety is unlocked. */
 	private static final int KNIGHT_WAVES_DONE = 8;
+	/** Fewer arrows, bolts, knives or darts than this are left out of the gear. */
+	private static final int HANDFUL = 25;
 
 	@Inject
 	private Client client;
@@ -718,7 +720,9 @@ public class IronmanCoachPlugin extends Plugin
 		{
 			for (Item item : container.getItems())
 			{
-				if (item.getQuantity() > 0 && equip(item.getId()).isPresent())
+				// A few arrows or darts are not enough to go anywhere with.
+				if (item.getQuantity() > 0 && equip(item.getId()).isPresent()
+					&& (item.getQuantity() >= HANDFUL || !itemManager.getItemComposition(item.getId()).isStackable()))
 				{
 					found.add(item.getId());
 				}
@@ -776,6 +780,10 @@ public class IronmanCoachPlugin extends Plugin
 		ids.addAll(groupGear);
 		ids.addAll(wearableIn(client.getItemContainer(InventoryID.INV)));
 		ids.addAll(wearableIn(client.getItemContainer(InventoryID.WORN)));
+		if (quiverAmount() > 0)
+		{
+			ids.add(client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO));
+		}
 		ids.forEach(id -> equip(id).ifPresent(state.gear::add));
 		for (CoachData.Goal goal : data.goals)
 		{
@@ -1084,9 +1092,20 @@ public class IronmanCoachPlugin extends Plugin
 		return items;
 	}
 
+	/** Arrows, bolts or javelins inside Dizana's quiver, that are in no container. */
+	private int quiverAmount()
+	{
+		final int amount = client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO_AMOUNT);
+		return amount < HANDFUL ? 0 : amount;
+	}
+
 	private Set<String> carriedNames()
 	{
 		final Set<String> names = new HashSet<>();
+		if (quiverAmount() > 0)
+		{
+			equip(client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO)).ifPresent(equip -> names.add(equip.name));
+		}
 		for (int id : new int[]{InventoryID.INV, InventoryID.WORN})
 		{
 			wearableIn(client.getItemContainer(id)).forEach(item -> equip(item).ifPresent(equip -> names.add(equip.name)));

@@ -72,7 +72,8 @@ class SpecialAdvisor
 				for (Option second : options)
 				{
 					final int b = (FULL - a * first.use.energy) / second.use.energy;
-					if (second != first && b > 0)
+					// The same weapon with another look is no second one.
+					if (second.use != first.use && b > 0)
 					{
 						best = better(best, first, a, second, b);
 					}
@@ -88,7 +89,7 @@ class SpecialAdvisor
 		double bestDamage = 0;
 		for (GearAdvisor.Style style : gear.specialStyles())
 		{
-			if (!gear.works(weapon, style))
+			if (!gear.works(weapon, style) || !gear.isLoaded(weapon, style, owned))
 			{
 				continue;
 			}

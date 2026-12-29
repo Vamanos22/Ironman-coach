@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,14 +20,31 @@ import java.util.stream.Collectors;
  */
 class GearAdvisor
 {
-	/** The varbit PRAYER_ZEAL_UNLOCKED. */
+	/** The varbits PRAYER_ZEAL_UNLOCKED, PRAYER_DEADEYE_UNLOCKED and PRAYER_MYSTIC_VIGOUR_UNLOCKED. */
 	private static final int ZEAL_UNLOCKED = 16578;
+	private static final int DEADEYE_UNLOCKED = 16097;
+	private static final int VIGOUR_UNLOCKED = 16098;
 	private static final int ROUNDS = 2;
 	private static final int WEAPONS_TRIED = 14;
 	private static final int CLOSE_WEAPONS = 3;
 	private static final double TICK = 0.6;
 	private static final double FULL_BAR_SECONDS = 300;
 	private static final int SPELL_SPEED = 5;
+	private static final int SMASH_SPEED = 3;
+	private static final int NORMAL_SPEED = 4;
+	/** Ticks between two attacks on a tormented demon without its shield, on average. */
+	private static final double SHIELD_DOWN = 40;
+	/** Defence and hitpoints in the Tombs of Amascut at raid level 300, compared with level 0. */
+	private static final double TOMBS_300 = 2.2;
+	/** Zulrah turns every hit above 50 into one of 45 to 50. */
+	private static final int ZULRAH_LIMIT = 50;
+	private static final double ALMOST_NOTHING = 0.001;
+	/** Monsters with less health than this die in a few hits, so it counts how much the last one does too much. */
+	private static final int WEAK = 150;
+	/** Upgrades that do this much more are all as good, in percent. */
+	private static final double MOST = 999;
+	/** What rounding down takes off a highest hit, on average. */
+	private static final double ROUNDING = 0.5;
 	private static final CoachData.Choice NO_NOTES = new CoachData.Choice();
 	private static final int[] ARMOUR_SLOTS = {Equip.HEAD, Equip.CAPE, Equip.NECK, Equip.BODY, Equip.SHIELD, Equip.LEGS,
 		Equip.HANDS, Equip.FEET, Equip.RING, Equip.AMMO};
@@ -66,10 +84,13 @@ class GearAdvisor
 		}
 	}
 
+	private static final List<String> ELEMENTS = Arrays.asList("air", "water", "earth", "fire");
 	/** Targets hit by one cast of a multi-target spell, on average. */
 	private static final int BARRAGE_TARGETS = 4;
+	/** The forms of these two that cast spells from a spellbook, instead of their own. */
+	private static final String AUTOCAST = "(thammaron's|accursed) sceptre \\(a\\)";
 	/** Weapons that can autocast Ancient Magicks. */
-	private static final String ANCIENT = "(kodai wand|master wand|dragon hunter wand|ahrim's staff|blue moon spear|ancient staff|.*ancient sceptre|.*nightmare staff).*";
+	private static final String ANCIENT = "(kodai wand|master wand|dragon hunter wand|ahrim's staff|blue moon spear|ancient staff|.*ancient sceptre|.*nightmare staff|" + AUTOCAST + ").*";
 	private static final String MAGIC_DART = "(slayer's staff|staff of the dead|toxic staff of the dead|staff of light|staff of balance).*";
 
 	/** A spell that is worth casting here. */
@@ -125,17 +146,16 @@ class GearAdvisor
 		final Style style;
 		final Map<Integer, String> items = new HashMap<>();
 
-		Outfit(String weapon, Style style, String head, String body, String legs, String hands)
+		Outfit(String weapon, Style style, String head, String body, String legs, String hands, String neck)
 		{
 			this.weapon = weapon;
 			this.style = style;
 			items.put(Equip.HEAD, head);
 			items.put(Equip.BODY, body);
 			items.put(Equip.LEGS, legs);
-			if (hands != null)
-			{
-				items.put(Equip.HANDS, hands);
-			}
+			items.put(Equip.HANDS, hands);
+			items.put(Equip.NECK, neck);
+			items.values().removeIf(name -> name == null);
 		}
 
 		boolean suits(Equip item, Style used)
@@ -147,18 +167,34 @@ class GearAdvisor
 	private static final String DEMONBANE = "(arclight|emberlight|darklight|silverlight|scorching bow|burning claws|bone claws).*";
 	private static final String ABYSSAL_OR_DEMONBANE = "(abyssal (whip|tentacle|dagger|bludgeon)|arclight|emberlight|darklight|silverlight|scorching bow|burning claws|bone claws|purging staff).*";
 	private static final String CRYSTAL_BOW = "(bow of faerdhinen|crystal bow).*";
-	private static final String OBSIDIAN = "(tzhaar-ket-om|toktz-xil-ak|toktz-xil-ek|tzhaar-ket-em).*";
+	/** Weapons without an aggressive way to attack, and the ones that have it for stabbing. */
+	private static final String NEVER_AGGRESSIVE = ".*(abyssal whip|abyssal tentacle|spear|hasta|dragon hunter lance|merfolk trident).*";
+	private static final String STABBING = ".*(dagger|rapier|osmumten's fang|keris|harpoon|pickaxe|shortsword|leaf-bladed sword|toktz-xil-ak|swift blade|wolfbane|fang of the hound|belle's folly|tecpatl|secateurs|dual sai).*"
+		+ "|\\w+ sword.*";
+	/** Weapons with a bonus for a style that they have no way to attack with. */
+	private static final String NO_STAB = "(?!.*staff of (the dead|light|balance)).*(staff|sceptre|crozier|banner|cane|mej-tal|(blisterwood|ivandis|hallowed) flail"
+		+ "|scythe of vitur|giant bronze dagger|void knight mace|obligator|soulreaper axe|glacial temotli|barronite mace).*";
+	private static final String NO_SLASH = ".*(banner|crystal sceptre|hill giant club|barrelchest anchor|lunar staff|(blisterwood|ivandis) flail).*";
+	private static final String NO_CRUSH = "(fang of the hound|crystal halberd|blue moon spear).*";
+	/** Weapons that do their full damage to the Corporeal Beast. */
+	private static final String CORPBANE = "((.* )?(war|sun)?spear|.*halberd|osmumten's fang).*";
+	private static final String OBSIDIAN = "(tzhaar-ket-om|toktz-xil-ak|toktz-xil-ek|tzhaar-ket-em|toktz-mej-tal).*";
 	private static final String VOID_TOP = "(void knight|elite void) top.*";
 	private static final String VOID_ROBE = "(void knight|elite void) robe.*";
 	private static final String VOID_GLOVES = "void knight gloves.*";
+	private static final String DAMNED = "amulet of the damned.*";
 	private static final List<Outfit> OUTFITS = Arrays.asList(
-		new Outfit(CRYSTAL_BOW, null, "crystal helm.*", "crystal body.*", "crystal legs.*", null),
-		new Outfit(OBSIDIAN, null, "obsidian helmet.*", "obsidian platebody.*", "obsidian platelegs.*", null),
-		new Outfit("dual macuahuitl.*", null, "blood moon helm.*", "blood moon chestplate.*", "blood moon tassets.*", null),
-		new Outfit("eclipse atlatl.*", null, "eclipse moon helm.*", "eclipse moon chestplate.*", "eclipse moon tassets.*", null),
-		new Outfit(".*", Style.SLASH, "void melee helm.*", VOID_TOP, VOID_ROBE, VOID_GLOVES),
-		new Outfit(".*", Style.RANGED, "void ranger helm.*", VOID_TOP, VOID_ROBE, VOID_GLOVES),
-		new Outfit(".*", Style.MAGIC, "void mage helm.*", VOID_TOP, VOID_ROBE, VOID_GLOVES));
+		new Outfit(CRYSTAL_BOW, null, "crystal helm.*", "crystal body.*", "crystal legs.*", null, null),
+		new Outfit(OBSIDIAN, null, "obsidian helmet.*", "obsidian platebody.*", "obsidian platelegs.*", null, null),
+		new Outfit("dual macuahuitl.*", null, "blood moon helm.*", "blood moon chestplate.*", "blood moon tassets.*", null, null),
+		new Outfit("eclipse atlatl.*", null, "eclipse moon helm.*", "eclipse moon chestplate.*", "eclipse moon tassets.*", null, null),
+		new Outfit("verac's flail.*", null, "verac's helm.*", "verac's brassard.*", "verac's plateskirt.*", null, null),
+		new Outfit("karil's crossbow.*", null, "karil's coif.*", "karil's leathertop.*", "karil's leatherskirt.*", null, DAMNED),
+		new Outfit("ahrim's staff.*", null, "ahrim's hood.*", "ahrim's robetop.*", "ahrim's robeskirt.*", null, DAMNED),
+		new Outfit(".*", Style.CRUSH, "inquisitor's great helm.*", "inquisitor's hauberk.*", "inquisitor's plateskirt.*", null, null),
+		new Outfit(".*", Style.SLASH, "void melee helm.*", VOID_TOP, VOID_ROBE, VOID_GLOVES, null),
+		new Outfit(".*", Style.RANGED, "void ranger helm.*", VOID_TOP, VOID_ROBE, VOID_GLOVES, null),
+		new Outfit(".*", Style.MAGIC, "void mage helm.*", VOID_TOP, VOID_ROBE, VOID_GLOVES, null));
 
 	private final PlayerState state;
 	private final CoachData.Source source;
@@ -203,26 +239,41 @@ class GearAdvisor
 		{
 			if (level >= 50)
 			{
-				list.add(new Spell("Magic Dart", 10 + level / 10, "dart"));
+				list.add(new Spell("Magic Dart", 10 + (level + 4) / 10, "dart"));
 			}
 			return list;
 		}
-		final String element = target.element == null ? "air" : target.element;
-		final int[][] tiers = {{81, 85, 90, 95, 21}, {62, 65, 70, 75, 17}, {41, 47, 53, 59, 13}};
-		final String[] names = {"Surge", "Wave", "Blast"};
-		final int index = Arrays.asList("air", "water", "earth", "fire").indexOf(element);
-		for (int i = 0; i < tiers.length; i++)
+		// The weakness of the target first, and then everything the player has a tome or an amulet for.
+		final Set<String> elements = new LinkedHashSet<>();
+		elements.add(target.element == null ? ELEMENTS.get(0) : target.element);
+		ELEMENTS.stream().filter(element -> state.gear.stream().anyMatch(item -> item.matches("(tome|amulet) of " + element + ".*"))).forEach(elements::add);
+		// The level for wind, water, earth and fire, the highest hit of the first, and what every next one adds.
+		final int[][] tiers = {{81, 85, 90, 95, 21, 1}, {62, 65, 70, 75, 17, 1}, {41, 47, 53, 59, 13, 1}, {17, 23, 29, 35, 9, 1}, {1, 5, 9, 13, 2, 2}};
+		final String[] names = {"Surge", "Wave", "Blast", "Bolt", "Strike"};
+		// The second kind is only better with some staves and gloves, or when it is the first with the right element.
+		for (int i = 0, kinds = 0; i < tiers.length && kinds < 2; i++)
 		{
-			if (level >= tiers[i][index])
+			final int[] tier = tiers[i];
+			if (level < tier[0])
 			{
-				// Within a tier every element hits as hard as the best one the player can cast.
-				final int max = tiers[i][4] + (int) Arrays.stream(tiers[i], 1, 4).filter(needed -> level >= needed).count();
-				list.add(new Spell((index == 0 ? "Wind" : element.substring(0, 1).toUpperCase() + element.substring(1)) + " " + names[i], max, element));
-				if (i > 0)
-				{
-					break;
-				}
+				continue;
 			}
+			kinds++;
+			// Within a tier every element hits as hard as the best one the player can cast.
+			final int max = tier[4] + tier[5] * (int) Arrays.stream(tier, 1, 4).filter(needed -> level >= needed).count();
+			final Set<String> known = elements.stream().filter(element -> level >= tier[ELEMENTS.indexOf(element)]).collect(Collectors.toCollection(LinkedHashSet::new));
+			if (level < tier[ELEMENTS.indexOf(elements.iterator().next())])
+			{
+				known.add(ELEMENTS.get(0));
+			}
+			for (String element : known)
+			{
+				list.add(new Spell((element.equals("air") ? "Wind" : element.substring(0, 1).toUpperCase() + element.substring(1)) + " " + names[i], max, element));
+			}
+		}
+		if (level >= 50)
+		{
+			list.add(new Spell("Iban Blast", 25, "iban"));
 		}
 		if (state.finishedQuests.contains("DESERT_TREASURE_I") && level >= 82)
 		{
@@ -247,6 +298,12 @@ class GearAdvisor
 			.filter(style -> !about(Choice.of(style)).blocked)
 			.filter(style -> choice == null ? !about(Choice.of(style)).avoid : choice == Choice.of(style) || choice == Choice.BARRAGE && style == Style.MAGIC)
 			.collect(Collectors.toList());
+	}
+
+	/** Whether this weapon can be used here with the style that was asked for. */
+	boolean uses(Equip weapon)
+	{
+		return styles().stream().anyMatch(style -> works(weapon, style));
 	}
 
 	/** A special attack may use another style, but not one that is a bad idea here. */
@@ -278,18 +335,24 @@ class GearAdvisor
 		}
 		owned.stream().filter(e -> e.slot >= 0 && e.slot < Equip.SLOTS && e.usable()).forEach(e -> bySlot.get(e.slot).add(e));
 
-		// Some monsters are only safe with a certain shield.
-		final boolean shieldFirst = target.mustWear != null && target.mustWear.slot == Equip.SHIELD
-			&& bySlot.get(Equip.SHIELD).stream().anyMatch(item -> target.mustWear.items.contains(item.id));
+		// Some monsters are only safe with a certain shield, so there has to be a hand for it.
+		final boolean needsShield = target.mustWear != null && target.mustWear.slot == Equip.SHIELD;
+		final boolean ownsShield = needsShield && bySlot.get(Equip.SHIELD).stream().anyMatch(item -> target.mustWear.items.contains(item.id));
 		Setup best = null;
 		for (Style style : styles())
 		{
-			final List<Equip> weapons = bySlot.get(Equip.WEAPON).stream()
-				.filter(weapon -> works(weapon, style) && (only == null || only.contains(weapon)) && !(shieldFirst && weapon.twoHanded))
-				.sorted(Comparator.comparingDouble((Equip weapon) -> bare(weapon, style, bySlot)).reversed())
-				.limit(WEAPONS_TRIED)
-				.collect(Collectors.toList());
-			for (Equip weapon : weapons)
+			final List<Equip> weapons = (only == null || needsShield ? bySlot.get(Equip.WEAPON) : only).stream()
+				.filter(weapon -> weapon.usable() && works(weapon, style) && isLoaded(weapon, style, bySlot.get(Equip.AMMO)))
+				.distinct().collect(Collectors.toList());
+			if (ownsShield || needsShield && weapons.stream().anyMatch(weapon -> !weapon.twoHanded))
+			{
+				weapons.removeIf(weapon -> weapon.twoHanded);
+			}
+			if (only != null)
+			{
+				weapons.retainAll(only);
+			}
+			for (Equip weapon : strongest(weapons, style, bySlot))
 			{
 				final Setup setup = dress(weapon, style, bySlot);
 				if (only == null)
@@ -303,6 +366,34 @@ class GearAdvisor
 			}
 		}
 		return best;
+	}
+
+	/** The weapons worth trying with all armour. */
+	private List<Equip> strongest(List<Equip> weapons, Style style, List<List<Equip>> bySlot)
+	{
+		if (weapons.size() == 1)
+		{
+			return weapons;
+		}
+		final Map<Equip, Double> bare = weapons.stream().collect(Collectors.toMap(weapon -> weapon, weapon -> bare(weapon, style, bySlot)));
+		// The same weapon in another colour is only looked at once.
+		final Set<String> seen = new HashSet<>();
+		final List<Equip> sorted = weapons.stream()
+			.sorted(Comparator.comparingDouble((Equip weapon) -> bare.get(weapon)).reversed().thenComparingInt(weapon -> weapon.id))
+			.filter(weapon -> seen.add(weapon.key.split(" ")[0] + bare.get(weapon)))
+			.collect(Collectors.toList());
+		if (sorted.size() <= WEAPONS_TRIED)
+		{
+			return sorted;
+		}
+		// Some get more out of good armour than others, so compare them with the armour that suits the first one.
+		final Setup armour = dress(sorted.stream().filter(weapon -> !weapon.twoHanded).findFirst().orElse(sorted.get(0)), style, bySlot);
+		final Map<Equip, Double> worn = sorted.stream()
+			.collect(Collectors.toMap(weapon -> weapon, weapon -> dps(swap(armour, weapon, style, bySlot.get(Equip.AMMO)))));
+		return sorted.stream()
+			.sorted(Comparator.comparingDouble((Equip weapon) -> worn.get(weapon)).reversed())
+			.limit(WEAPONS_TRIED)
+			.collect(Collectors.toList());
 	}
 
 	/** What would add the most here, best first: open goals, and items the player cannot wear yet. */
@@ -334,7 +425,7 @@ class GearAdvisor
 				final Upgrade upgrade = new Upgrade();
 				upgrade.name = item.name;
 				upgrade.icon = item.id;
-				upgrade.percent = Math.max(normal, extra);
+				upgrade.percent = Math.min(MOST, Math.max(normal, extra));
 				upgrade.special = extra > normal;
 				upgrade.needs = item.missing(state);
 				upgrade.owned = have.contains(item.key);
@@ -377,11 +468,7 @@ class GearAdvisor
 		}
 		if (style == Style.RANGED && weapon != main.worn[Equip.WEAPON])
 		{
-			setup.worn[Equip.AMMO] = null;
-			setup.worn[Equip.AMMO] = owned.stream()
-				.filter(item -> item.slot == Equip.AMMO && fits(weapon, item, style))
-				.max(Comparator.comparingDouble((Equip item) -> item.rangedStrength + (item.key.startsWith("ruby") ? 5 : 0)))
-				.orElse(null);
+			setup.worn[Equip.AMMO] = ammo(weapon, style, owned);
 		}
 		return setup;
 	}
@@ -392,42 +479,75 @@ class GearAdvisor
 		final Setup setup = new Setup();
 		setup.style = style;
 		setup.worn[Equip.WEAPON] = weapon;
-		setup.worn[Equip.AMMO] = style != Style.RANGED ? null : bySlot.get(Equip.AMMO).stream()
-			.filter(ammo -> fits(weapon, ammo, style))
-			.max(Comparator.comparingInt((Equip ammo) -> ammo.rangedStrength)).orElse(null);
+		setup.worn[Equip.AMMO] = ammo(weapon, style, bySlot.get(Equip.AMMO));
 		return dps(setup);
+	}
+
+	/** The strongest ammo for this weapon, or null when there is none or the weapon does not need any. */
+	private Equip ammo(Equip weapon, Style style, Collection<Equip> items)
+	{
+		return !needsAmmo(weapon, style) ? null : items.stream()
+			.filter(item -> item.slot == Equip.AMMO && fits(weapon, item, style))
+			.max(Comparator.comparingDouble((Equip item) -> item.rangedStrength + (item.key.startsWith("ruby") ? 5 : 0)))
+			.orElse(null);
+	}
+
+	/** Bows and crossbows are no use without something to fire. */
+	boolean isLoaded(Equip weapon, Style style, Collection<Equip> items)
+	{
+		return !needsAmmo(weapon, style) || ammo(weapon, style, items) != null;
+	}
+
+	/** True when the player can use a weapon for this style, but has no ammo for it. */
+	boolean lacksAmmo(Collection<Equip> owned)
+	{
+		return styles().stream().anyMatch(style -> wearable(owned).stream()
+			.anyMatch(item -> item.slot == Equip.WEAPON && item.usable() && needsAmmo(item, style) && works(item, style)));
+	}
+
+	static boolean needsAmmo(Equip weapon, Style style)
+	{
+		return style == Style.RANGED && !ownsAmmo(weapon);
 	}
 
 	private Setup dress(Equip weapon, Style style, List<List<Equip>> bySlot)
 	{
-		Setup best = dress(weapon, style, bySlot, null);
-		for (Outfit outfit : OUTFITS)
-		{
-			if (outfit.suits(weapon, style) && outfit.items.entrySet().stream().allMatch(e ->
+		// Against undead a salve amulet beats a slayer helmet, but only with another helmet to go with it.
+		final Equip salve = onTask && target.is("undead") ? find(bySlot, Equip.NECK, "salve amulet.*") : null;
+		final List<Outfit> outfits = OUTFITS.stream()
+			.filter(outfit -> outfit.suits(weapon, style) && outfit.items.entrySet().stream().allMatch(e ->
 			{
 				final Equip item = find(bySlot, e.getKey(), e.getValue());
 				return item != null && allowed(e.getKey(), item, bySlot);
-			}))
+			})).collect(Collectors.toList());
+		outfits.add(0, null);
+		Setup best = null;
+		for (Outfit outfit : outfits)
+		{
+			for (Equip neck : salve == null ? Collections.<Equip>singletonList(null) : Arrays.asList(null, salve))
 			{
-				final Setup setup = dress(weapon, style, bySlot, outfit);
-				best = setup.dps > best.dps ? setup : best;
+				final Setup setup = dress(weapon, style, bySlot, outfit, neck);
+				best = best == null || setup.dps > best.dps ? setup : best;
 			}
 		}
 		return best;
 	}
 
-	/** Elite Void first, since that is the better one. */
+	/** Elite Void and the salve amulet (ei) first, since those are the better ones. */
 	private static Equip find(List<List<Equip>> bySlot, int slot, String name)
 	{
 		return bySlot.get(slot).stream().filter(item -> item.matches(name))
-			.max(Comparator.comparing((Equip item) -> item.key.startsWith("elite"))).orElse(null);
+			.max(Comparator.comparing((Equip item) -> item.key.startsWith("elite") || item.key.contains("(ei)")).thenComparing(item -> item.key.length())).orElse(null);
 	}
 
-	private Setup dress(Equip weapon, Style style, List<List<Equip>> bySlot, Outfit outfit)
+	/** The best armour for this weapon, starting with an outfit or an amulet when those are given. */
+	private Setup dress(Equip weapon, Style style, List<List<Equip>> bySlot, Outfit outfit, Equip neck)
 	{
 		final Setup setup = new Setup();
 		setup.style = style;
 		setup.worn[Equip.WEAPON] = weapon;
+		setup.worn[Equip.AMMO] = ammo(weapon, style, bySlot.get(Equip.AMMO));
+		setup.worn[Equip.NECK] = neck;
 		if (outfit != null)
 		{
 			outfit.items.forEach((slot, name) -> setup.worn[slot] = find(bySlot, slot, name));
@@ -523,17 +643,20 @@ class GearAdvisor
 		}
 		if (style == Style.RANGED)
 		{
-			return weapon.ranged > 0 && weapon.speed > 0 && poweredBase(weapon, 99) == 0;
+			// Darts only have strength.
+			return (weapon.ranged > 0 || weapon.rangedStrength > 0) && weapon.speed > 0 && poweredBase(weapon, 99) == 0;
 		}
-		final int best = Math.max(weapon.stab, Math.max(weapon.slash, weapon.crush));
-		return weapon.speed > 0 && bonus(weapon, style) > 0 && bonus(weapon, style) >= best * 0.6 && weapon.ranged <= 0;
+		// These two have no bonuses at all, but are very fast.
+		final boolean fast = weapon.key.startsWith("swift blade") && style != Style.CRUSH || weapon.key.startsWith("ham joint") && style == Style.CRUSH;
+		return weapon.speed > 0 && (bonus(weapon, style) > 0 || fast) && weapon.ranged <= 0 && weapon.rangedStrength <= 0
+			&& !weapon.matches(style == Style.STAB ? NO_STAB : style == Style.SLASH ? NO_SLASH : NO_CRUSH);
 	}
 
 	/** A staff or wand for spells from the spellbook. */
 	private static boolean casts(Equip weapon)
 	{
 		return weapon.magic >= 10 && poweredBase(weapon, 99) == 0
-			&& weapon.matches(".*(staff|wand|sceptre).*") && !weapon.matches(".*(pharaoh|hiking|bob the cat|accursed|thammaron|crystal|corrupted|bone staff).*");
+			&& weapon.matches(".*(staff|wand|sceptre).*|blue moon spear.*") && !weapon.matches(".*(pharaoh|hiking|bob the cat|crystal|corrupted|bone staff).*");
 	}
 
 	private static boolean isCrossbow(Equip weapon)
@@ -541,10 +664,21 @@ class GearAdvisor
 		return weapon.key.contains("crossbow") || weapon.key.contains("c'bow");
 	}
 
+	private static boolean isHeavy(Equip weapon)
+	{
+		return isCrossbow(weapon) || weapon.key.contains("ballista");
+	}
+
+	/** Whether there is an aggressive way to attack with this style, that adds to the damage. */
+	private static boolean isAggressive(Equip weapon, Style style)
+	{
+		return !weapon.matches(NEVER_AGGRESSIVE) && (style != Style.STAB || weapon.matches(STABBING));
+	}
+
 	/** Weapons that are thrown, loaded or make their own ammo. */
 	private static boolean ownsAmmo(Equip weapon)
 	{
-		return !weapon.matches(".*(bow|bow \\(\\w+\\)|ballista|atlatl|crossbows?|c'bow)( .*)?") && !isCrossbow(weapon)
+		return !weapon.matches(".*(bow|bow \\(\\w+\\)|ballista|atlatl|crossbows?|c'bow)( .*)?|seercull.*") && !isCrossbow(weapon)
 			|| weapon.matches("(bow of faerdhinen|crystal bow|craw's bow|webweaver bow).*");
 	}
 
@@ -575,13 +709,13 @@ class GearAdvisor
 			}
 			if (weapon.key.startsWith("dorgeshuun"))
 			{
-				return ammo.matches("(bone|bronze|barbed|blurite|iron) bolts.*");
+				return ammo.matches("(bone|bronze|opal|barbed|blurite|jade|iron) bolts.*");
 			}
 			if (weapon.key.equals("crossbow") || weapon.key.startsWith("phoenix"))
 			{
-				return ammo.key.startsWith("bronze bolts");
+				return ammo.matches("(bronze|opal) bolts.*");
 			}
-			return ammo.key.contains("bolt") && !ammo.matches(".*(rack|antler|kebbit|bone ).*") && metal(ammo) <= metal(weapon);
+			return ammo.key.contains("bolt") && !ammo.matches(".*(rack|antler|kebbit|bone |castle wars|saradomin|zamorak|guthix).*") && metal(ammo) <= metal(weapon);
 		}
 		if (weapon.key.contains("ballista"))
 		{
@@ -591,11 +725,11 @@ class GearAdvisor
 		{
 			return ammo.key.contains("atlatl");
 		}
-		if (!ammo.matches("(seeking )?(bronze|iron|steel|mithril|adamant|rune|amethyst|dragon|broad|ice) arrows?.*"))
+		if (weapon.key.startsWith("training") || !ammo.matches("(seeking )?(bronze|iron|steel|mithril|adamant|rune|amethyst|dragon|broad|ice)( fire)? arrows?.*"))
 		{
 			return false;
 		}
-		if (ammo.key.contains("dragon arrow"))
+		if (ammo.matches(".*dragon (fire )?arrow.*"))
 		{
 			return weapon.matches("(twisted bow|dark bow|3rd age bow|(echo )?venator bow|scorching bow).*");
 		}
@@ -606,7 +740,7 @@ class GearAdvisor
 	private static int metal(Equip item)
 	{
 		return item.matches(".*dragon bolts.*|(dragon|dragon hunter|armadyl|zaryte) crossbow.*") ? 8
-			: item.matches("(seeking )?(broad|amethyst) arrows?.*") ? 8
+			: item.matches("(seeking )?(broad|amethyst)( fire)? arrows?.*") ? 8
 			: item.key.startsWith("ice arrow") || item.matches("(seeking |amethyst )?(rune|runite|broad|amethyst|onyx|dragonstone) .*") ? 7
 			: item.matches("(seeking )?(adamant|ruby|diamond) .*") ? 6
 			: item.matches("(seeking )?(mithril|sapphire|emerald) .*") ? 5
@@ -646,6 +780,10 @@ class GearAdvisor
 	/** Highest hit of a powered staff without magic damage, 0 for anything else. */
 	private static int poweredBase(Equip weapon, int magic)
 	{
+		if (weapon.matches(AUTOCAST))
+		{
+			return 0;
+		}
 		if (weapon.key.startsWith("trident of the seas"))
 		{
 			return magic / 3 - 5;
@@ -711,31 +849,61 @@ class GearAdvisor
 			}
 		}
 
+		if (needsAmmo(weapon, style) && setup.worn[Equip.CAPE] != null && setup.worn[Equip.CAPE].key.contains("dizana's") && !weapon.matches(".*(ballista|atlatl).*"))
+		{
+			// The quiver adds this to arrows and bolts only.
+			attack += 10;
+			strength++;
+		}
+		if (weapon.key.startsWith("keris partisan of amascut") && !target.tombs)
+		{
+			// Only as strong as its bonuses say inside the tombs.
+			attack -= style == Style.STAB ? 50 : 0;
+			strength -= 22;
+		}
+
 		final double[] effect = weaponEffect(setup, style);
 		double accuracyFactor = effect[0];
 		double damageFactor = effect[1];
+		double moreMagic = 0;
+		// Every bonus on the damage is rounded down apart, but these just hit twice.
+		double lost = damageFactor == 1 || weapon.matches("(dark bow|tonalztics of ralos).*") ? 0 : ROUNDING;
 		final Equip head = setup.worn[Equip.HEAD];
 		final Equip neck = setup.worn[Equip.NECK];
-		final boolean helm = head != null && head.matches(".*(slayer helmet|black mask).*");
-		final double slayer = !onTask || !helm || !style.melee() && !head.key.contains("(i)") ? 0 : style.melee() ? 1 / 6.0 : 0.15;
+		final boolean helm = onTask && head != null && head.matches(".*(slayer helmet|black mask).*");
+		final boolean imbued = helm && head.key.contains("(i)");
 		if (target.is("undead") && neck != null && neck.key.startsWith("salve amulet") && (style.melee() || neck.key.contains("i)")))
 		{
 			final double salve = neck.key.contains("(e") ? 1.2 : style.melee() ? 7 / 6.0 : 1.15;
 			accuracyFactor *= salve;
-			damageFactor *= salve;
+			if (style == Style.MAGIC)
+			{
+				// Added to the magic damage of everything worn, but Tumeken's shadow does not multiply it.
+				moreMagic = (salve - 1) * 100;
+			}
+			else
+			{
+				damageFactor *= salve;
+				lost += ROUNDING;
+			}
 		}
-		else if (style == Style.RANGED && weapon.matches("(dragon hunter crossbow|scorching bow).*"))
+		else if (helm && (style.melee() || atlatl || imbued))
 		{
-			// These add up instead of multiplying.
-			accuracyFactor += slayer;
-			damageFactor += slayer;
-		}
-		else
-		{
-			accuracyFactor *= 1 + slayer;
-			damageFactor *= 1 + slayer;
+			accuracyFactor *= style.melee() ? 7 / 6.0 : imbued ? 1.15 : 1;
+			final double more = style.melee() || atlatl ? 1 / 6.0 : 0.15;
+			if (style == Style.RANGED && damageFactor > 1 && weapon.matches("(dragon hunter crossbow|scorching bow|craw's bow|webweaver bow).*"))
+			{
+				// These add up instead of multiplying.
+				damageFactor += more;
+			}
+			else
+			{
+				damageFactor *= 1 + more;
+				lost += ROUNDING;
+			}
 		}
 
+		// Bosses that only take a part of the damage of a style round every hit down.
 		final double share = about(Choice.of(style)).factor == 0 ? 1 : about(Choice.of(style)).factor;
 		final int empty = voidSet(setup, style);
 		double seconds = weapon.speed;
@@ -745,29 +913,32 @@ class GearAdvisor
 		{
 			final int level = state.level("MAGIC") + 4;
 			final int times = weapon.key.contains("tumeken's shadow") ? target.tombs ? 4 : 3 : 1;
-			final double prayer = state.varbits.contains(target.auguryVarbit) && state.level("PRAYER") >= 77 ? 1.25 : 1.15;
-			final double base = (Math.floor(level * prayer) + 9) * (empty > 0 ? 1.45 : 1) * (attack * times + 64);
-			magicDamage = magicDamage * times + (empty > 1 ? 5 : 0);
-			if (poweredBase(weapon, 99) == 0)
+			final boolean powered = poweredBase(weapon, 99) > 0;
+			final int prayer = state.varbits.contains(target.auguryVarbit) && state.level("PRAYER") >= 77 ? 25
+				: state.varbits.contains(VIGOUR_UNLOCKED) && state.level("PRAYER") >= 63 ? 18 : 15;
+			final double base = (Math.floor(level * (1 + prayer / 100.0)) + (powered ? 11 : 9)) * (empty > 0 ? 1.45 : 1) * (attack * times + 64);
+			// The prayer adds to the damage as well.
+			magicDamage = Math.min(100, magicDamage * times) + moreMagic + (empty > 1 ? 5 : 0) + (prayer == 25 ? 4 : prayer == 18 ? 3 : 2);
+			if (!powered)
 			{
-				final Attack cast = cast(setup, base, magicDamage, accuracyFactor, damageFactor, magicBonus);
-				cast.average *= share;
-				return cast;
+				return cast(setup, base, magicDamage, accuracyFactor, damageFactor, magicBonus, share);
 			}
 			roll = base;
-			max = Math.floor(poweredBase(weapon, level) * (1 + Math.min(100, magicDamage) / 100));
+			max = poweredBase(weapon, level) * (1 + magicDamage / 100);
+			lost += ROUNDING;
 		}
 		else if (style == Style.RANGED)
 		{
 			final int level = state.level("RANGED") + 4 + state.level("RANGED") / 10;
 			final int power = atlatl ? state.level("STRENGTH") + 5 + state.level("STRENGTH") * 15 / 100 : level;
 			final boolean rigour = state.varbits.contains(target.rigourVarbit) && state.level("PRAYER") >= 74;
+			final double lower = state.varbits.contains(DEADEYE_UNLOCKED) && state.level("PRAYER") >= 62 ? 1.18 : 1.15;
 			if (weapon.key.contains("blowpipe"))
 			{
 				strength += DART_STRENGTH;
 			}
-			roll = (Math.floor(level * (rigour ? 1.2 : 1.15)) + 8) * (empty > 0 ? 1.1 : 1) * (attack + 64);
-			max = Math.floor(0.5 + (Math.floor(power * (rigour ? 1.23 : 1.15)) + 8) * (empty > 1 ? 1.125 : empty > 0 ? 1.1 : 1) * (strength + 64) / 640);
+			roll = (Math.floor(level * (rigour ? 1.2 : lower)) + 8) * (empty > 0 ? 1.1 : 1) * (attack + 64);
+			max = (Math.floor(power * (rigour ? 1.23 : lower)) + 8) * (empty > 1 ? 1.125 : empty > 0 ? 1.1 : 1) * (strength + 64) / 640;
 			if (weapon.key.equals("bone shortbow"))
 			{
 				max += 10;
@@ -784,8 +955,9 @@ class GearAdvisor
 				&& state.level("ATTACK") >= 75 && state.level("STRENGTH") >= 75;
 			// Five soul stacks.
 			final double stacks = weapon.key.startsWith("soulreaper axe") ? 0.3 : 0;
-			roll = (Math.floor(attackLevel * (zeal ? 1.25 : piety ? 1.2 : 1.15)) + 8) * (empty > 0 ? 1.1 : 1) * (attack + 64);
-			max = Math.floor(0.5 + (Math.floor(strengthLevel * ((zeal ? 1.28 : piety ? 1.23 : 1.15) + stacks)) + 11) * (empty > 0 ? 1.1 : 1) * (strength + 64) / 640);
+			final boolean aggressive = isAggressive(weapon, style);
+			roll = (Math.floor(attackLevel * (zeal ? 1.25 : piety ? 1.2 : 1.15)) + (aggressive ? 8 : 9)) * (empty > 0 ? 1.1 : 1) * (attack + 64);
+			max = (Math.floor(strengthLevel * ((zeal ? 1.28 : piety ? 1.23 : 1.15) + stacks)) + (aggressive ? 11 : 9)) * (empty > 0 ? 1.1 : 1) * (strength + 64) / 640;
 			if (weapon.key.equals("bone mace"))
 			{
 				max += 10;
@@ -795,16 +967,19 @@ class GearAdvisor
 				max += Math.min(target.size * 2, 10);
 			}
 		}
-		max *= damageFactor * share;
-		if (target.halved && !(style == Style.MAGIC || style == Style.STAB && weapon.matches(".*(spear|hasta|halberd|osmumten's fang).*")))
+		// Rounding is left out of the highest hit, so that a little more strength always counts for something.
+		max = divided(Math.max(1, max * damageFactor - lost), share);
+		double through = share;
+		if (target.halved && !(style == Style.MAGIC || style == Style.STAB && weapon.matches(CORPBANE) && !weapon.key.startsWith("blue moon")))
 		{
-			max /= 2;
+			max = divided(max, 1 / 2.0);
+			through /= 2;
 		}
 		if (target.fireOnly && !weapon.matches(DEMONBANE))
 		{
-			max /= 3;
+			max = divided(max, 1 / 3.0);
+			through /= 3;
 		}
-		final boolean resisted = target.shifting && !weapon.matches(ABYSSAL_OR_DEMONBANE);
 
 		final Equip ring = setup.worn[Equip.RING];
 		final double brimstone = style == Style.MAGIC && ring != null && ring.key.startsWith("brimstone ring") ? 0.975 : 1;
@@ -835,15 +1010,44 @@ class GearAdvisor
 			{
 				// Every hit that lands does at least 1, and flat armour counts for each hit apart.
 				final double landed = landed(setup, result.hit);
-				final double each = max * result.hit / Math.max(landed, 0.0001);
+				final double each = 2 * result.average / Math.max(landed, 0.0001);
 				// The fang never rolls low enough to lose damage to the bottom of zero.
 				final boolean fang = weapon.key.startsWith("osmumten's fang") && each * 0.15 >= target.flat;
 				result.average += landed * (1 / (each + 1) - (fang ? target.flat : soaked(each)));
+				final Equip ammo = setup.worn[Equip.AMMO];
+				if (style == Style.RANGED && ammo != null && ammo.key.startsWith("seeking"))
+				{
+					// Every hit that lands does at least 3.
+					result.average += landed * Math.min(5 / (each / through + 1), 2) * through;
+				}
 			}
 			if (target.shifting)
 			{
-				// About a third of the fight its shield is down: everything hits, and nothing is resisted.
-				result.average = normal(setup, 1, max) / 3 + result.average * (resisted ? 0.8 : 1) * 2 / 3;
+				final boolean heavy = style == Style.RANGED && isHeavy(weapon);
+				// Slow and accurate is the better way to fire that one shot.
+				result.average = shifting(result.average, normal(setup, 1, max), seconds, !weapon.matches(ABYSSAL_OR_DEMONBANE),
+					style == Style.CRUSH || heavy ? landed(setup, 1) : 0, seconds + (heavy ? 1 : 0));
+			}
+			if (weapon.key.startsWith("verac's flail") && wears(setup, "verac's"))
+			{
+				// One in four ignores the defence, and does one more.
+				result.average = result.average * 0.75 + ((max + 2) / 2 - soaked(max + 1)) / 4;
+			}
+			if (weapon.key.startsWith("karil's crossbow") && wears(setup, "karil's") && is(setup, Equip.NECK, "amulet of the damned"))
+			{
+				// One in four hits again for half.
+				result.average *= 1.125;
+			}
+			if (weapon.key.startsWith("obligator"))
+			{
+				// Smash is faster, but has nothing of its own. That is better against small targets.
+				final double smash = max / effect[1];
+				final double average = result.hit * (smash / 2 + 1 / (smash + 1) - soaked(smash));
+				if (average / SMASH_SPEED > result.average / seconds)
+				{
+					result.average = average;
+					seconds = SMASH_SPEED;
+				}
 			}
 			if (weapon.key.startsWith("dual macuahuitl") && wears(setup, "blood moon"))
 			{
@@ -852,7 +1056,7 @@ class GearAdvisor
 			if (atlatl && wears(setup, "eclipse moon"))
 			{
 				// One hit in five burns for 10.
-				result.average += result.hit * 2;
+				result.average += result.hit * 2 * burns(true);
 			}
 		}
 		else
@@ -863,29 +1067,38 @@ class GearAdvisor
 				seconds = 0;
 			}
 		}
+		if (use == null)
+		{
+			// With two hits at once the second is lost when the first one kills, so they count together.
+			result.average *= useful(2 * result.average / Math.max(result.hit, 0.0001));
+		}
+		// Weak weapons may do nothing at all against heavy armour.
+		result.average = Math.max(result.average, ALMOST_NOTHING);
 		result.seconds = seconds * TICK;
 		return result;
 	}
 
 	/** One cast of the spell that does the most damage with this setup. */
-	private Attack cast(Setup setup, double base, double magicDamage, double accuracy, double damage, double magicBonus)
+	private Attack cast(Setup setup, double base, double magicDamage, double accuracy, double damage, double magicBonus, double share)
 	{
 		final Equip weapon = setup.worn[Equip.WEAPON];
 		final Equip shield = setup.worn[Equip.SHIELD];
 		final Equip ring = setup.worn[Equip.RING];
+		final Equip neck = setup.worn[Equip.NECK];
 		final boolean twinflame = weapon.key.startsWith("twinflame staff");
 		final boolean smoke = twinflame || weapon.key.contains("smoke battlestaff") || weapon.key.contains("smoke staff");
 		final int purging = weapon.key.startsWith("purging staff") ? 2 : 1;
-		final double defence = (target.magic + 9.0) * (magicBonus + 64) * (ring != null && ring.key.startsWith("brimstone ring") ? 0.975 : 1);
+		final double defence = defenceRoll(weapon, Style.MAGIC, 0, magicBonus) * (ring != null && ring.key.startsWith("brimstone ring") ? 0.975 : 1);
 		Attack best = null;
 		for (Spell spell : spells)
 		{
 			final boolean ancient = spell.kind.equals("ancient");
-			if (ancient && !weapon.matches(ANCIENT))
+			if (ancient && !weapon.matches(ANCIENT) || spell.kind.equals("iban") && !weapon.key.startsWith("iban's staff"))
 			{
 				continue;
 			}
 			final boolean demonbane = spell.kind.equals("demonbane");
+			final boolean elemental = ELEMENTS.contains(spell.kind);
 			final boolean standard = !ancient && !demonbane;
 			double accurate = accuracy * (standard && smoke ? 1.1 : 1) * (demonbane ? bane(0.4 * purging) : 1);
 			double bonus = magicDamage + (standard && smoke ? 10 : 0);
@@ -896,34 +1109,49 @@ class GearAdvisor
 					bonus += item != null && item.key.startsWith("virtus ") ? 3 : 0;
 				}
 			}
-			final int top = spell.kind.equals("dart") && onTask && weapon.key.startsWith("slayer's staff (e)") ? 13 + state.level("MAGIC") / 6 : spell.max;
-			double max = Math.floor(top * (1 + bonus / 100)) * damage * (demonbane ? bane(0.25 * purging) : 1);
-			if (standard && target.element != null)
+			final int top = (spell.kind.equals("dart") && onTask && weapon.key.startsWith("slayer's staff (e)") ? 13 + (state.level("MAGIC") + 4) / 6 : spell.max)
+				+ (elemental && neck != null && neck.matches("(elemental amulet|amulet of " + spell.kind + ").*") ? 2 : 0)
+				+ (spell.name.endsWith("Bolt") && is(setup, Equip.HANDS, "chaos gauntlets") ? 3 : 0);
+			// Rounded down once for all magic damage, and once more for the helmet or a special weapon.
+			double max = Math.max(top, (top * (1 + bonus / 100) - ROUNDING) * damage - (damage == 1 ? 0 : ROUNDING)) * (demonbane ? bane(0.25 * purging) : 1);
+			if (spell.kind.equals(target.element))
 			{
 				accurate += target.severity / 100.0;
-				max += Math.floor(spell.max * target.severity / 100.0);
+				max += Math.floor(top * target.severity / 100.0);
 			}
 			if (target.fireOnly && !demonbane && !spell.kind.equals("fire"))
 			{
-				max /= 3;
+				max = divided(max, 1 / 3.0);
 			}
 			if (shield != null && shield.key.startsWith("tome of " + spell.kind))
 			{
 				max *= 1.1;
+				accurate *= spell.kind.equals("water") ? 1.2 : 1;
 			}
-			if (twinflame && standard && !spell.name.endsWith("Surge"))
+			if (twinflame && elemental && !spell.name.matches(".*(Surge|Strike)"))
 			{
 				// The second hit.
 				max *= 1.4;
 			}
+			if (weapon.key.startsWith("ahrim's staff") && wears(setup, "ahrim's") && is(setup, Equip.NECK, "amulet of the damned"))
+			{
+				// One in four does 30% more.
+				max *= 1.075;
+			}
+			max = divided(max, share);
 			final Attack attack = new Attack();
 			attack.hit = hitChance(base * accurate, defence);
 			if (confliction(setup))
 			{
 				attack.hit = afterMiss(attack.hit, twoRolls(base * accurate, defence));
 			}
-			attack.average = attack.hit * max / 2;
-			attack.seconds = (standard && weapon.key.startsWith("harmonised") ? SPELL_SPEED - 1 : SPELL_SPEED) * TICK;
+			attack.average = attack.hit * limited(max) * useful(max);
+			final int ticks = twinflame ? SPELL_SPEED + 1 : standard && weapon.key.startsWith("harmonised") ? SPELL_SPEED - 1 : SPELL_SPEED;
+			if (target.shifting)
+			{
+				attack.average = shifting(attack.average, max / 2, ticks, !demonbane, 1, ticks);
+			}
+			attack.seconds = ticks * TICK;
 			if (best == null || attack.average / attack.seconds > best.average / best.seconds)
 			{
 				best = attack;
@@ -960,6 +1188,32 @@ class GearAdvisor
 		return total / target.forms.size();
 	}
 
+	/**
+	 * Damage of one attack on a tormented demon. Half of the time everything hits. The shield that takes a fifth off
+	 * most weapons drops for one attack at the start, and again after every fire bomb. With a crushing or heavy weapon or
+	 * a spell every hit of that attack then does more, the slower the better, and the next one comes sooner.
+	 */
+	private static double shifting(double normal, double open, double ticks, boolean resisted, double strongHits, double slowest)
+	{
+		final double share = resisted ? 0.8 : 1;
+		final double down = open * (1 - share) + strongHits * Math.max(0, slowest * slowest - NORMAL_SPEED * NORMAL_SPEED);
+		final double sooner = strongHits == 0 ? 0 : Math.max(0, ticks - NORMAL_SPEED) / SHIELD_DOWN;
+		return ((normal + open) / 2 * share + down * ticks / SHIELD_DOWN) * (1 + sooner);
+	}
+
+	/** The highest hit when only a part of every hit gets through, with the average of what rounding down takes off. */
+	private static double divided(double max, double share)
+	{
+		return Math.max(0.1, max * share - (1 - share));
+	}
+
+	/** The average of a hit from 0 up to max. */
+	private double limited(double max)
+	{
+		return target.forms == null || max <= ZULRAH_LIMIT ? max / 2
+			: (ZULRAH_LIMIT * (ZULRAH_LIMIT + 1) / 2.0 + (max - ZULRAH_LIMIT) * (ZULRAH_LIMIT - 2.5)) / (max + 1);
+	}
+
 	/** Average number of hits that land in one attack. */
 	private double landed(Setup setup, double hit)
 	{
@@ -987,13 +1241,13 @@ class GearAdvisor
 		{
 			// Keeps the best of a number of rolls.
 			final int rolls = 2 + (target.stab > target.crush ? 1 : 0) + (target.slash > target.crush ? 1 : 0);
-			return hit * max * rolls / (rolls + 1);
+			return hit * ((max + 1) * rolls / (rolls + 1) - 0.5);
 		}
 		if (weapon.key.contains("sanguinesti staff"))
 		{
-			return hit * (max / 2 + 1.6);
+			return hit * (limited(max) + 1.6);
 		}
-		return isCrossbow(weapon) ? bolts(setup, hit, max, weapon.key.startsWith("ascension") ? 0.5 : 1) : hit * max / 2;
+		return isCrossbow(weapon) ? bolts(setup, hit, max, weapon.key.startsWith("ascension") ? 0.5 : 1) : hit * limited(max);
 	}
 
 	/** Average damage with the effect of enchanted bolts, over a whole kill. */
@@ -1051,7 +1305,7 @@ class GearAdvisor
 	private double soaked(double max)
 	{
 		final int flat = target.flat;
-		return flat <= 0 ? flat : Math.min(max / 2, flat - (flat - 1) * (flat + 2) / 2.0 / (max + 1));
+		return flat <= 0 ? flat : max <= flat ? max / 2 + 1 / (max + 1) : flat - (flat - 1) * (flat + 2) / 2.0 / (max + 1);
 	}
 
 	/** The same for a whole special attack, that can have several hits. */
@@ -1127,7 +1381,7 @@ class GearAdvisor
 				for (int i = 0; i < 3; i++)
 				{
 					// The burn adds about 5.
-					average += hit * Math.pow(miss, i) * (max * (3 - i) / 4 + max / 2 + 5);
+					average += hit * Math.pow(miss, i) * (max * (3 - i) / 4 + max / 2 + 5 * burns(false));
 				}
 				return average;
 			case "FANG":
@@ -1151,8 +1405,30 @@ class GearAdvisor
 				{
 					return bolts(setup, hit, max, 2);
 				}
-				return hit * (max / 2 * Math.max(1, use.hits) + use.extra);
+				return hit * (max / 2 * Math.max(1, use.hits) + use.extra * (use.demonOnly ? burns(false) : 1));
 		}
+	}
+
+	/**
+	 * Share of the damage that counts on weak monsters, when the last hit does more than what is left. Weapons with high
+	 * hits waste the most. It comes from the number of hits a kill takes on average, when every hit is anything from 0
+	 * up to the highest one.
+	 */
+	private double useful(double highest)
+	{
+		if (target.hp >= WEAK)
+		{
+			return 1;
+		}
+		final double times = target.hp / Math.max(highest, 0.1);
+		return 2 * times / (times < 1 ? Math.exp(times) : 2 * times + 2 / 3.0);
+	}
+
+	/** The part of a burn that gets through here. It counts as ranged damage, whatever the weapon is. */
+	private double burns(boolean strong)
+	{
+		final CoachData.Choice ranged = about(Choice.RANGED);
+		return ranged.blocked || target.neverBurns || target.fireproof && !strong ? 0 : ranged.factor == 0 ? 1 : ranged.factor;
 	}
 
 	/** 0 without the Void set for this style, 1 with it and 2 with the elite one. */
@@ -1188,25 +1464,25 @@ class GearAdvisor
 		final double bonus;
 		if (style == Style.RANGED)
 		{
-			bonus = isCrossbow(weapon) || weapon.key.contains("ballista") ? target.heavy : weapon.key.contains("blowpipe") || ownsAmmo(weapon)
+			bonus = isHeavy(weapon) ? target.heavy : weapon.key.contains("blowpipe") || ownsAmmo(weapon)
 				&& !weapon.key.contains("bow") ? target.light : target.standard;
 		}
 		else
 		{
 			bonus = style == Style.STAB ? target.stab : style == Style.SLASH ? target.slash : style == Style.CRUSH ? target.crush : magicBonus;
 		}
-		return (level + 9.0) * (bonus + 64);
+		return (level + 9.0) * (bonus + 64) * (target.tombs ? TOMBS_300 : 1);
 	}
 
 	static double hitChance(double attack, double defence)
 	{
-		return attack > defence ? 1 - (defence + 2) / (2 * (attack + 1)) : attack / (2 * (defence + 1));
+		return attack > defence ? 1 - Math.max(0, defence + 2) / (2 * (attack + 1)) : attack / (2 * (defence + 1));
 	}
 
 	/** Two attack rolls against one defence roll. */
 	static double twoRolls(double attack, double defence)
 	{
-		return attack > defence ? 1 - (defence + 2) * (2 * defence + 3) / (attack + 1) / (attack + 1) / 6
+		return defence < 0 ? 1 : attack > defence ? 1 - (defence + 2) * (2 * defence + 3) / (attack + 1) / (attack + 1) / 6
 			: attack * (4 * attack + 5) / 6 / (attack + 1) / (defence + 1);
 	}
 
@@ -1241,6 +1517,10 @@ class GearAdvisor
 		{
 			return new double[]{1.3, 1.3};
 		}
+		if (key.startsWith("barronite mace") && target.is("golem"))
+		{
+			return new double[]{1, 1.15};
+		}
 		if (key.startsWith("leaf-bladed battleaxe") && target.is("leafy"))
 		{
 			return new double[]{1, 1.175};
@@ -1269,7 +1549,7 @@ class GearAdvisor
 		}
 		if ((key.startsWith("silverlight") || key.startsWith("darklight")) && target.is("demon"))
 		{
-			return new double[]{1, bane(0.6)};
+			return new double[]{bane(0.6), bane(0.6)};
 		}
 		if ((key.startsWith("burning claws") || key.startsWith("bone claws")) && target.is("demon"))
 		{
@@ -1294,7 +1574,7 @@ class GearAdvisor
 		}
 		if (key.startsWith("twisted bow"))
 		{
-			final double magic = Math.min(target.raid ? 350 : 250, Math.max(target.magic, target.magicAttack));
+			final double magic = Math.min(target.is("xerician") ? 350 : 250, Math.max(target.magic, target.magicAttack));
 			final double accuracy = 140 + (30 * magic / 10 - 10) / 100 - Math.pow(3 * magic / 10 - 100, 2) / 100;
 			final double damage = 250 + (30 * magic / 10 - 14) / 100 - Math.pow(3 * magic / 10 - 140, 2) / 100;
 			return new double[]{Math.min(140, accuracy) / 100, Math.min(250, damage) / 100};

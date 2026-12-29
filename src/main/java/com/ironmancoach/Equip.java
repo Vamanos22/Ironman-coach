@@ -78,15 +78,16 @@ class Equip
 		return diary == null || state.varbits.contains(diary.varbit);
 	}
 
-	/** Broken and empty items cannot be used as they are. */
+	/** Broken and empty items cannot be used as they are, and the silvthrill ballista only fires at the portals of its quest. */
 	boolean usable()
 	{
-		return !matches(".*(\\(uncharged\\)|\\(inactive\\)|\\(broken\\)|\\(empty\\)|\\(damaged\\)| 0$).*");
+		return !matches(".*(\\(uncharged\\)|\\(inactive\\)|\\(broken\\)|\\(empty\\)|\\(damaged\\)| 0$).*|silvthrill (ballista|javelin).*");
 	}
 
 	/** Whether the whole key fits this pattern. The answers are kept, because the same questions come back all the time. */
 	boolean matches(String pattern)
 	{
-		return matched.computeIfAbsent(pattern, p -> key.matches(p));
+		final Boolean known = matched.get(pattern);
+		return known != null ? known : matched.computeIfAbsent(pattern, p -> key.matches(p));
 	}
 }
