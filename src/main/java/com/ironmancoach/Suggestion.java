@@ -60,4 +60,6 @@ class Suggestion
 	/** True when the time comes from a pace on the wiki; without this and the own pace it is an estimate. */
 	boolean wikiPace;
 	double score;
+	/** The part of the score that is only there because it is a step towards a goal of the player. */
+	double first;
 }

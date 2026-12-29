@@ -38,8 +38,15 @@ class Advisor
 	private static final double ON_TASK = 1.6;
 	private static final double OFF_TASK = 0.4;
 	private static final double PINNED = 3;
-	/** Puts the steps of the player's own goal above everything else, however long they take. */
+	/** The same for the goals after the first one. */
+	private static final double PINNED_LATER = 2;
+	/** Puts the steps of the player's own goals above everything else, however long they take, and those of every next goal a bit lower. */
 	private static final double FIRST = 1000;
+	private static final double PER_GOAL = 200;
+	/** Who asks for something. The goals of the player come first, by their number in his list. */
+	private static final int OTHER = PlayerState.MOST_GOALS;
+	/** Only diaries. These never hide what something else asks for. */
+	private static final int DIARY = OTHER + 1;
 	/** What is left of the value of a goal for every phase it is too far ahead. */
 	private static final double LATER = 0.5;
 	private static final int LAST_PHASE = 5;
@@ -172,32 +179,22 @@ class Advisor
 		int level;
 	}
 
-	/** Who asks for something. */
-	private enum Rank
-	{
-		/** The goal the player picked. */
-		OWN,
-		OTHER,
-		/** Only diaries. These never hide what something else asks for. */
-		DIARY
-	}
-
 	/** A level or a quest that something else needs. */
 	private static class Demand
 	{
 		double value;
 		int level;
 		/** The first of those who ask for it. */
-		Rank rank = Rank.DIARY;
+		int rank = DIARY;
 		/** What asks for it, with what that is worth. */
 		final Map<String, Double> reasons = new LinkedHashMap<>();
 
-		void add(double value, String reason, Rank rank)
+		void add(double value, String reason, int rank)
 		{
 			// One more reason counts for a part of what it is worth, so many that are far away do not add up to something big.
 			final double more = reasons.isEmpty() || reasons.containsKey(reason) ? 0 : Math.min(MOST_FOR_ALSO, FOR_ALSO * Math.min(this.value, value));
 			this.value = Math.max(this.value, value) + more;
-			this.rank = rank.compareTo(this.rank) < 0 ? rank : this.rank;
+			this.rank = Math.min(this.rank, rank);
 			reasons.merge(reason, value, Math::max);
 		}
 
@@ -226,7 +223,7 @@ class Advisor
 		int level = 99;
 		double value = BASE_SKILL_VALUE;
 		String why = "Next step towards 99.";
-		boolean pinned;
+		int rank = OTHER;
 	}
 
 	/** Everything one call to advise works with. */
@@ -240,8 +237,8 @@ class Advisor
 		final Map<String, Demand> quests = new LinkedHashMap<>();
 		/** What a goal is worth to the goals that need it. */
 		final Map<String, Double> bonus = new HashMap<>();
-		/** The goal the player picked, and the goals that one needs. */
-		final Set<String> own = new HashSet<>();
+		/** The goals the player picked and the goals those need, with their number in his list. */
+		final Map<String, Integer> own = new HashMap<>();
 		/** The first phase of the game with something left to get. */
 		int phase;
 		final List<Suggestion> ready = new ArrayList<>();
@@ -269,7 +266,12 @@ class Advisor
 			}
 		}
 
-		work.open.values().stream().filter(goal -> key(goal).equals(state.pinned)).findFirst().ifPresent(goal -> addOwn(goal, work));
+		final List<String> goals = state.goals();
+		for (int i = 0; i < goals.size(); i++)
+		{
+			final int number = i;
+			work.open.values().stream().filter(goal -> key(goal).equals(goals.get(number))).findFirst().ifPresent(goal -> addOwn(goal, number, work));
+		}
 		work.phase = phase(work);
 
 		for (CoachData.Goal goal : work.open.values())
@@ -312,12 +314,12 @@ class Advisor
 				{
 					result.add(questSuggestion(quest, work.quests.get(quest), path.getOrDefault(quest, 0.0), work));
 				}
-				else if (("quest:" + quest).equals(state.pinned))
+				else if (state.isGoal("quest:" + quest))
 				{
 					result.add(lockedQuest(quest, work));
 				}
 			}
-			result.addAll(combineLocked(work.locked));
+			result.addAll(combineLocked(work.locked, state));
 		}
 		hitpointsToCombat(work);
 		combatToSlayer(work);
@@ -325,7 +327,7 @@ class Advisor
 		{
 			final String key = "skill:" + plan.skill;
 			final boolean wanted = work.levels.containsKey(plan.skill);
-			if (state.hidden.contains(key) || plan.skill.equals(HITPOINTS) && !wanted && !key.equals(state.pinned))
+			if (state.hidden.contains(key) || plan.skill.equals(HITPOINTS) && !wanted && !state.isGoal(key))
 			{
 				continue;
 			}
@@ -366,7 +368,7 @@ class Advisor
 	/** Who does not want a diary does not want the harder ones of that region either. */
 	private boolean isHidden(CoachData.Goal goal, PlayerState state)
 	{
-		return state.hidden.contains(key(goal)) || goal.diary != null && !key(goal).equals(state.pinned) && data.goals.stream()
+		return state.hidden.contains(key(goal)) || goal.diary != null && !state.isGoal(key(goal)) && data.goals.stream()
 			.anyMatch(easier -> easier.diary != null && orEmpty(goal.needs).contains(easier.id) && !isDone(easier, state) && isHidden(easier, state));
 	}
 
@@ -378,9 +380,9 @@ class Advisor
 	private double value(CoachData.Goal goal, Work work)
 	{
 		final PlayerState state = work.state;
-		if (key(goal).equals(state.pinned))
+		if (state.isGoal(key(goal)))
 		{
-			return goal.value * PINNED;
+			return goal.value * (key(goal).equals(state.pinned) ? PINNED : PINNED_LATER);
 		}
 		final double value = goal.value * (state.account == Account.ULTIMATE && goal.ultimate > 0 ? goal.ultimate : 1)
 			* (isAvoided(death(goal, sources.get(goal.source)), state) ? WILD_FOR_HARDCORE : 1);
@@ -419,12 +421,17 @@ class Advisor
 		s.safe = s.risk != null && !state.account.risks(death == CoachData.Death.SAFE);
 	}
 
-	private static void addOwn(CoachData.Goal goal, Work work)
+	private static void addOwn(CoachData.Goal goal, int number, Work work)
 	{
-		if (goal != null && work.own.add(goal.id))
+		if (goal != null && work.own.putIfAbsent(goal.id, number) == null)
 		{
-			orEmpty(goal.needs).forEach(need -> addOwn(work.open.get(need), work));
+			orEmpty(goal.needs).forEach(need -> addOwn(work.open.get(need), number, work));
 		}
+	}
+
+	private static boolean isOwn(int rank)
+	{
+		return rank < OTHER;
 	}
 
 	/** Passes the value of a goal on to what blocks it. Returns whether anything does. */
@@ -457,8 +464,8 @@ class Advisor
 		sum.forEach((skill, level) -> all.merge(skill, level, Math::max));
 		final boolean early = tooEarly(all, state);
 		final boolean weak = tooWeak(advice, death(goal, source), state);
-		final boolean pinned = work.own.contains(goal.id);
-		final Rank rank = pinned ? Rank.OWN : goal.diary == null ? Rank.OTHER : Rank.DIARY;
+		final int rank = work.own.getOrDefault(goal.id, goal.diary == null ? OTHER : DIARY);
+		final boolean pinned = isOwn(rank);
 		// Something that is still far away should not decide what a young account does now, unless the player wants it.
 		final double levels = early && !pinned ? passed / 2 : passed;
 		final List<String> aim = new ArrayList<>();
@@ -635,17 +642,17 @@ class Advisor
 	}
 
 	/** Returns true when this made the quest more wanted. */
-	private static boolean addQuest(Work work, String quest, double value, String reason, Rank rank)
+	private static boolean addQuest(Work work, String quest, double value, String reason, int rank)
 	{
 		final Demand demand = work.quests.computeIfAbsent(quest, k -> new Demand());
 		final double before = demand.value;
-		final Rank last = demand.rank;
-		if (rank == Rank.OWN && last != Rank.OWN)
+		final int last = demand.rank;
+		if (isOwn(rank) && rank < last)
 		{
-			// The player's own goal is the reason to show.
+			// The player's own goal is the reason to show, and the first one before the others.
 			demand.reasons.clear();
 		}
-		if (rank == Rank.OWN || last != Rank.OWN)
+		if (rank <= last || !isOwn(last))
 		{
 			demand.add(value, reason, rank);
 		}
@@ -687,8 +694,7 @@ class Advisor
 				final double gain = hours - chain.stream().mapToDouble(q -> work.log.info(q).hours).sum();
 				if (gain > 0 && chain.stream().allMatch(q -> work.log.levels(q).isEmpty() && work.log.strongEnough(q) && state.questPoints >= work.log.info(q).points))
 				{
-					addQuest(work, quest, Math.min(MOST_FASTER, FASTER + gain * PER_HOUR_SAVED), "faster " + skillName(plan.skill) + " training",
-						("skill:" + plan.skill).equals(state.pinned) ? Rank.OWN : Rank.OTHER);
+					addQuest(work, quest, Math.min(MOST_FASTER, FASTER + gain * PER_HOUR_SAVED), "faster " + skillName(plan.skill) + " training", rank("skill:" + plan.skill, state));
 				}
 			});
 		}
@@ -697,12 +703,12 @@ class Advisor
 	/** Passes the value of quests that cannot be started yet on to the quests and levels before them. */
 	private void resolveQuests(Work work)
 	{
-		if (work.state.pinned != null && work.state.pinned.startsWith("quest:"))
+		for (String goal : work.state.goals())
 		{
-			final String quest = work.state.pinned.substring("quest:".length());
-			if (!work.log.finished(quest))
+			final String quest = goal.substring(goal.indexOf(':') + 1);
+			if (goal.startsWith("quest:") && !work.log.finished(quest))
 			{
-				addQuest(work, quest, PATH_VALUE * PINNED, "your goal", Rank.OWN);
+				addQuest(work, quest, PATH_VALUE * (goal.equals(work.state.pinned) ? PINNED : PINNED_LATER), "your goal", rank(goal, work.state));
 			}
 		}
 		final Deque<String> todo = new ArrayDeque<>(work.quests.keySet());
@@ -722,7 +728,7 @@ class Advisor
 	}
 
 	/** The levels a quest needs, and combat when the player is too weak for it. */
-	private static void addLevels(Work work, String quest, double value, Rank rank)
+	private static void addLevels(Work work, String quest, double value, int rank)
 	{
 		final String name = work.log.name(quest);
 		work.log.levels(quest).forEach((skill, level) -> addLevel(work, skill, level, value, name, rank));
@@ -732,7 +738,7 @@ class Advisor
 		}
 	}
 
-	private static void addCombat(Work work, int combat, double value, String reason, Rank rank)
+	private static void addCombat(Work work, int combat, double value, String reason, int rank)
 	{
 		// With these three at the same level, the combat level is a little higher than that.
 		final int lowest = MELEE.stream().mapToInt(work.state::level).min().orElse(1);
@@ -773,7 +779,7 @@ class Advisor
 				}
 				else if (ahead < PATH_AHEAD && work.log.before(quest).isEmpty() && isNear(work.log.levels(quest), work.state))
 				{
-					addLevels(work, quest, levels, Rank.OTHER);
+					addLevels(work, quest, levels, OTHER);
 				}
 				ahead++;
 			}
@@ -813,7 +819,7 @@ class Advisor
 			&& orEmpty(goal.needs).stream().noneMatch(work.open::containsKey) && isNear(orEmpty(goal.skills), state))
 		{
 			orEmpty(goal.skills).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
-				.forEach(e -> addLevel(work, e.getKey(), e.getValue(), levels, goal.name, Rank.OTHER));
+				.forEach(e -> addLevel(work, e.getKey(), e.getValue(), levels, goal.name, OTHER));
 		}
 		return false;
 	}
@@ -894,17 +900,17 @@ class Advisor
 		return orEmpty(goal.parts).stream().filter(part -> !state.owns(part.items)).collect(Collectors.toList());
 	}
 
-	private static void addLevel(Work work, String skill, int level, double value, String reason, Rank rank)
+	private static void addLevel(Work work, String skill, int level, double value, String reason, int rank)
 	{
 		final TreeMap<Integer, Demand> wanted = work.levels.computeIfAbsent(skill, k -> new TreeMap<>());
-		final boolean own = wanted.values().stream().anyMatch(demand -> demand.rank == Rank.OWN);
-		if (own && rank != Rank.OWN)
+		final int best = wanted.values().stream().mapToInt(demand -> demand.rank).min().orElse(DIARY);
+		if (isOwn(best) && rank > best)
 		{
 			return;
 		}
-		if (rank == Rank.OWN && !own)
+		if (isOwn(rank) && rank < best)
 		{
-			// Nothing else matters once the player's own goal asks for this skill.
+			// Nothing else matters once a goal of the player asks for this skill, and the first of those counts.
 			wanted.clear();
 		}
 		final Demand demand = wanted.computeIfAbsent(level, k -> new Demand());
@@ -915,7 +921,7 @@ class Advisor
 	/** The nearest level that is wanted for more than diaries, or else the nearest one. Null when nothing is wanted. */
 	private static Demand nearest(TreeMap<Integer, Demand> wanted)
 	{
-		return wanted.values().stream().filter(demand -> demand.rank != Rank.DIARY).findFirst().orElse(wanted.isEmpty() ? null : wanted.firstEntry().getValue());
+		return wanted.values().stream().filter(demand -> demand.rank != DIARY).findFirst().orElse(wanted.isEmpty() ? null : wanted.firstEntry().getValue());
 	}
 
 	/**
@@ -937,11 +943,11 @@ class Advisor
 			best.why = "Level " + milestone.level + ": " + milestone.text + ".";
 		}
 		final Demand nearest = nearest(wanted);
-		if (nearest != null && (nearest.rank == Rank.OWN || nearest.value > best.value || nearest.level < best.level))
+		if (nearest != null && (isOwn(nearest.rank) || nearest.value > best.value || nearest.level < best.level))
 		{
 			best = aim(nearest, nearest.value, wanted, state);
 		}
-		if (best.pinned)
+		if (isOwn(best.rank))
 		{
 			return best;
 		}
@@ -970,7 +976,7 @@ class Advisor
 		// A new account starts with quests; what is far away only counts once it has grown.
 		aim.value = value + Math.min(MOST_BACKLOG, BACKLOG * later) * grown(state);
 		aim.why = "Level " + demand.level + " for: " + demand.text() + ".";
-		aim.pinned = demand.rank == Rank.OWN;
+		aim.rank = demand.rank;
 		return aim;
 	}
 
@@ -1097,9 +1103,9 @@ class Advisor
 		}
 
 		s.score = score(value(goal, work) + work.bonus.getOrDefault(goal.id, 0.0), s.hours) * factor;
-		if (s.waiting == null && work.own.contains(goal.id))
+		if (s.waiting == null)
 		{
-			s.score += FIRST;
+			putFirst(s, work.own.getOrDefault(goal.id, OTHER), state);
 		}
 		return s;
 	}
@@ -1186,20 +1192,20 @@ class Advisor
 			if (lead != null)
 			{
 				lead.also.add(s.title);
-				lead.score += s.score * ALSO;
+				lead.score += (s.score - s.first) * ALSO;
 			}
 		}
 		return new ArrayList<>(best.values());
 	}
 
-	private List<Suggestion> combineLocked(List<Suggestion> locked)
+	private List<Suggestion> combineLocked(List<Suggestion> locked, PlayerState state)
 	{
 		final Map<String, Suggestion> best = new LinkedHashMap<>();
 		locked.sort(Comparator.comparingDouble((Suggestion s) -> s.score).reversed());
 		for (Suggestion s : locked)
 		{
 			final CoachData.Goal goal = goal(s.key);
-			final Suggestion lead = best.putIfAbsent(goal.source == null ? s.key : goal.source + s.missing, s);
+			final Suggestion lead = best.putIfAbsent(goal.source == null || state.isGoal(s.key) ? s.key : goal.source + s.missing, s);
 			if (lead != null)
 			{
 				lead.also.add(s.title);
@@ -1211,6 +1217,12 @@ class Advisor
 	/** What a hidden card is called, or null when it no longer exists or is done. */
 	String title(String key, PlayerState state)
 	{
+		return isReached(key, state) ? null : name(key);
+	}
+
+	/** What a card is called, or null when it no longer exists. */
+	String name(String key)
+	{
 		final String id = key.substring(key.indexOf(':') + 1);
 		if (key.startsWith("skill:"))
 		{
@@ -1218,14 +1230,17 @@ class Advisor
 		}
 		if (key.startsWith("quest:"))
 		{
-			final CoachData.QuestInfo quest = data.quests.get(id);
-			if (quest == null || state.finishedQuests.contains(id))
-			{
-				return null;
-			}
-			return quest.name == null ? questName(id) : quest.name;
+			return data.quests.containsKey(id) ? questTitle(id) : null;
 		}
-		return data.goals.stream().filter(goal -> key(goal).equals(key) && !isDone(goal, state)).map(goal -> goal.name).findFirst().orElse(null);
+		return data.goals.stream().filter(goal -> key(goal).equals(key)).map(goal -> goal.name).findFirst().orElse(null);
+	}
+
+	/** True when there is nothing left to do for this. */
+	boolean isReached(String key, PlayerState state)
+	{
+		final String id = key.substring(key.indexOf(':') + 1);
+		return key.startsWith("skill:") ? state.level(id) >= 99 : key.startsWith("quest:") ? state.finishedQuests.contains(id)
+			: data.goals.stream().anyMatch(goal -> key(goal).equals(key) && isDone(goal, state));
 	}
 
 	private CoachData.Goal goal(String key)
@@ -1262,15 +1277,16 @@ class Advisor
 		addRisk(work.log.info(quest).death, work.state, s);
 		s.wiki = name;
 		s.hours = work.log.info(quest).hours;
-		s.score = score(Math.max(pathValue, demand == null ? 0 : demand.value), s.hours) + first(s.key, demand != null && demand.rank == Rank.OWN, work.state);
+		s.score = score(Math.max(pathValue, demand == null ? 0 : demand.value), s.hours);
+		putFirst(s, demand == null ? OTHER : demand.rank, work.state);
 		return s;
 	}
 
 	/** True when this combat skill is better trained with Slayer tasks. */
-	private static boolean alongSlayer(String skill, boolean pinned, PlayerState state)
+	private static boolean alongSlayer(String skill, int rank, PlayerState state)
 	{
 		return MELEE.contains(skill) && state.level(skill) >= SLAYER_FROM && state.level("SLAYER") < state.level(skill) && !state.hidden.contains("skill:SLAYER")
-			&& first("skill:" + skill, pinned, state) == 0;
+			&& !isOwn(Math.min(rank, rank("skill:" + skill, state)));
 	}
 
 	/** Hitpoints come along with every other combat skill, so what goals want from it goes to the one that is trained next. */
@@ -1281,7 +1297,7 @@ class Advisor
 		final String with = FIGHTING.stream().filter(skill -> state.level(skill) < 99 && !state.hidden.contains("skill:" + skill))
 			.max(Comparator.comparingDouble((String skill) -> work.levels.containsKey(skill) ? nearest(work.levels.get(skill)).value : 0)
 				.thenComparingInt(skill -> -state.level(skill))).orElse(null);
-		if (wanted == null || with == null || ("skill:" + HITPOINTS).equals(state.pinned))
+		if (wanted == null || with == null || state.isGoal("skill:" + HITPOINTS))
 		{
 			return;
 		}
@@ -1301,12 +1317,12 @@ class Advisor
 	{
 		final PlayerState state = work.state;
 		final double most = work.levels.entrySet().stream()
-			.filter(e -> alongSlayer(e.getKey(), nearest(e.getValue()).rank == Rank.OWN, state))
+			.filter(e -> alongSlayer(e.getKey(), nearest(e.getValue()).rank, state))
 			.mapToDouble(e -> nearest(e.getValue()).value).max().orElse(0);
 		if (most > 0)
 		{
 			final int next = Math.min(99, (state.level("SLAYER") / 10 + 1) * 10);
-			addLevel(work, "SLAYER", next, most, "training your combat at the same time", Rank.OTHER);
+			addLevel(work, "SLAYER", next, most, "training your combat at the same time", OTHER);
 		}
 	}
 
@@ -1321,7 +1337,7 @@ class Advisor
 		}
 
 		final List<CoachData.Method> open = plan.methods.stream().filter(method -> unlocked(method, level, state)).collect(Collectors.toList());
-		final boolean wanted = isWanted || ("skill:" + plan.skill).equals(state.pinned);
+		final boolean wanted = isWanted || state.isGoal("skill:" + plan.skill);
 		List<CoachData.Method> methods = open.stream()
 			.filter(method -> mode.accepts(method.mode) || method.main && wanted && mode == Mode.ALL).collect(Collectors.toList());
 		if (methods.isEmpty() && mode == Mode.ALL && wanted)
@@ -1355,7 +1371,7 @@ class Advisor
 		{
 			value += behind * PER_LEVEL_BEHIND;
 		}
-		final boolean along = alongSlayer(plan.skill, aim.pinned, state);
+		final boolean along = alongSlayer(plan.skill, aim.rank, state);
 		if (along)
 		{
 			value *= ALONG;
@@ -1369,8 +1385,8 @@ class Advisor
 			: ways(plan, methods, level, xpLeft, state, mode);
 		final double quickest = ways.stream().mapToDouble(way -> way.hours).min().orElse(0);
 		final double quick = score(value, quickest);
-		// Nothing slows down what the player's own goal asks for.
-		final boolean onlyTime = locked || first("skill:" + plan.skill, aim.pinned, state) > 0;
+		// Nothing slows down what the player's own goals ask for.
+		final boolean onlyTime = locked || isOwn(Math.min(aim.rank, rank("skill:" + plan.skill, state)));
 		final ToDoubleFunction<Training> total = way -> quick * Math.min(1, quickest / way.hours) + (onlyTime ? 0 : alongside(way.method, items));
 		// An item that comes along makes a slower way to train the better one. Short runs do not get in the way of anything, so those stay first.
 		final boolean runs = ways.stream().anyMatch(way -> way.method.main && way.hours == quickest);
@@ -1426,13 +1442,14 @@ class Advisor
 		{
 			s.gathering.addAll(best.steps());
 			final String now = best.now();
-			if (now != null && s.key.equals(state.pinned))
+			if (now != null && state.isGoal(s.key))
 			{
 				s.where = now + ". Then: " + s.where;
 				s.map = best.nowMap() == null ? s.map : best.nowMap();
 			}
 		}
-		s.score = score(value, s.hours) + first(s.key, aim.pinned, state);
+		s.score = score(value, s.hours);
+		putFirst(s, aim.rank, state);
 		final Spot spot = spots.get(best.method);
 		final Suggestion item = spot == null ? null : items.get(spot.source);
 		final String closer = spot == null ? null : item == null ? work.along.get(spot.source)
@@ -1464,7 +1481,7 @@ class Advisor
 	/** The score of an item in a place where it comes along at this part of the usual pace. */
 	private static double atPace(Suggestion item, double share)
 	{
-		return (item.score >= FIRST ? item.score - FIRST : item.score) * score(1, item.hours / share) / score(1, item.hours);
+		return (item.score - item.first) * score(1, item.hours / share) / score(1, item.hours);
 	}
 
 	/** The other way around: for an item the player gets while he trains, that training counts as well. */
@@ -1484,7 +1501,7 @@ class Advisor
 		{
 			final Spot spot = spots.get(way.method);
 			final double alone = atPace(item, spot.share);
-			item.score = alone + (total.applyAsDouble(way) - alone) * WHILE_TRAINING + (item.score >= FIRST ? FIRST : 0);
+			item.score = alone + (total.applyAsDouble(way) - alone) * WHILE_TRAINING + item.first;
 			item.hours /= spot.share;
 			if (sources.get(spot.source).trains.apart)
 			{
@@ -1652,9 +1669,19 @@ class Advisor
 		return String.join(", ", parts);
 	}
 
-	private static double first(String key, boolean pinned, PlayerState state)
+	/** The number of this goal in the list of the player, or what is not in there. */
+	private static int rank(String key, PlayerState state)
 	{
-		return pinned || key.equals(state.pinned) ? FIRST : 0;
+		final int number = state.goals().indexOf(key);
+		return number < 0 ? OTHER : number;
+	}
+
+	/** Puts a step towards a goal of the player above everything else, with those for his first goal at the top. */
+	private static void putFirst(Suggestion s, int rank, PlayerState state)
+	{
+		final int best = Math.min(rank, rank(s.key, state));
+		s.first = isOwn(best) ? FIRST - PER_GOAL * best : 0;
+		s.score += s.first;
 	}
 
 	private static double score(double value, double hours)
@@ -1695,17 +1722,30 @@ class Advisor
 	{
 		String name;
 		int xp;
+		/** Quests to do, with the goal itself when that is one. */
 		int quests;
 		/** How far a diary is, or null when it is something else. */
 		String tasks;
+		/** True when there is nothing in the way. */
+		boolean ready;
 		boolean done;
 	}
 
-	/** Counts what is left for the goal with this key, using the given xp. Null when it is not an item goal. */
+	/** Counts what is left for the goal with this key, using the given xp. Null when there is no such goal. */
 	Need need(String key, PlayerState state, Map<String, Integer> xp)
 	{
+		final String id = key.substring(key.indexOf(':') + 1);
+		if (key.startsWith("skill:"))
+		{
+			final Need need = new Need();
+			final int next = step(state.level(id));
+			need.name = skillName(id) + " to " + next;
+			need.xp = Math.max(0, xpFor(next) - xp.getOrDefault(id, 0));
+			need.done = isReached(key, state);
+			return need;
+		}
 		final CoachData.Goal goal = data.goals.stream().filter(g -> key(g).equals(key)).findFirst().orElse(null);
-		if (goal == null)
+		if (goal == null && !data.quests.containsKey(id))
 		{
 			return null;
 		}
@@ -1713,7 +1753,14 @@ class Advisor
 		final Map<String, Integer> skills = new HashMap<>();
 		final List<String> quests = new ArrayList<>();
 		final Set<CoachData.Goal> all = new LinkedHashSet<>();
-		addNeeds(goal, state, all);
+		if (goal == null)
+		{
+			quests.add(id);
+		}
+		else
+		{
+			addNeeds(goal, state, all);
+		}
 		for (CoachData.Goal part : all)
 		{
 			final CoachData.Source source = sources.get(part.source);
@@ -1736,11 +1783,12 @@ class Advisor
 		quests.forEach(quest -> chain.addAll(log.chain(quest)));
 		chain.forEach(quest -> orEmpty(log.info(quest).skills).forEach((skill, level) -> skills.merge(skill, level, Math::max)));
 		final Need need = new Need();
-		need.name = goal.name;
+		need.name = name(key);
 		skills.forEach((skill, level) -> need.xp += Math.max(0, xpFor(level) - xp.getOrDefault(skill, 0)));
 		need.quests = chain.size();
-		need.tasks = goal.diary == null ? null : tasks(goal, state);
-		need.done = isDone(goal, state);
+		need.tasks = goal == null || goal.diary == null ? null : tasks(goal, state);
+		need.done = isReached(key, state);
+		need.ready = !need.done && need.xp == 0 && (goal == null ? log.ready(id) : chain.isEmpty());
 		return need;
 	}
 
@@ -1760,7 +1808,8 @@ class Advisor
 
 	private String questTitle(String quest)
 	{
-		return data.quests.containsKey(quest) ? data.quests.get(quest).name : questName(quest);
+		final CoachData.QuestInfo info = data.quests.get(quest);
+		return info == null || info.name == null ? questName(quest) : info.name;
 	}
 
 	/** A readable name for a quest that is not in the list. */

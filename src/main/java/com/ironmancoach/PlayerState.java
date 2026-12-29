@@ -11,6 +11,9 @@ import java.util.Set;
 /** A snapshot of the account. Skills and quests are keyed by their enum name. */
 class PlayerState
 {
+	/** The most goals a player can have at the same time. */
+	static final int MOST_GOALS = 4;
+
 	Account account = Account.IRONMAN;
 	final Map<String, Integer> xp = new HashMap<>();
 	final Map<String, Integer> levels = new HashMap<>();
@@ -34,8 +37,10 @@ class PlayerState
 	final Set<String> hidden = new HashSet<>();
 	/** The level at which a hidden skill comes back. */
 	final Map<String, Integer> hiddenUntil = new HashMap<>();
-	/** Key of the suggestion the player set as goal, or null. */
+	/** Key of the goal of the player that comes first, or null. */
 	String pinned;
+	/** The other goals of the player, in his own order. */
+	final List<String> extraGoals = new ArrayList<>();
 	/** The player's own completions per hour, per source id. */
 	final Map<String, Double> pace = new HashMap<>();
 	/** Experience per hour the player gets right now, per skill that is being trained. */
@@ -75,6 +80,22 @@ class PlayerState
 	final List<Integer> achievementThresholds = new ArrayList<>();
 	/** The account at the start of this week, or null. */
 	Week week;
+
+	/** The goals of the player, the one that comes first at the front. */
+	List<String> goals()
+	{
+		final List<String> goals = new ArrayList<>(extraGoals);
+		if (pinned != null)
+		{
+			goals.add(0, pinned);
+		}
+		return goals;
+	}
+
+	boolean isGoal(String key)
+	{
+		return key.equals(pinned) || extraGoals.contains(key);
+	}
 
 	int level(String skill)
 	{

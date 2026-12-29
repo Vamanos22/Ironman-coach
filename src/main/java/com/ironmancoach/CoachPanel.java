@@ -53,6 +53,7 @@ class CoachPanel extends PluginPanel
 	private static final int WIDE_TEXT = 112;
 	private static final int NARROW_TEXT = 98;
 	private static final int HIDDEN_TEXT = 110;
+	private static final int GOAL_TEXT = 118;
 	private static final int PER_LIST = 4;
 	private static final String ISSUES = "https://github.com/Vamanos22/ironman-coach/issues/new";
 	/** Combat level from which the better Slayer masters have a lot of different tasks. */
@@ -75,7 +76,11 @@ class CoachPanel extends PluginPanel
 
 		void unhideAll();
 
+		/** Makes this a goal, or no longer one. */
 		void pin(String key);
+
+		/** Puts this goal before the others. */
+		void first(String key);
 
 		void showOnMap(Suggestion suggestion);
 
@@ -363,7 +368,7 @@ class CoachPanel extends PluginPanel
 		final List<Suggestion> playable = all.stream()
 			.filter(s -> s.type != Suggestion.Type.LOCKED)
 			.collect(Collectors.toList());
-		addGoal(all);
+		addGoals(all);
 		if (playable.isEmpty())
 		{
 			content.add(text("Nothing found for this choice.", SOFT, FULL_TEXT));
@@ -462,20 +467,89 @@ class CoachPanel extends PluginPanel
 		}
 	}
 
-	private void addGoal(List<Suggestion> all)
+	/** The goals of the player in his own order, with what is next for each of them. */
+	private void addGoals(List<Suggestion> all)
 	{
-		if (state.pinned == null)
+		final List<String> goals = state.goals();
+		if (goals.isEmpty())
 		{
 			return;
 		}
-		all.stream()
-			.filter(s -> s.key.equals(state.pinned) && s.type == Suggestion.Type.LOCKED)
-			.findFirst()
-			.ifPresent(s ->
+		content.add(header(goals.size() == 1 ? "YOUR GOAL" : "YOUR GOALS"));
+		for (String key : goals)
+		{
+			final String name = advisor.name(key);
+			if (name != null)
 			{
-				content.add(header("YOUR GOAL"));
-				content.add(card(s, false));
-			});
+				final Suggestion now = all.stream().filter(s -> s.key.equals(key)).findFirst()
+					.orElse(all.stream().filter(s -> s.type != Suggestion.Type.SKILL && s.also.stream().anyMatch(title -> title.startsWith(name))).findFirst().orElse(null));
+				content.add(goal(key, name, now, key.equals(state.pinned)));
+			}
+		}
+	}
+
+	private JPanel goal(String key, String name, Suggestion now, boolean first)
+	{
+		final JPanel row = new JPanel(new BorderLayout(6, 4));
+		row.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		row.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, first ? GOOD : ColorScheme.MEDIUM_GRAY_COLOR),
+			BorderFactory.createEmptyBorder(4, 6, 4, 6)));
+		final JPanel lines = new JPanel(new DynamicGridLayout(0, 1, 0, 3));
+		lines.setOpaque(false);
+		final JLabel title = text(name, Color.WHITE, GOAL_TEXT);
+		title.setFont(FontManager.getRunescapeFont());
+		lines.add(title);
+		if (advisor.isReached(key, state))
+		{
+			lines.add(text("You have reached this one!", GOOD, GOAL_TEXT));
+		}
+		else if (now != null)
+		{
+			// Everything that is missing for the first one, and only the start of it for the others.
+			final int most = first ? 5 : 1;
+			now.missing.stream().limit(most).forEach(line -> lines.add(text("Missing: " + line, BAD, GOAL_TEXT)));
+			if (now.missing.size() > most)
+			{
+				lines.add(text("and " + (now.missing.size() - most) + " more", BAD, GOAL_TEXT));
+			}
+			if (now.type == Suggestion.Type.QUEST)
+			{
+				lines.add(text("You can do it now.", GOOD, GOAL_TEXT));
+			}
+			else if (now.skill != null)
+			{
+				lines.add(text("Now from " + now.title.substring(name.length() + 1) + ".", SOFT, GOAL_TEXT));
+			}
+			addTime(lines, now, GOAL_TEXT);
+			row.setToolTipText(tooltip(now, does(now)));
+			row.setComponentPopupMenu(menu(now));
+		}
+		row.add(lines, BorderLayout.CENTER);
+		final JPanel buttons = new JPanel(new GridLayout(1, 0, 3, 0));
+		buttons.setOpaque(false);
+		if (!first)
+		{
+			buttons.add(small("^", "Put this goal first", () -> actions.first(key)));
+		}
+		buttons.add(small("x", "No longer my goal", () -> actions.pin(key)));
+		final JPanel corner = new JPanel(new BorderLayout());
+		corner.setOpaque(false);
+		corner.add(buttons, BorderLayout.NORTH);
+		row.add(corner, BorderLayout.EAST);
+		return row;
+	}
+
+	private static JButton small(String name, String tooltip, Runnable action)
+	{
+		final JButton button = button(name, tooltip, action);
+		button.setPreferredSize(new Dimension(18, 18));
+		return button;
+	}
+
+	/** Why there can be no other goal, or null when there can. */
+	private String full()
+	{
+		return state.goals().size() < PlayerState.MOST_GOALS ? null : "You have " + PlayerState.MOST_GOALS + " goals. Take one away first.";
 	}
 
 	private void addPlan(Suggestion main)
@@ -497,7 +571,7 @@ class CoachPanel extends PluginPanel
 	private void addList(String name, List<Suggestion> suggestions, Suggestion.Type type)
 	{
 		final List<Suggestion> picked = suggestions.stream()
-			.filter(s -> s.type == type && (type != Suggestion.Type.LOCKED || !s.key.equals(state.pinned)))
+			.filter(s -> s.type == type && (type != Suggestion.Type.LOCKED || !state.isGoal(s.key)))
 			.limit(PER_LIST)
 			.collect(Collectors.toList());
 		if (!picked.isEmpty())
@@ -509,7 +583,7 @@ class CoachPanel extends PluginPanel
 
 	private JPanel card(Suggestion s, boolean main)
 	{
-		final boolean goal = s.key.equals(state.pinned);
+		final boolean goal = state.isGoal(s.key);
 		final JPanel card = new JPanel(new BorderLayout(6, 4));
 		card.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 		card.setBorder(BorderFactory.createCompoundBorder(
@@ -560,22 +634,25 @@ class CoachPanel extends PluginPanel
 			final JButton map = button("Map", "Show or hide it on the world map", () -> actions.showOnMap(s));
 			map.setEnabled(s.map != null);
 			buttons.add(map);
-			buttons.add(button(goal ? "Unset goal" : "Set goal", "Goals come first", () -> actions.pin(s.key)));
+			final JButton set = button(goal ? "Unset goal" : "Set goal", goal || full() == null ? "Your goals come first" : full(), () -> actions.pin(s.key));
+			set.setEnabled(goal || full() == null);
+			buttons.add(set);
 			buttons.add(button("Hide", hideTip(s), () -> actions.hide(s)));
 			card.add(buttons, BorderLayout.SOUTH);
 		}
 		else
 		{
 			card.setToolTipText(tooltip(s, does(s)));
-			final JButton hide = button("x", hideTip(s), () -> actions.hide(s));
-			hide.setPreferredSize(new Dimension(18, 18));
+			final JButton hide = small("x", hideTip(s), () -> actions.hide(s));
 			final JPanel corner = new JPanel(new BorderLayout());
 			corner.setOpaque(false);
 			corner.add(hide, BorderLayout.NORTH);
 			card.add(corner, BorderLayout.EAST);
 			if (s.type == Suggestion.Type.LOCKED && !goal)
 			{
-				card.add(button("Make this my goal", "Puts what is missing first", () -> actions.pin(s.key)), BorderLayout.SOUTH);
+				final JButton set = button("Make this my goal", full() == null ? "Puts what is missing first" : full(), () -> actions.pin(s.key));
+				set.setEnabled(full() == null);
+				card.add(set, BorderLayout.SOUTH);
 			}
 		}
 		return card;
@@ -735,7 +812,10 @@ class CoachPanel extends PluginPanel
 	private JPopupMenu menu(Suggestion s)
 	{
 		final JPopupMenu menu = new JPopupMenu();
-		addItem(menu, s.key.equals(state.pinned) ? "Unset goal" : "Set as goal", () -> actions.pin(s.key));
+		if (state.isGoal(s.key) || full() == null)
+		{
+			addItem(menu, state.isGoal(s.key) ? "Unset goal" : "Set as goal", () -> actions.pin(s.key));
+		}
 		if (hasGear(s.source))
 		{
 			addItem(menu, gearLabel(s.source), () -> showGear(s.source));
@@ -1605,33 +1685,50 @@ class CoachPanel extends PluginPanel
 		addGoalProgress(week);
 	}
 
-	/** Shows how much closer the player's goal is than on Monday. */
+	/** Shows how much closer the goals of the player are than on Monday. */
 	private void addGoalProgress(Week week)
 	{
-		final Advisor.Need now = advisor.need(state.pinned, state, state.xp);
-		if (now == null)
+		final List<String> goals = state.goals();
+		if (goals.isEmpty())
 		{
 			content.add(text("Set a goal to see how much closer you get each week.", ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
 			return;
 		}
-		final Advisor.Need before = advisor.need(state.pinned, state, week.xp);
+		for (String key : goals)
+		{
+			final Advisor.Need now = advisor.need(key, state, state.xp);
+			if (now != null)
+			{
+				addProgress(now, advisor.need(key, state, week.xp).xp - now.xp);
+			}
+		}
+	}
+
+	private void addProgress(Advisor.Need now, int less)
+	{
 		content.add(header("YOUR GOAL: " + now.name.toUpperCase()));
 		final JPanel goal = box();
+		if (now.done)
+		{
+			goal.add(text("You have reached this one!", GOOD, FULL_TEXT - 10));
+			content.add(goal);
+			return;
+		}
 		if (now.xp > 0)
 		{
-			goal.add(text(String.format(Locale.ENGLISH, "%,d XP to go for its levels, %,d less than on Monday.", now.xp, before.xp - now.xp), Color.WHITE, FULL_TEXT - 10));
+			goal.add(text(String.format(Locale.ENGLISH, "%,d XP to go, %,d less than on Monday.", now.xp, less), Color.WHITE, FULL_TEXT - 10));
 		}
 		if (now.quests > 0)
 		{
 			goal.add(text(now.quests + (now.quests == 1 ? " quest" : " quests") + " to go.", Color.WHITE, FULL_TEXT - 10));
 		}
-		if (now.tasks != null && !now.done)
+		if (now.tasks != null)
 		{
 			goal.add(text(now.tasks + ".", Color.WHITE, FULL_TEXT - 10));
 		}
-		if (now.xp == 0 && now.quests == 0)
+		if (now.ready)
 		{
-			goal.add(text(now.done ? "You have it!" : "Everything is ready. Go get it!", GOOD, FULL_TEXT - 10));
+			goal.add(text("Everything is ready. Go get it!", GOOD, FULL_TEXT - 10));
 		}
 		content.add(goal);
 	}

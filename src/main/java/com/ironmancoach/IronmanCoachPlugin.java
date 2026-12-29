@@ -221,7 +221,8 @@ public class IronmanCoachPlugin extends Plugin
 	private Week week;
 	/** Whether the bank has been opened since logging in. */
 	private boolean bankOpened;
-	private String pinned;
+	/** Keys of the goals of the player, in his own order. */
+	private final List<String> goals = new ArrayList<>();
 	private final Map<String, Pace> paces = new HashMap<>();
 	private final Map<Skill, XpPace> xpPaces = new EnumMap<>(Skill.class);
 	private WorldMapPoint mapPoint;
@@ -277,6 +278,12 @@ public class IronmanCoachPlugin extends Plugin
 			public void pin(String key)
 			{
 				clientThread.invoke(() -> IronmanCoachPlugin.this.pin(key));
+			}
+
+			@Override
+			public void first(String key)
+			{
+				clientThread.invoke(() -> IronmanCoachPlugin.this.putFirst(key));
 			}
 
 			@Override
@@ -488,7 +495,7 @@ public class IronmanCoachPlugin extends Plugin
 		growing.clear();
 		paces.clear();
 		xpPaces.clear();
-		pinned = null;
+		goals.clear();
 		profileLoaded = false;
 		dirty = false;
 		ticks = 0;
@@ -649,7 +656,8 @@ public class IronmanCoachPlugin extends Plugin
 			}
 		}
 		week = Week.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_WEEK));
-		pinned = configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED);
+		goals.clear();
+		goals.addAll(load(KEY_PINNED));
 		for (CoachData.Source source : data.sources)
 		{
 			paces.put(source.id, Pace.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PACE + source.id)));
@@ -1031,7 +1039,11 @@ public class IronmanCoachPlugin extends Plugin
 				state.hiddenUntil.put(key, level);
 			}
 		});
-		state.pinned = pinned;
+		if (!goals.isEmpty())
+		{
+			state.pinned = goals.get(0);
+			state.extraGoals.addAll(goals.subList(1, goals.size()));
+		}
 		for (CoachData.Source source : data.sources)
 		{
 			final double perHour = paces.get(source.id).perHour();
@@ -1333,7 +1345,7 @@ public class IronmanCoachPlugin extends Plugin
 		}
 		hidden.add(suggestion.key, suggestion.level);
 		save(KEY_HIDDEN, hidden.save());
-		if (suggestion.key.equals(pinned))
+		if (goals.contains(suggestion.key))
 		{
 			// Something you do not want to see is no longer your goal; this refreshes as well.
 			pin(suggestion.key);
@@ -1352,22 +1364,40 @@ public class IronmanCoachPlugin extends Plugin
 		}
 	}
 
-	/** Sets a goal, or clears it when it already was one. */
+	/** Adds a goal, or takes it away when it already was one. */
 	private void pin(String key)
 	{
 		if (!profileLoaded)
 		{
 			return;
 		}
-		if (key.equals(pinned))
+		if (!goals.remove(key) && goals.size() < PlayerState.MOST_GOALS)
 		{
-			pinned = null;
+			goals.add(key);
+		}
+		saveGoals();
+	}
+
+	/** Puts a goal before the others. */
+	private void putFirst(String key)
+	{
+		if (profileLoaded && goals.remove(key))
+		{
+			goals.add(0, key);
+			saveGoals();
+		}
+	}
+
+	private void saveGoals()
+	{
+		if (goals.isEmpty())
+		{
 			configManager.unsetRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED);
 		}
 		else
 		{
-			pinned = key;
-			configManager.setRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED, key);
+			// In this order, so not with save().
+			configManager.setRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED, String.join(",", goals));
 		}
 		refresh();
 	}
