@@ -2,14 +2,17 @@ package com.ironmancoach;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -28,11 +31,22 @@ class Advisor
 	private static final double ON_TASK = 1.6;
 	private static final double OFF_TASK = 0.4;
 	private static final double PINNED = 3;
+	/** Puts the steps of the player's own goal above everything else, however long they take. */
+	private static final double FIRST = 1000;
 	/** What is left of the value of a goal for every phase it is too far ahead. */
 	private static final double LATER = 0.5;
 	/** How much of what other goals want from a skill counts for its nearest level. */
 	private static final double BACKLOG = 0.15;
 	private static final double MOST_BACKLOG = 40;
+	/** From this level on combat is trained along with Slayer, because crabs give no Slayer XP. */
+	private static final int SLAYER_FROM = 60;
+	private static final List<String> MELEE = Arrays.asList("ATTACK", "STRENGTH", "DEFENCE");
+	/** What is left of the value of a combat skill that Slayer trains as well. */
+	private static final double ALONG = 0.4;
+	/** Skills that take little time a day, and so should not fall behind the rest. */
+	private static final List<String> KEEP_UP = Arrays.asList("FARMING", "HERBLORE", "CONSTRUCTION", "AGILITY");
+	private static final int BEHIND = 5;
+	private static final double PER_LEVEL_BEHIND = 3;
 	private static final double PER_ADVICE_MISSING = 0.85;
 	/** What an item for training is still worth when the skill is nearly done. */
 	private static final double TRAINED = 0.05;
@@ -93,6 +107,8 @@ class Advisor
 		final Map<String, Demand> levels = new HashMap<>();
 		final Map<String, Demand> quests = new LinkedHashMap<>();
 		final Map<String, Double> bonus = new HashMap<>();
+		/** The goal the player picked, and the goals that one needs. */
+		final Set<String> own = new HashSet<>();
 		/** The first phase of the game with something left to get. */
 		int phase;
 		final List<Suggestion> ready = new ArrayList<>();
@@ -118,6 +134,7 @@ class Advisor
 			}
 		}
 
+		work.open.values().stream().filter(goal -> key(goal).equals(state.pinned)).findFirst().ifPresent(goal -> addOwn(goal, work));
 		work.phase = work.open.values().stream().mapToInt(goal -> goal.phase).filter(phase -> phase > 0).min().orElse(0);
 
 		final List<CoachData.Goal> playable = new ArrayList<>();
@@ -155,6 +172,7 @@ class Advisor
 			}
 			result.addAll(combineLocked(work.locked));
 		}
+		combatToSlayer(work);
 		for (CoachData.SkillPlan plan : data.skills)
 		{
 			final Suggestion suggestion = skillSuggestion(plan, state, work.levels.get(plan.skill), mode);
@@ -189,6 +207,14 @@ class Advisor
 			: goal.value * Math.max(TRAINED, 1 - (double) state.xp.getOrDefault(goal.training, 0) / xpFor(99));
 	}
 
+	private static void addOwn(CoachData.Goal goal, Work work)
+	{
+		if (goal != null && work.own.add(goal.id))
+		{
+			orEmpty(goal.needs).forEach(need -> addOwn(work.open.get(need), work));
+		}
+	}
+
 	/** Passes the value of a goal on to what blocks it. Returns whether anything does. */
 	private boolean passOnBlockers(CoachData.Goal goal, Work work)
 	{
@@ -210,7 +236,7 @@ class Advisor
 		skills.forEach((skill, level) -> all.merge(skill, level, Math::max));
 		orEmpty(goal.wear).forEach((skill, level) -> all.merge(skill, level, Math::max));
 		final boolean early = tooEarly(all, state);
-		final boolean pinned = key(goal).equals(state.pinned);
+		final boolean pinned = work.own.contains(goal.id);
 		// Something that is still far away should not decide what a young account does now, unless the player wants it.
 		final double levels = early && !pinned ? passed / 2 : passed;
 		final List<String> aim = new ArrayList<>();
@@ -425,9 +451,15 @@ class Advisor
 	{
 		if (goal.varbits != null)
 		{
-			return state.varbits.containsAll(goal.varbits);
+			return isUnlocked(goal, state) || goal.better != 0 && state.varbits.contains(goal.better);
 		}
 		return missingParts(goal, state).isEmpty();
+	}
+
+	/** True when the goal itself is unlocked, and not just something better. */
+	static boolean isUnlocked(CoachData.Goal goal, PlayerState state)
+	{
+		return state.varbits.containsAll(goal.varbits);
 	}
 
 	private static List<CoachData.Part> missingParts(CoachData.Goal goal, PlayerState state)
@@ -530,6 +562,10 @@ class Advisor
 		}
 
 		s.score = score(value(goal, work) + work.bonus.getOrDefault(goal.id, 0.0), s.hours) * factor;
+		if (s.waiting == null && work.own.contains(goal.id))
+		{
+			s.score += FIRST;
+		}
 		return s;
 	}
 
@@ -670,8 +706,27 @@ class Advisor
 		s.tip = work.log.info(quest).tip;
 		s.wiki = name;
 		s.hours = work.log.info(quest).hours;
-		s.score = score(Math.max(pathValue, demand == null ? 0 : demand.value) * (s.key.equals(work.state.pinned) ? PINNED : 1), s.hours);
+		s.score = score(Math.max(pathValue, demand == null ? 0 : demand.value), s.hours) + first(s.key, demand, work.state);
 		return s;
+	}
+
+	/** True when this combat skill is better trained with Slayer tasks. */
+	private static boolean alongSlayer(String skill, Demand demand, PlayerState state)
+	{
+		return MELEE.contains(skill) && state.level(skill) >= SLAYER_FROM && state.level("SLAYER") < state.level(skill)
+			&& first("skill:" + skill, demand, state) == 0;
+	}
+
+	/** What goals want most from combat goes to Slayer, once that trains it. */
+	private static void combatToSlayer(Work work)
+	{
+		final Demand most = MELEE.stream().map(skill -> alongSlayer(skill, work.levels.get(skill), work.state) ? work.levels.get(skill) : null)
+			.filter(Objects::nonNull).max(Comparator.comparingDouble(demand -> demand.value)).orElse(null);
+		if (most != null)
+		{
+			final int next = Math.min(99, (work.state.level("SLAYER") / 10 + 1) * 10);
+			addLevel(work, "SLAYER", next, most.value, "training your combat at the same time", false);
+		}
 	}
 
 	private Suggestion skillSuggestion(CoachData.SkillPlan plan, PlayerState state, Demand demand, Mode mode)
@@ -738,11 +793,23 @@ class Advisor
 			target = step;
 		}
 
+		final int behind = (int) state.averageLevel() - level - BEHIND;
+		if (behind > 0 && KEEP_UP.contains(plan.skill))
+		{
+			value += behind * PER_LEVEL_BEHIND;
+		}
+		final boolean along = alongSlayer(plan.skill, demand, state);
+		if (along)
+		{
+			value *= ALONG;
+		}
+
 		final boolean locked = !first.isEmpty();
 		final Suggestion s = new Suggestion();
 		final int xpLeft = Math.max(1, xpFor(target) - state.xp.getOrDefault(plan.skill, 0));
 		// Fastest from where the player stands: gathering what is missing counts as well.
-		methods.sort(Comparator.comparingDouble(method -> hours(method, xpLeft, state)));
+		methods.sort(Comparator.comparing((CoachData.Method method) -> !along || !method.name.startsWith("Slayer"))
+			.thenComparingDouble(method -> hours(method, xpLeft, state)));
 		final CoachData.Method best = methods.get(0);
 		s.type = Suggestion.Type.SKILL;
 		s.key = "skill:" + plan.skill;
@@ -778,7 +845,7 @@ class Advisor
 		{
 			addGathering(best, xpLeft, state, s);
 		}
-		s.score = score(value * (s.key.equals(state.pinned) ? PINNED : 1), s.hours);
+		s.score = score(value, s.hours) + first(s.key, demand, state);
 		if (pace != null)
 		{
 			// Only the time follows what the player does now; the order of the advice stays as it is.
@@ -965,6 +1032,11 @@ class Advisor
 				+ (have > 0 ? " (you have " + number(have) + ")" : ""));
 		}
 		return lines;
+	}
+
+	private static double first(String key, Demand demand, PlayerState state)
+	{
+		return key.equals(state.pinned) || demand != null && demand.pinned ? FIRST : 0;
 	}
 
 	private static double score(double value, double hours)

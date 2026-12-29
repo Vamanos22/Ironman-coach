@@ -75,7 +75,8 @@ class Week
 	/** True when the player has it without anything from the group storage. */
 	private static boolean isOwn(CoachData.Goal goal, PlayerState state)
 	{
-		return goal.parts == null || goal.parts.stream().allMatch(part -> part.items.stream()
+		// A prayer scroll is gone once you have read it.
+		return goal.parts == null || goal.varbits != null || goal.parts.stream().allMatch(part -> part.items.stream()
 			.anyMatch(id -> state.items.containsKey(id) && !state.fromGroup.contains(id)));
 	}
 
@@ -91,6 +92,7 @@ class Week
 		return goals.stream()
 			.filter(goal -> open.contains(goal.id) && Advisor.isDone(goal, state))
 			.filter(goal -> !goal.exact || state.items.containsKey(goal.icon))
+			.filter(goal -> goal.varbits == null || Advisor.isUnlocked(goal, state))
 			.collect(Collectors.toList());
 	}
 

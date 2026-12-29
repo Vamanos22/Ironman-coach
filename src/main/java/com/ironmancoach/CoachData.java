@@ -336,7 +336,9 @@ class CoachData
 		boolean guaranteed;
 		/** Unlocks that are not items; every varbit has to be 1. */
 		List<Integer> varbits;
-		/** 1 for the early game up to 4 for the end, or 0 for what only helps with one skill. */
+		/** Unlock that is better and makes this goal pointless, 0 when there is none. */
+		int better;
+		/** 1 for the first unlocks up to 5 for the end, or 0 for what only helps with one skill. */
 		int phase;
 		/** Slayer points it costs, until the varbit says it was bought; 0 when it is not for points. */
 		int points;

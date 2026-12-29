@@ -125,6 +125,8 @@ public class IronmanCoachPlugin extends Plugin
 	private static final String SHORTEST_PATH = "shortestpath";
 	/** Ticks between checks; quests and run times are read every tenth check. */
 	private static final int REFRESH_TICKS = 10;
+	/** State of the Knight Waves training grounds once Piety is unlocked. */
+	private static final int KNIGHT_WAVES_DONE = 8;
 
 	@Inject
 	private Client client;
@@ -364,6 +366,7 @@ public class IronmanCoachPlugin extends Plugin
 			if (goal.varbits != null)
 			{
 				relevantVarbits.addAll(goal.varbits);
+				relevantVarbits.add(goal.better);
 			}
 			if (goal.bought > 0)
 			{
@@ -806,7 +809,7 @@ public class IronmanCoachPlugin extends Plugin
 		state.bankOpened = bankOpened;
 		for (int varbit : relevantVarbits)
 		{
-			if (client.getVarbitValue(varbit) > 0)
+			if (client.getVarbitValue(varbit) >= (varbit == VarbitID.KR_KNIGHTWAVES_STATE ? KNIGHT_WAVES_DONE : 1))
 			{
 				state.varbits.add(varbit);
 			}

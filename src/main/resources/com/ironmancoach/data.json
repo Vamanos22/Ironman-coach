@@ -956,6 +956,26 @@
    "achievements": "lizardman shaman"
   },
   {
+   "id": "zombies",
+   "name": "Armoured zombies",
+   "group": "Slayer",
+   "perHour": 150,
+   "mode": "AFK",
+   "taskOnly": false,
+   "map": [
+    3342,
+    3515
+   ],
+   "quests": [
+    "DEFENDER_OF_VARROCK"
+   ],
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "DEFENCE": 60
+   }
+  },
+  {
    "id": "cg",
    "name": "Corrupted Gauntlet",
    "perHour": 6,
@@ -1273,6 +1293,27 @@
    "wiki": "Money making guide/Killing Vorkath (Dragon hunter lance)"
   },
   {
+   "id": "wildy3",
+   "name": "Artio, Spindel and Calvar'ion",
+   "group": "Bosses",
+   "perHour": 52,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "map": [
+    3182,
+    3745
+   ],
+   "wiki": "Money making guide/Killing Spindel",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
+  },
+  {
    "id": "muspah",
    "name": "Phantom Muspah",
    "perHour": 25,
@@ -1519,6 +1560,177 @@
    "wiki": "Money making guide/Killing General Graardor"
   },
   {
+   "id": "zilyana",
+   "name": "Commander Zilyana",
+   "group": "Bosses",
+   "perHour": 27,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 300,
+    "magic": 300,
+    "magicAttack": 200,
+    "hp": 255,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 100,
+    "slash": 100,
+    "crush": 100,
+    "magicBonus": 100,
+    "light": 100,
+    "standard": 100,
+    "heavy": 75,
+    "size": 2,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "The usual style: keep moving, because she only attacks up close."
+     },
+     "MELEE": {
+      "text": "Her fast attacks make melee range very dangerous.",
+      "avoid": true
+     },
+     "MAGIC": {
+      "text": "Only with Tumeken's shadow and very good robes."
+     }
+    },
+    "note": "Wear a Saradomin item to stay safe from the minions."
+   },
+   "kit": {
+    "boost": 3,
+    "prayer": 7,
+    "brew": 3,
+    "karambwan": 0,
+    "food": 28,
+    "items": [
+     {
+      "supply": "stamina",
+      "count": 2,
+      "optional": false
+     },
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": true,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "commander zilyana",
+   "map": [
+    2916,
+    3747
+   ],
+   "kc": "commander zilyana",
+   "wiki": "Money making guide/Killing Commander Zilyana",
+   "skills": {
+    "AGILITY": 70
+   },
+   "adviceSkills": {
+    "DEFENCE": 80,
+    "HITPOINTS": 85,
+    "RANGED": 90,
+    "PRAYER": 74
+   }
+  },
+  {
+   "id": "kril",
+   "name": "K'ril Tsutsaroth",
+   "group": "Bosses",
+   "perHour": 26,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "demon"
+    ],
+    "defence": 270,
+    "magic": 200,
+    "magicAttack": 0,
+    "hp": 255,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 70,
+    "slash": 80,
+    "crush": 80,
+    "magicBonus": 80,
+    "light": 80,
+    "standard": 80,
+    "heavy": 80,
+    "size": 5,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "The best way alone, with a Scorching bow. Its special binds him."
+     },
+     "MELEE": {
+      "text": "The usual style for a tank. Emberlight or Arclight works best."
+     },
+     "MAGIC": {
+      "text": "Not used for damage here.",
+      "avoid": true
+     }
+    },
+    "element": "water",
+    "severity": 30,
+    "note": "Wear a Zamorak item to stay safe from the minions."
+   },
+   "tasks": [
+    "greater demon"
+   ],
+   "kit": {
+    "boost": 3,
+    "prayer": 9,
+    "brew": 4,
+    "karambwan": 0,
+    "food": 28,
+    "items": [
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": true,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "k'ril tsutsaroth",
+   "map": [
+    2916,
+    3747
+   ],
+   "kc": "k'ril tsutsaroth",
+   "wiki": "Money making guide/Killing K'ril Tsutsaroth",
+   "skills": {
+    "HITPOINTS": 70
+   },
+   "adviceSkills": {
+    "DEFENCE": 80,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "PRAYER": 70
+   }
+  },
+  {
    "id": "nex",
    "name": "Nex",
    "perHour": 6.5,
@@ -1751,6 +1963,347 @@
    },
    "achievements": "moons of peril",
    "wiki": "Money making guide/Moons of Peril"
+  },
+  {
+   "id": "sl-basilisk",
+   "name": "Basilisk knights",
+   "group": "Slayer",
+   "perHour": 120,
+   "mode": "ACTIVE",
+   "taskOnly": true,
+   "target": {
+    "traits": [],
+    "defence": 186,
+    "magic": 186,
+    "magicAttack": 0,
+    "hp": 300,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 30,
+    "slash": 30,
+    "crush": -15,
+    "magicBonus": 30,
+    "light": 20,
+    "standard": 20,
+    "heavy": -15,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {},
+    "element": "earth",
+    "severity": 40,
+    "note": "You need a mirror shield or V shield.",
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      4156,
+      24266,
+      24265
+     ]
+    }
+   },
+   "tasks": [
+    "basilisk"
+   ],
+   "skills": {
+    "SLAYER": 60
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 4,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 8,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "basilisk knight",
+   "map": [
+    2464,
+    4010
+   ],
+   "quests": [
+    "THE_FREMENNIK_EXILES"
+   ],
+   "adviceSkills": {
+    "ATTACK": 75,
+    "STRENGTH": 75,
+    "DEFENCE": 75
+   }
+  },
+  {
+   "id": "branda",
+   "name": "Royal Titans: Branda",
+   "group": "Bosses",
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "fiery"
+    ],
+    "defence": 100,
+    "magic": 100,
+    "magicAttack": 100,
+    "hp": 600,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 12,
+    "slash": 12,
+    "crush": 0,
+    "magicBonus": 700,
+    "light": 63,
+    "standard": 63,
+    "heavy": 63,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MAGIC": {
+      "text": "For the elementals, not for the Titans.",
+      "avoid": true
+     },
+     "RANGED": {
+      "text": "Use it when the Titan is out of melee range: you hit much more often then."
+     }
+    },
+    "element": "water",
+    "severity": 50,
+    "note": "You need more than one style here. Kill the elementals with the opposite spell: water for fire, fire for ice."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 5,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 28,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [
+     {
+      "place": "branda",
+      "choice": "MELEE",
+      "pieces": 4
+     },
+     {
+      "place": "branda",
+      "choice": "RANGED",
+      "pieces": 4
+     },
+     {
+      "place": "branda",
+      "choice": "MAGIC",
+      "pieces": 1
+     }
+    ],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "royal titans",
+   "map": [
+    2952,
+    9574
+   ],
+   "perHour": 48,
+   "kc": "royal titans",
+   "wiki": "Money making guide/Looting Branda the Fire Queen",
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "RANGED": 70,
+    "PRAYER": 70,
+    "MAGIC": 75
+   }
+  },
+  {
+   "id": "mad-angel",
+   "name": "Mad Angel",
+   "group": "Bosses",
+   "perHour": 40,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [
+     "golem"
+    ],
+    "defence": 175,
+    "magic": 150,
+    "magicAttack": 280,
+    "hp": 755,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 60,
+    "slash": 80,
+    "crush": 40,
+    "magicBonus": 185,
+    "light": 205,
+    "standard": 185,
+    "heavy": 165,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "The recommended style. A granite hammer is very strong, because she is a golem. Other crush weapons work too."
+     }
+    },
+    "element": "earth",
+    "severity": 15,
+    "note": "You need the quest Fallen From Grace. Use Protect from Melee, and Protect from Magic for the lightning. Turn off auto retaliate, and stand where the ball lands to send it back."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 8,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 20,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "mad angel",
+   "map": [
+    2540,
+    2215
+   ],
+   "kc": "mad angel",
+   "wiki": "Money making guide/Killing the Mad Angel",
+   "quests": [
+    "FALLEN_FROM_GRACE"
+   ],
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "PRAYER": 70,
+    "MAGIC": 76
+   }
+  },
+  {
+   "id": "rex",
+   "name": "Dagannoth Rex",
+   "group": "Bosses",
+   "perHour": 28,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 255,
+    "magic": 0,
+    "magicAttack": 0,
+    "hp": 255,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 255,
+    "slash": 255,
+    "crush": 255,
+    "magicBonus": 10,
+    "light": 255,
+    "standard": 255,
+    "heavy": 255,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MAGIC": {
+      "text": "His weak spot, mostly earth spells."
+     }
+    },
+    "element": "earth",
+    "severity": 35
+   },
+   "tasks": [
+    "dagannoth"
+   ],
+   "kit": {
+    "boost": 1,
+    "prayer": 6,
+    "brew": 1,
+    "karambwan": 0,
+    "food": 28,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "pet",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "axe",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [
+     {
+      "place": "prime",
+      "choice": "RANGED",
+      "pieces": 4
+     },
+     {
+      "place": "supreme",
+      "choice": "MELEE",
+      "pieces": 3
+     }
+    ],
+    "restore": true,
+    "wild": false,
+    "thralls": true,
+    "solo": false,
+    "note": "This is for all three kings. For only Rex you can leave the switches at home. The pet rock and thrownaxe open the door when you are alone."
+   },
+   "achievements": "dagannoth rex",
+   "map": [
+    1911,
+    4366
+   ],
+   "kc": "dagannoth rex",
+   "wiki": "Money making guide/Killing Dagannoth Kings (Rex only)",
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ],
+   "adviceSkills": {
+    "MAGIC": 75,
+    "DEFENCE": 60,
+    "HITPOINTS": 70,
+    "PRAYER": 43
+   }
   },
   {
    "id": "cox",
@@ -4228,6 +4781,38 @@
    "achievements": "tempoross"
   },
   {
+   "id": "trawler",
+   "name": "Fishing Trawler",
+   "group": "Minigames",
+   "perHour": 8,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "unit": "games",
+   "map": [
+    2667,
+    3163
+   ]
+  },
+  {
+   "id": "rumours",
+   "name": "Hunters' Rumours, Adept or higher",
+   "group": "Minigames",
+   "perHour": 12,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "unit": "rumours",
+   "skills": {
+    "HUNTER": 57
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "map": [
+    1557,
+    3047
+   ]
+  },
+  {
    "id": "gotr",
    "name": "Guardians of the Rift",
    "group": "Minigames",
@@ -4865,6 +5450,89 @@
    "wiki": "Tithe Farm"
   },
   {
+   "id": "hespori",
+   "name": "Hespori",
+   "group": "Bosses",
+   "perHour": 10,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 120,
+    "magic": 126,
+    "magicAttack": 150,
+    "hp": 300,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 60,
+    "slash": 20,
+    "crush": 60,
+    "magicBonus": 80,
+    "light": 80,
+    "standard": 80,
+    "heavy": 80,
+    "size": 3,
+    "raid": false,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Weakest to slash."
+     },
+     "MAGIC": {
+      "text": "Fire spells do double damage."
+     }
+    },
+    "element": "fire",
+    "severity": 100,
+    "note": "Bring something fast, such as darts, for the flowers."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 1,
+    "brew": 0,
+    "karambwan": 6,
+    "food": 28,
+    "items": [
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "spade",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "dibber",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "hesporiseed",
+      "count": 1,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "hespori",
+   "map": [
+    1230,
+    3730
+   ],
+   "kc": "hespori",
+   "skills": {
+    "FARMING": 65
+   }
+  },
+  {
    "id": "homes",
    "name": "Mahogany Homes",
    "group": "Minigames",
@@ -5025,6 +5693,26 @@
     "solo": false,
     "note": "The hammer is for the water wheels. Leave the other slots empty for pay-dirt."
    }
+  },
+  {
+   "id": "zalcano",
+   "name": "Zalcano",
+   "group": "Minigames",
+   "perHour": 48,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "kc": "zalcano",
+   "map": [
+    3278,
+    6061
+   ],
+   "wiki": "Money making guide/Killing Zalcano (Experience)",
+   "skills": {
+    "MINING": 70
+   },
+   "quests": [
+    "SONG_OF_THE_ELVES"
+   ]
   },
   {
    "id": "foundry",
@@ -5195,7 +5883,7 @@
     3208,
     3213
    ],
-   "phase": 1
+   "phase": 2
   },
   {
    "id": "defender",
@@ -5241,7 +5929,167 @@
     "DEFENCE": 60,
     "HITPOINTS": 60
    },
-   "phase": 1
+   "phase": 2
+  },
+  {
+   "id": "neitiznot",
+   "name": "Helm of Neitiznot",
+   "icon": 10828,
+   "value": 50,
+   "why": "The best melee helmet for a long time.",
+   "hours": 0.5,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      10828,
+      23591,
+      28070,
+      24271,
+      26376,
+      26382,
+      28254,
+      30302,
+      34617,
+      30750,
+      33462
+     ],
+     "rate": 0
+    }
+   ],
+   "exact": true,
+   "where": "You get it in The Fremennik Isles.",
+   "quests": [
+    "THE_FREMENNIK_ISLES"
+   ],
+   "wear": {
+    "DEFENCE": 55
+   },
+   "mode": "ACTIVE",
+   "phase": 2
+  },
+  {
+   "id": "piety",
+   "name": "Piety",
+   "icon": 35,
+   "value": 85,
+   "why": "20% more Attack and 23% more Strength, with every melee weapon.",
+   "hours": 1,
+   "inOrder": false,
+   "where": "Beat the Knight Waves training grounds in Camelot.",
+   "quests": [
+    "KINGS_RANSOM"
+   ],
+   "skills": {
+    "PRAYER": 70,
+    "DEFENCE": 70
+   },
+   "varbits": [
+    3909
+   ],
+   "better": 16578,
+   "map": [
+    2757,
+    3503
+   ],
+   "mode": "ACTIVE",
+   "phase": 2
+  },
+  {
+   "id": "berserker",
+   "name": "Berserker ring",
+   "icon": 6737,
+   "value": 70,
+   "why": "The best melee ring until the Ultor ring.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      6737,
+      11773,
+      23595,
+      25264,
+      26770,
+      25485,
+      28285,
+      28307,
+      33182
+     ],
+     "rate": 128
+    }
+   ],
+   "source": "rex",
+   "exact": true,
+   "tip": "Imbue it afterwards for 260 Soul Wars tokens or 650,000 Nightmare Zone points.",
+   "phase": 2
+  },
+  {
+   "id": "zombie-axe",
+   "name": "Zombie axe",
+   "icon": 28810,
+   "value": 50,
+   "why": "A strong melee weapon for when you do not have 85 Slayer for the whip yet.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      28810,
+      28813,
+      4151,
+      4178,
+      12006,
+      12773,
+      12774,
+      20405,
+      26482,
+      26484,
+      34619,
+      22325,
+      22486,
+      22664,
+      25736,
+      25738,
+      25739,
+      25741,
+      28543,
+      28545,
+      22324,
+      23628,
+      24417,
+      27198,
+      25484,
+      28338,
+      33335,
+      23995,
+      23997,
+      24551,
+      24553,
+      25870,
+      25872,
+      25874,
+      25876,
+      25878,
+      25880,
+      25882,
+      29796,
+      33178,
+      34027
+     ],
+     "rate": 800
+    }
+   ],
+   "source": "zombies",
+   "exact": true,
+   "skills": {
+    "SMITHING": 70
+   },
+   "wear": {
+    "ATTACK": 65
+   },
+   "tip": "After The Curse of Arrav, the ones in the fort give it more often: 1 in 600.",
+   "phase": 2
   },
   {
    "id": "slayer-helm",
@@ -5320,7 +6168,7 @@
    "points": 400,
    "bought": 3202,
    "tip": "Imbuing costs 500 Soul Wars tokens or 1,250,000 Nightmare Zone points, and half of that with the hard Combat Achievements.",
-   "phase": 1
+   "phase": 2
   },
   {
    "id": "god-cape",
@@ -5382,7 +6230,7 @@
     "DEFENCE": 60,
     "HITPOINTS": 70
    },
-   "phase": 1
+   "phase": 2
   },
   {
    "id": "rune-pouch",
@@ -5415,7 +6263,7 @@
     "HITPOINTS": 60
    },
    "points": 750,
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "herb-sack",
@@ -5448,7 +6296,7 @@
     "HITPOINTS": 60
    },
    "points": 750,
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "torso",
@@ -5503,7 +6351,7 @@
     "HITPOINTS": 55
    },
    "tip": "Costs 375 honour points in each of the four roles, and you need a Penance Queen kill.",
-   "phase": 1
+   "phase": 2
   },
   {
    "id": "fire-cape",
@@ -5542,7 +6390,7 @@
      "rate": 0
     }
    ],
-   "phase": 1
+   "phase": 2
   },
   {
    "id": "infernal",
@@ -5577,7 +6425,7 @@
     "fire-cape"
    ],
    "tip": "Hard. Practise the waves on a simulator first.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "quiver",
@@ -5616,7 +6464,7 @@
    "wear": {
     "RANGED": 75
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "assembler",
@@ -5668,7 +6516,7 @@
     "RANGED": 70
    },
    "guaranteed": true,
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "whip",
@@ -5698,7 +6546,7 @@
    "wear": {
     "ATTACK": 70
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "trident",
@@ -5749,7 +6597,7 @@
    "wear": {
     "MAGIC": 75
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "tentacle",
@@ -5777,7 +6625,7 @@
    "wear": {
     "ATTACK": 75
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "occult",
@@ -5801,7 +6649,7 @@
    "wear": {
     "MAGIC": 70
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "bowfa",
@@ -5838,7 +6686,7 @@
     "RANGED": 80,
     "AGILITY": 70
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "crystal-armour",
@@ -5931,7 +6779,7 @@
     "DEFENCE": 70,
     "AGILITY": 50
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "blowpipe",
@@ -5961,7 +6809,7 @@
    "wear": {
     "RANGED": 75
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "swamp",
@@ -6008,7 +6856,7 @@
     "CRAFTING": 59
    },
    "tip": "Uses a magic fang on your trident of the seas.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "serp",
@@ -6039,7 +6887,7 @@
    "skills": {
     "CRAFTING": 52
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "anguish",
@@ -6093,7 +6941,7 @@
    "wear": {
     "HITPOINTS": 75
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "torture",
@@ -6150,7 +6998,7 @@
    "wear": {
     "HITPOINTS": 75
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "tormented",
@@ -6206,7 +7054,7 @@
    "wear": {
     "HITPOINTS": 75
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "suffering",
@@ -6269,7 +7117,7 @@
    "wear": {
     "HITPOINTS": 75
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "ferocious",
@@ -6297,7 +7145,7 @@
     "DEFENCE": 80
    },
    "guaranteed": false,
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "dhl",
@@ -6321,7 +7169,10 @@
     "ATTACK": 78
    },
    "tip": "Also needs a Zamorakian hasta, and the firemaking, fishing and smithing parts of Barbarian Training to wield it.",
-   "phase": 3
+   "phase": 4,
+   "needs": [
+    "hasta"
+   ]
   },
   {
    "id": "brimstone",
@@ -6340,7 +7191,7 @@
      "rate": 543
     }
    ],
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "prims",
@@ -6374,7 +7225,7 @@
     "MAGIC": 60
    },
    "tip": "Also needs dragon boots, 60 Runecraft and 60 Magic.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "pegasians",
@@ -6408,7 +7259,7 @@
     "MAGIC": 60
    },
    "tip": "Also needs ranger boots, 60 Runecraft and 60 Magic.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "eternals",
@@ -6443,7 +7294,7 @@
     "MAGIC": 60
    },
    "tip": "Also needs infinity boots, 60 Runecraft and 60 Magic.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "noxious",
@@ -6487,7 +7338,7 @@
     "SMITHING": 72,
     "CRAFTING": 72
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "rancour",
@@ -6518,7 +7369,7 @@
     "CRAFTING": 86
    },
    "tip": "Also needs an amulet of torture.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "emberlight",
@@ -6544,7 +7395,7 @@
    "skills": {
     "SMITHING": 74
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "scorching",
@@ -6570,7 +7421,7 @@
    "skills": {
     "FLETCHING": 74
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "burning-claws",
@@ -6599,7 +7450,7 @@
    "wear": {
     "ATTACK": 60
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "dwh",
@@ -6627,7 +7478,7 @@
    "wear": {
     "STRENGTH": 60
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "moons",
@@ -6678,7 +7529,169 @@
     "DEFENCE": 50,
     "STRENGTH": 75
    },
-   "phase": 2
+   "phase": 3
+  },
+  {
+   "id": "dragon-pickaxe",
+   "name": "Dragon pickaxe",
+   "icon": 11920,
+   "value": 55,
+   "why": "Mines faster, and brings down the Guardians in the Chambers of Xeric faster.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      11920,
+      12797,
+      13243,
+      13244,
+      23677,
+      23680,
+      23682,
+      25063,
+      25369,
+      25376,
+      30345,
+      30346,
+      30351
+     ],
+     "rate": 358
+    }
+   ],
+   "source": "wildy3",
+   "skills": {
+    "MINING": 61
+   },
+   "wear": {
+    "ATTACK": 60
+   },
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Outside it, the Kalphite Queen gives one in 400 kills.",
+   "phase": 3
+  },
+  {
+   "id": "twinflame",
+   "name": "Twinflame staff",
+   "icon": 30634,
+   "value": 50,
+   "why": "Strong with standard spells: Bolt, Blast and Wave spells hit a second time.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      30631,
+      30634,
+      24423,
+      27275,
+      27277
+     ],
+     "rate": 75
+    },
+    {
+     "items": [
+      30628,
+      30634,
+      24423,
+      27275,
+      27277
+     ],
+     "rate": 75
+    }
+   ],
+   "source": "branda",
+   "exact": true,
+   "wear": {
+    "MAGIC": 60
+   },
+   "tip": "Take the fire crown from Branda and the ice crown from Eldric. With two players it takes about twice as many kills.",
+   "phase": 3
+  },
+  {
+   "id": "deadeye",
+   "name": "Deadeye",
+   "icon": 30626,
+   "value": 45,
+   "why": "Better ranged prayer, until Rigour.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      30626
+     ],
+     "rate": 75
+    }
+   ],
+   "source": "branda",
+   "better": 5451,
+   "skills": {
+    "PRAYER": 62
+   },
+   "varbits": [
+    16097
+   ],
+   "tip": "Loot Eldric for this one.",
+   "phase": 3
+  },
+  {
+   "id": "vigour",
+   "name": "Mystic Vigour",
+   "icon": 30627,
+   "value": 45,
+   "why": "Better magic prayer, until Augury.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      30627
+     ],
+     "rate": 75
+    }
+   ],
+   "source": "branda",
+   "better": 5452,
+   "skills": {
+    "PRAYER": 63
+   },
+   "varbits": [
+    16098
+   ],
+   "tip": "Loot Branda for this one.",
+   "phase": 3
+  },
+  {
+   "id": "hallowfell",
+   "name": "Hallowfell",
+   "icon": 34027,
+   "value": 45,
+   "why": "Strong two-handed sword that hits up to three enemies.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      34027,
+      22325,
+      22486,
+      22664,
+      25736,
+      25738,
+      25739,
+      25741,
+      28543,
+      28545
+     ],
+     "rate": 127
+    }
+   ],
+   "source": "mad-angel",
+   "exact": true,
+   "wear": {
+    "ATTACK": 75
+   },
+   "phase": 3
   },
   {
    "id": "bandos",
@@ -6720,7 +7733,132 @@
    "wear": {
     "DEFENCE": 65
    },
-   "phase": 3
+   "phase": 4
+  },
+  {
+   "id": "hasta",
+   "name": "Zamorakian hasta",
+   "icon": 11889,
+   "value": 60,
+   "why": "Strong on stab, and you need it for the Dragon hunter lance.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      11824,
+      11889,
+      22978
+     ],
+     "rate": 127
+    }
+   ],
+   "source": "kril",
+   "wear": {
+    "ATTACK": 70
+   },
+   "tip": "He drops the spear. Otto turns it into a hasta for 300,000 coins, after the fishing and smithing parts of Barbarian Training.",
+   "phase": 4
+  },
+  {
+   "id": "acb",
+   "name": "Armadyl crossbow",
+   "icon": 11785,
+   "value": 45,
+   "why": "Good ranged weapon, and you need it for the Zaryte crossbow.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      11785,
+      23611,
+      26374,
+      27186
+     ],
+     "rate": 508
+    }
+   ],
+   "source": "zilyana",
+   "wear": {
+    "RANGED": 70
+   },
+   "phase": 4
+  },
+  {
+   "id": "voidwaker",
+   "name": "Voidwaker",
+   "icon": 27690,
+   "value": 70,
+   "why": "Its special attack never misses.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      27681,
+      27690,
+      27869
+     ],
+     "rate": 912
+    },
+    {
+     "items": [
+      27687,
+      27690,
+      27869
+     ],
+     "rate": 912
+    },
+    {
+     "items": [
+      27684,
+      27690,
+      27869
+     ],
+     "rate": 912
+    }
+   ],
+   "source": "wildy3",
+   "wear": {
+    "ATTACK": 75
+   },
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Callisto, Venenatis and Vet'ion give the parts in 1 of 360 kills, but there other players can attack you more easily. Putting it together costs 500,000 coins.",
+   "phase": 4
+  },
+  {
+   "id": "faceguard",
+   "name": "Neitiznot faceguard",
+   "icon": 24271,
+   "value": 50,
+   "why": "The best melee helmet until Torva.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      24271,
+      26376,
+      26382,
+      28254,
+      30302,
+      34617,
+      30750,
+      33462
+     ],
+     "rate": 1000
+    }
+   ],
+   "source": "sl-basilisk",
+   "exact": true,
+   "needs": [
+    "neitiznot"
+   ],
+   "wear": {
+    "DEFENCE": 70
+   },
+   "tip": "This chance is on a Slayer task. You first unlock basilisk tasks with Slayer points.",
+   "phase": 4
   },
   {
    "id": "venator-bow",
@@ -6745,7 +7883,7 @@
    "wear": {
     "RANGED": 80
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "torva",
@@ -6795,7 +7933,7 @@
    "skills": {
     "SMITHING": 90
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "zcb",
@@ -6820,7 +7958,10 @@
    "wear": {
     "RANGED": 80
    },
-   "phase": 4
+   "phase": 5,
+   "needs": [
+    "acb"
+   ]
   },
   {
    "id": "zaryte-vambs",
@@ -6844,7 +7985,7 @@
     "RANGED": 80
    },
    "tip": "Chance based on a team of two.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "rigour",
@@ -6870,7 +8011,7 @@
     5451
    ],
    "tip": "If you already have the scroll, just read it. Chance based on 30,000 points per raid.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "augury",
@@ -6896,7 +8037,7 @@
     5452
    ],
    "tip": "Chance based on 30,000 points per raid.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "tbow",
@@ -6919,7 +8060,7 @@
     "RANGED": 85
    },
    "tip": "Chance based on 30,000 points per raid.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "ancestral",
@@ -6961,7 +8102,7 @@
     "MAGIC": 75
    },
    "tip": "Chance based on 30,000 points per raid.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "avernic",
@@ -6995,7 +8136,7 @@
     "ATTACK": 70,
     "DEFENCE": 70
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "scythe",
@@ -7027,7 +8168,7 @@
     "ATTACK": 80,
     "STRENGTH": 90
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "sang",
@@ -7057,7 +8198,7 @@
    "wear": {
     "MAGIC": 82
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "fang",
@@ -7081,7 +8222,7 @@
    "wear": {
     "ATTACK": 82
    },
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "lightbearer",
@@ -7101,7 +8242,7 @@
      "rate": 86
     }
    ],
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "masori",
@@ -7141,7 +8282,7 @@
     "DEFENCE": 30,
     "RANGED": 80
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "shadow",
@@ -7166,7 +8307,7 @@
    "wear": {
     "MAGIC": 85
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "obligator",
@@ -7190,7 +8331,7 @@
    "wear": {
     "ATTACK": 85
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "ascension",
@@ -7213,7 +8354,7 @@
    "wear": {
     "RANGED": 80
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "zorya",
@@ -7237,7 +8378,7 @@
    "wear": {
     "MAGIC": 85
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "zeal",
@@ -7266,7 +8407,7 @@
    "varbits": [
     16578
    ],
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "rondache",
@@ -7289,7 +8430,7 @@
    "wear": {
     "DEFENCE": 80
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "ward",
@@ -7316,7 +8457,7 @@
     "MAGIC": 80,
     "PRAYER": 80
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "ultor",
@@ -7343,7 +8484,7 @@
     "MAGIC": 90,
     "CRAFTING": 80
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "magus",
@@ -7370,7 +8511,7 @@
     "MAGIC": 90,
     "CRAFTING": 80
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "venator-ring",
@@ -7396,7 +8537,7 @@
     "MAGIC": 90,
     "CRAFTING": 80
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "bellator",
@@ -7422,7 +8563,7 @@
     "MAGIC": 90,
     "CRAFTING": 80
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "oathplate",
@@ -7461,7 +8602,7 @@
     "DEFENCE": 78
    },
    "tip": "These chances are for a solo kill; in a duo they are about half. You can also make a piece from 450 oathplate shards with 83 Smithing.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "ayak",
@@ -7489,7 +8630,7 @@
    "wear": {
     "MAGIC": 83
    },
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-ardougne-hard",
@@ -7527,7 +8668,7 @@
    "varbits": [
     4460
    ],
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-ardougne-elite",
@@ -7561,7 +8702,7 @@
     "diary-ardougne-hard"
    ],
    "tip": "Also needs a salve amulet imbued at Nightmare Zone.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-desert-hard",
@@ -7603,7 +8744,7 @@
     4485
    ],
    "tip": "Also needs a Kalphite Queen kill and a Slayer helmet.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-desert-elite",
@@ -7635,7 +8776,7 @@
     "diary-desert-hard"
    ],
    "tip": "Also needs the Kalphite Queen's head, mounted in your house.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-falador-hard",
@@ -7671,7 +8812,7 @@
     4464
    ],
    "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill and a prospector helmet.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-falador-elite",
@@ -7700,7 +8841,7 @@
     "diary-falador-hard"
    ],
    "tip": "Also needs a skillcape or the quest cape, and the rank of White Knight Master.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-fremennik-hard",
@@ -7741,7 +8882,7 @@
    "varbits": [
     4493
    ],
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-fremennik-elite",
@@ -7773,7 +8914,7 @@
     "diary-fremennik-hard"
    ],
    "tip": "Also needs a kill of every Dagannoth King and of the four God Wars generals.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-kandarin-hard",
@@ -7816,7 +8957,7 @@
     4477
    ],
    "tip": "Also needs Barbarian Training and a Penance Queen kill in Barbarian Assault.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-kandarin-elite",
@@ -7850,7 +8991,7 @@
     "diary-kandarin-hard"
    ],
    "tip": "Also needs level 5 in every role of Barbarian Assault.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-karamja-elite",
@@ -7889,7 +9030,7 @@
    "needs": [
     "fire-cape"
    ],
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-kourend-hard",
@@ -7931,7 +9072,7 @@
     7927
    ],
    "tip": "Also needs a lizardman shaman kill in the Lizardman Temple.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-kourend-elite",
@@ -7962,7 +9103,7 @@
     "diary-kourend-hard"
    ],
    "tip": "Also needs a Chambers of Xeric raid, a hydra kill and a Skotizo kill.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-lumbridge-hard",
@@ -8007,7 +9148,7 @@
     "barrows-gloves",
     "bones-to-peaches"
    ],
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-lumbridge-elite",
@@ -8044,7 +9185,7 @@
     "diary-lumbridge-hard"
    ],
    "tip": "Needs every quest in the game, for the quest point cape.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-morytania-hard",
@@ -8087,7 +9228,7 @@
    "varbits": [
     4489
    ],
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-morytania-elite",
@@ -8120,7 +9261,7 @@
     "diary-morytania-hard"
    ],
    "tip": "Also needs a full Barrows set to wear while you open the chest there.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-varrock-hard",
@@ -8161,7 +9302,7 @@
     4481
    ],
    "tip": "Also needs 153 kudos in the Varrock Museum and a skull sceptre.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-varrock-elite",
@@ -8192,7 +9333,7 @@
    "needs": [
     "diary-varrock-hard"
    ],
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "diary-western-hard",
@@ -8233,7 +9374,7 @@
     4473
    ],
    "tip": "Also needs combat level 100, Mourning's End Part I started, the Monkey Ambassador from Recipe for Disaster freed, a Zulrah kill and 300 chompy birds.",
-   "phase": 3
+   "phase": 4
   },
   {
    "id": "diary-western-elite",
@@ -8265,7 +9406,7 @@
     "void"
    ],
    "tip": "Also needs a Thermonuclear smoke devil kill and 1,000 chompy birds.",
-   "phase": 4
+   "phase": 5
   },
   {
    "id": "void",
@@ -8348,7 +9489,7 @@
     "DEFENCE": 50,
     "HITPOINTS": 60
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "elite-void",
@@ -8395,7 +9536,7 @@
     "void",
     "diary-western-hard"
    ],
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "pyromancer",
@@ -8479,6 +9620,52 @@
     }
    ],
    "training": "FISHING"
+  },
+  {
+   "id": "angler",
+   "name": "Angler's outfit",
+   "icon": 13258,
+   "value": 25,
+   "why": "2.5% more Fishing XP.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      13258,
+      25592,
+      31252
+     ],
+     "rate": 12
+    },
+    {
+     "items": [
+      13259,
+      25594
+     ],
+     "rate": 12
+    },
+    {
+     "items": [
+      13260,
+      25596
+     ],
+     "rate": 12
+    },
+    {
+     "items": [
+      13261,
+      25598
+     ],
+     "rate": 12
+    }
+   ],
+   "source": "trawler",
+   "training": "FISHING",
+   "skills": {
+    "FISHING": 34
+   },
+   "tip": "Or buy it for 200 Molch pearls from aerial fishing."
   },
   {
    "id": "tome-of-water",
@@ -8575,6 +9762,95 @@
    }
   },
   {
+   "id": "rogue",
+   "name": "Rogue outfit",
+   "icon": 5554,
+   "value": 45,
+   "why": "Doubles what you steal when pickpocketing.",
+   "hours": 3,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      5554
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      5553
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      5555
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      5556
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      5557
+     ],
+     "rate": 0
+    }
+   ],
+   "training": "THIEVING",
+   "skills": {
+    "THIEVING": 50,
+    "AGILITY": 50
+   },
+   "where": "The maze of the Rogues' Den in Burthorpe.",
+   "map": [
+    2904,
+    3536
+   ],
+   "mode": "ACTIVE"
+  },
+  {
+   "id": "guild-hunter",
+   "name": "Guild hunter outfit",
+   "icon": 29263,
+   "value": 25,
+   "why": "You catch more, and get more rare parts for your rumours.",
+   "hours": 0,
+   "inOrder": true,
+   "parts": [
+    {
+     "items": [
+      29263
+     ],
+     "rate": 50
+    },
+    {
+     "items": [
+      29265
+     ],
+     "rate": 50
+    },
+    {
+     "items": [
+      29267
+     ],
+     "rate": 50
+    },
+    {
+     "items": [
+      29269
+     ],
+     "rate": 50
+    }
+   ],
+   "source": "rumours",
+   "training": "HUNTER"
+  },
+  {
    "id": "endurance",
    "name": "Ring of endurance",
    "icon": 24736,
@@ -8621,6 +9897,27 @@
     }
    ],
    "training": "FARMING"
+  },
+  {
+   "id": "bottomless-bucket",
+   "name": "Bottomless compost bucket",
+   "icon": 22994,
+   "value": 45,
+   "why": "Holds 10,000 doses of compost, and every bucket counts double.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      22994,
+      22997
+     ],
+     "rate": 35
+    }
+   ],
+   "source": "hespori",
+   "training": "FARMING",
+   "tip": "One Hespori takes 32 hours to grow, so this takes weeks: plant a new one every time."
   },
   {
    "id": "farmer",
@@ -8739,6 +10036,113 @@
     }
    ],
    "training": "SMITHING"
+  },
+  {
+   "id": "dragon-axe",
+   "name": "Dragon axe",
+   "icon": 6739,
+   "value": 35,
+   "why": "Cuts faster, and you can make it into a crystal axe.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      6739,
+      13241,
+      13242,
+      23673,
+      23675,
+      25066,
+      25371,
+      25378,
+      28217,
+      28220,
+      28226,
+      30347,
+      30348,
+      30352
+     ],
+     "rate": 128
+    }
+   ],
+   "source": "rex",
+   "training": "WOODCUTTING",
+   "skills": {
+    "WOODCUTTING": 61
+   }
+  },
+  {
+   "id": "lumberjack",
+   "name": "Lumberjack outfit",
+   "icon": 10941,
+   "value": 25,
+   "why": "2.5% more Woodcutting XP.",
+   "hours": 6,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      10941,
+      28173
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      10939,
+      28169
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      10940,
+      28171
+     ],
+     "rate": 0
+    },
+    {
+     "items": [
+      10933,
+      28175
+     ],
+     "rate": 0
+    }
+   ],
+   "training": "WOODCUTTING",
+   "skills": {
+    "WOODCUTTING": 44
+   },
+   "where": "Buy it in the Forestry shop for 5,000 anima-infused bark, logs and coins, or get it from the undead lumberjacks of Temple Trekking.",
+   "mode": "ACTIVE"
+  },
+  {
+   "id": "crystal-pickaxe",
+   "name": "Crystal pickaxe",
+   "icon": 23680,
+   "value": 30,
+   "why": "The fastest pickaxe.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      23680,
+      23682
+     ],
+     "rate": 205
+    }
+   ],
+   "source": "zalcano",
+   "training": "MINING",
+   "needs": [
+    "dragon-pickaxe"
+   ],
+   "skills": {
+    "MINING": 71
+   },
+   "tip": "From a crystal tool seed, which you can also buy for 100 crystal shards. Making it takes 120 shards, 76 Crafting and 76 Smithing."
   },
   {
    "id": "prospector",
@@ -8870,7 +10274,7 @@
     "MAGIC": 60
    },
    "exact": true,
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "bones-to-peaches",
@@ -8888,7 +10292,7 @@
    "varbits": [
     1505
    ],
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "graceful",
@@ -9196,7 +10600,7 @@
     "ATTACK": 50
    },
    "exact": true,
-   "phase": 1
+   "phase": 2
   },
   {
    "id": "avas",
@@ -9315,6 +10719,29 @@
    "phase": 1
   },
   {
+   "id": "secateurs",
+   "name": "Magic secateurs",
+   "icon": 7409,
+   "value": 60,
+   "why": "10% more herbs from every herb patch, forever.",
+   "hours": 1,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      7409
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "You get them in Fairytale I.",
+   "quests": [
+    "FAIRYTALE_I__GROWING_PAINS"
+   ],
+   "mode": "ACTIVE",
+   "phase": 1
+  },
+  {
    "id": "broader-fletching",
    "name": "Broader Fletching",
    "icon": 4160,
@@ -9339,7 +10766,7 @@
     "STRENGTH": 40,
     "DEFENCE": 40
    },
-   "phase": 1
+   "phase": 2
   },
   {
    "id": "bigger-and-badder",
@@ -9362,7 +10789,7 @@
     "DEFENCE": 40,
     "SLAYER": 50
    },
-   "phase": 2
+   "phase": 3
   },
   {
    "id": "broad-bolts",
@@ -9393,7 +10820,7 @@
     "STRENGTH": 40,
     "DEFENCE": 40
    },
-   "phase": 1
+   "phase": 2
   }
  ],
  "skills": [
@@ -10252,8 +11679,8 @@
    ],
    "milestones": [
     {
-     "level": 70,
-     "text": "Piety",
+     "level": 43,
+     "text": "Protect from Melee, Magic and Missiles",
      "value": 70
     },
     {
@@ -11471,6 +12898,16 @@
    ],
    "milestones": [
     {
+     "level": 50,
+     "text": "a chapel and a portal chamber in your house",
+     "value": 40
+    },
+    {
+     "level": 82,
+     "text": "an Ornate rejuvenation pool, with a boost of 8 levels",
+     "value": 75
+    },
+    {
      "level": 91,
      "text": "an Ornate jewellery box in your house (boostable)",
      "value": 50
@@ -12595,6 +14032,21 @@
    ],
    "milestones": [
     {
+     "level": 38,
+     "text": "prayer potions",
+     "value": 60
+    },
+    {
+     "level": 63,
+     "text": "super restores",
+     "value": 50
+    },
+    {
+     "level": 81,
+     "text": "Saradomin brews",
+     "value": 60
+    },
+    {
      "level": 90,
      "text": "super combat potions",
      "value": 60
@@ -12729,6 +14181,16 @@
     }
    ],
    "milestones": [
+    {
+     "level": 32,
+     "text": "ranarrs, for prayer potions",
+     "value": 55
+    },
+    {
+     "level": 65,
+     "text": "the Hespori",
+     "value": 45
+    },
     {
      "level": 85,
      "text": "every part of the Farming Guild",
@@ -16329,240 +17791,6 @@
    "map": [
     2916,
     3747
-   ]
-  },
-  {
-   "id": "zilyana",
-   "name": "Commander Zilyana",
-   "group": "Bosses",
-   "perHour": 18,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [],
-    "defence": 300,
-    "magic": 300,
-    "magicAttack": 200,
-    "hp": 255,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 100,
-    "slash": 100,
-    "crush": 100,
-    "magicBonus": 100,
-    "light": 100,
-    "standard": 100,
-    "heavy": 75,
-    "size": 2,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "RANGED": {
-      "text": "The usual style: keep moving, because she only attacks up close."
-     },
-     "MELEE": {
-      "text": "Her fast attacks make melee range very dangerous.",
-      "avoid": true
-     },
-     "MAGIC": {
-      "text": "Only with Tumeken's shadow and very good robes."
-     }
-    },
-    "note": "Wear a Saradomin item to stay safe from the minions."
-   },
-   "kit": {
-    "boost": 3,
-    "prayer": 7,
-    "brew": 3,
-    "karambwan": 0,
-    "food": 28,
-    "items": [
-     {
-      "supply": "stamina",
-      "count": 2,
-      "optional": false
-     },
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [],
-    "restore": true,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "commander zilyana",
-   "map": [
-    2916,
-    3747
-   ]
-  },
-  {
-   "id": "kril",
-   "name": "K'ril Tsutsaroth",
-   "group": "Bosses",
-   "perHour": 18,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [
-     "demon"
-    ],
-    "defence": 270,
-    "magic": 200,
-    "magicAttack": 0,
-    "hp": 255,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 70,
-    "slash": 80,
-    "crush": 80,
-    "magicBonus": 80,
-    "light": 80,
-    "standard": 80,
-    "heavy": 80,
-    "size": 5,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "RANGED": {
-      "text": "The best way alone, with a Scorching bow. Its special binds him."
-     },
-     "MELEE": {
-      "text": "The usual style for a tank. Emberlight or Arclight works best."
-     },
-     "MAGIC": {
-      "text": "Not used for damage here.",
-      "avoid": true
-     }
-    },
-    "element": "water",
-    "severity": 30,
-    "note": "Wear a Zamorak item to stay safe from the minions."
-   },
-   "tasks": [
-    "greater demon"
-   ],
-   "kit": {
-    "boost": 3,
-    "prayer": 9,
-    "brew": 4,
-    "karambwan": 0,
-    "food": 28,
-    "items": [
-     {
-      "supply": "antipoison",
-      "count": 1,
-      "optional": false
-     },
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [],
-    "restore": true,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "k'ril tsutsaroth",
-   "map": [
-    2916,
-    3747
-   ]
-  },
-  {
-   "id": "rex",
-   "name": "Dagannoth Rex",
-   "group": "Bosses",
-   "perHour": 20,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [],
-    "defence": 255,
-    "magic": 0,
-    "magicAttack": 0,
-    "hp": 255,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 255,
-    "slash": 255,
-    "crush": 255,
-    "magicBonus": 10,
-    "light": 255,
-    "standard": 255,
-    "heavy": 255,
-    "size": 3,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "MAGIC": {
-      "text": "His weak spot, mostly earth spells."
-     }
-    },
-    "element": "earth",
-    "severity": 35
-   },
-   "tasks": [
-    "dagannoth"
-   ],
-   "kit": {
-    "boost": 1,
-    "prayer": 6,
-    "brew": 1,
-    "karambwan": 0,
-    "food": 28,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     },
-     {
-      "supply": "pet",
-      "count": 1,
-      "optional": true
-     },
-     {
-      "supply": "axe",
-      "count": 1,
-      "optional": true
-     }
-    ],
-    "swaps": [
-     {
-      "place": "prime",
-      "choice": "RANGED",
-      "pieces": 4
-     },
-     {
-      "place": "supreme",
-      "choice": "MELEE",
-      "pieces": 3
-     }
-    ],
-    "restore": true,
-    "wild": false,
-    "thralls": true,
-    "solo": false,
-    "note": "This is for all three kings. For only Rex you can leave the switches at home. The pet rock and thrownaxe open the door when you are alone."
-   },
-   "achievements": "dagannoth rex",
-   "map": [
-    1911,
-    4366
    ]
   },
   {
@@ -23054,73 +24282,6 @@
    }
   },
   {
-   "id": "sl-basilisk",
-   "name": "Basilisk knights",
-   "group": "Slayer",
-   "perHour": 120,
-   "mode": "ACTIVE",
-   "taskOnly": true,
-   "target": {
-    "traits": [],
-    "defence": 186,
-    "magic": 186,
-    "magicAttack": 0,
-    "hp": 300,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 30,
-    "slash": 30,
-    "crush": -15,
-    "magicBonus": 30,
-    "light": 20,
-    "standard": 20,
-    "heavy": -15,
-    "size": 3,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {},
-    "element": "earth",
-    "severity": 40,
-    "note": "You need a mirror shield or V shield.",
-    "mustWear": {
-     "slot": 5,
-     "items": [
-      4156,
-      24266,
-      24265
-     ]
-    }
-   },
-   "tasks": [
-    "basilisk"
-   ],
-   "skills": {
-    "SLAYER": 60
-   },
-   "kit": {
-    "boost": 1,
-    "prayer": 4,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 8,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [],
-    "restore": false,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "basilisk knight"
-  },
-  {
    "id": "sl-zygo",
    "name": "Zygomites",
    "group": "Slayer",
@@ -24723,89 +25884,6 @@
    "achievements": "maggot king"
   },
   {
-   "id": "branda",
-   "name": "Royal Titans: Branda",
-   "group": "Bosses",
-   "perHour": 20,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [
-     "fiery"
-    ],
-    "defence": 100,
-    "magic": 100,
-    "magicAttack": 100,
-    "hp": 600,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 12,
-    "slash": 12,
-    "crush": 0,
-    "magicBonus": 700,
-    "light": 63,
-    "standard": 63,
-    "heavy": 63,
-    "size": 3,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "MAGIC": {
-      "text": "For the elementals, not for the Titans.",
-      "avoid": true
-     },
-     "RANGED": {
-      "text": "Use it when the Titan is out of melee range: you hit much more often then."
-     }
-    },
-    "element": "water",
-    "severity": 50,
-    "note": "You need more than one style here. Kill the elementals with the opposite spell: water for fire, fire for ice."
-   },
-   "kit": {
-    "boost": 1,
-    "prayer": 5,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 28,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [
-     {
-      "place": "branda",
-      "choice": "MELEE",
-      "pieces": 4
-     },
-     {
-      "place": "branda",
-      "choice": "RANGED",
-      "pieces": 4
-     },
-     {
-      "place": "branda",
-      "choice": "MAGIC",
-      "pieces": 1
-     }
-    ],
-    "restore": false,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "royal titans",
-   "map": [
-    2952,
-    9574
-   ]
-  },
-  {
    "id": "eldric",
    "name": "Royal Titans: Eldric",
    "group": "Bosses",
@@ -24884,85 +25962,6 @@
    "map": [
     2952,
     9574
-   ]
-  },
-  {
-   "id": "hespori",
-   "name": "Hespori",
-   "group": "Bosses",
-   "perHour": 20,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [],
-    "defence": 120,
-    "magic": 126,
-    "magicAttack": 150,
-    "hp": 300,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 60,
-    "slash": 20,
-    "crush": 60,
-    "magicBonus": 80,
-    "light": 80,
-    "standard": 80,
-    "heavy": 80,
-    "size": 3,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "MELEE": {
-      "text": "Weakest to slash."
-     },
-     "MAGIC": {
-      "text": "Fire spells do double damage."
-     }
-    },
-    "element": "fire",
-    "severity": 100,
-    "note": "Bring something fast, such as darts, for the flowers."
-   },
-   "kit": {
-    "boost": 1,
-    "prayer": 1,
-    "brew": 0,
-    "karambwan": 6,
-    "food": 28,
-    "items": [
-     {
-      "supply": "antipoison",
-      "count": 1,
-      "optional": false
-     },
-     {
-      "supply": "spade",
-      "count": 1,
-      "optional": false
-     },
-     {
-      "supply": "dibber",
-      "count": 1,
-      "optional": false
-     },
-     {
-      "supply": "hesporiseed",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [],
-    "restore": false,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "hespori",
-   "map": [
-    1230,
-    3730
    ]
   },
   {
@@ -25076,69 +26075,6 @@
    "map": [
     3262,
     3294
-   ]
-  },
-  {
-   "id": "mad-angel",
-   "name": "Mad Angel",
-   "group": "Bosses",
-   "perHour": 28,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [
-     "golem"
-    ],
-    "defence": 175,
-    "magic": 150,
-    "magicAttack": 280,
-    "hp": 755,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 60,
-    "slash": 80,
-    "crush": 40,
-    "magicBonus": 185,
-    "light": 205,
-    "standard": 185,
-    "heavy": 165,
-    "size": 3,
-    "raid": false,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "MELEE": {
-      "text": "The recommended style. A granite hammer is very strong, because she is a golem. Other crush weapons work too."
-     }
-    },
-    "element": "earth",
-    "severity": 15,
-    "note": "You need the quest Fallen From Grace. Use Protect from Melee, and Protect from Magic for the lightning. Turn off auto retaliate, and stand where the ball lands to send it back."
-   },
-   "kit": {
-    "boost": 1,
-    "prayer": 8,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 20,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     }
-    ],
-    "swaps": [],
-    "restore": false,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "mad angel",
-   "map": [
-    2540,
-    2215
    ]
   },
   {
@@ -29735,12 +30671,6 @@
    "quick": true
   },
   {
-   "item": 28810,
-   "name": "Zombie axe",
-   "where": "armoured zombies, then repair it with 70 Smithing",
-   "quick": true
-  },
-  {
    "item": 19675,
    "name": "Arclight",
    "where": "ancient shards from the Catacombs of Kourend, used on Darklight",
@@ -29771,12 +30701,6 @@
    "quick": true
   },
   {
-   "item": 30634,
-   "name": "Twinflame staff",
-   "where": "the Royal Titans",
-   "quick": true
-  },
-  {
    "item": 25979,
    "name": "Keris partisan",
    "where": "the quest Beneath Cursed Sands",
@@ -29789,12 +30713,6 @@
    "quick": true
   },
   {
-   "item": 11889,
-   "name": "Zamorakian hasta",
-   "where": "K'ril Tsutsaroth, then the barbarian training",
-   "quick": false
-  },
-  {
    "item": 11804,
    "name": "Bandos godsword",
    "where": "General Graardor",
@@ -29804,12 +30722,6 @@
    "item": 11806,
    "name": "Saradomin godsword",
    "where": "Commander Zilyana and the shards of any God Wars boss",
-   "quick": false
-  },
-  {
-   "item": 27690,
-   "name": "Voidwaker",
-   "where": "Callisto, Venenatis and Vet'ion, or their easier versions",
    "quick": false
   },
   {
@@ -29943,12 +30855,6 @@
    "name": "Virtus robe bottom",
    "where": "the four Desert Treasure II bosses",
    "quick": false
-  },
-  {
-   "item": 34027,
-   "name": "Hallowfell",
-   "where": "the Mad Angel, after the quest Fallen From Grace",
-   "quick": true
   }
  ],
  "consumables": {
