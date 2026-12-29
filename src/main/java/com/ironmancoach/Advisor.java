@@ -1341,11 +1341,17 @@ class Advisor
 		{
 			goal.sum.missing(state).forEach((skill, level) -> levels.merge(skill, level, Math::max));
 		}
-		if (tooSoon(goal, source, state))
+		if (isTooHard(goal, state))
 		{
 			advice(goal, source).forEach((skill, level) -> levels.merge(skill, level, Math::max));
 		}
 		return levels;
+	}
+
+	/** True when nothing forbids it, but the player is not strong enough for it yet. */
+	boolean isTooHard(CoachData.Goal goal, PlayerState state)
+	{
+		return tooSoon(goal, sources.get(goal.source), state);
 	}
 
 	/** The quests a goal asks for itself, finished or not, with those before a quest that only has to be started. */

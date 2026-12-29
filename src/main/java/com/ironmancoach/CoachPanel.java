@@ -70,6 +70,7 @@ class CoachPanel extends PluginPanel
 	private static final int STEP_TEXT = 140;
 	/** Letters of a text in a row, which is two or three lines. */
 	private static final int LONGEST_LINE = 62;
+	private static final int SHORT_LINE = 44;
 	private static final int PER_LIST = 4;
 	/** Rows for one kind of thing to do, and for each of them on the page with everything. */
 	private static final int PER_KIND = 8;
@@ -903,7 +904,7 @@ class CoachPanel extends PluginPanel
 		// For a skill the way to train says enough; its pace and what it takes are one click away.
 		final String line = s.type == Suggestion.Type.QUEST ? s.reason : s.type == Suggestion.Type.DIARY && s.kills != null ? s.kills + "."
 			: s.type == Suggestion.Type.SKILL ? steps.get(steps.size() - 1).replaceFirst(", about \\d+k XP per hour.*", "") : s.where;
-		lines.add(text(brief(start(line)), SOFT, ROW_TEXT));
+		lines.add(text(brief(start(line, LONGEST_LINE)), SOFT, ROW_TEXT));
 		if (s.risk != null && !s.safe)
 		{
 			lines.add(text(s.risk, BAD, ROW_TEXT));
@@ -918,15 +919,14 @@ class CoachPanel extends PluginPanel
 		}
 	}
 
-	/** The start of a text, as much as fits in two or three short lines. */
-	private static String start(String text)
+	private static String start(String text, int most)
 	{
-		if (text.length() <= LONGEST_LINE)
+		if (text.length() <= most)
 		{
 			return text;
 		}
-		final String start = text.substring(0, LONGEST_LINE);
-		return start.substring(0, Math.max(start.lastIndexOf(' '), LONGEST_LINE / 2)).replaceFirst("[ ,.:;(]+$", "") + "…";
+		final String start = text.substring(0, most);
+		return start.substring(0, Math.max(start.lastIndexOf(' '), most / 2)).replaceFirst("[ ,.:;(]+$", "") + "…";
 	}
 
 	/** What is nearly possible, with the first thing that is missing. A click shows the whole way there. */
@@ -946,7 +946,7 @@ class CoachPanel extends PluginPanel
 			title.setFont(FontManager.getRunescapeFont());
 			names.add(title);
 			final int more = s.missing.size() - 1;
-			names.add(text(capital(brief(start(s.missing.get(0).replace("levels that make this doable: ", "advised: ")))) + (more > 0 ? " and " + more + " more" : ""), BAD, ROW_TEXT - 6));
+			names.add(text(capital(brief(start(s.missing.get(0).replace("levels that make this doable: ", "advised: "), SHORT_LINE))) + (more > 0 ? " and " + more + " more" : ""), BAD, ROW_TEXT - 6));
 			names.add(Look.bar(new GoalPath(data, advisor, state, s.key, s).part, Look.PLAIN, 2));
 			final JPanel right = new JPanel(new GridBagLayout());
 			right.setOpaque(false);

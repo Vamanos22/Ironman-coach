@@ -205,6 +205,10 @@ class GoalPath
 	private void addNeeds(Step step, Advisor advisor, CoachData.Goal goal)
 	{
 		ask(step, advisor.levels(goal, state));
+		if (advisor.isTooHard(goal, state) && !step.levels.isEmpty())
+		{
+			step.note("Not all of these levels are a must, but they make it doable.");
+		}
 		askCombat(step, Math.max(goal.combat, goal.adviceCombat), goal.adviceCombat > goal.combat);
 		askPoints(step, goal.questPoints);
 		Advisor.orEmpty(goal.started).stream().filter(quest -> !log.canStart(quest)).forEach(quest ->
