@@ -188,6 +188,7 @@ public class IronmanCoachPlugin extends Plugin
 	private IronmanCoachConfig config;
 
 	private CoachData data;
+	private Advisor advisor;
 	private CoachPanel panel;
 	private NavigationButton navButton;
 
@@ -253,7 +254,7 @@ public class IronmanCoachPlugin extends Plugin
 		loadLevels();
 		collectRelevant();
 
-		final Advisor advisor = new Advisor(data);
+		advisor = new Advisor(data);
 		panel = new CoachPanel(data, advisor, itemManager, skillIconManager, new CoachPanel.Actions()
 		{
 			@Override
@@ -322,6 +323,7 @@ public class IronmanCoachPlugin extends Plugin
 		icon = null;
 		navButton = null;
 		panel = null;
+		advisor = null;
 		data = null;
 		relevantItems.clear();
 		relevantQuests.clear();
@@ -657,7 +659,8 @@ public class IronmanCoachPlugin extends Plugin
 		}
 		week = Week.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_WEEK));
 		goals.clear();
-		goals.addAll(load(KEY_PINNED));
+		// Something that is no longer in the list could not be taken away.
+		load(KEY_PINNED).stream().filter(key -> advisor.name(key) != null).limit(PlayerState.MOST_GOALS).forEach(goals::add);
 		for (CoachData.Source source : data.sources)
 		{
 			paces.put(source.id, Pace.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PACE + source.id)));
