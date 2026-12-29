@@ -2,11 +2,21 @@
 
 Tells you which item, quest or skill to go for next on your ironman, and what you still need for it.
 
+![The Now page: what to do now, the next quests, and what you are not ready for yet](docs/now.png)
+
+It also picks your best gear and inventory for every boss, and finds them in your bank.
+
+![The Gear page for Calvar'ion: the best style, what to wear and bring, special attacks and upgrades](docs/gear.png)
+
+![The bank with only that gear and inventory in it](docs/bank.png)
+
 ## What it does
 
 - **One clear answer.** The top card shows what to do now, where and why. Below it are the next best items, quests, diaries and skills.
+- **Your own goals.** Make anything your goal, up to four at the same time, in your own order. The steps for the first one come at the top, then those for the next.
 - **Grows with your account.** A new account starts with the first quests and low levels, step by step. Quests only show up when you have the levels and the quests before them, and bosses when every combat level is close to what is recommended.
 - **Checks requirements.** For every boss you see what you are missing, and which stats and gear are recommended first. Make a boss drop your goal and the missing steps move to the top. What you have already counts: with a rune defender in your bank only the dragon one is left.
+- **Hardcore and ultimate.** It sees what kind of ironman you are. For a hardcore, fights wait until you have every recommended level, the Wilderness comes last, and every card tells whether a death there costs you your status. An ultimate gets no advice about a bank, and what saves space in the inventory counts for more.
 - **Achievement diaries.** All 48 are goals. Every card shows what the reward does for you and how many tasks you have done, and once they are all done it sends you to the person with your reward. The easy ones come around the point where the ironman quest guide on the wiki does them, and the medium ones from there on, as soon as you have the levels.
 - **Counts drops together.** One boss with several upgrades beats a boss with one.
 - **Two things at once.** An item you get while you train a skill counts for both, such as the graceful outfit on the rooftops or the coal bag in the Motherlode Mine. The card tells what else you get, and how many marks, nuggets or points you have already. Logs, planks and bars you still have to get count in the time.
@@ -24,11 +34,12 @@ Tells you which item, quest or skill to go for next on your ironman, and what yo
 - **Combat Achievements.** Shows which ones are still open at each boss, and at Wintertodt and Tempoross, the easiest first.
 - **Drop luck.** Next to the average number of kills you see how many players would have had the drop by now.
 - **Works well together.** Points out items that are stronger as a group, and which one you still need.
-- **Slayer help.** Tells you which tasks to do, skip or block, based on the goals you still have.
-- **Weekly progress.** Shows your XP, levels, kills and reached goals since Monday.
-- **Learns your pace.** After a few kills, times are based on your own kills per hour, banking included. While you train a skill, its time follows the XP per hour you get at that moment.
+- **Slayer help.** Tells you which tasks to do, skip or block, based on the goals you still have and the tasks you can get at your level.
+- **Weekly progress.** Shows your XP, levels, kills and reached goals since Monday, and how much closer you are to your own goals.
+- **Learns your pace.** After a few kills, times are based on your own kills per hour, banking included. Until then, the time at a boss follows the damage you do there with your own gear. While you train a skill, its time follows the XP per hour you get at that moment.
 - **Quests that save time.** A quest that makes a skill a lot faster, such as Vale Totems for Fletching, becomes a goal as soon as you have the levels for it.
 - **Counts materials.** Skills show the method, how many materials you need, how many you already have, and where to get the rest. Half-made things count too, such as arrow shafts, ore for bars and logs for planks. It picks materials you have the level to gather.
+- **Counts coins.** You see what an item or the sawmill costs and how much you have. When you are short, it tells you the best way to get coins with your levels, and counts the time for that.
 - **Plans your session.** Say how much time you have and get a plan with your runs in it.
 - **Slayer aware.** Bosses that need a task move to the top when you are on that task.
 - **Run timers.** Shows when your herb run and birdhouses are ready, with an optional notification.
@@ -37,7 +48,7 @@ Tells you which item, quest or skill to go for next on your ironman, and what yo
 ## How to use it
 
 1. Open the Ironman Coach panel in the sidebar.
-2. Open your bank once. The plugin remembers which relevant items you have. In a group? Open your group storage once too, those items count as well. Do the same with the costume room in your house, your tackle box, forestry kit, huntsman's kit and seed vault when you keep things there. What you left with the tool leprechaun, bolts in a bolt pouch and planks in a plank sack count right away.
+2. Open your bank once. The plugin remembers which relevant items you have. In a group? Open your group storage once too, those items count as well. Do the same with the costume room in your house, your tackle box, forestry kit, huntsman's kit and seed vault when you keep things there. What you left with the tool leprechaun, bolts in a bolt pouch and planks in a plank sack count right away. An ultimate ironman checks the looting bag once instead of a bank.
 3. Right-click any card to set it as your goal, show it on the map, open the wiki or hide it. Hidden cards are in a list at the bottom, where you can bring them back. A hidden skill comes back by itself at the level on the card. When you hide a diary, the harder ones of that region go with it.
 4. Is something wrong? Click Report wrong info at the bottom of the panel, or right-click the card. It opens a form on GitHub, where you see everything before you send it.
 
@@ -45,7 +56,7 @@ Show in bank uses RuneLite's Bank Tags plugin. Run timers need RuneLite's Time T
 
 ## How the advice works
 
-Each goal has a value and an average time, and goals that give the most for your time come first. A goal you cannot do yet passes its value on to whatever blocks it. A skill goes to the nearest level something needs, unless a level behind it is worth more for your time. Hitpoints have no card of their own, because they come along with the rest of your combat. Gear is chosen by calculated damage per second with your best prayer and a potion. On monsters with less than 150 health, what the last hit does too much is left out. Spells count too. Runes are only checked when you close the bank. Not counted: the set effect of Dharok, how you survive, and most boss phases with their own rules. A blowpipe counts with rune darts, because the darts inside cannot be read. Arrows, bolts, knives and darts count when you have at least 25. Speeds come from the [OSRS Wiki](https://oldschool.runescape.wiki) where it has them; everything else says "estimate" until the plugin knows your own pace. The order follows the phases of the Ironman guide and the ironman quest order on the wiki, and the values within a phase are our own choice, so treat it as advice. They are in [`data.json`](src/main/resources/com/ironmancoach/data.json), and corrections are welcome.
+Each goal has a value and an average time, and goals that give the most for your time come first. A goal you cannot do yet passes its value on to whatever blocks it. A skill goes to the nearest level something needs, unless a level behind it is worth more for your time. Hitpoints have no card of their own, because they come along with the rest of your combat. Gear is chosen by calculated damage per second with your best prayer and a potion. On monsters with less than 150 health, what the last hit does too much is left out. Spells count too. Runes are only checked when you close the bank. Not counted: the set effect of Dharok, how you survive, and most boss phases with their own rules. A blowpipe counts with rune darts, because the darts inside cannot be read. Arrows, bolts, knives and darts count when you have at least 25. Speeds come from the [OSRS Wiki](https://oldschool.runescape.wiki) where it has them; everything else says "estimate" until the plugin knows your own pace. The time at a boss is never shorter than usual, and longer when your best gear does too little damage for that. Where a death is safe for a hardcore, and the ways to get coins, come from the wiki as well. The order follows the phases of the Ironman guide and the ironman quest order on the wiki, and the values within a phase are our own choice, so treat it as advice. They are in [`data.json`](src/main/resources/com/ironmancoach/data.json), and corrections are welcome.
 
 ## Privacy
 
