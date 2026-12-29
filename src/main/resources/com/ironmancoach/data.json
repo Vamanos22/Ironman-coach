@@ -7294,7 +7294,7 @@
    "icon": 12791,
    "value": 50,
    "why": "Saves two inventory slots on every trip with spells.",
-   "hours": 0,
+   "hours": 2.2,
    "inOrder": false,
    "parts": [
     {
@@ -7310,16 +7310,9 @@
      "rate": 0
     }
    ],
-   "mode": "ACTIVE",
-   "where": "Buy it from any Slayer master.",
-   "adviceSkills": {
-    "SLAYER": 60,
-    "ATTACK": 60,
-    "STRENGTH": 60,
-    "HITPOINTS": 60
-   },
-   "points": 750,
-   "phase": 3
+   "phase": 2,
+   "source": "mta",
+   "tip": "Costs 150 Telekinetic, 150 Graveyard, 1,500 Enchantment and 200 Alchemist points, once. Any Slayer master sells one as well, for 750 points."
   },
   {
    "id": "herb-sack",
@@ -7328,7 +7321,7 @@
    "value": 50,
    "why": "Keeps the herbs from runs and Slayer in one slot.",
    "hours": 0,
-   "inOrder": false,
+   "inOrder": true,
    "parts": [
     {
      "items": [
@@ -7337,22 +7330,15 @@
       33135,
       33137
      ],
-     "rate": 0
+     "rate": 250
     }
    ],
-   "mode": "ACTIVE",
-   "where": "Buy it from any Slayer master.",
    "skills": {
     "HERBLORE": 58
    },
-   "adviceSkills": {
-    "SLAYER": 60,
-    "ATTACK": 60,
-    "STRENGTH": 60,
-    "HITPOINTS": 60
-   },
-   "points": 750,
-   "phase": 3
+   "phase": 3,
+   "source": "tithe",
+   "tip": "Any Slayer master sells one as well, for 750 points."
   },
   {
    "id": "torso",
@@ -7883,15 +7869,12 @@
      "rate": 150
     }
    ],
-   "skills": {
-    "CRAFTING": 70,
-    "SMITHING": 70
-   },
    "wear": {
     "DEFENCE": 70,
     "AGILITY": 50
    },
-   "phase": 3
+   "phase": 3,
+   "tip": "Making it takes 50 crystal shards per seed and 70 to 74 Smithing and Crafting. Conwenna and Reese do it for you for 60 shards more per piece."
   },
   {
    "id": "blowpipe",
@@ -8532,7 +8515,7 @@
    "icon": 29589,
    "value": 50,
    "why": "Very strong melee weapon against demons.",
-   "hours": 0,
+   "hours": 10,
    "inOrder": false,
    "source": "tds",
    "parts": [
@@ -8543,14 +8526,29 @@
      "rate": 500
     }
    ],
-   "tip": "Uses a tormented synapse on your Arclight.",
+   "tip": "Uses a tormented synapse on an Arclight with all of its 10,000 charges.",
    "wear": {
     "ATTACK": 77
    },
    "skills": {
     "SMITHING": 74
    },
-   "phase": 3
+   "phase": 3,
+   "quests": [
+    "SHADOW_OF_THE_STORM"
+   ],
+   "steps": [
+    {
+     "name": "Arclight",
+     "items": [
+      19675,
+      30305,
+      29589
+     ],
+     "hours": 10,
+     "where": "Bring your Darklight and 3 ancient shards to the altar in the Catacombs of Kourend. Every 3 shards more give 1,000 charges, so you need 30 in all: every monster down there can drop them."
+    }
+   ]
   },
   {
    "id": "scorching",
@@ -8569,7 +8567,7 @@
      "rate": 500
     }
    ],
-   "tip": "Uses a tormented synapse and a magic longbow (u).",
+   "tip": "Uses a tormented synapse and a magic longbow (u). That one takes 85 Fletching to make, or the tormented demons drop it, 1 in 255.",
    "wear": {
     "RANGED": 77
    },
@@ -9807,7 +9805,8 @@
     }
    ],
    "skills": {
-    "PRAYER": 74
+    "PRAYER": 74,
+    "DEFENCE": 70
    },
    "varbits": [
     5451
@@ -9833,7 +9832,8 @@
     }
    ],
    "skills": {
-    "PRAYER": 77
+    "PRAYER": 77,
+    "DEFENCE": 70
    },
    "varbits": [
     5452
@@ -21039,7 +21039,8 @@
    "match": "skeletal wyvern",
    "level": 72,
    "verdict": "SKIP",
-   "why": "Useful supplies, but very slow and far from a bank."
+   "why": "Useful supplies, but very slow and far from a bank.",
+   "combat": 70
   },
   {
    "name": "Abyssal demons",
@@ -21047,28 +21048,32 @@
    "level": 85,
    "verdict": "FINE",
    "why": "Good for money and the whip, and reasonable XP with barrage. Slow with melee.",
-   "barrage": true
+   "barrage": true,
+   "combat": 85
   },
   {
    "name": "Greater demons",
    "match": "greater demon",
    "level": 1,
    "verdict": "SKIP",
-   "why": "Only when you kill tormented demons or K'ril Tsutsaroth: they count too."
+   "why": "Only when you kill tormented demons or K'ril Tsutsaroth: they count too.",
+   "combat": 70
   },
   {
    "name": "Black dragons",
    "match": "black dragon",
    "level": 1,
    "verdict": "DO",
-   "why": "Bones and leather for Prayer and Crafting."
+   "why": "Bones and leather for Prayer and Crafting.",
+   "combat": 80
   },
   {
    "name": "Metal dragons",
    "match": "metal dragon",
    "level": 1,
    "verdict": "FINE",
-   "why": "Good drops with a dragon hunter weapon, but slow XP. Block it when you only want XP."
+   "why": "Good drops with a dragon hunter weapon, but slow XP. Block it when you only want XP.",
+   "combat": 85
   },
   {
    "name": "Smoke devils",
@@ -21076,28 +21081,32 @@
    "level": 93,
    "verdict": "DO",
    "why": "Very fast XP with barrage.",
-   "barrage": true
+   "barrage": true,
+   "combat": 85
   },
   {
    "name": "Blue dragons",
    "match": "blue dragon",
    "level": 1,
    "verdict": "DO",
-   "why": "Vorkath counts for this task. Without Vorkath, skip it."
+   "why": "Vorkath counts for this task. Without Vorkath, skip it.",
+   "combat": 65
   },
   {
    "name": "Black demons",
    "match": "black demon",
    "level": 1,
    "verdict": "BLOCK",
-   "why": "Little reward once you have your zenytes."
+   "why": "Little reward once you have your zenytes.",
+   "combat": 80
   },
   {
    "name": "Cave horrors",
    "match": "cave horror",
    "level": 58,
    "verdict": "SKIP",
-   "why": "Only for the black mask."
+   "why": "Only for the black mask.",
+   "combat": 85
   },
   {
    "name": "Dust devils",
@@ -21105,35 +21114,40 @@
    "level": 65,
    "verdict": "DO",
    "why": "Fast XP with barrage.",
-   "barrage": true
+   "barrage": true,
+   "combat": 70
   },
   {
    "name": "Red dragons",
    "match": "red dragon",
    "level": 1,
    "verdict": "FINE",
-   "why": "Bones for Prayer, if you have a dragon hunter lance."
+   "why": "Bones for Prayer, if you have a dragon hunter lance.",
+   "combat": 70
   },
   {
    "name": "Dark beasts",
    "match": "dark beast",
    "level": 90,
    "verdict": "DO",
-   "why": "Rare, but good: herbs, gems, and crystal shards in the Iorwerth Dungeon."
+   "why": "Rare, but good: herbs, gems, and crystal shards in the Iorwerth Dungeon.",
+   "combat": 90
   },
   {
    "name": "Fire giants",
    "match": "fire giant",
    "level": 1,
    "verdict": "SKIP",
-   "why": "Little reward at your level. Water spells make it quicker."
+   "why": "Little reward at your level. Water spells make it quicker.",
+   "combat": 65
   },
   {
    "name": "Waterfiends",
    "match": "waterfiend",
    "level": 1,
    "verdict": "SKIP",
-   "why": "Slow for what it gives."
+   "why": "Slow for what it gives.",
+   "combat": 75
   },
   {
    "name": "Nechryael",
@@ -21141,98 +21155,112 @@
    "level": 80,
    "verdict": "DO",
    "why": "Fast XP with barrage, and good drops.",
-   "barrage": true
+   "barrage": true,
+   "combat": 85
   },
   {
    "name": "Dagannoth",
    "match": "dagannoth",
    "level": 1,
    "verdict": "DO",
-   "why": "Fast XP, or Dagannoth Kings for rings."
+   "why": "Fast XP, or Dagannoth Kings for rings.",
+   "combat": 75
   },
   {
    "name": "Bloodvelds",
    "match": "bloodveld",
    "level": 50,
    "verdict": "DO",
-   "why": "Easy XP: a lot of health and little defence. Quickest with a cannon."
+   "why": "Easy XP: a lot of health and little defence. Quickest with a cannon.",
+   "combat": 50
   },
   {
    "name": "Spiritual creatures",
    "match": "spiritual",
    "level": 63,
    "verdict": "SKIP",
-   "why": "Slow XP. Only worth it when you have too few points to skip."
+   "why": "Slow XP. Only worth it when you have too few points to skip.",
+   "combat": 60
   },
   {
    "name": "Hellhounds",
    "match": "hellhound",
    "level": 1,
    "verdict": "BLOCK",
-   "why": "Little reward once you are done with Cerberus."
+   "why": "Little reward once you are done with Cerberus.",
+   "combat": 75
   },
   {
    "name": "Gargoyles",
    "match": "gargoyle",
    "level": 75,
    "verdict": "DO",
-   "why": "Easy, with good money and alchables."
+   "why": "Easy, with good money and alchables.",
+   "combat": 80
   },
   {
    "name": "Aberrant spectres",
    "match": "aberrant",
    "level": 60,
    "verdict": "FINE",
-   "why": "Good source of herbs and seeds. Bring a herb sack."
+   "why": "Good source of herbs and seeds. Bring a herb sack.",
+   "combat": 65
   },
   {
    "name": "Kalphites",
    "match": "kalphite",
    "level": 1,
    "verdict": "DO",
-   "why": "Fast XP with a cannon on the workers. Poor drops."
+   "why": "Fast XP with a cannon on the workers. Poor drops.",
+   "combat": 15
   },
   {
    "name": "Mutated zygomites",
    "match": "zygomite",
    "level": 57,
    "verdict": "SKIP",
-   "why": "Slow for what it gives."
+   "why": "Slow for what it gives.",
+   "combat": 60
   },
   {
    "name": "Aquanites",
    "match": "aquanite",
    "level": 78,
    "verdict": "SKIP",
-   "why": "Only for the aquanite tendon and seeds."
+   "why": "Only for the aquanite tendon and seeds.",
+   "combat": 70
   },
   {
    "name": "Araxytes",
    "match": "araxyte",
    "level": 92,
    "verdict": "DO",
-   "why": "Araxxor has great drops for ironmen. Quick with a cannon and Venator bow."
+   "why": "Araxxor has great drops for ironmen. Quick with a cannon and Venator bow.",
+   "combat": 70
   },
   {
    "name": "Cave kraken",
    "match": "kraken",
    "level": 87,
    "verdict": "BLOCK",
-   "why": "Slow, and little reward once you have the trident and tentacle."
+   "why": "Slow, and little reward once you have the trident and tentacle.",
+   "combat": 80
   },
   {
    "name": "Kurask",
    "match": "kurask",
    "level": 70,
    "verdict": "FINE",
-   "why": "Decent drops, but slow without a leaf-bladed battleaxe."
+   "why": "Decent drops, but slow without a leaf-bladed battleaxe.",
+   "combat": 65
   },
   {
    "name": "Fossil Island wyverns",
    "match": "wyvern",
    "level": 66,
    "verdict": "SKIP",
-   "why": "Slow. You can stop getting it with the Stop the Wyvern unlock."
+   "why": "Slow. You can stop getting it with the Stop the Wyvern unlock.",
+   "combat": 60
   },
   {
    "name": "TzHaar",
@@ -21240,14 +21268,16 @@
    "level": 1,
    "verdict": "FINE",
    "why": "Good with Ice or Blood Barrage in inner Mor Ul Rek, or as a Fight Caves run.",
-   "barrage": true
+   "barrage": true,
+   "combat": 70
   },
   {
    "name": "Hydras",
    "match": "hydra",
    "level": 95,
    "verdict": "DO",
-   "why": "Good drops, and Alchemical Hydra is one of the best tasks."
+   "why": "Good drops, and Alchemical Hydra is one of the best tasks.",
+   "combat": 75
   },
   {
    "name": "Ankou",
@@ -21255,42 +21285,48 @@
    "level": 1,
    "verdict": "DO",
    "why": "Quick with barrage.",
-   "barrage": true
+   "barrage": true,
+   "combat": 40
   },
   {
    "name": "Drakes",
    "match": "drake",
    "level": 84,
    "verdict": "SKIP",
-   "why": "Slow for what it gives."
+   "why": "Slow for what it gives.",
+   "combat": 90
   },
   {
    "name": "Trolls",
    "match": "troll",
    "level": 1,
    "verdict": "FINE",
-   "why": "Decent XP with a cannon on ice trolls or mountain trolls. Poor drops."
+   "why": "Decent XP with a cannon on ice trolls or mountain trolls. Poor drops.",
+   "combat": 60
   },
   {
    "name": "Elves",
    "match": "elves",
    "level": 1,
    "verdict": "SKIP",
-   "why": "Slow for what it gives."
+   "why": "Slow for what it gives.",
+   "combat": 70
   },
   {
    "name": "Suqahs",
    "match": "suqah",
    "level": 1,
    "verdict": "FINE",
-   "why": "Decent XP with a cannon, and quickly done. Poor drops. You need good defence."
+   "why": "Decent XP with a cannon, and quickly done. Poor drops. You need good defence.",
+   "combat": 85
   },
   {
    "name": "Wyrms",
    "match": "wyrm",
    "level": 62,
    "verdict": "SKIP",
-   "why": "Only for the dragon harpoon, or with a cannon in Wyrmscraig Cavern."
+   "why": "Only for the dragon harpoon, or with a cannon in Wyrmscraig Cavern.",
+   "combat": 70
   },
   {
    "name": "Jellies",
@@ -21298,56 +21334,64 @@
    "level": 52,
    "verdict": "FINE",
    "why": "Good XP with barrage at the warped jellies in the Catacombs.",
-   "barrage": true
+   "barrage": true,
+   "combat": 57
   },
   {
    "name": "Gryphons",
    "match": "gryphon",
    "level": 51,
    "verdict": "FINE",
-   "why": "Quick with a cannon and Venator bow. Poor drops, apart from the Horn of Plenty."
+   "why": "Quick with a cannon and Venator bow. Poor drops, apart from the Horn of Plenty.",
+   "combat": 50
   },
   {
    "name": "Frost dragons",
    "match": "frost dragon",
    "level": 1,
    "verdict": "DO",
-   "why": "Good drops: dragon metal sheets and bones for Prayer. You need 87 Sailing to get there."
+   "why": "Good drops: dragon metal sheets and bones for Prayer. You need 87 Sailing to get there.",
+   "combat": 85
   },
   {
    "name": "Aviansies",
    "match": "aviansie",
    "level": 1,
    "verdict": "SKIP",
-   "why": "Very slow XP."
+   "why": "Very slow XP.",
+   "combat": 70
   },
   {
    "name": "Lizardmen",
    "match": "lizardm",
    "level": 1,
    "verdict": "FINE",
-   "why": "Decent XP with a cannon, and shamans count: they drop the dragon warhammer."
+   "why": "Decent XP with a cannon, and shamans count: they drop the dragon warhammer.",
+   "combat": 70
   },
   {
    "name": "Basilisks",
    "match": "basilisk",
    "level": 40,
    "verdict": "SKIP",
-   "why": "Slow XP. Only for the basilisk jaw, from basilisk knights."
+   "why": "Slow XP. Only for the basilisk jaw, from basilisk knights.",
+   "combat": 40
   },
   {
    "name": "Vampyres",
    "match": "vampyre",
    "level": 1,
    "verdict": "SKIP",
-   "why": "Not for XP, only for blood shards. You need special weapons to hurt vyrewatch sentinels."
+   "why": "Not for XP, only for blood shards. You need special weapons to hurt vyrewatch sentinels.",
+   "combat": 35
   },
   {
    "name": "Warped creatures",
    "match": "warped creature",
    "level": 56,
    "verdict": "FINE",
-   "why": "Decent XP with a cannon, slow without one."
+   "why": "Decent XP with a cannon, slow without one.",
+   "combat": 70
   }
  ],
  "effects": [

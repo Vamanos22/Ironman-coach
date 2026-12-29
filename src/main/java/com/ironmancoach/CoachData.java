@@ -354,6 +354,8 @@ class CoachData
 		/** Part of the task name in lower case. */
 		String match;
 		int level;
+		/** Combat level from which a master gives this task. */
+		int combat;
 		String verdict;
 		String why;
 		/** True when multi-target spells are the fast way. */

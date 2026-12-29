@@ -55,6 +55,8 @@ class CoachPanel extends PluginPanel
 	private static final int HIDDEN_TEXT = 110;
 	private static final int PER_LIST = 4;
 	private static final String ISSUES = "https://github.com/Vamanos22/ironman-coach/issues/new";
+	/** Combat level from which the better Slayer masters have a lot of different tasks. */
+	private static final int MANY_TASKS = 70;
 	/** From this number of trips the supplies are fine. */
 	private static final int FEW_TRIPS = 5;
 
@@ -1460,7 +1462,8 @@ class CoachPanel extends PluginPanel
 		addTasks("WORTH SKIPPING", slayer.with(SlayerAdvisor.Verdict.SKIP), WARN, "");
 		addTasks("ALSO GOOD", slayer.with(SlayerAdvisor.Verdict.DO).stream()
 			.filter(advice -> !advice.text.startsWith("Do it, for")).collect(Collectors.toList()), GOOD, "");
-		content.add(text("The list changes with your open goals.", ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+		content.add(text(state.combatLevel() < MANY_TASKS ? "Do every task you get for now. More tasks to look for or to skip show up here from about combat level " + MANY_TASKS + "."
+			: "The list changes with your open goals.", ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
 	}
 
 	private void addMasters()
@@ -1472,8 +1475,16 @@ class CoachPanel extends PluginPanel
 		for (CoachData.Master master : data.masters)
 		{
 			final String missing = points.missing(master);
-			list.add(text(points.name(master) + (master == points.master() ? " (best for you now)" : ""), missing.isEmpty() ? Color.WHITE : SOFT, FULL_TEXT - 10));
-			list.add(text(points.describe(master) + (missing.isEmpty() ? "" : " Needs " + missing + "."), SOFT, FULL_TEXT - 10));
+			if (!missing.isEmpty())
+			{
+				// What he is like only matters once you can go there.
+				final JLabel later = text(points.name(master) + ": needs " + missing + ".", SOFT, FULL_TEXT - 10);
+				later.setToolTipText("<html><body style='width:200px'>" + points.describe(master) + "</body></html>");
+				list.add(later);
+				continue;
+			}
+			list.add(text(points.name(master) + (master == points.master() ? " (best for you now)" : ""), Color.WHITE, FULL_TEXT - 10));
+			list.add(text(points.describe(master), SOFT, FULL_TEXT - 10));
 		}
 		content.add(list);
 		final Suggestion place = new Suggestion();

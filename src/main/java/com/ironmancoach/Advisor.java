@@ -574,6 +574,13 @@ class Advisor
 		return advice;
 	}
 
+	/** True when this account is not ready for the fight that gives a goal. */
+	static boolean tooSoon(CoachData.Goal goal, CoachData.Source source, PlayerState state)
+	{
+		final Map<String, Integer> advice = advice(goal, source);
+		return tooEarly(advice, state) || tooWeak(advice, state);
+	}
+
 	/** True when the account is on average a lot of levels away from what is sensible. */
 	private static boolean tooEarly(Map<String, Integer> advice, PlayerState state)
 	{

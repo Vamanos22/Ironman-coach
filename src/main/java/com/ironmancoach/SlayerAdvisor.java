@@ -72,11 +72,11 @@ class SlayerAdvisor
 		return "";
 	}
 
-	/** Known tasks with this verdict for this account. */
+	/** Known tasks with this verdict that this account can get. */
 	List<Advice> with(Verdict verdict)
 	{
 		return data.tasks.stream()
-			.filter(task -> state.level("SLAYER") >= task.level)
+			.filter(task -> state.level("SLAYER") >= task.level && state.combatLevel() >= task.combat)
 			.map(task -> advise(task.name))
 			.filter(advice -> advice.verdict == verdict)
 			.collect(Collectors.toList());
@@ -92,7 +92,7 @@ class SlayerAdvisor
 				final CoachData.Source source = data.sources.stream().filter(s -> s.id.equals(goal.source)).findFirst().orElseThrow(IllegalStateException::new);
 				return source.tasks != null && source.tasks.stream().anyMatch(task::contains)
 					&& (source.skills == null || source.skills.entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue()))
-					&& (source.quests == null || state.finishedQuests.containsAll(source.quests));
+					&& (source.quests == null || state.finishedQuests.containsAll(source.quests)) && !Advisor.tooSoon(goal, source, state);
 			})
 			.map(goal -> goal.name)
 			.limit(4)

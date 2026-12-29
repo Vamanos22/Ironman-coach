@@ -217,16 +217,20 @@ class Training
 		if (method.xp > 0 && rest > 0 && method.unit != null
 			&& needs.stream().noneMatch(need -> need.material.amount == 1 && need.material.name.endsWith(method.unit)))
 		{
-			final long actions = actions();
-			// "1 run", not "1 runs".
-			lines.add(Advisor.number(actions) + " " + (actions == 1 ? method.unit.replaceFirst("(?<!ie|nse)s$", "") : method.unit));
+			lines.add(count(actions(), method.unit));
 		}
 		for (Need need : needs)
 		{
 			final int have = state.count(need.material.items);
-			lines.add(Advisor.number(need.amount) + " " + need.material.name + (have > 0 ? " (you have " + Advisor.number(have) + ")" : ""));
+			lines.add(count(need.amount, need.material.name) + (have > 0 ? " (you have " + Advisor.number(have) + ")" : ""));
 		}
 		return lines;
+	}
+
+	/** "1 run" and "1 steel bar", not "1 runs" or "1 steel bars". */
+	private static String count(double amount, String name)
+	{
+		return Advisor.number(amount) + " " + (Math.round(amount) == 1 ? name.replaceFirst("(?<=lens)es$|(?<!ie|nse|one|s)s(?= of | at |, |$)", "").replaceFirst("ies$", "y") : name);
 	}
 
 	/** Where everything that is missing comes from. */
@@ -238,7 +242,7 @@ class Training
 			final CoachData.Material material = need.material;
 			if (need.make > 0)
 			{
-				lines.add("Make " + Advisor.number(need.make) + " " + material.name + ": " + material.how);
+				lines.add("Make " + count(need.make, material.name) + ": " + material.how);
 			}
 			if (need.missing() <= 0 || material.where == null && material.price == 0)
 			{
@@ -249,7 +253,7 @@ class Training
 			final String gather = material.where == null ? null : material.where
 				+ (tooLow(material) ? ", which takes " + material.level + " " + Advisor.skillName(material.skill) : "")
 				+ (material.perHour > 0 ? ", " + CoachPanel.time(need.missing() / material.perHour) + " (estimate)" : "");
-			lines.add("Get " + Advisor.number(need.missing()) + " " + material.name + ": " + (buy == null ? gather : gather == null ? buy : gather + ". Or " + buy));
+			lines.add("Get " + count(need.missing(), material.name) + ": " + (buy == null ? gather : gather == null ? buy : gather + ". Or " + buy));
 		}
 		return lines;
 	}
@@ -266,11 +270,11 @@ class Training
 			final CoachData.Material material = need.material;
 			if (need.make > 0)
 			{
-				return "Now: make " + Advisor.number(need.make) + " " + material.name + " from what you have";
+				return "Now: make " + count(need.make, material.name) + " from what you have";
 			}
 			if (need.missing() > 0 && (material.where != null || material.price > 0))
 			{
-				return (material.price > 0 && (need.gather == 0 || material.where == null) ? "Now: buy " : "Now: get ") + Advisor.number(need.missing()) + " " + material.name;
+				return (material.price > 0 && (need.gather == 0 || material.where == null) ? "Now: buy " : "Now: get ") + count(need.missing(), material.name);
 			}
 		}
 		return null;
