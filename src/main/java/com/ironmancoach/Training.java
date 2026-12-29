@@ -43,6 +43,25 @@ class Training
 		}
 	}
 
+	/** Something that goes into the training, to show with a bar. */
+	static class Stuff
+	{
+		final String name;
+		final double amount;
+		/** How many the player has, or -1 for what is not something to have, such as laps. */
+		final int have;
+		/** How to get what is missing, or an empty text. */
+		final String how;
+
+		Stuff(String name, double amount, int have, String how)
+		{
+			this.name = name;
+			this.amount = amount;
+			this.have = have;
+			this.how = how;
+		}
+	}
+
 	final CoachData.Method method;
 	/** Things that only need one more step, or null, and how many of them count. */
 	final CoachData.HalfMade half;
@@ -224,9 +243,7 @@ class Training
 	List<String> materials()
 	{
 		final List<String> lines = new ArrayList<>();
-		// "103 logs" says nothing more when the next line is "103 normal logs".
-		if (method.xp > 0 && rest > 0 && method.unit != null
-			&& needs.stream().noneMatch(need -> need.material.amount == 1 && need.material.name.endsWith(method.unit)))
+		if (counts())
 		{
 			lines.add(count(actions(), method.unit));
 		}
@@ -236,6 +253,25 @@ class Training
 			lines.add(count(need.amount, need.material.name) + (have > 0 ? " (you have " + Advisor.number(have) + ")" : ""));
 		}
 		return lines;
+	}
+
+	/** The same as the materials, with how to get what is missing. */
+	List<Stuff> stuff()
+	{
+		final List<Stuff> stuff = new ArrayList<>();
+		if (counts())
+		{
+			stuff.add(new Stuff(method.unit, actions(), -1, ""));
+		}
+		needs.forEach(need -> stuff.add(new Stuff(need.material.name, need.amount, state.count(need.material.items), String.join(". ", steps(need, true)))));
+		return stuff;
+	}
+
+	/** True when the number of times to do it says something: "103 logs" does not when the next line is "103 normal logs". */
+	private boolean counts()
+	{
+		return method.xp > 0 && rest > 0 && method.unit != null
+			&& needs.stream().noneMatch(need -> need.material.amount == 1 && need.material.name.endsWith(method.unit));
 	}
 
 	/** "1 run" and "1 steel bar", not "1 runs" or "1 steel bars". */
@@ -248,25 +284,40 @@ class Training
 	List<String> steps()
 	{
 		final List<String> lines = new ArrayList<>();
-		for (Need need : needs)
+		needs.forEach(need -> lines.addAll(steps(need, false)));
+		lines.addAll(coins());
+		return lines;
+	}
+
+	/** Where one of them comes from. Next to its name and number, only what is not all of it needs a number. */
+	private List<String> steps(Need need, boolean brief)
+	{
+		final List<String> lines = new ArrayList<>();
+		final CoachData.Material material = need.material;
+		if (need.make > 0)
 		{
-			final CoachData.Material material = need.material;
-			if (need.make > 0)
-			{
-				lines.add("Make " + count(need.make, material.name) + ": " + material.how);
-			}
-			if (need.missing() <= 0 || material.where == null && material.price == 0)
-			{
-				continue;
-			}
-			final String buy = material.price == 0 ? null : "buy from " + material.shop + ", " + Advisor.number(material.price) + " coins each, "
-				+ Advisor.number(need.missing() * material.price) + " in total (you have " + Advisor.number(state.coins()) + ")";
-			final String where = state.account == Account.ULTIMATE && material.whereUltimate != null ? material.whereUltimate : material.where;
-			final String gather = where == null ? null : where
-				+ (tooLow(material) ? ", which takes " + material.level + " " + Advisor.skillName(material.skill) : "")
-				+ (material.perHour > 0 ? ", " + CoachPanel.time(need.missing() / material.perHour) + " (estimate)" : "");
-			lines.add("Get " + count(need.missing(), material.name) + ": " + (buy == null ? gather : gather == null ? buy : gather + ". Or " + buy));
+			lines.add("Make " + (brief ? Advisor.number(need.make) : count(need.make, material.name)) + ": " + material.how);
 		}
+		if (need.missing() <= 0 || material.where == null && material.price == 0)
+		{
+			return lines;
+		}
+		final String buy = material.price == 0 ? null : "buy from " + material.shop + ", " + Advisor.number(material.price) + " coins each, "
+			+ Advisor.number(need.missing() * material.price) + " in total (you have " + Advisor.number(state.coins()) + ")";
+		final String where = state.account == Account.ULTIMATE && material.whereUltimate != null ? material.whereUltimate : material.where;
+		final String gather = where == null ? null : where
+			+ (tooLow(material) ? ", which takes " + material.level + " " + Advisor.skillName(material.skill) : "")
+			+ (material.perHour > 0 ? ", " + CoachPanel.time(need.missing() / material.perHour) + " (estimate)" : "");
+		final String get = buy == null ? gather : gather == null ? buy : gather + ". Or " + buy;
+		lines.add(!brief ? "Get " + count(need.missing(), material.name) + ": " + get
+			: need.missing() < need.amount ? "Get " + Advisor.number(need.missing()) + " more: " + get : CoachPanel.capital(get));
+		return lines;
+	}
+
+	/** What it takes in coins, for the whole of it. */
+	List<String> coins()
+	{
+		final List<String> lines = new ArrayList<>();
 		if (fees > 0)
 		{
 			lines.add("Takes " + Advisor.number(fees) + " coins for the " + (method.fee == null ? "sawmill" : "furnace") + " (you have " + Advisor.number(state.coins()) + ")");

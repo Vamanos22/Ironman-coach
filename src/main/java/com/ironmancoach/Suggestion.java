@@ -38,6 +38,13 @@ class Suggestion
 	final List<String> materials = new ArrayList<>();
 	/** Where to get the materials that are missing. */
 	final List<String> gathering = new ArrayList<>();
+	/** The same two for the card itself: the materials with their numbers, and what it takes in coins. */
+	final List<Training.Stuff> stuff = new ArrayList<>();
+	final List<String> coins = new ArrayList<>();
+	/** How far the player is, such as "23,127 XP to go" or "2 of 6", otherwise null. */
+	String left;
+	/** The same from 0 to 1, or -1 when there is nothing to count. */
+	double part = -1;
 	/** Source id the goal comes from, or null. */
 	String source;
 	/** Other goals that come from the same place. */

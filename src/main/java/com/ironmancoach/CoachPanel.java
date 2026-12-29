@@ -3,6 +3,8 @@ package com.ironmancoach;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
 import java.net.URLEncoder;
@@ -10,6 +12,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumMap;
@@ -25,15 +28,20 @@ import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
+import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.SwingWorker;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import net.runelite.api.Skill;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.SkillIconManager;
@@ -54,8 +62,18 @@ class CoachPanel extends PluginPanel
 	private static final int NARROW_TEXT = 98;
 	private static final String HAS_LEVELS_AND_QUESTS = "You have the levels and quests.";
 	private static final int HIDDEN_TEXT = 110;
-	private static final int GOAL_TEXT = 118;
+	private static final int BODY_TEXT = 150;
+	private static final int HEAD_TEXT = 124;
+	/** What fits next to the icon of a card, in real pixels. */
+	private static final int HEAD_WIDTH = 162;
+	private static final int ROW_TEXT = 94;
+	private static final int STEP_TEXT = 140;
+	/** Letters of a text in a row, which is two or three lines. */
+	private static final int LONGEST_LINE = 62;
 	private static final int PER_LIST = 4;
+	/** Rows for one kind of thing to do, and for each of them on the page with everything. */
+	private static final int PER_KIND = 8;
+	private static final int PER_KIND_OF_ALL = 2;
 	private static final String ISSUES = "https://github.com/Vamanos22/ironman-coach/issues/new";
 	/** Combat level from which the better Slayer masters have a lot of different tasks. */
 	private static final int MANY_TASKS = 70;
@@ -92,11 +110,11 @@ class CoachPanel extends PluginPanel
 	enum Time
 	{
 		ANY("No time limit", 0),
-		HALF_HOUR("I have 30 minutes", 30),
-		THREE_QUARTERS("I have 45 minutes", 45),
-		HOUR("I have 1 hour", 60),
-		TWO_HOURS("I have 2 hours", 120),
-		THREE_HOURS("I have 3 hours", 180);
+		HALF_HOUR("30 minutes", 30),
+		THREE_QUARTERS("45 minutes", 45),
+		HOUR("1 hour", 60),
+		TWO_HOURS("2 hours", 120),
+		THREE_HOURS("3 hours", 180);
 
 		private final String label;
 		private final int minutes;
@@ -123,6 +141,21 @@ class CoachPanel extends PluginPanel
 		View(String label)
 		{
 			this.label = label;
+		}
+	}
+
+	/** What to show in the list with other things to do. */
+	private enum Kind
+	{
+		ALL("All", null), ITEM("Items", Suggestion.Type.ITEM), QUEST("Quests", Suggestion.Type.QUEST), DIARY("Diaries", Suggestion.Type.DIARY), SKILL("Skills", Suggestion.Type.SKILL);
+
+		private final String label;
+		private final Suggestion.Type type;
+
+		Kind(String label, Suggestion.Type type)
+		{
+			this.label = label;
+			this.type = type;
 		}
 	}
 
@@ -154,6 +187,7 @@ class CoachPanel extends PluginPanel
 
 	private final JComboBox<Mode> modeBox = new JComboBox<>(Mode.values());
 	private final JComboBox<Time> timeBox = new JComboBox<>(Time.values());
+	private final JPanel choices = new JPanel(new GridLayout(1, 0, 4, 0));
 	/** The choices that belong to the view that is open. */
 	private final JPanel controls = new JPanel(new DynamicGridLayout(0, 1, 0, 3));
 	private final JPanel content = new JPanel(new DynamicGridLayout(0, 1, 0, 5));
@@ -162,6 +196,16 @@ class CoachPanel extends PluginPanel
 	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer", "Minigames"});
 	private final List<Place> places = new ArrayList<>();
 	private View view = View.NOW;
+	/** The goal whose page is open, or null. */
+	private String path;
+	/** What is open in the list with other things to do, or null. */
+	private String opened;
+	private Kind kind = Kind.ALL;
+	private boolean otherWays;
+	/** True while the player looks for a goal to add. */
+	private boolean adding;
+	private final JTextField search = new JTextField();
+	private final JPanel found = Look.column(0);
 	/** The place the player is going to, or null. */
 	private String going;
 	private boolean active;
@@ -201,11 +245,12 @@ class CoachPanel extends PluginPanel
 		title.setForeground(Color.WHITE);
 		add(title);
 
-		final JPanel views = new JPanel(new GridLayout(1, 0, 3, 0));
+		final JPanel views = new JPanel(new GridLayout(1, 0, 0, 0));
 		views.setOpaque(false);
+		views.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, ColorScheme.DARKER_GRAY_COLOR));
 		for (View v : View.values())
 		{
-			final JButton button = button(v.label, null, () -> show(v));
+			final JButton button = Look.tab(v.label, FontManager.getRunescapeFont(), false, 3, () -> show(v));
 			viewButtons.put(v, button);
 			views.add(button);
 		}
@@ -231,6 +276,39 @@ class CoachPanel extends PluginPanel
 			rebuild();
 		});
 
+		search.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		search.setForeground(Color.WHITE);
+		search.setCaretColor(Color.WHITE);
+		search.setFont(FontManager.getRunescapeSmallFont());
+		search.setBorder(BorderFactory.createEmptyBorder(6, 7, 6, 7));
+		search.getDocument().addDocumentListener(new DocumentListener()
+		{
+			@Override
+			public void insertUpdate(DocumentEvent e)
+			{
+				find();
+			}
+
+			@Override
+			public void removeUpdate(DocumentEvent e)
+			{
+				find();
+			}
+
+			@Override
+			public void changedUpdate(DocumentEvent e)
+			{
+				find();
+			}
+		});
+
+		choices.setOpaque(false);
+		choices.add(modeBox);
+		choices.add(timeBox);
+		modeBox.setToolTipText("The kind of thing to do");
+		timeBox.setToolTipText("The time you have");
+		modeBox.setFont(FontManager.getRunescapeSmallFont());
+		timeBox.setFont(FontManager.getRunescapeSmallFont());
 		modeBox.setFocusable(false);
 		modeBox.addActionListener(e -> rebuild());
 		timeBox.setFocusable(false);
@@ -256,7 +334,8 @@ class CoachPanel extends PluginPanel
 			lastDamageFor = null;
 			damageFor = null;
 		}
-		if (active)
+		// Nothing moves while the player is typing.
+		if (active && !(state != null && adding && search.isFocusOwner()))
 		{
 			rebuild();
 		}
@@ -285,6 +364,7 @@ class CoachPanel extends PluginPanel
 	void show(View view)
 	{
 		this.view = view;
+		path = null;
 		rebuild();
 	}
 
@@ -319,12 +399,15 @@ class CoachPanel extends PluginPanel
 
 	private void rebuild()
 	{
-		viewButtons.forEach((v, button) -> button.setForeground(v == view ? ColorScheme.BRAND_ORANGE : Color.WHITE));
-		controls.removeAll();
-		if (view == View.NOW)
+		if (state == null || view != View.NOW || path != null && advisor.name(path) == null)
 		{
-			controls.add(modeBox);
-			controls.add(timeBox);
+			path = null;
+		}
+		viewButtons.forEach((v, button) -> Look.mark(button, v == view, 3));
+		controls.removeAll();
+		if (view == View.NOW && path == null)
+		{
+			controls.add(choices);
 		}
 		else if (view == View.GEAR)
 		{
@@ -360,9 +443,9 @@ class CoachPanel extends PluginPanel
 					fill();
 			}
 		}
-		if (state != null)
+		if (state != null && (view != View.NOW || path != null))
 		{
-			content.add(button("Report wrong info", "Opens a form on GitHub, where you see it before you send it", () -> report(page(), null)));
+			content.add(reportLink());
 		}
 		content.revalidate();
 		content.repaint();
@@ -370,14 +453,21 @@ class CoachPanel extends PluginPanel
 
 	private void fill()
 	{
-		addNow();
+		final Mode mode = (Mode) modeBox.getSelectedItem();
 		findDamage();
-
-		final List<Suggestion> all = advisor.advise(state, (Mode) modeBox.getSelectedItem());
-		final List<Suggestion> playable = all.stream()
+		final List<Suggestion> advice = advisor.advise(state, mode);
+		// The goals stay the same, whatever the player feels like now.
+		final List<Suggestion> all = mode == Mode.ALL ? advice : advisor.advise(state, Mode.ALL);
+		if (path != null)
+		{
+			addPath(all);
+			return;
+		}
+		addNow();
+		addGoals(all);
+		final List<Suggestion> playable = advice.stream()
 			.filter(s -> s.type != Suggestion.Type.LOCKED)
 			.collect(Collectors.toList());
-		addGoals(all);
 		if (playable.isEmpty())
 		{
 			content.add(text("Nothing found for this choice.", SOFT, FULL_TEXT));
@@ -385,19 +475,13 @@ class CoachPanel extends PluginPanel
 		else
 		{
 			addPlan(playable.get(0));
-			content.add(header("DO THIS NOW"));
-			content.add(card(playable.get(0), true));
+			content.add(Look.section("Do this now", ""));
+			content.add(mainCard(playable.get(0)));
 			addSupplies(playable.get(0));
-			final List<Suggestion> rest = playable.subList(1, playable.size());
-			addList("ITEMS TO GO FOR", rest, Suggestion.Type.ITEM);
-			addList("QUESTS YOU CAN DO NOW", rest, Suggestion.Type.QUEST);
-			addList("DIARIES YOU CAN DO NOW", rest, Suggestion.Type.DIARY);
-			addList("SKILLS TO TRAIN", rest, Suggestion.Type.SKILL);
+			addOthers(playable.subList(1, playable.size()));
 		}
-		addList("NOT READY YET", all, Suggestion.Type.LOCKED);
-
-		addHidden();
-		content.add(text("Every list starts with the best one. Right-click a card for more. Times are averages; drops can take much longer." + forAccount(), ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+		addAlmost(advice);
+		addFooter();
 	}
 
 	/** What is different in the advice for this kind of account, or an empty text. */
@@ -407,21 +491,20 @@ class CoachPanel extends PluginPanel
 			: state.account.isHardcore() ? "<br>You are a hardcore ironman: fights wait until you have every recommended level, and the Wilderness comes last." : "";
 	}
 
-	/** What the player has hidden, to bring back one by one or all at once. */
-	private void addHidden()
+	/** What the signs on the page mean, and what the player has hidden, to bring back one by one or all at once. */
+	private void addFooter()
 	{
 		final List<String> hidden = state.hidden.stream().filter(key -> advisor.title(key, state) != null)
 			.sorted(Comparator.comparing(key -> advisor.title(key, state))).collect(Collectors.toList());
-		if (hidden.isEmpty())
-		{
-			return;
-		}
-		content.add(button(showHidden ? "Close the hidden list" : hidden.size() + " hidden", "See what you have hidden, and bring it back", () ->
+		final JLabel legend = text("~ is an estimate. A time without it comes from the wiki or from your own pace. Times are averages; drops can take much longer." + forAccount(), SOFT, FULL_TEXT);
+		legend.setBorder(BorderFactory.createEmptyBorder(8, 0, 0, 0));
+		content.add(legend);
+		content.add(Look.sides(reportLink(), hidden.isEmpty() ? null : Look.link(showHidden ? "Close" : hidden.size() + " hidden", "See what you have hidden, and bring it back", () ->
 		{
 			showHidden = !showHidden;
 			rebuild();
-		}));
-		if (!showHidden)
+		})));
+		if (!showHidden || hidden.isEmpty())
 		{
 			return;
 		}
@@ -429,17 +512,19 @@ class CoachPanel extends PluginPanel
 		for (String key : hidden)
 		{
 			final Integer level = state.hiddenUntil.get(key);
-			final JPanel row = new JPanel(new BorderLayout(4, 0));
-			row.setOpaque(false);
-			row.add(text(advisor.title(key, state) + (level == null ? "" : ", until level " + level), SOFT, HIDDEN_TEXT), BorderLayout.CENTER);
-			row.add(button("Show", "Bring this one back", () -> actions.unhide(key)), BorderLayout.EAST);
-			list.add(row);
+			list.add(Look.sides(text(advisor.title(key, state) + (level == null ? "" : ", until level " + level), SOFT, HIDDEN_TEXT),
+				Look.button("Show", "Bring this one back", () -> actions.unhide(key))));
 		}
 		content.add(list);
 		if (hidden.size() > 1)
 		{
-			content.add(button("Bring back all " + hidden.size(), "Bring back everything you have hidden", actions::unhideAll));
+			content.add(Look.button("Bring back all " + hidden.size(), "Bring back everything you have hidden", actions::unhideAll));
 		}
+	}
+
+	private JButton reportLink()
+	{
+		return Look.link("Report wrong info", "Opens a form on GitHub, where you see it before you send it", () -> report(page(), null));
 	}
 
 	/** The current Slayer task and the runs, whatever the chosen mode is. */
@@ -476,87 +561,226 @@ class CoachPanel extends PluginPanel
 		}
 	}
 
-	/** The goals of the player in his own order, with what is next for each of them. */
+	/** The goals of the player in his own order, each with how far he is. A click shows the way there. */
 	private void addGoals(List<Suggestion> all)
 	{
-		final List<String> goals = state.goals();
-		if (goals.isEmpty())
-		{
-			return;
-		}
-		content.add(header(goals.size() == 1 ? "YOUR GOAL" : "YOUR GOALS"));
+		final List<String> goals = state.goals().stream().filter(key -> advisor.name(key) != null).collect(Collectors.toList());
+		content.add(Look.section("Your goals", goals.size() + " of " + PlayerState.MOST_GOALS));
+		final JPanel tiles = new JPanel(new GridLayout(1, PlayerState.MOST_GOALS, 4, 0));
+		tiles.setOpaque(false);
 		for (String key : goals)
 		{
-			final String name = advisor.name(key);
-			if (name != null)
+			tiles.add(tile(new GoalPath(data, advisor, state, key, cardOf(key, all)), key, tiles.getComponentCount() + 1));
+		}
+		if (full() == null)
+		{
+			final JComponent free = Look.free();
+			free.setToolTipText("Add a goal");
+			Look.click(free, () ->
 			{
-				final Suggestion now = all.stream().filter(s -> s.key.equals(key)).findFirst()
-					.orElse(all.stream().filter(s -> s.type != Suggestion.Type.SKILL && s.also.stream().anyMatch(title -> title.startsWith(name))).findFirst().orElse(null));
-				content.add(goal(key, name, now, key.equals(state.pinned)));
-			}
+				adding = !adding;
+				search.setText("");
+				rebuild();
+				search.requestFocusInWindow();
+			});
+			tiles.add(free);
+		}
+		while (tiles.getComponentCount() < PlayerState.MOST_GOALS)
+		{
+			tiles.add(new JLabel());
+		}
+		content.add(tiles);
+		if (full() != null)
+		{
+			adding = false;
+		}
+		if (adding)
+		{
+			content.add(search);
+			content.add(found);
+			find();
+		}
+		else if (goals.isEmpty())
+		{
+			content.add(text("Pick up to " + PlayerState.MOST_GOALS + " goals. What they need comes first in the advice.", SOFT, FULL_TEXT));
 		}
 	}
 
-	private JPanel goal(String key, String name, Suggestion now, boolean first)
+	private static Suggestion cardOf(String key, List<Suggestion> all)
 	{
-		final JPanel row = new JPanel(new BorderLayout(6, 4));
-		row.setBackground(ColorScheme.DARKER_GRAY_COLOR);
-		row.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 3, 0, 0, first ? GOOD : ColorScheme.MEDIUM_GRAY_COLOR),
-			BorderFactory.createEmptyBorder(4, 6, 4, 6)));
-		final JPanel lines = new JPanel(new DynamicGridLayout(0, 1, 0, 3));
-		lines.setOpaque(false);
-		final JLabel title = text(name, Color.WHITE, GOAL_TEXT);
-		title.setFont(FontManager.getRunescapeFont());
-		lines.add(title);
-		if (advisor.isReached(key, state))
+		return all.stream().filter(s -> s.key.equals(key)).findFirst().orElse(null);
+	}
+
+	private JPanel tile(GoalPath way, String key, int number)
+	{
+		final Color color = number == 1 ? Look.ORANGE : SOFT;
+		final JPanel tile = new JPanel(new BorderLayout(0, 2))
 		{
-			lines.add(text("You have reached this one!", GOOD, GOAL_TEXT));
-		}
-		else if (now != null)
+			@Override
+			protected void paintChildren(Graphics g)
+			{
+				super.paintChildren(g);
+				g.setFont(FontManager.getRunescapeSmallFont());
+				g.setColor(color);
+				g.drawString(Integer.toString(number), 4, 14);
+			}
+		};
+		tile.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		tile.setBorder(BorderFactory.createEmptyBorder(3, 0, 0, 0));
+		final boolean ready = way.part >= 1;
+		final JLabel label = Look.small(way.label, ready ? GOOD : Look.PLAIN);
+		label.setHorizontalAlignment(SwingConstants.CENTER);
+		tile.add(icon(way.icon, way.skill), BorderLayout.NORTH);
+		tile.add(label, BorderLayout.CENTER);
+		tile.add(Look.bar(way.part, ready ? GOOD : Look.ORANGE, 3), BorderLayout.SOUTH);
+		tile.setToolTipText(way.name + ": " + way.text);
+		Look.click(tile, () -> showPath(key));
+		final JPopupMenu menu = new JPopupMenu();
+		if (number > 1)
 		{
-			// Everything that is missing for the first one, and only the start of it for the others.
-			final int most = first ? 5 : 1;
-			now.missing.stream().limit(most).forEach(line -> lines.add(text("Missing: " + line, BAD, GOAL_TEXT)));
-			if (now.missing.size() > most)
-			{
-				lines.add(text("and " + (now.missing.size() - most) + " more", BAD, GOAL_TEXT));
-			}
-			if (now.costs != null)
-			{
-				lines.add(text(now.costs, now.earn == null ? Color.WHITE : WARN, GOAL_TEXT));
-			}
-			if (now.type == Suggestion.Type.QUEST)
-			{
-				lines.add(text("You can do it now.", GOOD, GOAL_TEXT));
-			}
-			else if (now.skill != null)
-			{
-				lines.add(text("Now from " + now.title.substring(name.length() + 1) + ".", SOFT, GOAL_TEXT));
-			}
-			addTime(lines, now, GOAL_TEXT);
-			row.setToolTipText(tooltip(now, does(now)));
-			row.setComponentPopupMenu(menu(now));
+			addItem(menu, "Make it number 1", () -> actions.first(key));
 		}
-		row.add(lines, BorderLayout.CENTER);
-		final JPanel buttons = new JPanel(new GridLayout(1, 0, 3, 0));
+		addItem(menu, "Stop this goal", () -> actions.pin(key));
+		tile.setComponentPopupMenu(menu);
+		return tile;
+	}
+
+	/** What the player can pick as a goal, for what he typed. */
+	private void find()
+	{
+		found.removeAll();
+		final String words = search.getText().trim().toLowerCase();
+		if (words.length() < 2)
+		{
+			found.add(text("Type the name of an item, quest, diary or skill.", SOFT, FULL_TEXT));
+		}
+		else if (state != null)
+		{
+			advisor.keys(state).stream().filter(key -> !state.isGoal(key) && advisor.name(key).toLowerCase().contains(words))
+				.sorted(Comparator.comparing((String key) -> !advisor.name(key).toLowerCase().startsWith(words)).thenComparing(advisor::name)).limit(PER_KIND)
+				.forEach(key -> found.add(Look.link(advisor.name(key), "Make this my goal", () ->
+				{
+					adding = false;
+					actions.pin(key);
+					rebuild();
+				})));
+			if (found.getComponentCount() == 0)
+			{
+				found.add(text("Nothing found, or you already have it.", SOFT, FULL_TEXT));
+			}
+		}
+		found.revalidate();
+		found.repaint();
+	}
+
+	/** Shows the way to something, whether it is a goal or not. */
+	void showPath(String key)
+	{
+		view = View.NOW;
+		path = key;
+		rebuild();
+		getScrollPane().getVerticalScrollBar().setValue(0);
+	}
+
+	/** The page of one goal: how far the player is, and everything that is left in the order to do it. */
+	private void addPath(List<Suggestion> all)
+	{
+		final String key = path;
+		final GoalPath way = new GoalPath(data, advisor, state, key, cardOf(key, all));
+		final JButton back = Look.link("All goals", "Back to the page with all your goals", () ->
+		{
+			path = null;
+			rebuild();
+		});
+		back.setIcon(Look.BACK);
+		content.add(back);
+
+		final JPanel card = Look.card();
+		card.add(head(icon(way.icon, way.skill), way.name, way.text, way.hours > 0 && !way.done ? "~" + shortTime(way.hours) : ""));
+		card.add(Look.bar(way.part, way.part >= 1 ? GOOD : Look.ORANGE, 4));
+		final String about = (way.why + (way.hasLevels() && way.hours > 0 && !way.done ? " The time is without the levels you still have to train." : "")).trim();
+		if (!about.isEmpty())
+		{
+			final JPanel body = body();
+			body.add(text(about, Look.PLAIN, BODY_TEXT));
+			card.add(body);
+		}
+		content.add(card);
+
+		final int size = way.steps.size();
+		content.add(Look.section("The way there", size == 0 ? "" : size + (size == 1 ? " step" : " steps")));
+		final JPanel steps = Look.column(0);
+		for (int i = 0; i < size; i++)
+		{
+			steps.add(step(way.steps.get(i), Look.number(i + 1, i == 0), i == 0 ? Color.WHITE : Look.PLAIN, i == 0));
+		}
+		final JLabel flag = new JLabel(way.done ? Look.CHECK : Look.FLAG);
+		flag.setPreferredSize(new Dimension(Look.SQUARE, Look.SQUARE));
+		flag.setVerticalAlignment(SwingConstants.TOP);
+		flag.setBorder(BorderFactory.createEmptyBorder(3, 0, 0, 0));
+		steps.add(step(way.end, flag, Look.ORANGE, size == 0));
+		content.add(steps);
+
+		final JPanel buttons = new JPanel(new GridLayout(1, 0, 4, 0));
 		buttons.setOpaque(false);
-		if (!first)
+		if (!state.isGoal(key))
 		{
-			buttons.add(small("^", "Put this goal first", () -> actions.first(key)));
+			buttons.add(goalButton(key, "Make this my goal"));
 		}
-		buttons.add(small("x", "No longer my goal", () -> actions.pin(key)));
-		final JPanel corner = new JPanel(new BorderLayout());
-		corner.setOpaque(false);
-		corner.add(buttons, BorderLayout.NORTH);
-		row.add(corner, BorderLayout.EAST);
-		return row;
+		else
+		{
+			if (!key.equals(state.pinned))
+			{
+				buttons.add(Look.button("Make it number 1", "Puts this goal before the others", () -> actions.first(key)));
+			}
+			buttons.add(Look.button("Stop this goal", "No longer my goal", () ->
+			{
+				path = null;
+				actions.pin(key);
+				rebuild();
+			}));
+		}
+		content.add(buttons);
 	}
 
-	private static JButton small(String name, String tooltip, Runnable action)
+	private JPanel step(GoalPath.Step step, JComponent sign, Color color, boolean now)
 	{
-		final JButton button = button(name, tooltip, action);
-		button.setPreferredSize(new Dimension(18, 18));
-		return button;
+		final JPanel lines = Look.column(4);
+		lines.setBorder(BorderFactory.createEmptyBorder(3, 0, 12, 0));
+		final JLabel name = text(step.name, color, STEP_TEXT - 38);
+		name.setFont(FontManager.getRunescapeFont());
+		final JLabel time = Look.small(step.hours > 0 ? "~" + shortTime(step.hours) : "", SOFT);
+		time.setVerticalAlignment(SwingConstants.TOP);
+		time.setBorder(BorderFactory.createEmptyBorder(3, 0, 0, 0));
+		lines.add(Look.sides(name, time));
+		step.missing.forEach(line -> lines.add(signed(Look.CROSS, capital(line), BAD, STEP_TEXT)));
+		step.levels.forEach((skill, level) -> lines.add(amount(Advisor.skillName(skill), state.level(skill), level)));
+		step.notes.forEach(note -> lines.add(text(brief(note), SOFT, STEP_TEXT)));
+		if (now && (step.map != null || step.wiki != null))
+		{
+			final JPanel buttons = new JPanel(new GridLayout(1, 0, 4, 0));
+			buttons.setOpaque(false);
+			if (step.map != null)
+			{
+				final Suggestion place = new Suggestion();
+				place.title = step.name;
+				place.map = step.map;
+				buttons.add(Look.button("Map", "Show or hide it on the world map", () -> actions.showOnMap(place)));
+			}
+			if (step.wiki != null)
+			{
+				buttons.add(Look.button("Wiki", "Open on the OSRS Wiki", () -> openWiki(step.wiki)));
+			}
+			lines.add(buttons);
+		}
+		final JPanel all = new JPanel(new BorderLayout(7, 0));
+		all.setOpaque(false);
+		final JPanel left = new JPanel(new BorderLayout());
+		left.setOpaque(false);
+		left.add(sign, sign instanceof JLabel ? BorderLayout.NORTH : BorderLayout.CENTER);
+		all.add(left, BorderLayout.WEST);
+		all.add(lines, BorderLayout.CENTER);
+		return all;
 	}
 
 	/** Why there can be no other goal, or null when there can. */
@@ -572,7 +796,7 @@ class CoachPanel extends PluginPanel
 		{
 			return;
 		}
-		content.add(header("YOUR PLAN"));
+		content.add(Look.section("Your plan", ""));
 		final JPanel plan = box();
 		for (SessionPlanner.Block block : SessionPlanner.plan(state.runs, main.title, minutes, Instant.now().getEpochSecond()))
 		{
@@ -581,215 +805,403 @@ class CoachPanel extends PluginPanel
 		content.add(plan);
 	}
 
-	private void addList(String name, List<Suggestion> suggestions, Suggestion.Type type)
+	/** Everything else to do, by kind, with the best one first. */
+	private void addOthers(List<Suggestion> rest)
 	{
-		final List<Suggestion> picked = suggestions.stream()
-			.filter(s -> s.type == type && (type != Suggestion.Type.LOCKED || !state.isGoal(s.key)))
-			.limit(PER_LIST)
-			.collect(Collectors.toList());
-		if (!picked.isEmpty())
+		if (rest.isEmpty())
 		{
-			content.add(header(name));
-			picked.forEach(s -> content.add(card(s, false)));
+			return;
+		}
+		final List<Suggestion> picked = rest.stream().filter(s -> kind.type == null || s.type == kind.type).collect(Collectors.toList());
+		final Map<Suggestion.Type, Integer> count = new EnumMap<>(Suggestion.Type.class);
+		// One kind does not push out the others on the page with all of them.
+		final List<Suggestion> shown = picked.stream().filter(s -> count.merge(s.type, 1, Integer::sum) <= (kind.type == null ? PER_KIND_OF_ALL : PER_KIND)).collect(Collectors.toList());
+		content.add(Look.section("Or do this", shown.size() == picked.size() ? "" : "best " + shown.size() + " of " + picked.size()));
+		final JPanel tabs = new JPanel(new GridLayout(1, 0, 0, 0));
+		tabs.setOpaque(false);
+		for (Kind other : Kind.values())
+		{
+			tabs.add(Look.tab(other.label, FontManager.getRunescapeSmallFont(), other == kind, 2, () ->
+			{
+				kind = other;
+				opened = null;
+				rebuild();
+			}));
+		}
+		content.add(tabs);
+		if (shown.isEmpty())
+		{
+			content.add(text("Nothing of this kind for now.", SOFT, FULL_TEXT));
+			return;
+		}
+		final JPanel list = Look.column(2);
+		shown.forEach(s -> list.add(row(s)));
+		content.add(list);
+	}
+
+	/** One line for something to do, which opens with a click. */
+	private JPanel row(Suggestion s)
+	{
+		final boolean open = s.key.equals(opened);
+		final JPanel names = Look.column(2);
+		final JLabel title = text(s.title, Color.WHITE, ROW_TEXT);
+		title.setFont(FontManager.getRunescapeFont());
+		names.add(title);
+		addShort(names, s);
+
+		final JPanel right = Look.column(5);
+		final JLabel time = Look.small(clock(s), Look.PLAIN);
+		time.setHorizontalAlignment(SwingConstants.RIGHT);
+		right.add(time);
+		final JPanel signs = Look.sides(null, new JLabel(open ? Look.UP : Look.DOWN));
+		if (state.isGoal(s.key))
+		{
+			final JLabel flag = new JLabel(Look.FLAG);
+			flag.setHorizontalAlignment(SwingConstants.RIGHT);
+			signs.add(flag, BorderLayout.CENTER);
+		}
+		right.add(signs);
+		final JPanel corner = new JPanel(new BorderLayout());
+		corner.setOpaque(false);
+		corner.setBorder(BorderFactory.createEmptyBorder(4, 0, 0, 0));
+		corner.add(right, BorderLayout.NORTH);
+
+		final JPanel top = Look.sides(names, corner);
+		top.add(icon(s.icon, s.skill), BorderLayout.WEST);
+		top.setBorder(BorderFactory.createEmptyBorder(4, 0, 4, 7));
+		top.setComponentPopupMenu(menu(s));
+		Look.click(top, () ->
+		{
+			opened = open ? null : s.key;
+			rebuild();
+		});
+		final JPanel row = Look.card();
+		row.add(top);
+		if (open)
+		{
+			final JPanel body = body();
+			addDetails(body, s, s.type != Suggestion.Type.ITEM || s.where.length() > LONGEST_LINE);
+			if (s.type == Suggestion.Type.SKILL)
+			{
+				s.also.forEach(way -> body.add(text("Or: " + brief(way) + ".", SOFT, BODY_TEXT)));
+			}
+			body.add(buttons(s));
+			row.add(body);
+		}
+		return row;
+	}
+
+	/** What tells this one apart from the others, in a line or two. */
+	private static void addShort(JPanel lines, Suggestion s)
+	{
+		if (s.waiting != null)
+		{
+			lines.add(text(s.waiting, WARN, ROW_TEXT));
+			return;
+		}
+		final List<String> steps = steps(s.where);
+		// For a skill the way to train says enough; its pace and what it takes are one click away.
+		final String line = s.type == Suggestion.Type.QUEST ? s.reason : s.type == Suggestion.Type.DIARY && s.kills != null ? s.kills + "."
+			: s.type == Suggestion.Type.SKILL ? steps.get(steps.size() - 1).replaceFirst(", about \\d+k XP per hour.*", "") : s.where;
+		lines.add(text(brief(start(line)), SOFT, ROW_TEXT));
+		if (s.risk != null && !s.safe)
+		{
+			lines.add(text(s.risk, BAD, ROW_TEXT));
+		}
+		else if (s.wild)
+		{
+			lines.add(text("In the Wilderness: other players can attack you.", WARN, ROW_TEXT));
+		}
+		if (!s.advised.isEmpty())
+		{
+			lines.add(text("Recommended first: " + s.advised.size(), WARN, ROW_TEXT));
 		}
 	}
 
-	private JPanel card(Suggestion s, boolean main)
+	/** The start of a text, as much as fits in two or three short lines. */
+	private static String start(String text)
 	{
-		final boolean goal = state.isGoal(s.key);
-		final JPanel card = new JPanel(new BorderLayout(6, 4));
-		card.setBackground(ColorScheme.DARKER_GRAY_COLOR);
-		card.setBorder(BorderFactory.createCompoundBorder(
-			BorderFactory.createMatteBorder(0, main || goal ? 3 : 0, 0, 0, main ? ColorScheme.BRAND_ORANGE : GOOD),
-			BorderFactory.createEmptyBorder(6, 6, 6, 6)));
-
-		final JLabel icon = new JLabel();
-		icon.setPreferredSize(new Dimension(36, 32));
-		icon.setVerticalAlignment(SwingConstants.TOP);
-		icon.setHorizontalAlignment(SwingConstants.CENTER);
-		setIcon(icon, s);
-		card.add(icon, BorderLayout.WEST);
-
-		final JPanel lines = new JPanel(new DynamicGridLayout(0, 1, 0, 3));
-		lines.setOpaque(false);
-		final int width = main ? WIDE_TEXT : NARROW_TEXT;
-		final JLabel title = text(s.title + (goal ? " (goal)" : ""), main ? ColorScheme.BRAND_ORANGE : Color.WHITE, width);
-		title.setFont(main ? FontManager.getRunescapeBoldFont() : FontManager.getRunescapeFont());
-		lines.add(title);
-		if (main)
+		if (text.length() <= LONGEST_LINE)
 		{
-			addDetails(lines, s);
-			final String does = does(s);
-			if (!does.isEmpty())
+			return text;
+		}
+		final String start = text.substring(0, LONGEST_LINE);
+		return start.substring(0, Math.max(start.lastIndexOf(' '), LONGEST_LINE / 2)).replaceFirst("[ ,.:;(]+$", "") + "…";
+	}
+
+	/** What is nearly possible, with the first thing that is missing. A click shows the whole way there. */
+	private void addAlmost(List<Suggestion> all)
+	{
+		final List<Suggestion> picked = all.stream().filter(s -> s.type == Suggestion.Type.LOCKED && !state.isGoal(s.key)).limit(PER_LIST).collect(Collectors.toList());
+		if (picked.isEmpty())
+		{
+			return;
+		}
+		content.add(Look.section("Almost ready", ""));
+		final JPanel list = Look.column(2);
+		for (Suggestion s : picked)
+		{
+			final JPanel names = Look.column(3);
+			final JLabel title = text(s.title, Color.WHITE, ROW_TEXT - 6);
+			title.setFont(FontManager.getRunescapeFont());
+			names.add(title);
+			final int more = s.missing.size() - 1;
+			names.add(text(capital(brief(start(s.missing.get(0).replace("levels that make this doable: ", "advised: ")))) + (more > 0 ? " and " + more + " more" : ""), BAD, ROW_TEXT - 6));
+			names.add(Look.bar(new GoalPath(data, advisor, state, s.key, s).part, Look.PLAIN, 2));
+			final JPanel right = new JPanel(new GridBagLayout());
+			right.setOpaque(false);
+			final JButton goal = goalButton(s.key, "Goal");
+			goal.setPreferredSize(new Dimension(38, goal.getPreferredSize().height));
+			right.add(goal);
+			final JPanel row = Look.sides(names, right);
+			row.add(icon(s.icon, s.skill), BorderLayout.WEST);
+			row.setOpaque(true);
+			row.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+			row.setBorder(BorderFactory.createEmptyBorder(4, 0, 6, 5));
+			row.setToolTipText("See the way there");
+			row.setComponentPopupMenu(menu(s));
+			Look.click(row, () -> showPath(s.key));
+			list.add(row);
+		}
+		content.add(list);
+	}
+
+	/** Sets or removes a goal; grey when there is no place for another one. */
+	private JButton goalButton(String key, String name)
+	{
+		final boolean goal = state.isGoal(key);
+		final boolean can = goal || full() == null;
+		final JButton button = Look.button(name, goal ? "No longer my goal" : can ? "What it needs comes first in the advice" : full(), () ->
+		{
+			if (can)
 			{
-				lines.add(text(does, SOFT, WIDE_TEXT));
+				actions.pin(key);
 			}
-		}
-		else
-		{
-			addSummary(lines, s);
-		}
-		addTime(lines, s, width);
-		card.add(lines, BorderLayout.CENTER);
+		});
+		button.setForeground(goal ? Look.ORANGE : can ? Color.WHITE : ColorScheme.MEDIUM_GRAY_COLOR);
+		button.setIcon(goal ? Look.FLAG : null);
+		return button;
+	}
 
-		final JPopupMenu menu = menu(s);
-		card.setComponentPopupMenu(menu);
-		if (main)
+	/** The name of what a card is about on a warm ground, with how far the player is and the time. */
+	private static JPanel head(JLabel icon, String name, String left, String time)
+	{
+		final JPanel names = Look.column(3);
+		JLabel title = Look.label(name, FontManager.getRunescapeBoldFont(), Look.ORANGE);
+		if (title.getPreferredSize().width > HEAD_WIDTH)
 		{
-			final JPanel buttons = new JPanel(new GridLayout(0, 2, 4, 4));
-			buttons.setOpaque(false);
-			final boolean gear = hasGear(s.source);
-			if (gear)
-			{
-				buttons.add(button(gearLabel(s.source), "Your best setup for this", () -> showGear(s.source)));
-			}
-			buttons.add(button("Wiki", "Open on the OSRS Wiki", () -> openWiki(s)));
-			final JButton map = button("Map", "Show or hide it on the world map", () -> actions.showOnMap(s));
-			map.setEnabled(s.map != null);
-			buttons.add(map);
-			final JButton set = button(goal ? "Unset goal" : "Set goal", goal || full() == null ? "Your goals come first" : full(), () -> actions.pin(s.key));
-			set.setEnabled(goal || full() == null);
-			buttons.add(set);
-			buttons.add(button("Hide", hideTip(s), () -> actions.hide(s)));
-			card.add(buttons, BorderLayout.SOUTH);
+			title = text(name, Look.ORANGE, HEAD_TEXT);
+			title.setFont(FontManager.getRunescapeBoldFont());
 		}
-		else
+		names.add(title);
+		names.add(Look.sides(Look.small(left, Look.PLAIN), Look.label(time, FontManager.getRunescapeFont(), Color.WHITE)));
+		final JPanel head = Look.sides(names, null);
+		head.add(icon, BorderLayout.WEST);
+		head.setOpaque(true);
+		head.setBackground(Look.WARM);
+		head.setBorder(BorderFactory.createEmptyBorder(6, 0, 6, 7));
+		return head;
+	}
+
+	private static JPanel body()
+	{
+		final JPanel body = Look.column(6);
+		body.setBorder(BorderFactory.createEmptyBorder(6, 7, 7, 7));
+		return body;
+	}
+
+	private JPanel mainCard(Suggestion s)
+	{
+		final JPanel card = Look.card();
+		card.setComponentPopupMenu(menu(s));
+		card.add(head(icon(s.icon, s.skill), s.title, s.type == Suggestion.Type.QUEST ? "Quest" : s.left != null ? s.left : "Item", clock(s)));
+		card.add(Look.bar(s.part, Look.ORANGE, 4));
+		final JPanel body = body();
+		addDetails(body, s, true);
+		body.add(buttons(s));
+		card.add(body);
+		if (s.type == Suggestion.Type.SKILL && !s.also.isEmpty())
 		{
-			card.setToolTipText(tooltip(s, does(s)));
-			final JButton hide = small("x", hideTip(s), () -> actions.hide(s));
-			final JPanel corner = new JPanel(new BorderLayout());
-			corner.setOpaque(false);
-			corner.add(hide, BorderLayout.NORTH);
-			card.add(corner, BorderLayout.EAST);
-			if (s.type == Suggestion.Type.LOCKED && !goal)
+			final JPanel fold = Look.sides(Look.small(s.also.size() + (s.also.size() == 1 ? " other way" : " other ways"), Look.PLAIN), new JLabel(otherWays ? Look.UP : Look.DOWN));
+			fold.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, ColorScheme.DARK_GRAY_COLOR), BorderFactory.createEmptyBorder(6, 7, 6, 7)));
+			Look.click(fold, () ->
 			{
-				final JButton set = button("Make this my goal", full() == null ? "Puts what is missing first" : full(), () -> actions.pin(s.key));
-				set.setEnabled(full() == null);
-				card.add(set, BorderLayout.SOUTH);
+				otherWays = !otherWays;
+				rebuild();
+			});
+			card.add(fold);
+			if (otherWays)
+			{
+				final JPanel ways = body();
+				s.also.forEach(way -> ways.add(text(brief(way) + ".", SOFT, BODY_TEXT)));
+				card.add(ways);
 			}
 		}
 		return card;
 	}
 
-	private static void addDetails(JPanel lines, Suggestion s)
-	{
-		lines.add(text(s.where, Color.WHITE, WIDE_TEXT));
-		lines.add(text(s.why, SOFT, WIDE_TEXT));
-		if (s.together != null)
-		{
-			lines.add(text(s.together, GOOD, WIDE_TEXT));
-		}
-		if (!s.also.isEmpty())
-		{
-			lines.add(text((s.type == Suggestion.Type.SKILL ? "Or: " : "Also from here: ") + String.join(s.type == Suggestion.Type.SKILL ? ". Or: " : ", ", s.also) + ".", SOFT, WIDE_TEXT));
-		}
-		s.materials.forEach(line -> lines.add(text("- " + line, Color.WHITE, WIDE_TEXT)));
-		s.gathering.forEach(line -> lines.add(text(line + ".", SOFT, WIDE_TEXT)));
-		if (s.rest != null)
-		{
-			lines.add(text(HAS_LEVELS_AND_QUESTS, GOOD, WIDE_TEXT));
-		}
-		if (s.checked && s.advised.isEmpty() && s.waiting == null)
-		{
-			lines.add(text("You meet the requirements.", GOOD, WIDE_TEXT));
-		}
-		else if (s.checked && !s.advised.isEmpty())
-		{
-			lines.add(text("You can do this, but recommended first: " + String.join(", ", s.advised) + ".", WARN, WIDE_TEXT));
-		}
-		if (s.risk != null)
-		{
-			lines.add(text(s.risk, s.safe ? GOOD : BAD, WIDE_TEXT));
-		}
-		if (s.tip != null)
-		{
-			lines.add(text(s.tip, SOFT, WIDE_TEXT));
-		}
-		if (s.kills != null)
-		{
-			lines.add(text(s.kills + ".", SOFT, WIDE_TEXT));
-		}
-		if (s.saved != null)
-		{
-			lines.add(text(s.saved, Color.WHITE, WIDE_TEXT));
-		}
-		if (s.costs != null)
-		{
-			lines.add(text(s.earn == null ? s.costs : s.costs + " " + s.earn, s.earn == null ? Color.WHITE : WARN, WIDE_TEXT));
-		}
-	}
-
-	private static void addSummary(JPanel lines, Suggestion s)
-	{
-		if (s.type == Suggestion.Type.SKILL || s.type == Suggestion.Type.ITEM)
-		{
-			lines.add(text(s.where, SOFT, NARROW_TEXT));
-		}
-		if (s.reason != null)
-		{
-			lines.add(text(s.reason, SOFT, NARROW_TEXT));
-		}
-		if (s.together != null)
-		{
-			lines.add(text(s.together, GOOD, NARROW_TEXT));
-		}
-		if (s.saved != null)
-		{
-			lines.add(text(s.saved, Color.WHITE, NARROW_TEXT));
-		}
-		if (s.costs != null)
-		{
-			// Where to get the coins is in the tooltip.
-			lines.add(text(s.costs, s.earn == null ? Color.WHITE : WARN, NARROW_TEXT));
-		}
-		if (s.type == Suggestion.Type.DIARY)
-		{
-			// The reward tells diaries apart; what to do for them is the same for all, until only that is left.
-			lines.add(text(s.why.substring(0, s.why.indexOf('.') + 1), SOFT, NARROW_TEXT));
-			lines.add(text(s.kills == null ? s.where : s.kills + ".", s.kills == null ? GOOD : Color.WHITE, NARROW_TEXT));
-			if (s.rest != null)
-			{
-				lines.add(text(HAS_LEVELS_AND_QUESTS, GOOD, NARROW_TEXT));
-			}
-			if (s.rest != null && !s.rest.isEmpty())
-			{
-				lines.add(text(s.rest, SOFT, NARROW_TEXT));
-			}
-		}
-		s.materials.forEach(line -> lines.add(text("- " + line, Color.WHITE, NARROW_TEXT)));
-		if (!s.also.isEmpty() && s.type == Suggestion.Type.ITEM)
-		{
-			lines.add(text("+ " + s.also.size() + " more from here", SOFT, NARROW_TEXT));
-		}
-		s.missing.stream().limit(5).forEach(line -> lines.add(text("Missing: " + line, BAD, NARROW_TEXT)));
-		if (s.missing.size() > 5)
-		{
-			lines.add(text("and " + (s.missing.size() - 5) + " more", BAD, NARROW_TEXT));
-		}
-		if (!s.advised.isEmpty())
-		{
-			lines.add(text("Recommended first: " + s.advised.size(), WARN, NARROW_TEXT));
-		}
-		if (s.type != Suggestion.Type.LOCKED && s.risk != null && !s.safe)
-		{
-			lines.add(text(s.risk, BAD, NARROW_TEXT));
-		}
-		else if (s.type != Suggestion.Type.LOCKED && s.wild)
-		{
-			lines.add(text("In the Wilderness: other players can attack you.", WARN, NARROW_TEXT));
-		}
-	}
-
-	private void addTime(JPanel lines, Suggestion s, int width)
+	/** Everything there is to know. Where to go is left out when it is above it already. */
+	private void addDetails(JPanel lines, Suggestion s, boolean where)
 	{
 		if (s.waiting != null)
 		{
-			lines.add(text(s.waiting, WARN, width));
+			lines.add(text(s.waiting, WARN, BODY_TEXT));
 		}
-		else if (s.type != Suggestion.Type.LOCKED && modeBox.getSelectedItem() != Mode.QUICK)
+		final List<String> steps = where ? steps(s.where) : Collections.emptyList();
+		for (int i = 0; i < steps.size(); i++)
 		{
-			lines.add(text(time(s.hours) + (s.ownPace ? " at your pace" : s.gearPace ? " with your gear (estimate)" : s.wikiPace ? " (wiki)" : " (estimate)"), GOOD, width));
+			if (steps.size() == 1)
+			{
+				lines.add(text(brief(steps.get(i)), Color.WHITE, BODY_TEXT));
+				continue;
+			}
+			final JLabel number = Look.small(Integer.toString(i + 1), Look.ORANGE);
+			number.setVerticalAlignment(SwingConstants.TOP);
+			final JPanel step = Look.sides(text(brief(steps.get(i)), Color.WHITE, BODY_TEXT - 10), null);
+			step.add(number, BorderLayout.WEST);
+			lines.add(step);
 		}
+		for (Training.Stuff stuff : s.stuff)
+		{
+			final JPanel need = stuff.have < 0 ? Look.sides(Look.small(capital(stuff.name), Color.WHITE), Look.small(Advisor.number(stuff.amount), Color.WHITE))
+				: amount(capital(stuff.name), stuff.have, stuff.amount);
+			if (!stuff.how.isEmpty())
+			{
+				final JPanel both = Look.column(4);
+				both.add(need);
+				both.add(text(brief(stuff.how) + ".", SOFT, BODY_TEXT));
+				lines.add(both);
+				continue;
+			}
+			lines.add(need);
+		}
+		s.coins.forEach(line -> lines.add(text(brief(line) + ".", WARN, BODY_TEXT)));
+		lines.add(text(s.why, SOFT, BODY_TEXT));
+		if (s.together != null)
+		{
+			lines.add(text(s.together, GOOD, BODY_TEXT));
+		}
+		if (!does(s).isEmpty())
+		{
+			lines.add(text(does(s), SOFT, BODY_TEXT));
+		}
+		if (!s.also.isEmpty() && s.type != Suggestion.Type.SKILL)
+		{
+			lines.add(text("Also from here: " + String.join(", ", s.also) + ".", SOFT, BODY_TEXT));
+		}
+		if (s.rest != null)
+		{
+			lines.add(signed(Look.CHECK, HAS_LEVELS_AND_QUESTS, GOOD, BODY_TEXT));
+			if (!s.rest.isEmpty())
+			{
+				lines.add(text(s.rest, Look.PLAIN, BODY_TEXT));
+			}
+		}
+		if (s.checked && s.advised.isEmpty() && s.waiting == null)
+		{
+			lines.add(signed(Look.CHECK, "You meet the requirements.", GOOD, BODY_TEXT));
+		}
+		else if (s.checked && !s.advised.isEmpty())
+		{
+			lines.add(text("You can do this, but recommended first: " + brief(String.join(", ", s.advised)) + ".", WARN, BODY_TEXT));
+		}
+		if (s.risk != null)
+		{
+			lines.add(text(s.risk, s.safe ? GOOD : BAD, BODY_TEXT));
+		}
+		if (s.kills != null && s.type != Suggestion.Type.DIARY)
+		{
+			lines.add(text(brief(s.kills) + ".", Look.PLAIN, BODY_TEXT));
+		}
+		if (s.saved != null)
+		{
+			lines.add(text(s.saved, Color.WHITE, BODY_TEXT));
+		}
+		if (s.costs != null)
+		{
+			lines.add(text(brief(s.earn == null ? s.costs : s.costs + " " + s.earn), s.earn == null ? Color.WHITE : WARN, BODY_TEXT));
+		}
+		// How much is left of a skill is at the top of the card already.
+		final String tip = s.tip == null || s.type != Suggestion.Type.SKILL ? s.tip : capital(s.tip.substring(s.left.length()).replaceFirst("^[,.] ?", ""));
+		if (tip != null && !tip.isEmpty())
+		{
+			lines.add(text(brief(tip), SOFT, BODY_TEXT));
+		}
+		if (s.gearPace && !clock(s).isEmpty())
+		{
+			lines.add(text("The time is with the gear you have now.", SOFT, BODY_TEXT));
+		}
+	}
+
+	private JPanel buttons(Suggestion s)
+	{
+		final JPanel all = Look.column(4);
+		if (hasGear(s.source))
+		{
+			all.add(Look.button(gearLabel(s.source), "Your best setup for this", () -> showGear(s.source)));
+		}
+		final JPanel row = new JPanel(new GridLayout(1, 0, 4, 0));
+		row.setOpaque(false);
+		if (s.map != null)
+		{
+			row.add(Look.button("Map", "Show or hide it on the world map", () -> actions.showOnMap(s)));
+		}
+		row.add(Look.button("Wiki", "Open on the OSRS Wiki", () -> openWiki(s.wiki)));
+		row.add(goalButton(s.key, "Goal"));
+		row.add(Look.button("Hide", hideTip(s), () -> actions.hide(s)));
+		all.add(row);
+		return all;
+	}
+
+	/** How many of something the player has, with a bar that is green when it is enough. */
+	private static JPanel amount(String name, int have, double all)
+	{
+		final JPanel lines = Look.column(3);
+		lines.add(Look.sides(Look.small(name, Color.WHITE), Look.small(Advisor.number(have) + " / " + Advisor.number(all), Color.WHITE)));
+		lines.add(Look.bar(have / all, have >= all ? GOOD : Look.PLAIN, 2));
+		return lines;
+	}
+
+	private static JLabel signed(Icon sign, String text, Color color, int width)
+	{
+		final JLabel label = text(text, color, width - 11);
+		label.setIcon(sign);
+		label.setIconTextGap(5);
+		label.setVerticalAlignment(SwingConstants.TOP);
+		label.setVerticalTextPosition(SwingConstants.TOP);
+		return label;
+	}
+
+	/** The time on a card, with "~" for an estimate, or an empty text when it says nothing. */
+	private String clock(Suggestion s)
+	{
+		return s.waiting != null || modeBox.getSelectedItem() == Mode.QUICK ? "" : (s.ownPace || s.wikiPace ? "" : "~") + shortTime(s.hours);
+	}
+
+	/** Such as "1h 10m". */
+	static String shortTime(double hours)
+	{
+		return time(hours).replace("about ", "").replaceAll(" hours?", "h").replaceAll(" min(utes?)?", "m");
+	}
+
+	/** The parts of "Now: this. Then: that", each of them a step. */
+	static List<String> steps(String where)
+	{
+		final String[] steps = where.split("(?<=\\.) Then: ");
+		return steps.length == 1 ? Collections.singletonList(where)
+			: Arrays.stream(steps).map(step -> capital(step.replaceFirst("^Now: ", ""))).collect(Collectors.toList());
+	}
+
+	/** Shorter, for on a card: "~" for what is an estimate, and nothing for what comes from the wiki. */
+	static String brief(String text)
+	{
+		return text.replaceAll("about ((?:(?!about)[^.:])*?) \\(estimate\\)", "~$1").replaceAll("about ((?:(?!about)[^.:])*?) \\(wiki\\)", "$1")
+			.replaceAll("(\\d+k XP per hour[^.:(]*) \\(estimate\\)", "~$1").replaceAll("about (~?\\d+k XP per hour)", "$1").replace("~~", "~").replaceAll(" \\((you have [\\d,]+)\\)", ", $1").replaceAll("(\\d) minutes?\\b", "$1 min");
+	}
+
+	static String capital(String text)
+	{
+		return text.isEmpty() ? text : Character.toUpperCase(text.charAt(0)) + text.substring(1);
 	}
 
 	/** What the item behind a goal does, or an empty text. */
@@ -801,52 +1213,6 @@ class CoachPanel extends PluginPanel
 			return "";
 		}
 		return effect.passive == null ? effect.special : effect.special == null ? effect.passive : effect.passive + " " + effect.special;
-	}
-
-	private static String tooltip(Suggestion s, String does)
-	{
-		final StringBuilder html = new StringBuilder("<html><body style='width:220px'>").append(s.where).append("<br><br>").append(s.why);
-		if (!does.isEmpty())
-		{
-			html.append("<br><br>").append(does);
-		}
-		appendList(html, s.type == Suggestion.Type.SKILL ? "Other ways" : "Also from here", s.also);
-		appendList(html, "What you still need", s.gathering);
-		appendList(html, "Missing", s.missing);
-		appendList(html, "Recommended first", s.advised);
-		if (s.risk != null)
-		{
-			html.append("<br><br>").append(s.risk);
-		}
-		if (s.kills != null)
-		{
-			html.append("<br><br>").append(s.kills).append('.');
-		}
-		if (s.saved != null)
-		{
-			html.append("<br><br>").append(s.saved);
-		}
-		if (s.costs != null)
-		{
-			html.append("<br><br>").append(s.costs).append(s.earn == null ? "" : " " + s.earn);
-		}
-		if (s.together != null)
-		{
-			html.append("<br><br>").append(s.together);
-		}
-		if (s.tip != null)
-		{
-			html.append("<br><br>").append(s.tip);
-		}
-		return html.append("</body></html>").toString();
-	}
-
-	private static void appendList(StringBuilder html, String name, List<String> list)
-	{
-		if (!list.isEmpty())
-		{
-			html.append("<br><br>").append(name).append(":<br>- ").append(String.join("<br>- ", list));
-		}
 	}
 
 	private static String hideTip(Suggestion s)
@@ -870,7 +1236,7 @@ class CoachPanel extends PluginPanel
 		{
 			addItem(menu, "Show on world map", () -> actions.showOnMap(s));
 		}
-		addItem(menu, "Open on the OSRS Wiki", () -> openWiki(s));
+		addItem(menu, "Open on the OSRS Wiki", () -> openWiki(s.wiki));
 		addItem(menu, "Hide", () -> actions.hide(s));
 		addItem(menu, "Report wrong info", () -> report(s.title, s.where + " " + s.why));
 		return menu;
@@ -1855,26 +2221,35 @@ class CoachPanel extends PluginPanel
 		return box;
 	}
 
-	private void setIcon(JLabel label, Suggestion s)
+	/** The icon of an item, of a skill, or of a quest when it is neither. */
+	private JLabel icon(int item, String skill)
 	{
-		if (s.icon > 0)
+		final JLabel label = new JLabel();
+		label.setPreferredSize(new Dimension(36, 32));
+		label.setVerticalAlignment(SwingConstants.TOP);
+		label.setHorizontalAlignment(SwingConstants.CENTER);
+		if (item > 0)
 		{
-			itemManager.getImage(s.icon).addTo(label);
-			return;
+			itemManager.getImage(item).addTo(label);
 		}
-		if (s.skill != null)
+		else if (skill != null)
 		{
-			label.setIcon(new ImageIcon(skillIconManager.getSkillImage(Skill.valueOf(s.skill))));
-			return;
+			label.setIcon(new ImageIcon(skillIconManager.getSkillImage(Skill.valueOf(skill))));
+			label.setVerticalAlignment(SwingConstants.CENTER);
 		}
-		label.setText("Q");
-		label.setFont(FontManager.getRunescapeBoldFont());
-		label.setForeground(new Color(0, 180, 216));
+		else
+		{
+			label.setText("Q");
+			label.setFont(FontManager.getRunescapeBoldFont().deriveFont(32f));
+			label.setForeground(new Color(0, 180, 216));
+			label.setVerticalAlignment(SwingConstants.CENTER);
+		}
+		return label;
 	}
 
-	private static void openWiki(Suggestion s)
+	private static void openWiki(String page)
 	{
-		final String query = URLEncoder.encode(s.wiki, StandardCharsets.UTF_8);
+		final String query = URLEncoder.encode(page, StandardCharsets.UTF_8);
 		LinkBrowser.browse("https://oldschool.runescape.wiki/w/Special:Search?search=" + query);
 	}
 
@@ -1889,7 +2264,7 @@ class CoachPanel extends PluginPanel
 	/** What is on the page now, for a report. */
 	private String page()
 	{
-		return view == View.GEAR ? "gear for " + ((Place) placeBox.getSelectedItem()).source.label()
+		return path != null ? "the way to " + advisor.name(path) : view == View.GEAR ? "gear for " + ((Place) placeBox.getSelectedItem()).source.label()
 			: view.label + " page" + (view == View.SLAYER && state.slayerTask != null ? ", task " + state.slayerTask : "");
 	}
 

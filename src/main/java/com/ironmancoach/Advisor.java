@@ -875,8 +875,8 @@ class Advisor
 		orEmpty(goal.started).stream().filter(quest -> !work.log.isStarted(quest)).findFirst()
 			.ifPresent(quest -> s.where = "First start " + work.log.name(quest) + ". " + s.where);
 		s.kills = tasks(goal, work.state);
-		s.rest = ((goal.diary.hardest == 0 ? "" : "Fights up to level " + goal.diary.hardest + ". ")
-			+ (goal.tip == null ? "" : "Hold your mouse here for what else it needs.")).trim();
+		setPart(s, done, goal.diary.tasks);
+		s.rest = goal.diary.hardest == 0 ? "" : "Fights up to level " + goal.diary.hardest + ".";
 		s.map = null;
 		s.hours *= 1 - (double) done / goal.diary.tasks;
 	}
@@ -1033,6 +1033,7 @@ class Advisor
 		if (goal.parts != null && goal.parts.size() > 1)
 		{
 			s.title += " (" + (goal.parts.size() - left.size()) + "/" + goal.parts.size() + ")";
+			setPart(s, goal.parts.size() - left.size(), goal.parts.size());
 		}
 		s.where = source == null ? goal.where : source.name + ".";
 		s.why = goal.why;
@@ -1054,6 +1055,7 @@ class Advisor
 			final int needed = state.achievementThresholds.get(goal.tier - 1);
 			final int points = Math.min(needed, state.achievementPoints);
 			s.kills = "You have " + number(points) + " of " + number(needed) + " points";
+			setPart(s, points, needed);
 			s.hours *= Math.max(0.05, 1 - (double) points / needed);
 			if (points == needed)
 			{
@@ -1081,6 +1083,7 @@ class Advisor
 				final int price = (int) Math.round(kills / source.currency.worth);
 				final int have = source.currency.count(state);
 				s.saved = "You have " + number(have) + " of " + number(price) + " " + source.currency.name + ".";
+				setPart(s, Math.min(have, price), price);
 				if (have >= price)
 				{
 					s.hours += HOURS_TO_COLLECT;
@@ -1136,6 +1139,12 @@ class Advisor
 			putFirst(s, work.own.getOrDefault(goal.id, OTHER), state);
 		}
 		return s;
+	}
+
+	private static void setPart(Suggestion s, double have, double all)
+	{
+		s.left = number(have) + " of " + number(all);
+		s.part = have / all;
 	}
 
 	/** What a goal costs in coins, with the time it takes to get what the player does not have. */
@@ -1294,6 +1303,63 @@ class Advisor
 		final String id = key.substring(key.indexOf(':') + 1);
 		return key.startsWith("skill:") ? state.level(id) >= 99 : key.startsWith("quest:") ? state.finishedQuests.contains(id)
 			: data.goals.stream().anyMatch(goal -> key(goal).equals(key) && isDone(goal, state));
+	}
+
+	/** Everything that can be a goal and is not reached yet. */
+	List<String> keys(PlayerState state)
+	{
+		return Stream.of(data.skills.stream().map(plan -> "skill:" + plan.skill), data.quests.keySet().stream().map(quest -> "quest:" + quest), data.goals.stream().map(Advisor::key))
+			.flatMap(keys -> keys).filter(key -> !isReached(key, state)).collect(Collectors.toList());
+	}
+
+	/** The card of a goal, also when something is still in the way. */
+	Suggestion card(CoachData.Goal goal, PlayerState state)
+	{
+		return goalSuggestion(goal, new Work(data, state, Mode.ALL));
+	}
+
+	/** The goals this one needs that are not reached, with those that come first at the start and the goal itself at the end. */
+	List<CoachData.Goal> inOrder(CoachData.Goal goal, PlayerState state)
+	{
+		final List<CoachData.Goal> goals = data.goals.stream().filter(other -> orEmpty(goal.needs).contains(other.id) && !isDone(other, state))
+			.flatMap(other -> inOrder(other, state).stream()).distinct().collect(Collectors.toList());
+		goals.add(goal);
+		return goals;
+	}
+
+	/** All levels of a goal: to get it, to use it, and when it is still too hard for the player, those that make it doable. */
+	Map<String, Integer> levels(CoachData.Goal goal, PlayerState state)
+	{
+		final CoachData.Source source = sources.get(goal.source);
+		final Map<String, Integer> levels = new LinkedHashMap<>(orEmpty(goal.skills));
+		orEmpty(goal.wear).forEach((skill, level) -> levels.merge(skill, level, Math::max));
+		if (source != null)
+		{
+			orEmpty(source.skills).forEach((skill, level) -> levels.merge(skill, level, Math::max));
+		}
+		if (goal.sum != null)
+		{
+			goal.sum.missing(state).forEach((skill, level) -> levels.merge(skill, level, Math::max));
+		}
+		if (tooSoon(goal, source, state))
+		{
+			advice(goal, source).forEach((skill, level) -> levels.merge(skill, level, Math::max));
+		}
+		return levels;
+	}
+
+	/** The quests a goal asks for itself, finished or not, with those before a quest that only has to be started. */
+	Set<String> quests(CoachData.Goal goal, PlayerState state)
+	{
+		final CoachData.Source source = sources.get(goal.source);
+		final QuestLog log = new QuestLog(data, state);
+		final Set<String> quests = new LinkedHashSet<>(orEmpty(goal.quests));
+		orEmpty(goal.started).stream().filter(quest -> !log.isStarted(quest)).forEach(quest -> quests.addAll(log.before(quest)));
+		if (source != null)
+		{
+			quests.addAll(orEmpty(source.quests));
+		}
+		return quests;
 	}
 
 	private CoachData.Goal goal(String key)
@@ -1466,9 +1532,11 @@ class Advisor
 		s.where = first + best.text(name(best.method, state));
 		s.why = why;
 		final Integer pace = state.xpPace.get(plan.skill);
-		s.tip = number(xpLeft) + " XP to go"
-			+ (pace == null ? "." : ", you now get " + number(Math.max(100, Math.round(pace / 100.0) * 100)) + " per hour.");
+		s.left = number(xpLeft) + " XP to go";
+		s.part = 1 - (double) xpLeft / xpFor(target);
+		s.tip = s.left + (pace == null ? "." : ", you now get " + number(Math.max(100, Math.round(pace / 100.0) * 100)) + " per hour.");
 		s.materials.addAll(best.materials());
+		s.stuff.addAll(best.stuff());
 		// What would be faster once something else is done, at most one method for each thing to do first.
 		final Map<String, CoachData.Method> later = new LinkedHashMap<>();
 		plan.methods.stream()
@@ -1495,6 +1563,7 @@ class Advisor
 		if (!locked)
 		{
 			s.gathering.addAll(best.steps());
+			s.coins.addAll(best.coins());
 			final String now = best.now();
 			if (now != null && state.isGoal(s.key))
 			{
@@ -1893,12 +1962,12 @@ class Advisor
 		return name.toString();
 	}
 
-	private static <T> List<T> orEmpty(List<T> list)
+	static <T> List<T> orEmpty(List<T> list)
 	{
 		return list == null ? Collections.emptyList() : list;
 	}
 
-	private static Map<String, Integer> orEmpty(Map<String, Integer> map)
+	static Map<String, Integer> orEmpty(Map<String, Integer> map)
 	{
 		return map == null ? Collections.emptyMap() : map;
 	}

@@ -66,6 +66,22 @@ class QuestLog
 		return chain;
 	}
 
+	/** This quest and everything before it, finished or not. */
+	Set<String> whole(String quest)
+	{
+		final Set<String> whole = new LinkedHashSet<>();
+		addWhole(quest, whole);
+		return whole;
+	}
+
+	private void addWhole(String quest, Set<String> whole)
+	{
+		if (whole.add(quest) && info(quest).quests != null)
+		{
+			info(quest).quests.forEach(other -> addWhole(other, whole));
+		}
+	}
+
 	private void follow(String quest, Set<String> chain)
 	{
 		if (!finished(quest) && chain.add(quest))
