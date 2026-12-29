@@ -2310,8 +2310,7 @@
     "raid": false,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {},
-    "note": "Use Protect from Melee until 30% health."
+    "choices": {}
    },
    "kit": {
     "boost": 2,
@@ -2552,7 +2551,7 @@
     },
     "element": "earth",
     "severity": 15,
-    "note": "You need the quest Fallen From Grace. Use Protect from Melee, and Protect from Magic for the lightning. Turn off auto retaliate, and stand where the ball lands to send it back."
+    "note": "You need the quest Fallen From Grace. Turn off auto retaliate."
    },
    "kit": {
     "boost": 1,
@@ -4094,7 +4093,7 @@
     "flat": 0,
     "choices": {
      "MELEE": {
-      "text": "Up close she hits hard through your prayer.",
+      "text": "Up close she hits hard.",
       "avoid": true
      },
      "RANGED": {
@@ -4189,7 +4188,7 @@
       "avoid": true
      },
      "MAGIC": {
-      "text": "A bit slower but more forgiving, because prayer blocks more."
+      "text": "A bit slower, but more forgiving."
      }
     },
     "element": "water",
@@ -19260,7 +19259,7 @@
    "match": "suqah",
    "level": 1,
    "verdict": "FINE",
-   "why": "Decent XP with a cannon, and quickly done. Poor drops. You need good defence and Protect from Magic."
+   "why": "Decent XP with a cannon, and quickly done. Poor drops. You need good defence."
   },
   {
    "name": "Wyrms",
@@ -20266,7 +20265,7 @@
       "blocked": true
      },
      "RANGED": {
-      "text": "The usual style. Keep Protect from Missiles on."
+      "text": "The usual style."
      },
      "MAGIC": {
       "text": "Only strong with Tumeken's shadow."
@@ -20338,7 +20337,7 @@
     "auguryVarbit": 5452,
     "choices": {
      "RANGED": {
-      "text": "His weak spot. Use Protect from Magic, he hits hard."
+      "text": "His weak spot, but he hits hard."
      }
     },
     "element": "earth",
@@ -20592,8 +20591,7 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "fire",
-    "severity": 40,
-    "note": "Keep Protect from Magic on."
+    "severity": 40
    },
    "tasks": [
     "kalphite"
@@ -20737,7 +20735,7 @@
     "auguryVarbit": 5452,
     "choices": {
      "MELEE": {
-      "text": "Use Protect from Melee up close."
+      "text": "Up close he bites as well."
      }
     },
     "element": "water",
@@ -23111,7 +23109,7 @@
       "text": "The best style, and great for the twisted bow."
      }
     },
-    "note": "Avoid the poison. Lowering his Defence helps, down to 50.",
+    "note": "Lowering his Defence helps, down to 50.",
     "tombs": true
    },
    "kit": {
@@ -23341,7 +23339,6 @@
       "text": "A good alternative."
      }
     },
-    "note": "Protect from Melee blocks her normal attacks.",
     "tombs": true
    },
    "kit": {
@@ -24397,8 +24394,7 @@
     "choices": {},
     "element": "water",
     "severity": 40,
-    "barrage": "In inner Mor Ul Rek: you need a fire cape to get in. About 4 or 5 Ket come at once.",
-    "note": "Protect from Melee blocks all damage from the Ket."
+    "barrage": "In inner Mor Ul Rek: you need a fire cape to get in. About 4 or 5 Ket come at once."
    },
    "tasks": [
     "tzhaar"
@@ -24574,7 +24570,7 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "Use Protect from Melee, or a safespot."
+    "note": "You can use a safespot."
    },
    "tasks": [
     "hellhound"
@@ -24967,7 +24963,7 @@
     },
     "element": "earth",
     "severity": 60,
-    "note": "Use Protect from Melee and gear with prayer bonus."
+    "note": "Bring gear with prayer bonus."
    },
    "tasks": [
     "dark beast"
@@ -25037,7 +25033,7 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "Use a fishing explosive to start quickly, and Protect from Magic."
+    "note": "Use a fishing explosive to start quickly."
    },
    "tasks": [
     "kraken"
@@ -26573,7 +26569,7 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "Use Protect from Magic. Cannons do not work here."
+    "note": "Cannons do not work here."
    },
    "tasks": [
     "aquanite"
@@ -28055,7 +28051,7 @@
     },
     "element": "fire",
     "severity": 80,
-    "note": "Bring a normal bow for the larvae, and an anti-venom. Move away from the shadows after every screech."
+    "note": "Bring a normal bow for the larvae, and an anti-venom."
    },
    "kit": {
     "boost": 1,
@@ -30463,8 +30459,7 @@
      "RANGED": {
       "text": "The usual style, until it falls down."
      }
-    },
-    "note": "Use Protect from Missiles against the rocks."
+    }
    }
   },
   {
@@ -30504,7 +30499,7 @@
     },
     "element": "fire",
     "severity": 80,
-    "note": "The mushrooms poison you: bring an antipoison or a serpentine helm. Use Protect from Melee against the sweeps, and Protect from Magic against the big beam."
+    "note": "The mushrooms poison you: bring an antipoison or a serpentine helm."
    }
   },
   {
@@ -30549,7 +30544,7 @@
     },
     "element": "earth",
     "severity": 25,
-    "note": "Use Protect from Melee, and Protect from Magic for his spells. Make his flying swords hit him, or he heals."
+    "note": "Make his flying swords hit him, or he heals."
    }
   },
   {
@@ -30633,8 +30628,7 @@
      }
     },
     "element": "earth",
-    "severity": 85,
-    "note": "Use Protect from Missiles, and Protect from Magic against their potions."
+    "severity": 85
    }
   },
   {
@@ -30873,8 +30867,7 @@
      "MELEE": {
       "text": "Weakest to crush."
      }
-    },
-    "note": "Dodge the purple projectiles, and take a portal when the pools appear."
+    }
    }
   },
   {

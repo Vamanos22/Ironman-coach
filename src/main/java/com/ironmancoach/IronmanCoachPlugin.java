@@ -374,6 +374,9 @@ public class IronmanCoachPlugin extends Plugin
 			if (goal.varbits != null)
 			{
 				relevantVarbits.addAll(goal.varbits);
+			}
+			if (goal.better > 0)
+			{
 				relevantVarbits.add(goal.better);
 			}
 			if (goal.bought > 0)
