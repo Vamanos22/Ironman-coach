@@ -52,6 +52,7 @@ class CoachPanel extends PluginPanel
 	private static final int FULL_TEXT = 155;
 	private static final int WIDE_TEXT = 112;
 	private static final int NARROW_TEXT = 98;
+	private static final String HAS_LEVELS_AND_QUESTS = "You have the levels and quests.";
 	private static final int HIDDEN_TEXT = 110;
 	private static final int GOAL_TEXT = 118;
 	private static final int PER_LIST = 4;
@@ -388,15 +389,15 @@ class CoachPanel extends PluginPanel
 			content.add(card(playable.get(0), true));
 			addSupplies(playable.get(0));
 			final List<Suggestion> rest = playable.subList(1, playable.size());
-			addList("ITEMS", rest, Suggestion.Type.ITEM);
-			addList("QUESTS", rest, Suggestion.Type.QUEST);
-			addList("DIARIES", rest, Suggestion.Type.DIARY);
-			addList("SKILLS", rest, Suggestion.Type.SKILL);
+			addList("ITEMS TO GO FOR", rest, Suggestion.Type.ITEM);
+			addList("QUESTS YOU CAN DO NOW", rest, Suggestion.Type.QUEST);
+			addList("DIARIES YOU CAN DO NOW", rest, Suggestion.Type.DIARY);
+			addList("SKILLS TO TRAIN", rest, Suggestion.Type.SKILL);
 		}
 		addList("NOT READY YET", all, Suggestion.Type.LOCKED);
 
 		addHidden();
-		content.add(text("Right-click a card for more. Times are averages; drops can take much longer." + forAccount(), ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+		content.add(text("Every list starts with the best one. Right-click a card for more. Times are averages; drops can take much longer." + forAccount(), ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
 	}
 
 	/** What is different in the advice for this kind of account, or an empty text. */
@@ -684,6 +685,10 @@ class CoachPanel extends PluginPanel
 		}
 		s.materials.forEach(line -> lines.add(text("- " + line, Color.WHITE, WIDE_TEXT)));
 		s.gathering.forEach(line -> lines.add(text(line + ".", SOFT, WIDE_TEXT)));
+		if (s.rest != null)
+		{
+			lines.add(text(HAS_LEVELS_AND_QUESTS, GOOD, WIDE_TEXT));
+		}
 		if (s.checked && s.advised.isEmpty() && s.waiting == null)
 		{
 			lines.add(text("You meet the requirements.", GOOD, WIDE_TEXT));
@@ -720,6 +725,10 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text(s.where, SOFT, NARROW_TEXT));
 		}
+		if (s.reason != null)
+		{
+			lines.add(text(s.reason, SOFT, NARROW_TEXT));
+		}
 		if (s.together != null)
 		{
 			lines.add(text(s.together, GOOD, NARROW_TEXT));
@@ -738,6 +747,14 @@ class CoachPanel extends PluginPanel
 			// The reward tells diaries apart; what to do for them is the same for all, until only that is left.
 			lines.add(text(s.why.substring(0, s.why.indexOf('.') + 1), SOFT, NARROW_TEXT));
 			lines.add(text(s.kills == null ? s.where : s.kills + ".", s.kills == null ? GOOD : Color.WHITE, NARROW_TEXT));
+			if (s.rest != null)
+			{
+				lines.add(text(HAS_LEVELS_AND_QUESTS, GOOD, NARROW_TEXT));
+			}
+			if (s.rest != null && !s.rest.isEmpty())
+			{
+				lines.add(text(s.rest, SOFT, NARROW_TEXT));
+			}
 		}
 		s.materials.forEach(line -> lines.add(text("- " + line, Color.WHITE, NARROW_TEXT)));
 		if (!s.also.isEmpty() && s.type == Suggestion.Type.ITEM)
@@ -753,9 +770,13 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text("Recommended first: " + s.advised.size(), WARN, NARROW_TEXT));
 		}
-		if (s.risk != null && !s.safe && s.type != Suggestion.Type.LOCKED)
+		if (s.type != Suggestion.Type.LOCKED && s.risk != null && !s.safe)
 		{
 			lines.add(text(s.risk, BAD, NARROW_TEXT));
+		}
+		else if (s.type != Suggestion.Type.LOCKED && s.wild)
+		{
+			lines.add(text("In the Wilderness: other players can attack you.", WARN, NARROW_TEXT));
 		}
 	}
 
@@ -765,7 +786,7 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text(s.waiting, WARN, width));
 		}
-		else if (s.type != Suggestion.Type.QUEST && s.type != Suggestion.Type.LOCKED && modeBox.getSelectedItem() != Mode.QUICK)
+		else if (s.type != Suggestion.Type.LOCKED && modeBox.getSelectedItem() != Mode.QUICK)
 		{
 			lines.add(text(time(s.hours) + (s.ownPace ? " at your pace" : s.gearPace ? " with your gear (estimate)" : s.wikiPace ? " (wiki)" : " (estimate)"), GOOD, width));
 		}
@@ -1803,6 +1824,10 @@ class CoachPanel extends PluginPanel
 		if (now.tasks != null)
 		{
 			goal.add(text(now.tasks + ".", Color.WHITE, FULL_TEXT - 10));
+		}
+		if (now.combat > 0)
+		{
+			goal.add(text("Train combat to level " + now.combat + "; you have " + state.combatLevel() + ".", Color.WHITE, FULL_TEXT - 10));
 		}
 		if (now.ready)
 		{

@@ -457,6 +457,8 @@ class CoachData
 		Map<String, Integer> wear;
 		/** Combat level that is needed, 0 when it does not matter. */
 		int combat;
+		/** Combat level from which its fights are doable, 0 when there are none. */
+		int adviceCombat;
 		/** Levels that have to add up to something, or null. */
 		Sum sum;
 		int questPoints;
@@ -523,6 +525,10 @@ class CoachData
 		int complete;
 		/** Who gives the reward. */
 		String npc;
+		/** What has to be killed for it, or null. Reads well after "You fight ". */
+		String fights;
+		/** Combat level of the hardest of those, or 0. */
+		int hardest;
 		/** The quest it comes after in the ironman guide of the wiki, or null when it comes after all of them. */
 		String after;
 	}

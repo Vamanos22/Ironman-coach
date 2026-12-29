@@ -7627,7 +7627,7 @@
    ],
    "mode": "ACTIVE",
    "where": "Mage Arena II, in the Wilderness.",
-   "tip": "Cast each of the three god spells 100 times in the Mage Arena first. This is in the Wilderness: only bring what you can afford to lose.",
+   "tip": "Cast each of the three god spells 100 times in the Mage Arena first.",
    "quests": [
     "MAGE_ARENA_II"
    ],
@@ -9622,7 +9622,7 @@
    "wear": {
     "ATTACK": 60
    },
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Without the hard diary you only get in on a boss Slayer task. The door takes 50,000 coins, and 10,000 less for every kill. Outside it, the Kalphite Queen gives one in 400 kills.",
+   "tip": "Without the hard diary you only get in on a boss Slayer task. The door takes 50,000 coins, and 10,000 less for every kill. Outside it, the Kalphite Queen gives one in 400 kills.",
    "phase": 3,
    "needs": [
     "diary-wilderness-hard"
@@ -9927,7 +9927,7 @@
    "wear": {
     "ATTACK": 75
    },
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Without the hard diary you only get in on a boss Slayer task. The door takes 50,000 coins, and 10,000 less for every kill. Callisto, Venenatis and Vet'ion give the parts in 1 of 360 kills, but there other players can attack you more easily. Putting it together costs 500,000 coins.",
+   "tip": "Without the hard diary you only get in on a boss Slayer task. The door takes 50,000 coins, and 10,000 less for every kill. Callisto, Venenatis and Vet'ion give the parts in 1 of 360 kills, but there other players can attack you more easily. Putting it together costs 500,000 coins.",
    "phase": 4,
    "needs": [
     "diary-wilderness-hard"
@@ -12581,7 +12581,7 @@
    "wear": {
     "RANGED": 61
    },
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Or make one yourself with 69 Fletching, from a yew stock, runite limbs and a crossbow string.",
+   "tip": "Or make one yourself with 69 Fletching, from a yew stock, runite limbs and a crossbow string.",
    "phase": 2
   },
   {
@@ -12699,8 +12699,11 @@
     "complete": 4459,
     "npc": "Two-pints in the Flying Horse Inn in East Ardougne",
     "count": 6292,
-    "after": "A_NEW_LEAF"
-   }
+    "after": "A_NEW_LEAF",
+    "fights": "a swordchick (level 46)",
+    "hardest": 46
+   },
+   "adviceCombat": 30
   },
   {
    "id": "diary-ardougne-hard",
@@ -12783,7 +12786,7 @@
    "needs": [
     "diary-ardougne-hard"
    ],
-   "tip": "Also needs a salve amulet imbued at Nightmare Zone.",
+   "tip": "Also needs a salve amulet imbued at Nightmare Zone, and another player to hit with Ice Barrage in Castle Wars.",
    "diary": {
     "tasks": 8,
     "complete": 4461,
@@ -12822,8 +12825,11 @@
     "complete": 4483,
     "npc": "Jarr at the Shantay Pass",
     "count": 6295,
-    "after": "ZOGRE_FLESH_EATERS"
-   }
+    "after": "ZOGRE_FLESH_EATERS",
+    "fights": "a vulture (level 31), and you pass Kalphite Soldiers (level 85)",
+    "hardest": 31
+   },
+   "adviceCombat": 25
   },
   {
    "id": "diary-desert-medium",
@@ -12868,8 +12874,11 @@
     "complete": 4484,
     "npc": "Jarr at the Shantay Pass",
     "count": 6296,
-    "after": "AT_FIRST_LIGHT"
-   }
+    "after": "AT_FIRST_LIGHT",
+    "fights": "a desert lizard (level 24)",
+    "hardest": 24
+   },
+   "adviceCombat": 25
   },
   {
    "id": "diary-desert-hard",
@@ -12912,13 +12921,15 @@
     "diary-desert-medium",
     "slayer-helm"
    ],
-   "tip": "Also needs a Kalphite Queen kill.",
    "diary": {
     "tasks": 10,
     "complete": 4485,
     "npc": "Jarr at the Shantay Pass",
-    "count": 6297
-   }
+    "count": 6297,
+    "fights": "the Kalphite Queen (level 333), a locust rider (level 98 or 106) and a dust devil (level 93)",
+    "hardest": 333
+   },
+   "adviceCombat": 90
   },
   {
    "id": "diary-desert-elite",
@@ -12960,8 +12971,11 @@
     "tasks": 6,
     "complete": 4486,
     "npc": "Jarr at the Shantay Pass",
-    "count": 6298
-   }
+    "count": 6298,
+    "fights": "the Kalphite Queen (level 333)",
+    "hardest": 333
+   },
+   "adviceCombat": 95
   },
   {
    "id": "diary-falador-easy",
@@ -13052,8 +13066,11 @@
     "complete": 4463,
     "npc": "Sir Rebral in the courtyard of the White Knights' Castle",
     "count": 6300,
-    "after": "A_NEW_LEAF"
-   }
+    "after": "A_NEW_LEAF",
+    "fights": "a mogre (level 60)",
+    "hardest": 60
+   },
+   "adviceCombat": 40
   },
   {
    "id": "diary-falador-hard",
@@ -13091,12 +13108,14 @@
    "needs": [
     "diary-falador-medium"
    ],
-   "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill and a prospector helmet.",
+   "tip": "Also needs a prospector helmet.",
    "diary": {
     "tasks": 11,
     "complete": 4464,
     "npc": "Sir Rebral in the courtyard of the White Knights' Castle",
-    "count": 6301
+    "count": 6301,
+    "fights": "the Giant Mole (level 230), a skeletal wyvern (level 140) and a blue dragon (level 111)",
+    "hardest": 230
    },
    "sum": {
     "skills": [
@@ -13104,7 +13123,8 @@
      "STRENGTH"
     ],
     "level": 130
-   }
+   },
+   "adviceCombat": 75
   },
   {
    "id": "diary-falador-elite",
@@ -13187,8 +13207,11 @@
     "complete": 4491,
     "npc": "Thorodin, south of Rellekka",
     "count": 6303,
-    "after": "A_NEW_LEAF"
-   }
+    "after": "A_NEW_LEAF",
+    "fights": "5 rock crabs (level 13)",
+    "hardest": 13
+   },
+   "adviceCombat": 10
   },
   {
    "id": "diary-fremennik-medium",
@@ -13236,8 +13259,11 @@
     "complete": 4492,
     "npc": "Thorodin, south of Rellekka",
     "count": 6304,
-    "after": "MONKEY_MADNESS_II"
-   }
+    "after": "MONKEY_MADNESS_II",
+    "fights": "a brine rat (level 70)",
+    "hardest": 70
+   },
+   "adviceCombat": 60
   },
   {
    "id": "diary-fremennik-hard",
@@ -13323,13 +13349,15 @@
    "needs": [
     "diary-fremennik-hard"
    ],
-   "tip": "Also needs a kill of every Dagannoth King and of the four God Wars generals.",
    "diary": {
     "tasks": 6,
     "complete": 4494,
     "npc": "Thorodin, south of Rellekka",
-    "count": 6306
-   }
+    "count": 6306,
+    "fights": "the four God Wars generals (level 580 to 650), the Dagannoth Kings (level 303) and a spiritual mage (level 120 or higher)",
+    "hardest": 650
+   },
+   "adviceCombat": 100
   },
   {
    "id": "diary-kandarin-easy",
@@ -13363,8 +13391,11 @@
     "complete": 4475,
     "npc": "the 'Wedge' in front of Camelot Castle",
     "count": 6307,
-    "after": "A_NEW_LEAF"
-   }
+    "after": "A_NEW_LEAF",
+    "fights": "four elementals (level 34 and 35)",
+    "hardest": 35
+   },
+   "adviceCombat": 25
   },
   {
    "id": "diary-kandarin-medium",
@@ -13414,8 +13445,11 @@
     "complete": 4476,
     "npc": "the 'Wedge' in front of Camelot Castle",
     "count": 6308,
-    "after": "A_SOULS_BANE"
-   }
+    "after": "A_SOULS_BANE",
+    "fights": "a fire giant (level 86)",
+    "hardest": 86
+   },
+   "adviceCombat": 50
   },
   {
    "id": "diary-kandarin-hard",
@@ -13465,8 +13499,11 @@
     "tasks": 11,
     "complete": 4477,
     "npc": "the 'Wedge' in front of Camelot Castle",
-    "count": 6309
-   }
+    "count": 6309,
+    "fights": "a mithril dragon (level 304) and a shadow hound (level 63)",
+    "hardest": 304
+   },
+   "adviceCombat": 85
   },
   {
    "id": "diary-kandarin-elite",
@@ -13511,8 +13548,11 @@
     "tasks": 7,
     "complete": 4478,
     "npc": "the 'Wedge' in front of Camelot Castle",
-    "count": 6310
-   }
+    "count": 6310,
+    "fights": "mithril dragons (level 304), until one gives chewed bones",
+    "hardest": 304
+   },
+   "adviceCombat": 90
   },
   {
    "id": "diary-karamja-easy",
@@ -13553,8 +13593,11 @@
      "3574": 1,
      "3575": 1
     },
-    "after": "ANIMAL_MAGNETISM"
-   }
+    "after": "ANIMAL_MAGNETISM",
+    "fights": "a jogre (level 53)",
+    "hardest": 53
+   },
+   "adviceCombat": 30
   },
   {
    "id": "diary-karamja-medium",
@@ -13667,7 +13710,7 @@
     "mith-grapple"
    ],
    "combat": 100,
-   "tip": "Also needs a Ket-Zek kill in the Fight Cave, from wave 31 on, and a win in the Fight Pit, which takes other players.",
+   "tip": "The first Ket-Zek comes in wave 31. Also needs a win in the Fight Pit, which takes other players.",
    "diary": {
     "tasks": 10,
     "complete": 3611,
@@ -13683,7 +13726,9 @@
      "3607": 5,
      "3608": 1,
      "3609": 1
-    }
+    },
+    "fights": "a Ket-Zek (level 360) in the Fight Cave, a metal dragon (level 131 or higher) and a death wing (level 83)",
+    "hardest": 360
    }
   },
   {
@@ -13757,8 +13802,11 @@
     "complete": 7925,
     "npc": "Elise in the courtyard of Kourend Castle",
     "count": 7933,
-    "after": "A_NEW_LEAF"
-   }
+    "after": "A_NEW_LEAF",
+    "fights": "a sand crab (level 15)",
+    "hardest": 15
+   },
+   "adviceCombat": 10
   },
   {
    "id": "diary-kourend-medium",
@@ -13810,8 +13858,11 @@
     "complete": 7926,
     "npc": "Elise in the courtyard of Kourend Castle",
     "count": 7934,
-    "after": "DEFENDER_OF_VARROCK"
-   }
+    "after": "DEFENDER_OF_VARROCK",
+    "fights": "a lizardman (level 53)",
+    "hardest": 53
+   },
+   "adviceCombat": 40
   },
   {
    "id": "diary-kourend-hard",
@@ -13849,12 +13900,14 @@
     "diary-kourend-medium"
    ],
    "combat": 85,
-   "tip": "Also needs a lizardman shaman kill in the Lizardman Temple.",
+   "tip": "The shaman has to be one in the Lizardman Temple.",
    "diary": {
     "tasks": 10,
     "complete": 7927,
     "npc": "Elise in the courtyard of Kourend Castle",
-    "count": 7935
+    "count": 7935,
+    "fights": "a lizardman shaman (level 150), a zombie (level 132) and a wyrm (level 97)",
+    "hardest": 150
    }
   },
   {
@@ -13891,13 +13944,15 @@
    "needs": [
     "diary-kourend-hard"
    ],
-   "tip": "Also needs a Chambers of Xeric raid, a hydra kill and a Skotizo kill.",
    "diary": {
     "tasks": 8,
     "complete": 7928,
     "npc": "Elise in the courtyard of Kourend Castle",
-    "count": 7936
-   }
+    "count": 7936,
+    "fights": "Skotizo (level 321), a hydra (level 194) and a raid in the Chambers of Xeric",
+    "hardest": 321
+   },
+   "adviceCombat": 100
   },
   {
    "id": "diary-lumbridge-easy",
@@ -13935,8 +13990,11 @@
     "complete": 4495,
     "npc": "Mikasi in Lumbridge",
     "count": 6311,
-    "after": "A_NEW_LEAF"
-   }
+    "after": "A_NEW_LEAF",
+    "fights": "a zombie (level 13) and a cave bug (level 6)",
+    "hardest": 13
+   },
+   "adviceCombat": 10
   },
   {
    "id": "diary-lumbridge-medium",
@@ -14119,8 +14177,11 @@
     "complete": 4487,
     "npc": "Le-Sabre near Canifis",
     "count": 6315,
-    "after": "A_NEW_LEAF"
-   }
+    "after": "A_NEW_LEAF",
+    "fights": "a ghoul (level 42), a werewolf (level 24, as long as you wield the wolfbane dagger) and a banshee (level 23)",
+    "hardest": 42
+   },
+   "adviceCombat": 25
   },
   {
    "id": "diary-morytania-medium",
@@ -14170,8 +14231,11 @@
     "complete": 4488,
     "npc": "Le-Sabre near Canifis",
     "count": 6316,
-    "after": "DEFENDER_OF_VARROCK"
-   }
+    "after": "DEFENDER_OF_VARROCK",
+    "fights": "a terror dog (level 100) and a fever spider (level 49)",
+    "hardest": 100
+   },
+   "adviceCombat": 60
   },
   {
    "id": "diary-morytania-hard",
@@ -14223,8 +14287,11 @@
     "tasks": 10,
     "complete": 4489,
     "npc": "Le-Sabre near Canifis",
-    "count": 6317
-   }
+    "count": 6317,
+    "fights": "a cave horror (level 80)",
+    "hardest": 80
+   },
+   "adviceCombat": 60
   },
   {
    "id": "diary-morytania-elite",
@@ -14267,8 +14334,11 @@
     "tasks": 6,
     "complete": 4490,
     "npc": "Le-Sabre near Canifis",
-    "count": 6318
-   }
+    "count": 6318,
+    "fights": "an abyssal demon (level 124)",
+    "hardest": 124
+   },
+   "adviceCombat": 80
   },
   {
    "id": "diary-varrock-easy",
@@ -14396,8 +14466,11 @@
     "tasks": 10,
     "complete": 4481,
     "npc": "Toby in Varrock",
-    "count": 6321
-   }
+    "count": 6321,
+    "fights": "the monsters in the Stronghold of Security (up to level 86), for the skull sceptre",
+    "hardest": 86
+   },
+   "adviceCombat": 50
   },
   {
    "id": "diary-varrock-elite",
@@ -14477,7 +14550,9 @@
     "complete": 4471,
     "npc": "the Elder gnome child in the Gnome Stronghold",
     "count": 6327,
-    "after": "A_NEW_LEAF"
+    "after": "A_NEW_LEAF",
+    "fights": "a terrorbird (level 28)",
+    "hardest": 28
    }
   },
   {
@@ -14580,12 +14655,14 @@
     "diary-western-medium"
    ],
    "combat": 100,
-   "tip": "Also needs the Monkey Ambassador from Recipe for Disaster freed, a Zulrah kill, 300 chompy birds and a veteran game of Pest Control.",
+   "tip": "Also needs the Monkey Ambassador from Recipe for Disaster freed, 300 chompy birds and a veteran game of Pest Control.",
    "diary": {
     "tasks": 13,
     "complete": 4473,
     "npc": "the Elder gnome child in the Gnome Stronghold",
-    "count": 6329
+    "count": 6329,
+    "fights": "Zulrah (level 725) and an elf (level 90 or 108)",
+    "hardest": 725
    }
   },
   {
@@ -14627,13 +14704,16 @@
     "diary-western-hard",
     "void"
    ],
-   "tip": "Also needs a Thermonuclear smoke devil kill and 1,000 chompy birds.",
+   "tip": "Also needs 1,000 chompy birds.",
    "diary": {
     "tasks": 7,
     "complete": 4474,
     "npc": "the Elder gnome child in the Gnome Stronghold",
-    "count": 6330
-   }
+    "count": 6330,
+    "fights": "the Thermonuclear smoke devil (level 301)",
+    "hardest": 301
+   },
+   "adviceCombat": 100
   },
   {
    "id": "diary-wilderness-easy",
@@ -14662,15 +14742,17 @@
    "quests": [
     "ENTER_THE_ABYSS"
    ],
-   "tip": "This is in the Wilderness: only bring what you can afford to lose.",
    "diary": {
     "tasks": 12,
     "complete": 4466,
     "npc": "the Lesser Fanatic in Edgeville",
     "count": 6323,
-    "after": "A_NEW_LEAF"
+    "after": "A_NEW_LEAF",
+    "fights": "a mammoth (level 80) and an Earth warrior (level 51)",
+    "hardest": 80
    },
-   "death": "WILD"
+   "death": "WILD",
+   "adviceCombat": 40
   },
   {
    "id": "diary-wilderness-medium",
@@ -14705,15 +14787,18 @@
    "needs": [
     "diary-wilderness-easy"
    ],
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. The God Wars Dungeon there takes 60 Strength or 60 Agility, and the Resource Area costs 7,500 coins to enter.",
+   "tip": "The God Wars Dungeon there takes 60 Strength or 60 Agility, and the Resource Area costs 7,500 coins to enter.",
    "diary": {
     "tasks": 11,
     "complete": 4467,
     "npc": "the Lesser Fanatic in Edgeville",
     "count": 6324,
-    "after": "DEFENDER_OF_VARROCK"
+    "after": "DEFENDER_OF_VARROCK",
+    "fights": "an ent (level 101), an ankou (level 86 or 98), a green dragon (level 88) and a bloodveld (level 81)",
+    "hardest": 101
    },
-   "death": "WILD"
+   "death": "WILD",
+   "adviceCombat": 65
   },
   {
    "id": "diary-wilderness-hard",
@@ -14750,14 +14835,17 @@
    "needs": [
     "diary-wilderness-medium"
    ],
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Also needs a kill of the Chaos Elemental, the Crazy archaeologist, the Chaos Fanatic and Scorpia.",
+   "tip": "Also needs another player to cast a god spell on.",
    "diary": {
     "tasks": 10,
     "complete": 4468,
     "npc": "the Lesser Fanatic in Edgeville",
-    "count": 6325
+    "count": 6325,
+    "fights": "the Chaos Elemental (level 305), a lava dragon (level 252), Scorpia (level 225), the Crazy archaeologist (level 204), the Chaos Fanatic (level 202) and a spiritual warrior (level 115 or higher)",
+    "hardest": 305
    },
-   "death": "WILD"
+   "death": "WILD",
+   "adviceCombat": 85
   },
   {
    "id": "diary-wilderness-elite",
@@ -14795,14 +14883,16 @@
    "needs": [
     "diary-wilderness-hard"
    ],
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Also needs a kill of Callisto or Artio, Venenatis or Spindel, and Vet'ion or Calvar'ion.",
    "diary": {
     "tasks": 7,
     "complete": 4469,
     "npc": "the Lesser Fanatic in Edgeville",
-    "count": 6326
+    "count": 6326,
+    "fights": "Artio (level 320), Spindel (level 302) and Calvar'ion (level 264) or their stronger forms, a runite golem (level 165) and a spiritual mage (level 120 or higher)",
+    "hardest": 320
    },
-   "death": "WILD"
+   "death": "WILD",
+   "adviceCombat": 95
   },
   {
    "id": "mith-grapple",
@@ -14847,7 +14937,7 @@
    ],
    "mode": "ACTIVE",
    "where": "Kill monsters in the Wilderness: from combat level 50 on they drop one in 1 of 3 kills.",
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Slayer masters sell one as well, for 10 points.",
+   "tip": "Slayer masters sell one as well, for 10 points.",
    "phase": 1,
    "death": "WILD",
    "accounts": [

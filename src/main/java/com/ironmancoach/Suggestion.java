@@ -16,6 +16,10 @@ class Suggestion
 	String title;
 	String where;
 	String why;
+	/** Why a quest is in the list, in a few words, otherwise null. */
+	String reason;
+	/** What a diary takes besides levels and quests, in a few words. Null when its tasks are done, and for anything else. */
+	String rest;
 	String tip;
 	String wiki;
 	/** Item id for items, otherwise -1. */
@@ -50,6 +54,8 @@ class Suggestion
 	String earn;
 	/** Kill count and expected kills, otherwise null. */
 	String kills;
+	/** True when it takes the player into the Wilderness. */
+	boolean wild;
 	/** What dying here costs a hardcore, otherwise null. */
 	String risk;
 	/** True when that is nothing. */

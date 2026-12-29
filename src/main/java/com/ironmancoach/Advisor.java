@@ -215,6 +215,12 @@ class Advisor
 		{
 			return shortList(sorted());
 		}
+
+		/** The best reason, and how many others there are. */
+		String start()
+		{
+			return sorted().get(0) + (reasons.size() == 1 ? "" : " and " + (reasons.size() - 1) + " more");
+		}
 	}
 
 	/** The next level to train a skill to, and why. */
@@ -418,6 +424,11 @@ class Advisor
 
 	private static void addRisk(CoachData.Death death, PlayerState state, Suggestion s)
 	{
+		s.wild = death == CoachData.Death.WILD;
+		if (s.wild)
+		{
+			s.tip = "This is in the Wilderness: only bring what you can afford to lose." + (s.tip == null ? "" : " " + s.tip);
+		}
 		s.risk = risk(death, state);
 		s.safe = s.risk != null && !state.account.risks(death == CoachData.Death.SAFE);
 	}
@@ -541,10 +552,12 @@ class Advisor
 				}
 			}
 		}
-		if (state.combatLevel() < goal.combat)
+		final int combat = Math.max(goal.combat, goal.adviceCombat);
+		if (state.combatLevel() < combat)
 		{
-			missing.add("combat level " + goal.combat + " (you have " + state.combatLevel() + ")");
-			addCombat(work, goal.combat, levels, goal.name, rank);
+			missing.add("combat level " + combat + (state.combatLevel() < goal.combat ? "" : " advised") + " (you have " + state.combatLevel() + ")");
+			distance += (combat - state.combatLevel()) / 10.0;
+			addCombat(work, combat, levels, goal.name, rank);
 		}
 		if (state.questPoints < goal.questPoints)
 		{
@@ -606,7 +619,9 @@ class Advisor
 			.filter(store -> store.items == null || state.owns(store.items))
 			.filter(store -> orEmpty(store.skills).entrySet().stream().allMatch(needed -> state.level(needed.getKey()) >= needed.getValue()))
 			.map(store -> store.name).collect(Collectors.joining(" or "));
-		return places.isEmpty() ? goal.tip : (goal.tip == null ? "" : goal.tip + " ") + "Is it in your " + places + "? Open that once, so it counts.";
+		final String fights = goal.diary == null || goal.diary.fights == null ? null : "You fight " + goal.diary.fights + ".";
+		final String tip = fights == null ? goal.tip : goal.tip == null ? fights : fights + " " + goal.tip;
+		return places.isEmpty() ? tip : (tip == null ? "" : tip + " ") + "Is it in your " + places + "? Open that once, so it counts.";
 	}
 
 	private static Map<String, Integer> advice(CoachData.Goal goal, CoachData.Source source)
@@ -852,12 +867,16 @@ class Advisor
 		{
 			s.where = "All tasks are done: talk to " + goal.diary.npc + " for your reward.";
 			s.tip = null;
+			s.risk = null;
+			s.wild = false;
 			s.hours = HOURS_TO_COLLECT;
 			return;
 		}
 		orEmpty(goal.started).stream().filter(quest -> !work.log.isStarted(quest)).findFirst()
 			.ifPresent(quest -> s.where = "First start " + work.log.name(quest) + ". " + s.where);
 		s.kills = tasks(goal, work.state);
+		s.rest = ((goal.diary.hardest == 0 ? "" : "Fights up to level " + goal.diary.hardest + ". ")
+			+ (goal.tip == null ? "" : "Hold your mouse here for what else it needs.")).trim();
 		s.map = null;
 		s.hours *= 1 - (double) done / goal.diary.tasks;
 	}
@@ -1308,6 +1327,7 @@ class Advisor
 		s.why = (pathValue > 0 ? "A good next step for your account. " : "") + (demand == null ? "" : "Needed for: " + demand.text() + ". ")
 			+ work.log.rewards(quest);
 		s.tip = work.log.info(quest).tip;
+		s.reason = demand == null ? "Next in the quest order for ironmen." : "For: " + demand.start() + ".";
 		addRisk(work.log.info(quest).death, work.state, s);
 		s.wiki = name;
 		s.hours = work.log.info(quest).hours;
@@ -1760,6 +1780,8 @@ class Advisor
 		int quests;
 		/** How far a diary is, or null when it is something else. */
 		String tasks;
+		/** Combat level that is too high for the player now, or 0. */
+		int combat;
 		/** True when there is nothing in the way. */
 		boolean ready;
 		boolean done;
@@ -1822,7 +1844,15 @@ class Advisor
 		need.quests = chain.size();
 		need.tasks = goal == null || goal.diary == null ? null : tasks(goal, state);
 		need.done = isReached(key, state);
-		need.ready = !need.done && need.xp == 0 && (goal == null ? log.ready(id) : chain.isEmpty());
+		final int combat = Math.max(all.stream().mapToInt(part -> Math.max(part.combat, part.adviceCombat)).max().orElse(0),
+			chain.stream().mapToInt(quest -> log.info(quest).combat).max().orElse(0));
+		need.combat = combat > state.combatLevel() ? combat : 0;
+		if (need.tasks != null && tasksDone(goal, state) >= goal.diary.tasks)
+		{
+			// Only the reward is left, whatever the levels are.
+			need.xp = need.quests = need.combat = 0;
+		}
+		need.ready = !need.done && need.xp == 0 && need.combat == 0 && (goal == null ? log.ready(id) : need.quests == 0);
 		return need;
 	}
 
