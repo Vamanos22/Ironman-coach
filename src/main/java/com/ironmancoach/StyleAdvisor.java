@@ -12,7 +12,7 @@ class StyleAdvisor
 
 	enum Verdict
 	{
-		BEST("Best choice"), GOOD("Also good"), GROUP("Fastest on groups"), SLOWER("Works, but slower"), WEAK("Weak with your gear"), AVOID("Better not"), NO_AMMO("You have nothing to fire with your weapon"),
+		BEST("Best choice"), GOOD("Also good"), GROUP("Fastest on groups"), SLOWER("Works, but slower"), WEAK("Weak with your gear"), AVOID("Better not"), NO_AMMO("No ammo for your weapon"),
 		NO_WEAPON("You have no weapon for this"), BLOCKED("Does not work");
 
 		final String text;

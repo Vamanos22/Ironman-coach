@@ -21,6 +21,8 @@ class Equip
 	static final int RING = 12;
 	static final int AMMO = 13;
 	static final int SLOTS = 14;
+	/** Fewer arrows, bolts, knives or darts than this are left out of the gear. */
+	static final int HANDFUL = 25;
 
 	private final transient Map<String, Boolean> matched = new ConcurrentHashMap<>();
 

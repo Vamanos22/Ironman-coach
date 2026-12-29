@@ -129,8 +129,6 @@ public class IronmanCoachPlugin extends Plugin
 	private static final int REFRESH_TICKS = 10;
 	/** State of the Knight Waves training grounds once Piety is unlocked. */
 	private static final int KNIGHT_WAVES_DONE = 8;
-	/** Fewer arrows, bolts, knives or darts than this are left out of the gear. */
-	private static final int HANDFUL = 25;
 
 	@Inject
 	private Client client;
@@ -722,7 +720,7 @@ public class IronmanCoachPlugin extends Plugin
 			{
 				// A few arrows or darts are not enough to go anywhere with.
 				if (item.getQuantity() > 0 && equip(item.getId()).isPresent()
-					&& (item.getQuantity() >= HANDFUL || !itemManager.getItemComposition(item.getId()).isStackable()))
+					&& (item.getQuantity() >= Equip.HANDFUL || !itemManager.getItemComposition(item.getId()).isStackable()))
 				{
 					found.add(item.getId());
 				}
@@ -1096,7 +1094,7 @@ public class IronmanCoachPlugin extends Plugin
 	private int quiverAmount()
 	{
 		final int amount = client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO_AMOUNT);
-		return amount < HANDFUL ? 0 : amount;
+		return amount < Equip.HANDFUL ? 0 : amount;
 	}
 
 	private Set<String> carriedNames()

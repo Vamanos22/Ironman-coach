@@ -1111,6 +1111,10 @@ class CoachPanel extends PluginPanel
 			{
 				card.add(text("Needs Desert Treasure I, 70 Magic and a staff for Ancient Magicks, such as the ancient staff.", WARN, FULL_TEXT - 10));
 			}
+			else if (option.verdict == StyleAdvisor.Verdict.NO_AMMO)
+			{
+				card.add(text("You need at least " + Equip.HANDFUL + " arrows, bolts or javelins that your weapon can fire.", WARN, FULL_TEXT - 10));
+			}
 			if (option.text != null)
 			{
 				card.add(text(option.text, SOFT, FULL_TEXT - 10));
