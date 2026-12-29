@@ -38,6 +38,10 @@ class Suggestion
 	String source;
 	/** Other goals that come from the same place. */
 	final List<String> also = new ArrayList<>();
+	/** What the player gets at the same time, otherwise null. */
+	String together;
+	/** How much of the price the player has saved up, otherwise null. */
+	String saved;
 	/** Kill count and expected kills, otherwise null. */
 	String kills;
 	/** What to wait for before this can be done, otherwise null. */

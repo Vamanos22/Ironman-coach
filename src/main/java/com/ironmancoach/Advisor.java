@@ -14,7 +14,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Ranks what the account should do next. A goal that is ready scores on its value against the time it takes, and
@@ -30,6 +32,8 @@ class Advisor
 	private static final double PASS_ON_ADVICE = 0.35;
 	/** How much the other goals of a place add to its best one. */
 	private static final double ALSO = 0.35;
+	/** How much the training that comes along with an item adds to it. */
+	private static final double WHILE_TRAINING = 0.6;
 	private static final double ON_TASK = 1.6;
 	private static final double OFF_TASK = 0.4;
 	private static final double PINNED = 3;
@@ -38,10 +42,13 @@ class Advisor
 	/** What is left of the value of a goal for every phase it is too far ahead. */
 	private static final double LATER = 0.5;
 	private static final int LAST_PHASE = 5;
+	/** Part of the value of a phase that can be left behind when the next one starts. */
+	private static final double LEFT_BEHIND = 0.1;
 	/** How much more the reward of a diary counts when only that is left to collect. */
 	private static final double COLLECT = 3;
 	private static final double HOURS_TO_COLLECT = 0.1;
-	/** The most that another reason for the same level or quest adds. */
+	/** Part of its value that another reason for the same level or quest adds, and the most it can be. */
+	private static final double FOR_ALSO = 0.3;
 	private static final double MOST_FOR_ALSO = 5;
 	/** How much of what other goals want from a skill later on counts for its next level. */
 	private static final double BACKLOG = 0.15;
@@ -62,10 +69,22 @@ class Advisor
 	private static final double PASS_ON_QUEST = 0.85;
 	/** Average number of levels below the advice at which a goal is too early for the account. */
 	private static final int TOO_EARLY = 12;
+	/** How far one combat level can be below the advice before a fight has to wait for it. */
+	private static final int TOO_WEAK = 8;
+	/** The prayers that block damage come up to this level, so those have to be there. */
+	private static final int PROTECTION = 43;
+	private static final List<String> COMBAT = Arrays.asList("ATTACK", "STRENGTH", "DEFENCE", "RANGED", "MAGIC", "HITPOINTS", "PRAYER");
+	private static final String HITPOINTS = "HITPOINTS";
+	/** Skills that give Hitpoints XP as well, and how much XP it takes for one of those. */
+	private static final List<String> FIGHTING = Arrays.asList("ATTACK", "STRENGTH", "DEFENCE", "RANGED");
+	private static final int PER_HITPOINTS = 3;
 	/** How many quests of the growing path are suggested, and how far ahead their levels count. */
 	private static final int PATH = 5;
 	private static final int PATH_AHEAD = 15;
 	private static final int PATH_LEVELS = 12;
+	/** Part of the quests before a diary that has to be done, whichever those are, and the least it is worth on the path from then on. */
+	private static final double DUE = 0.75;
+	private static final double DUE_VALUE = 43;
 	private static final int PATH_VALUE = 95;
 	private static final int PATH_STEP = 7;
 	/** From this level on a skill can go straight to its goal; below it, it goes up in steps of ten. */
@@ -87,6 +106,9 @@ class Advisor
 	/** Half-made things count from this part of the XP that is still needed. */
 	private static final double WORTH_FINISHING = 0.05;
 
+	/** How many parts of a set the player has, behind the name. */
+	private static final String COUNT = " \\(\\d+/\\d+\\)$";
+
 	/** Total xp by level. */
 	private static final int[] XP = new int[100];
 
@@ -104,6 +126,8 @@ class Advisor
 	private final Map<String, CoachData.Source> sources = new HashMap<>();
 	/** Diaries on the growing path, by the quest they come after. */
 	private final Map<String, List<CoachData.Goal>> diaries = new HashMap<>();
+	/** Methods that bring an item closer at the same time. */
+	private final Map<CoachData.Method, Spot> spots = new HashMap<>();
 
 	Advisor(CoachData data)
 	{
@@ -111,6 +135,28 @@ class Advisor
 		data.sources.forEach(source -> sources.put(source.id, source));
 		data.goals.stream().filter(goal -> goal.diary != null && goal.diary.after != null)
 			.forEach(goal -> diaries.computeIfAbsent(goal.diary.after, quest -> new ArrayList<>()).add(goal));
+		data.sources.stream().filter(source -> source.trains != null).forEach(source -> data.skills.stream()
+			.filter(plan -> plan.skill.equals(source.trains.skill)).flatMap(plan -> plan.methods.stream())
+			.forEach(method -> source.trains.methods.forEach((name, share) ->
+			{
+				if (method.name.contains(name))
+				{
+					spots.put(method, new Spot(source.id, share));
+				}
+			})));
+	}
+
+	/** The place a method of training belongs to, and how fast its items come along that way. */
+	private static class Spot
+	{
+		final String source;
+		final double share;
+
+		Spot(String source, double share)
+		{
+			this.source = source;
+			this.share = share;
+		}
 	}
 
 	/** Who asks for something. */
@@ -135,8 +181,8 @@ class Advisor
 
 		void add(double value, String reason, Rank rank)
 		{
-			// One more reason counts a little, but never more than it is worth itself.
-			final double more = reasons.isEmpty() || reasons.containsKey(reason) ? 0 : Math.min(MOST_FOR_ALSO, Math.min(this.value, value));
+			// One more reason counts for a part of what it is worth, so many that are far away do not add up to something big.
+			final double more = reasons.isEmpty() || reasons.containsKey(reason) ? 0 : Math.min(MOST_FOR_ALSO, FOR_ALSO * Math.min(this.value, value));
 			this.value = Math.max(this.value, value) + more;
 			this.rank = rank.compareTo(this.rank) < 0 ? rank : this.rank;
 			reasons.merge(reason, value, Math::max);
@@ -149,9 +195,15 @@ class Advisor
 		}
 
 		/** The best reasons first. */
+		List<String> sorted()
+		{
+			return reasons.entrySet().stream().sorted(Map.Entry.<String, Double>comparingByValue().reversed()).map(Map.Entry::getKey).collect(Collectors.toList());
+		}
+
+		/** What asks for it, as one line. */
 		String text()
 		{
-			return shortList(reasons.entrySet().stream().sorted(Map.Entry.<String, Double>comparingByValue().reversed()).map(Map.Entry::getKey).collect(Collectors.toList()));
+			return shortList(sorted());
 		}
 	}
 
@@ -203,8 +255,7 @@ class Advisor
 		}
 
 		work.open.values().stream().filter(goal -> key(goal).equals(state.pinned)).findFirst().ifPresent(goal -> addOwn(goal, work));
-		// A diary that is left behind should not hold back everything of a later phase.
-		work.phase = work.open.values().stream().filter(goal -> goal.diary == null).mapToInt(goal -> goal.phase).filter(phase -> phase > 0).min().orElse(LAST_PHASE);
+		work.phase = phase(work);
 
 		for (CoachData.Goal goal : work.open.values())
 		{
@@ -229,6 +280,9 @@ class Advisor
 		final Map<String, Double> path = growingPath(work);
 
 		final List<Suggestion> result = combine(work.ready);
+		// What still takes time in a place, because training there brings it closer. With enough saved up there is nothing left but to buy it.
+		final Map<String, Suggestion> items = new HashMap<>();
+		result.stream().filter(item -> item.source != null && item.waiting == null && item.hours > HOURS_TO_COLLECT).forEach(item -> items.put(item.source, item));
 		if (mode == Mode.ALL || mode == Mode.ACTIVE)
 		{
 			final Set<String> quests = new LinkedHashSet<>(path.keySet());
@@ -250,11 +304,18 @@ class Advisor
 			}
 			result.addAll(combineLocked(work.locked));
 		}
+		hitpointsToCombat(work);
 		combatToSlayer(work);
 		for (CoachData.SkillPlan plan : data.skills)
 		{
-			final Suggestion suggestion = skillSuggestion(plan, state, aim(plan, work), work.levels.containsKey(plan.skill), mode);
-			if (suggestion != null && !state.hidden.contains(suggestion.key))
+			final String key = "skill:" + plan.skill;
+			final boolean wanted = work.levels.containsKey(plan.skill);
+			if (state.hidden.contains(key) || plan.skill.equals(HITPOINTS) && !wanted && !key.equals(state.pinned))
+			{
+				continue;
+			}
+			final Suggestion suggestion = skillSuggestion(plan, state, aim(plan, work), wanted, mode, items);
+			if (suggestion != null)
 			{
 				result.add(suggestion);
 			}
@@ -262,6 +323,24 @@ class Advisor
 
 		result.sort(Comparator.comparingDouble((Suggestion s) -> s.score).reversed());
 		return result;
+	}
+
+	/** The first phase of the game with enough left to get. Something small that is left behind, or a diary, does not hold back all that comes later. */
+	private int phase(Work work)
+	{
+		int phase = 1;
+		while (phase < LAST_PHASE)
+		{
+			final int now = phase;
+			final int all = data.goals.stream().filter(goal -> goal.phase == now && goal.diary == null).mapToInt(goal -> goal.value).sum();
+			final int open = work.open.values().stream().filter(goal -> goal.phase == now && goal.diary == null).mapToInt(goal -> goal.value).sum();
+			if (open > all * LEFT_BEHIND)
+			{
+				break;
+			}
+			phase++;
+		}
+		return phase;
 	}
 
 	private static String key(CoachData.Goal goal)
@@ -327,6 +406,7 @@ class Advisor
 		skills.forEach((skill, level) -> all.merge(skill, level, Math::max));
 		orEmpty(goal.wear).forEach((skill, level) -> all.merge(skill, level, Math::max));
 		final boolean early = tooEarly(all, state);
+		final boolean weak = tooWeak(advice, state);
 		final boolean pinned = work.own.contains(goal.id);
 		final Rank rank = pinned ? Rank.OWN : goal.diary == null ? Rank.OTHER : Rank.DIARY;
 		// Something that is still far away should not decide what a young account does now, unless the player wants it.
@@ -336,12 +416,12 @@ class Advisor
 		{
 			if (state.level(skill) < level)
 			{
-				addLevel(work, skill, level, early ? levels : value * PASS_ON_ADVICE, goal.name, rank);
+				addLevel(work, skill, level, early || weak ? levels : value * PASS_ON_ADVICE, goal.name, rank);
 				aim.add(level + " " + skillName(skill));
 			}
 		});
 		// Too far away to be of any use now, even when nothing forbids it.
-		if (early && !aim.isEmpty())
+		if ((early || weak) && !aim.isEmpty())
 		{
 			missing.add("levels that make this doable: " + String.join(", ", aim));
 		}
@@ -362,7 +442,7 @@ class Advisor
 		{
 			if (state.level(skill) < level && skills.getOrDefault(skill, 0) < level)
 			{
-				if (!early || advice.getOrDefault(skill, 0) < level)
+				if (!early && !weak || advice.getOrDefault(skill, 0) < level)
 				{
 					missing.add(level + " " + skillName(skill) + " to use it (you have " + state.level(skill) + ")");
 				}
@@ -471,6 +551,13 @@ class Advisor
 	private static boolean tooEarly(Map<String, Integer> advice, PlayerState state)
 	{
 		return advice.entrySet().stream().mapToInt(e -> Math.max(0, e.getValue() - state.level(e.getKey()))).average().orElse(0) > TOO_EARLY;
+	}
+
+	/** True when one combat level is so far below the advice that a fight makes no sense yet, however good the others are. */
+	private static boolean tooWeak(Map<String, Integer> advice, PlayerState state)
+	{
+		return advice.entrySet().stream().filter(e -> COMBAT.contains(e.getKey()))
+			.anyMatch(e -> state.level(e.getKey()) < e.getValue() - (e.getKey().equals("PRAYER") && e.getValue() <= PROTECTION ? 0 : TOO_WEAK));
 	}
 
 	/** Returns true when this made the quest more wanted. */
@@ -591,16 +678,14 @@ class Advisor
 	 */
 	private Map<String, Double> growingPath(Work work)
 	{
-		final double youth = Math.max(0.15, Math.min(1, (60 - work.state.averageLevel()) / 50));
+		final double youth = Math.max(0.25, Math.min(1, (70 - work.state.averageLevel()) / 60));
 		final Map<String, Double> path = new LinkedHashMap<>();
 		int ahead = 0;
 		int waiting = 0;
+		int before = 0;
 		for (String quest : work.log.all())
 		{
-			if (path.size() >= PATH && ahead >= PATH_AHEAD)
-			{
-				break;
-			}
+			before++;
 			final double value = (PATH_VALUE - PATH_STEP * (path.size() + waiting)) * youth;
 			final double levels = PATH_VALUE * PASS_ON * youth * Math.max(1, PATH_AHEAD - ahead) / PATH_AHEAD;
 			if (!work.log.finished(quest) && !work.state.hidden.contains("quest:" + quest))
@@ -618,12 +703,13 @@ class Advisor
 				}
 				ahead++;
 			}
-			// Once the quest before it is done a diary is due, however many other quests are left behind.
-			if (path.size() < PATH && (ahead < PATH_AHEAD || work.log.finished(quest)))
+			// A diary is due once the quest before it is done, or about as many quests as come before it, even when others are left behind.
+			final boolean due = work.log.finished(quest) || work.state.finishedQuests.size() >= before * DUE;
+			if (due || path.size() < PATH && ahead < PATH_AHEAD)
 			{
 				for (CoachData.Goal goal : diaries.getOrDefault(quest, Collections.emptyList()))
 				{
-					if (work.open.containsKey(goal.id) && addDiary(work, goal, value, levels))
+					if (work.open.containsKey(goal.id) && addDiary(work, goal, due ? Math.max(value, DUE_VALUE) : value, levels))
 					{
 						// However many there are, together they come before the next quests as one step.
 						waiting = 1;
@@ -875,7 +961,23 @@ class Advisor
 			final Double own = state.pace.get(source.id);
 			s.ownPace = own != null;
 			s.wikiPace = source.wiki != null && goal.hours == 0;
-			if (kills > 0)
+			if (kills > 0 && goal.inOrder && source.currency != null)
+			{
+				final int price = (int) Math.round(kills / source.currency.worth);
+				final int have = source.currency.count(state);
+				s.saved = "You have " + number(have) + " of " + number(price) + " " + source.currency.name + ".";
+				if (have >= price)
+				{
+					s.hours += HOURS_TO_COLLECT;
+					s.where = "You have enough: buy it from " + source.currency.shop + ".";
+					s.map = source.currency.map == null ? s.map : source.currency.map;
+				}
+				else
+				{
+					s.hours += (kills - have * source.currency.worth) / (own != null ? own : source.perHour);
+				}
+			}
+			else if (kills > 0)
 			{
 				final int points = source.pointsPerWin(state);
 				s.hours += kills / (own != null ? own : source.perHour * points);
@@ -1082,6 +1184,29 @@ class Advisor
 			&& first("skill:" + skill, pinned, state) == 0;
 	}
 
+	/** Hitpoints come along with every other combat skill, so what goals want from it goes to the one that is trained next. */
+	private static void hitpointsToCombat(Work work)
+	{
+		final PlayerState state = work.state;
+		final TreeMap<Integer, Demand> wanted = work.levels.get(HITPOINTS);
+		final String with = FIGHTING.stream().filter(skill -> state.level(skill) < 99 && !state.hidden.contains("skill:" + skill))
+			.max(Comparator.comparingDouble((String skill) -> work.levels.containsKey(skill) ? nearest(work.levels.get(skill)).value : 0)
+				.thenComparingInt(skill -> -state.level(skill))).orElse(null);
+		if (wanted == null || with == null || ("skill:" + HITPOINTS).equals(state.pinned))
+		{
+			return;
+		}
+		work.levels.remove(HITPOINTS);
+		final Demand demand = nearest(wanted);
+		final int now = state.xp.getOrDefault(with, 0);
+		final double needed = PER_HITPOINTS * Math.max(1.0, xpFor(demand.level) - state.xp.getOrDefault(HITPOINTS, 0));
+		final Demand next = work.levels.containsKey(with) ? nearest(work.levels.get(with)) : null;
+		final int enough = Math.min(99, levelFor((int) (now + needed)) + 1);
+		// Training that is needed anyway comes first; what it adds to Hitpoints is worth that part of the value.
+		final int level = next == null ? enough : Math.min(enough, next.level);
+		addLevel(work, with, level, demand.value * Math.min(1, (xpFor(level) - now) / needed), demand.level + " Hitpoints for " + demand.sorted().get(0), demand.rank);
+	}
+
 	/** What goals want most from combat goes to Slayer, once that trains it. */
 	private static void combatToSlayer(Work work)
 	{
@@ -1096,7 +1221,7 @@ class Advisor
 		}
 	}
 
-	private Suggestion skillSuggestion(CoachData.SkillPlan plan, PlayerState state, Aim aim, boolean isWanted, Mode mode)
+	private Suggestion skillSuggestion(CoachData.SkillPlan plan, PlayerState state, Aim aim, boolean isWanted, Mode mode, Map<String, Suggestion> items)
 	{
 		final int level = state.level(plan.skill);
 		if (level >= 99)
@@ -1151,9 +1276,22 @@ class Advisor
 		// Fastest from where the player stands: gathering what is missing counts as well.
 		final List<Training> ways = locked ? Collections.singletonList(new Training(methods.get(0), null, xpLeft, state))
 			: ways(plan, methods, level, xpLeft, state, mode);
+		final double quickest = ways.stream().mapToDouble(way -> way.hours).min().orElse(0);
+		final double quick = score(value, quickest);
+		// Nothing slows down what the player's own goal asks for.
+		final boolean onlyTime = locked || first("skill:" + plan.skill, aim.pinned, state) > 0;
+		final ToDoubleFunction<Training> total = way -> quick * Math.min(1, quickest / way.hours) + (onlyTime ? 0 : alongside(way.method, items));
+		// An item that comes along makes a slower way to train the better one. Short runs do not get in the way of anything, so those stay first.
+		final boolean runs = ways.stream().anyMatch(way -> way.method.main && way.hours == quickest);
 		final List<Training> sorted = ways.stream()
 			.sorted(Comparator.comparing((Training way) -> !along || !way.method.name.startsWith("Slayer")).thenComparingDouble(way -> way.hours))
 			.collect(Collectors.toList());
+		if (!runs && !along)
+		{
+			final Training lead = Collections.max(sorted, Comparator.comparingDouble(total));
+			sorted.remove(lead);
+			sorted.add(0, lead);
+		}
 		final List<Training> others = sorted.subList(1, Math.min(MAX_METHODS, sorted.size()));
 		// What is half made comes first, when that is quicker.
 		final CoachData.HalfMade half = locked ? null : halfMade(plan, level, xpLeft, state);
@@ -1175,7 +1313,7 @@ class Advisor
 		plan.methods.stream()
 			.filter(method -> !locked && level >= method.level && (method.until == 0 || level <= method.until) && mode.accepts(method.mode))
 			.map(method -> new Training(method, null, xpLeft, state))
-			.filter(way -> way.hours < best.hours && (!opened(way.method, state) || hasSkills(way.method, state) && !way.missingLevels().isEmpty()))
+			.filter(way -> way.hours < Math.min(best.hours, quickest) && (!opened(way.method, state) || hasSkills(way.method, state) && !way.missingLevels().isEmpty()))
 			.sorted(Comparator.comparingDouble(way -> way.hours))
 			.forEach(way -> later.putIfAbsent(opened(way.method, state) ? way.missingLevels() : needed(way.method, state), way.method));
 		later.entrySet().stream().limit(MAX_LATER)
@@ -1204,6 +1342,18 @@ class Advisor
 			}
 		}
 		s.score = score(value, s.hours) + first(s.key, aim.pinned, state);
+		final Spot spot = spots.get(best.method);
+		final Suggestion item = spot == null ? null : items.get(spot.source);
+		if (item != null)
+		{
+			s.together = "You also get closer to: " + Stream.concat(Stream.of(item.title), item.also.stream()).map(title -> title.replaceFirst(COUNT, "")).collect(Collectors.joining(", ")) + ".";
+		}
+		if (!onlyTime)
+		{
+			// The slower way is only there for the item, so the skill itself does not become less urgent, or more.
+			s.score = item == null ? s.score : quick;
+			addTraining(plan, ways, total, items, state);
+		}
 		if (pace != null)
 		{
 			// Only the time follows what the player does now; the order of the advice stays as it is.
@@ -1211,6 +1361,72 @@ class Advisor
 			s.ownPace = true;
 		}
 		return s;
+	}
+
+	/** What the items are worth that the player gets at the same time. */
+	private double alongside(CoachData.Method method, Map<String, Suggestion> items)
+	{
+		final Spot spot = spots.get(method);
+		final Suggestion item = spot == null ? null : items.get(spot.source);
+		return item == null ? 0 : atPace(item, spot.share);
+	}
+
+	/** The score of an item in a place where it comes along at this part of the usual pace. */
+	private static double atPace(Suggestion item, double share)
+	{
+		return (item.score >= FIRST ? item.score - FIRST : item.score) * score(1, item.hours / share) / score(1, item.hours);
+	}
+
+	/** The other way around: for an item the player gets while he trains, that training counts as well. */
+	private void addTraining(CoachData.SkillPlan plan, List<Training> ways, ToDoubleFunction<Training> total, Map<String, Suggestion> items, PlayerState state)
+	{
+		final Map<Suggestion, Training> best = new HashMap<>();
+		for (Training way : ways)
+		{
+			final Spot spot = spots.get(way.method);
+			final Suggestion item = spot == null ? null : items.get(spot.source);
+			if (item != null)
+			{
+				best.merge(item, way, (a, b) -> total.applyAsDouble(b) > total.applyAsDouble(a) ? b : a);
+			}
+		}
+		best.forEach((item, way) ->
+		{
+			final Spot spot = spots.get(way.method);
+			final double alone = atPace(item, spot.share);
+			item.score = alone + (total.applyAsDouble(way) - alone) * WHILE_TRAINING + (item.score >= FIRST ? FIRST : 0);
+			item.hours /= spot.share;
+			if (sources.get(spot.source).trains.apart)
+			{
+				item.where = way.method.name + ".";
+				item.map = way.method.map;
+			}
+			final int level = levelAfter(plan, spot, state, item.hours);
+			item.together = "You also train " + skillName(plan.skill) + " here" + (level > state.level(plan.skill) ? ", to about level " + level : "") + ".";
+		});
+	}
+
+	/** The level after this many hours in one place, where training gets faster along the way. */
+	private int levelAfter(CoachData.SkillPlan plan, Spot spot, PlayerState state, double hours)
+	{
+		double left = hours;
+		int xp = state.xp.getOrDefault(plan.skill, 0);
+		int level = state.level(plan.skill);
+		while (level < 99)
+		{
+			final int at = level;
+			final int perHour = plan.methods.stream().filter(method -> at >= method.level && spots.containsKey(method) && spots.get(method).source.equals(spot.source)
+				&& spots.get(method).share >= spot.share && opened(method, state)).mapToInt(method -> method.xph).max().orElse(0);
+			final double next = perHour == 0 ? left : (double) (xpFor(level + 1) - xp) / perHour;
+			if (next >= left)
+			{
+				break;
+			}
+			left -= next;
+			level++;
+			xp = xpFor(level);
+		}
+		return level;
 	}
 
 	/** Ways to train, without those with materials the player cannot gather yet and does not have; a lower kind then takes their place. */

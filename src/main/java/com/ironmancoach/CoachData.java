@@ -113,6 +113,10 @@ class CoachData
 		String unit;
 		/** Levels of a minigame that pay different points, the easiest first; then perHour is the number of games. Null elsewhere. */
 		List<Level> levels;
+		/** The skill the player trains here while he works on the goals, or null. */
+		Trains trains;
+		/** What the goals are paid with, or null when the plugin cannot see how much the player has. */
+		Currency currency;
 
 		/** The hardest level this player can join, or null when there are no levels. */
 		Level level(PlayerState state)
@@ -140,6 +144,35 @@ class CoachData
 		int points;
 		/** Every tier of Combat Achievements gives one more point, up to this many. */
 		int mostExtra;
+	}
+
+	/** Training that comes along with the goals of a place. */
+	static class Trains
+	{
+		String skill;
+		/** Parts of the names of its methods, and how fast the goals come along there: 1 is the pace of the place. */
+		Map<String, Double> methods;
+		/** True when every method is a place of its own, so the card has to tell which one. */
+		boolean apart;
+	}
+
+	/** What a minigame pays with. */
+	static class Currency
+	{
+		String name;
+		/** The item, or 0 when a varbit counts it. */
+		int item;
+		int varbit;
+		/** How many completions one of these is worth. */
+		double worth;
+		/** Who takes it, and where he is when that is not in the place itself. */
+		String shop;
+		List<Integer> map;
+
+		int count(PlayerState state)
+		{
+			return item > 0 ? state.items.getOrDefault(item, 0) : state.points.getOrDefault(varbit, 0);
+		}
 	}
 
 	/** An inventory, as numbers of slots. */

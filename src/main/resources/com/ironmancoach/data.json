@@ -5047,7 +5047,13 @@
     "solo": false,
     "note": "Wear at least four warm items. Food that heals 4 or more all gives the same warmth, so bring the cheapest."
    },
-   "achievements": "wintertodt"
+   "achievements": "wintertodt",
+   "trains": {
+    "skill": "FIREMAKING",
+    "methods": {
+     "Wintertodt": 1
+    }
+   }
   },
   {
    "id": "tempoross",
@@ -5126,7 +5132,13 @@
     "note": "Rope, hammer and harpoon can also be taken from the crates on the ship. Leave the other slots empty for fish."
    },
    "achievements": "tempoross",
-   "wiki": "Money making guide/Subduing Tempoross"
+   "wiki": "Money making guide/Subduing Tempoross",
+   "trains": {
+    "skill": "FISHING",
+    "methods": {
+     "Tempoross": 1
+    }
+   }
   },
   {
    "id": "trawler",
@@ -5167,7 +5179,13 @@
    "map": [
     1557,
     3047
-   ]
+   ],
+   "trains": {
+    "skill": "HUNTER",
+    "methods": {
+     "Hunters' Rumours": 1
+    }
+   }
   },
   {
    "id": "gotr",
@@ -5291,6 +5309,18 @@
     "thralls": false,
     "solo": false,
     "note": "Take runes for NPC Contact in your rune pouch, to repair your essence pouches."
+   },
+   "trains": {
+    "skill": "RUNECRAFT",
+    "methods": {
+     "Guardians of the Rift": 1
+    }
+   },
+   "currency": {
+    "name": "abyssal pearls",
+    "item": 26792,
+    "worth": 0.4681,
+    "shop": "Apprentice Felix, near the entrance of the Guardians of the Rift"
    }
   },
   {
@@ -5555,6 +5585,12 @@
     "thralls": false,
     "solo": false,
     "note": "The hallowed tools open the way to more coffins. You buy them with hallowed marks."
+   },
+   "trains": {
+    "skill": "AGILITY",
+    "methods": {
+     "Hallowed Sepulchre, all floors": 1
+    }
    }
   },
   {
@@ -5804,7 +5840,19 @@
     "solo": false,
     "note": "Fill your watering cans first. You take the seeds from the table inside."
    },
-   "wiki": "Tithe Farm"
+   "wiki": "Tithe Farm",
+   "trains": {
+    "skill": "FARMING",
+    "methods": {
+     "Tithe Farm": 1
+    }
+   },
+   "currency": {
+    "name": "Tithe Farm points",
+    "varbit": 4893,
+    "worth": 1,
+    "shop": "the reward shop of the Tithe Farm"
+   }
   },
   {
    "id": "hespori",
@@ -5968,6 +6016,12 @@
     "thralls": false,
     "solo": false,
     "note": "Fill your plank sack as well. Also handy: teleports to Falador, Varrock, Ardougne and Hosidius, and NPC Contact for a new contract."
+   },
+   "trains": {
+    "skill": "CONSTRUCTION",
+    "methods": {
+     "Mahogany Homes": 1
+    }
    }
   },
   {
@@ -5987,7 +6041,13 @@
    "map": [
     1411,
     3361
-   ]
+   ],
+   "trains": {
+    "skill": "FLETCHING",
+    "methods": {
+     "Vale Totems": 1
+    }
+   }
   },
   {
    "id": "forestry",
@@ -5996,7 +6056,22 @@
    "perHour": 1000,
    "mode": "AFK",
    "taskOnly": false,
-   "unit": "anima-infused bark"
+   "unit": "anima-infused bark",
+   "trains": {
+    "skill": "WOODCUTTING",
+    "methods": {
+     "Oak trees": 1,
+     "Willow trees": 1,
+     "Teak trees": 1,
+     "Yew trees": 1
+    }
+   },
+   "currency": {
+    "name": "anima-infused bark",
+    "item": 28134,
+    "worth": 1,
+    "shop": "the Friendly Forester"
+   }
   },
   {
    "id": "motherlode",
@@ -6076,6 +6151,18 @@
     "thralls": false,
     "solo": false,
     "note": "The hammer is for the water wheels. Leave the other slots empty for pay-dirt."
+   },
+   "trains": {
+    "skill": "MINING",
+    "methods": {
+     "Motherlode Mine": 1
+    }
+   },
+   "currency": {
+    "name": "golden nuggets",
+    "item": 12012,
+    "worth": 1,
+    "shop": "Prospector Percy in the Motherlode Mine"
    }
   },
   {
@@ -6088,6 +6175,18 @@
    "unit": "stardust",
    "skills": {
     "MINING": 10
+   },
+   "trains": {
+    "skill": "MINING",
+    "methods": {
+     "Shooting stars": 1
+    }
+   },
+   "currency": {
+    "name": "stardust",
+    "item": 25527,
+    "worth": 1,
+    "shop": "Dusuri's Star Shop in Falador"
    }
   },
   {
@@ -6108,7 +6207,13 @@
    },
    "quests": [
     "SONG_OF_THE_ELVES"
-   ]
+   ],
+   "trains": {
+    "skill": "MINING",
+    "methods": {
+     "Zalcano": 1
+    }
+   }
   },
   {
    "id": "foundry",
@@ -6181,7 +6286,13 @@
     "solo": false,
     "note": "From level 85, 19 adamantite and 9 runite bars are faster, but cost a lot more. Without ice gloves you use a bucket of water, that you can get inside."
    },
-   "wiki": "Smithing training"
+   "wiki": "Smithing training",
+   "trains": {
+    "skill": "SMITHING",
+    "methods": {
+     "Giants' Foundry": 1
+    }
+   }
   },
   {
    "id": "mixology",
@@ -6201,7 +6312,13 @@
    "map": [
     1388,
     2920
-   ]
+   ],
+   "trains": {
+    "skill": "HERBLORE",
+    "methods": {
+     "Mastering Mixology": 1
+    }
+   }
   },
   {
    "id": "mta",
@@ -6268,6 +6385,45 @@
     "thralls": false,
     "solo": false,
     "note": "This is for all four rooms. Without the staves, bring the elemental runes themselves. Leave coins behind for the Alchemist's Playground, and bananas and peaches for the Creature Graveyard."
+   }
+  },
+  {
+   "id": "rooftops",
+   "name": "Rooftop courses",
+   "group": "Minigames",
+   "perHour": 17,
+   "mode": "AFK",
+   "taskOnly": false,
+   "unit": "marks of grace",
+   "wiki": "Mark of grace",
+   "map": [
+    3505,
+    3491
+   ],
+   "trains": {
+    "skill": "AGILITY",
+    "methods": {
+     "Draynor Village Rooftop": 0.7,
+     "Al Kharid Rooftop": 0.57,
+     "Varrock Rooftop": 0.57,
+     "Canifis Rooftop": 1,
+     "Falador Rooftop": 0.65,
+     "Seers' Village Rooftop": 0.73,
+     "Pollnivneach Rooftop": 0.79,
+     "Rellekka Rooftop": 0.84,
+     "Ardougne Rooftop": 1
+    },
+    "apart": true
+   },
+   "currency": {
+    "name": "marks of grace",
+    "item": 11849,
+    "worth": 1,
+    "shop": "Grace in the Rogues' Den in Burthorpe",
+    "map": [
+     2906,
+     3537
+    ]
    }
   }
  ],
@@ -10604,10 +10760,10 @@
    ],
    "training": "WOODCUTTING",
    "skills": {
-    "WOODCUTTING": 44
+    "WOODCUTTING": 90
    },
    "source": "forestry",
-   "tip": "It also costs logs and coins. The undead lumberjacks of Temple Trekking give the pieces too."
+   "tip": "Next to the bark it takes maple, yew, magic and redwood logs, so 90 Woodcutting. Before that, the undead lumberjacks of Temple Trekking give the pieces too."
   },
   {
    "id": "log-basket",
@@ -10630,7 +10786,10 @@
    ],
    "source": "forestry",
    "training": "WOODCUTTING",
-   "tip": "It also costs 300 oak logs and 300 willow logs."
+   "tip": "It also costs 300 oak logs and 300 willow logs.",
+   "skills": {
+    "WOODCUTTING": 30
+   }
   },
   {
    "id": "fletching-knife",
@@ -10866,10 +11025,10 @@
    "id": "graceful",
    "name": "Graceful outfit",
    "icon": 11850,
-   "value": 55,
+   "value": 80,
    "why": "Your run energy lasts a lot longer, and that helps with everything.",
-   "hours": 16,
-   "inOrder": false,
+   "hours": 0,
+   "inOrder": true,
    "parts": [
     {
      "items": [
@@ -10900,7 +11059,7 @@
       35039,
       35041
      ],
-     "rate": 0
+     "rate": 35
     },
     {
      "items": [
@@ -10931,7 +11090,7 @@
       35045,
       35047
      ],
-     "rate": 0
+     "rate": 55
     },
     {
      "items": [
@@ -10962,7 +11121,7 @@
       35048,
       35050
      ],
-     "rate": 0
+     "rate": 60
     },
     {
      "items": [
@@ -10993,7 +11152,7 @@
       35051,
       35053
      ],
-     "rate": 0
+     "rate": 30
     },
     {
      "items": [
@@ -11024,7 +11183,7 @@
       35054,
       35056
      ],
-     "rate": 0
+     "rate": 40
     },
     {
      "items": [
@@ -11055,20 +11214,15 @@
       35042,
       35044
      ],
-     "rate": 0
+     "rate": 40
     }
    ],
-   "mode": "AFK",
-   "where": "Buy it from Grace in the Rogues' Den with 260 marks of grace from rooftop courses.",
    "adviceSkills": {
     "AGILITY": 40
    },
-   "map": [
-    2906,
-    3537
-   ],
-   "tip": "Canifis gives the most marks for a long time: 16 to 18 per hour.",
-   "phase": 1
+   "tip": "You buy it from Grace in the Rogues' Den in Burthorpe. Canifis gives the most marks for a long time: 16 to 18 per hour.",
+   "phase": 1,
+   "source": "rooftops"
   },
   {
    "id": "dragon-scimitar",
@@ -14754,7 +14908,6 @@
      "xph": 15500,
      "mode": "AFK",
      "xp": 0,
-     "until": 49,
      "quest": "PRIEST_IN_PERIL",
      "map": [
       3505,

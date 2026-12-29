@@ -25,6 +25,8 @@ class PlayerState
 	/** Names of the stores that the player has opened at least once. */
 	final Set<String> opened = new HashSet<>();
 	final Set<Integer> varbits = new HashSet<>();
+	/** What the player has saved up in minigames that count it themselves, by varbit. */
+	final Map<Integer, Integer> points = new HashMap<>();
 	/** Number of tasks done per achievement diary, by goal id. */
 	final Map<String, Integer> diaryTasks = new HashMap<>();
 	/** Suggestions the player marked as done or not wanted. */

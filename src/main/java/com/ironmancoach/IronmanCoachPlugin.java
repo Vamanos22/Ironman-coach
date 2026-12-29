@@ -368,6 +368,10 @@ public class IronmanCoachPlugin extends Plugin
 			{
 				source.adviceGear.forEach(gear -> relevantItems.addAll(gear.items));
 			}
+			if (source.currency != null && source.currency.item > 0)
+			{
+				relevantItems.add(source.currency.item);
+			}
 			if (source.target != null)
 			{
 				relevantVarbits.add(source.target.rigourVarbit);
@@ -988,6 +992,8 @@ public class IronmanCoachPlugin extends Plugin
 			}
 		}
 		data.goals.stream().filter(goal -> goal.diary != null).forEach(goal -> state.diaryTasks.put(goal.id, tasksDone(goal.diary, state)));
+		data.sources.stream().filter(source -> source.currency != null && source.currency.varbit > 0)
+			.forEach(source -> state.points.put(source.currency.varbit, client.getVarbitValue(source.currency.varbit)));
 		if (profileLoaded && hidden.bringBack(state.levels))
 		{
 			save(KEY_HIDDEN, hidden.save());

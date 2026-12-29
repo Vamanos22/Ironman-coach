@@ -54,6 +54,7 @@ class CoachPanel extends PluginPanel
 	private static final int NARROW_TEXT = 98;
 	private static final int HIDDEN_TEXT = 110;
 	private static final int PER_LIST = 4;
+	private static final String ISSUES = "https://github.com/Vamanos22/ironman-coach/issues/new";
 	/** From this number of trips the supplies are fine. */
 	private static final int FEW_TRIPS = 5;
 
@@ -342,6 +343,10 @@ class CoachPanel extends PluginPanel
 					fill();
 			}
 		}
+		if (state != null)
+		{
+			content.add(button("Report wrong info", "Opens a form on GitHub, where you see it before you send it", () -> report(page(), null)));
+		}
 		content.revalidate();
 		content.repaint();
 	}
@@ -569,6 +574,10 @@ class CoachPanel extends PluginPanel
 	{
 		lines.add(text(s.where, Color.WHITE, WIDE_TEXT));
 		lines.add(text(s.why, SOFT, WIDE_TEXT));
+		if (s.together != null)
+		{
+			lines.add(text(s.together, GOOD, WIDE_TEXT));
+		}
 		if (!s.also.isEmpty())
 		{
 			lines.add(text((s.type == Suggestion.Type.SKILL ? "Or: " : "Also from here: ") + String.join(s.type == Suggestion.Type.SKILL ? ". Or: " : ", ", s.also) + ".", SOFT, WIDE_TEXT));
@@ -591,6 +600,10 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text(s.kills + ".", SOFT, WIDE_TEXT));
 		}
+		if (s.saved != null)
+		{
+			lines.add(text(s.saved, Color.WHITE, WIDE_TEXT));
+		}
 	}
 
 	private static void addSummary(JPanel lines, Suggestion s)
@@ -598,6 +611,14 @@ class CoachPanel extends PluginPanel
 		if (s.type == Suggestion.Type.SKILL || s.type == Suggestion.Type.ITEM)
 		{
 			lines.add(text(s.where, SOFT, NARROW_TEXT));
+		}
+		if (s.together != null)
+		{
+			lines.add(text(s.together, GOOD, NARROW_TEXT));
+		}
+		if (s.saved != null)
+		{
+			lines.add(text(s.saved, Color.WHITE, NARROW_TEXT));
 		}
 		if (s.type == Suggestion.Type.DIARY)
 		{
@@ -659,6 +680,14 @@ class CoachPanel extends PluginPanel
 		{
 			html.append("<br><br>").append(s.kills).append('.');
 		}
+		if (s.saved != null)
+		{
+			html.append("<br><br>").append(s.saved);
+		}
+		if (s.together != null)
+		{
+			html.append("<br><br>").append(s.together);
+		}
 		if (s.tip != null)
 		{
 			html.append("<br><br>").append(s.tip);
@@ -694,6 +723,7 @@ class CoachPanel extends PluginPanel
 		}
 		addItem(menu, "Open on the OSRS Wiki", () -> openWiki(s));
 		addItem(menu, "Hide", () -> actions.hide(s));
+		addItem(menu, "Report wrong info", () -> report(s.title, s.where + " " + s.why));
 		return menu;
 	}
 
@@ -1600,6 +1630,21 @@ class CoachPanel extends PluginPanel
 	{
 		final String query = URLEncoder.encode(s.wiki, StandardCharsets.UTF_8);
 		LinkBrowser.browse("https://oldschool.runescape.wiki/w/Special:Search?search=" + query);
+	}
+
+	/** Opens a form on GitHub that is filled in for a part, with nothing about the player in it. He sees it all, and decides whether to send it. */
+	private static void report(String about, String shown)
+	{
+		final String text = (shown == null ? "" : "**The plugin says**\n" + shown + "\n\n") + "**What is wrong**\n\n\n**What it should be, with a link to the wiki if you have one**\n\n\n"
+			+ "_Everyone can read this, so leave out your login name and e-mail address._";
+		LinkBrowser.browse(ISSUES + "?title=" + URLEncoder.encode("Wrong info: " + about, StandardCharsets.UTF_8) + "&body=" + URLEncoder.encode(text, StandardCharsets.UTF_8));
+	}
+
+	/** What is on the page now, for a report. */
+	private String page()
+	{
+		return view == View.GEAR ? "gear for " + ((Place) placeBox.getSelectedItem()).source.label()
+			: view.label + " page" + (view == View.SLAYER && state.slayerTask != null ? ", task " + state.slayerTask : "");
 	}
 
 	/** Rounded to what an estimate is worth: minutes for something short, whole hours for something long. */
