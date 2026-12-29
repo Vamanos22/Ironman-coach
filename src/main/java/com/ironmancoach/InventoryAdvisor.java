@@ -155,7 +155,8 @@ class InventoryAdvisor
 
 	private void bring(CoachData.KitItem item)
 	{
-		if (item.unless == null || !has(item.unless))
+		// Something that replaces it may be packed already, and then it does not count as left any more.
+		if (item.unless == null || !has(item.unless) && data.supplies.get(item.unless).stream().noneMatch(kind -> packed.contains(kind.name)))
 		{
 			supply(item.supply, item.count, item.optional, "Needed or useful here");
 		}

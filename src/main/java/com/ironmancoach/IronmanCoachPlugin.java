@@ -18,6 +18,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -46,6 +47,7 @@ import net.runelite.api.events.WidgetClosed;
 import net.runelite.api.gameval.DBTableID;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.ItemID;
 import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.Notifier;
@@ -95,6 +97,7 @@ public class IronmanCoachPlugin extends Plugin
 	private static final String KEY_POTIONS = "potions";
 	private static final String KEY_GROUP = "groupStorage";
 	private static final String KEY_GROUP_GEAR = "groupGear";
+	private static final String KEY_STORE = "store";
 	private static final String BANK_TAG = "_ironmancoach_";
 	/** The game's lists of Combat Achievements, from easy to grandmaster, and the names of the monsters. */
 	private static final int[] ACHIEVEMENTS = {3981, 3982, 3983, 3984, 3985, 3986};
@@ -122,6 +125,16 @@ public class IronmanCoachPlugin extends Plugin
 		VarbitID.RUNE_POUCH_TYPE_4, VarbitID.RUNE_POUCH_TYPE_5, VarbitID.RUNE_POUCH_TYPE_6};
 	private static final int[] POUCH_AMOUNTS = {VarbitID.RUNE_POUCH_QUANTITY_1, VarbitID.RUNE_POUCH_QUANTITY_2, VarbitID.RUNE_POUCH_QUANTITY_3,
 		VarbitID.RUNE_POUCH_QUANTITY_4, VarbitID.RUNE_POUCH_QUANTITY_5, VarbitID.RUNE_POUCH_QUANTITY_6};
+	private static final int[] BOLT_POUCH_TYPES = {VarbitID.XBOWS_POUCH_SLOT1, VarbitID.XBOWS_POUCH_SLOT2, VarbitID.XBOWS_POUCH_SLOT3, VarbitID.XBOWS_POUCH_SLOT4};
+	private static final int[] BOLT_POUCH_AMOUNTS = {VarbitID.XBOWS_POUCH_NUM1, VarbitID.XBOWS_POUCH_NUM2, VarbitID.XBOWS_POUCH_NUM3, VarbitID.XBOWS_POUCH_NUM4};
+	/** Planks by the varbit that counts them in the plank sack. */
+	private static final Map<Integer, Integer> PLANK_SACK = Map.of(VarbitID.PLANK_SACK_PLAIN, ItemID.WOODPLANK, VarbitID.PLANK_SACK_OAK, ItemID.PLANK_OAK,
+		VarbitID.PLANK_SACK_TEAK, ItemID.PLANK_TEAK, VarbitID.PLANK_SACK_MAHOGANY, ItemID.PLANK_MAHOGANY);
+	/** Every watering can the tool leprechauns can have, by the number the game uses for it. */
+	private static final int[] WATERING_CANS = {-1, ItemID.WATERING_CAN_0, ItemID.WATERING_CAN_1, ItemID.WATERING_CAN_2, ItemID.WATERING_CAN_3, ItemID.WATERING_CAN_4,
+		ItemID.WATERING_CAN_5, ItemID.WATERING_CAN_6, ItemID.WATERING_CAN_7, ItemID.WATERING_CAN_8, ItemID.ZEAH_WATERINGCAN};
+	/** Some stores are sent with this added to their number, because they are not the player's own inventory. */
+	private static final int OTHER_CONTAINER = 0x8000;
 	/** Where the Chat Commands plugin keeps kill counts. */
 	private static final String KILL_COUNT = "killcount";
 	private static final String SHORTEST_PATH = "shortestpath";
@@ -188,6 +201,8 @@ public class IronmanCoachPlugin extends Plugin
 	/** What was in the shared storage of a group ironman the last time it was open. */
 	private Map<Integer, Integer> groupItems = new HashMap<>();
 	private Set<Integer> groupGear = new HashSet<>();
+	/** What was in the costume room, the tackle box and the like the last time they were open, by the name of the store. */
+	private final Map<String, Map<Integer, Integer>> stores = new HashMap<>();
 	/** Everything seen in there since the last refresh, because an item can be taken out quickly. */
 	private final Set<Integer> seenInGroup = new HashSet<>();
 	private boolean groupChanged;
@@ -386,6 +401,7 @@ public class IronmanCoachPlugin extends Plugin
 			addQuests(goal.quests);
 		}
 		data.supplies.values().forEach(kinds -> kinds.forEach(item -> relevantItems.addAll(item.ids)));
+		data.stores.stream().filter(store -> store.items != null).forEach(store -> relevantItems.addAll(store.items));
 		data.quests.keySet().forEach(quest -> relevantQuests.add(Quest.valueOf(quest)));
 		for (CoachData.Master master : data.masters)
 		{
@@ -450,6 +466,7 @@ public class IronmanCoachPlugin extends Plugin
 		potionsChanged = false;
 		groupItems = new HashMap<>();
 		groupGear = new HashSet<>();
+		stores.clear();
 		seenInGroup.clear();
 		groupChanged = false;
 		trip = null;
@@ -516,6 +533,23 @@ public class IronmanCoachPlugin extends Plugin
 			potionsChanged = true;
 			dirty = true;
 		}
+		else
+		{
+			data.stores.stream().filter(store -> store.container == (event.getContainerId() & ~OTHER_CONTAINER)).findFirst()
+				.ifPresent(store -> readStore(store, event.getItemContainer()));
+		}
+	}
+
+	private void readStore(CoachData.Store store, ItemContainer container)
+	{
+		final Map<Integer, Integer> found = relevantIn(container);
+		wearableIn(container).forEach(id -> found.putIfAbsent(id, 1));
+		stores.put(store.name, found);
+		if (profileLoaded)
+		{
+			save(KEY_STORE + store.container, quantities(found));
+		}
+		dirty = true;
 	}
 
 	@Subscribe
@@ -563,7 +597,7 @@ public class IronmanCoachPlugin extends Plugin
 		groupItems = relevantIn(container);
 		groupGear = wearableIn(container);
 		seenInGroup.addAll(groupItems.keySet());
-		save(KEY_GROUP, groupItems.entrySet().stream().map(e -> e.getKey() + ":" + e.getValue()).collect(Collectors.toList()));
+		save(KEY_GROUP, quantities(groupItems));
 		save(KEY_GROUP_GEAR, groupGear);
 		dirty = true;
 	}
@@ -579,12 +613,7 @@ public class IronmanCoachPlugin extends Plugin
 		else if (configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_BANK) != null)
 		{
 			bankItems = new HashMap<>();
-			for (String saved : load(KEY_BANK))
-			{
-				// "id:quantity"; the first version saved only the id.
-				final String[] parts = saved.split(":");
-				bankItems.put(Integer.valueOf(parts[0]), parts.length > 1 ? Integer.parseInt(parts[1]) : 1);
-			}
+			loadQuantities(KEY_BANK, bankItems);
 		}
 		if (bankGear.isEmpty())
 		{
@@ -592,20 +621,22 @@ public class IronmanCoachPlugin extends Plugin
 		}
 		if (storedPotions.isEmpty())
 		{
-			for (String saved : load(KEY_POTIONS))
-			{
-				final String[] parts = saved.split(":");
-				storedPotions.put(Integer.valueOf(parts[0]), Integer.parseInt(parts[1]));
-			}
+			loadQuantities(KEY_POTIONS, storedPotions);
 		}
 		if (groupItems.isEmpty())
 		{
-			for (String saved : load(KEY_GROUP))
-			{
-				final String[] parts = saved.split(":");
-				groupItems.put(Integer.valueOf(parts[0]), Integer.parseInt(parts[1]));
-			}
+			loadQuantities(KEY_GROUP, groupItems);
 			load(KEY_GROUP_GEAR).forEach(id -> groupGear.add(Integer.valueOf(id)));
+		}
+		for (CoachData.Store store : data.stores)
+		{
+			// An empty one was opened as well.
+			if (!stores.containsKey(store.name) && configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_STORE + store.container) != null)
+			{
+				final Map<Integer, Integer> items = new HashMap<>();
+				loadQuantities(KEY_STORE + store.container, items);
+				stores.put(store.name, items);
+			}
 		}
 		week = Week.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_WEEK));
 		pinned = configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINNED);
@@ -630,7 +661,23 @@ public class IronmanCoachPlugin extends Plugin
 	private void saveBank()
 	{
 		save(KEY_GEAR, bankGear);
-		save(KEY_BANK, bankItems.entrySet().stream().map(e -> e.getKey() + ":" + e.getValue()).collect(Collectors.toList()));
+		save(KEY_BANK, quantities(bankItems));
+	}
+
+	/** As "id:quantity", to save them. */
+	private static List<String> quantities(Map<Integer, Integer> items)
+	{
+		return items.entrySet().stream().map(e -> e.getKey() + ":" + e.getValue()).collect(Collectors.toList());
+	}
+
+	private void loadQuantities(String key, Map<Integer, Integer> items)
+	{
+		for (String saved : load(key))
+		{
+			// The first version saved only the ids of the bank.
+			final String[] parts = saved.split(":");
+			items.put(Integer.valueOf(parts[0]), parts.length > 1 ? Integer.parseInt(parts[1]) : 1);
+		}
 	}
 
 	@Subscribe
@@ -774,7 +821,7 @@ public class IronmanCoachPlugin extends Plugin
 
 	private void readGear(PlayerState state)
 	{
-		final Set<Integer> ids = new HashSet<>(bankGear);
+		final Set<Integer> ids = new LinkedHashSet<>(bankGear);
 		ids.addAll(groupGear);
 		ids.addAll(wearableIn(client.getItemContainer(InventoryID.INV)));
 		ids.addAll(wearableIn(client.getItemContainer(InventoryID.WORN)));
@@ -782,6 +829,10 @@ public class IronmanCoachPlugin extends Plugin
 		{
 			ids.add(client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO));
 		}
+		ids.addAll(boltPouch());
+		// What is in the bank as well is easier to get there.
+		state.kept.keySet().removeAll(ids);
+		stores.values().forEach(items -> ids.addAll(items.keySet()));
 		ids.forEach(id -> equip(id).ifPresent(state.gear::add));
 		for (CoachData.Goal goal : data.goals)
 		{
@@ -815,6 +866,60 @@ public class IronmanCoachPlugin extends Plugin
 		found.forEach((id, quantity) -> state.items.merge(id, quantity, Integer::sum));
 	}
 
+	/** Adds what is in another store, and remembers the place of everything that is only there. */
+	private static void addStored(PlayerState state, Map<Integer, Integer> found, String place)
+	{
+		found.keySet().stream().filter(id -> !state.items.containsKey(id)).forEach(id -> state.kept.put(id, place));
+		state.stored.addAll(found.keySet());
+		addItems(state, found);
+	}
+
+	/** What the tool leprechauns look after. The game always tells this, so there is no need to visit one. */
+	private Map<Integer, Integer> leprechaun()
+	{
+		final Map<Integer, Integer> tools = new HashMap<>();
+		if (client.getVarbitValue(VarbitID.FARMING_TOOLS_FAIRYSECATEURS) == 1
+			&& client.getVarbitValue(VarbitID.FARMING_TOOLS_SECATEURS) + client.getVarbitValue(VarbitID.FARMING_TOOLS_EXTRASECATEURS) > 0)
+		{
+			tools.put(ItemID.FAIRY_ENCHANTED_SECATEURS, 1);
+		}
+		if (client.getVarbitValue(VarbitID.FARMING_TOOLS_SPADE) + client.getVarbitValue(VarbitID.FARMING_TOOLS_EXTRASPADES) > 0)
+		{
+			tools.put(ItemID.SPADE, 1);
+		}
+		if (client.getVarbitValue(VarbitID.FARMING_TOOLS_DIBBER) + client.getVarbitValue(VarbitID.FARMING_TOOLS_EXTRADIBBERS) > 0)
+		{
+			tools.put(ItemID.DIBBER, 1);
+		}
+		final int can = client.getVarbitValue(VarbitID.FARMING_TOOLS_WATERINGCAN);
+		if (can > 0 && can < WATERING_CANS.length)
+		{
+			tools.put(WATERING_CANS[can], 1);
+		}
+		// 1 is an empty one, and more tells what is in it.
+		final int bucket = client.getVarbitValue(VarbitID.FARMING_TOOLS_BOTTOMLESS_BUCKET_TYPE);
+		if (bucket > 0)
+		{
+			tools.put(bucket == 1 ? ItemID.BOTTOMLESS_COMPOST_BUCKET : ItemID.BOTTOMLESS_COMPOST_BUCKET_FILLED, 1);
+		}
+		return tools;
+	}
+
+	/** The kinds of bolts in the bolt pouch, when there are enough of them. */
+	private Set<Integer> boltPouch()
+	{
+		final Set<Integer> bolts = new HashSet<>();
+		for (int i = 0; i < BOLT_POUCH_TYPES.length; i++)
+		{
+			final int type = client.getVarbitValue(BOLT_POUCH_TYPES[i]);
+			if (type > 0 && type < data.boltPouch.size() && client.getVarbitValue(BOLT_POUCH_AMOUNTS[i]) >= Equip.HANDFUL)
+			{
+				bolts.add(data.boltPouch.get(type));
+			}
+		}
+		return bolts;
+	}
+
 	private void refresh()
 	{
 		dirty = false;
@@ -839,8 +944,8 @@ public class IronmanCoachPlugin extends Plugin
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.INV)));
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.WORN)));
 		addItems(state, groupItems);
-		state.fromGroup.addAll(groupItems.keySet());
-		state.fromGroup.addAll(seenInGroup);
+		state.stored.addAll(groupItems.keySet());
+		state.stored.addAll(seenInGroup);
 		seenInGroup.clear();
 		if (bankItems != null)
 		{
@@ -848,6 +953,17 @@ public class IronmanCoachPlugin extends Plugin
 			addItems(state, storedPotions);
 			state.bankKnown = true;
 		}
+		PLANK_SACK.forEach((varbit, plank) ->
+		{
+			final int amount = client.getVarbitValue(varbit);
+			if (amount > 0)
+			{
+				state.items.merge(plank, amount, Integer::sum);
+			}
+		});
+		addStored(state, leprechaun(), "with the tool leprechaun");
+		stores.forEach((name, items) -> addStored(state, items, "in your " + name));
+		state.opened.addAll(stores.keySet());
 		state.bankOpened = bankOpened;
 		for (int varbit : relevantVarbits)
 		{
@@ -1103,6 +1219,11 @@ public class IronmanCoachPlugin extends Plugin
 		if (quiverAmount() > 0)
 		{
 			equip(client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO)).ifPresent(equip -> names.add(equip.name));
+		}
+		final ItemContainer inventory = client.getItemContainer(InventoryID.INV);
+		if (inventory != null && inventory.contains(ItemID.XBOWS_BOLT_POUCH))
+		{
+			boltPouch().forEach(id -> equip(id).ifPresent(equip -> names.add(equip.name)));
 		}
 		for (int id : new int[]{InventoryID.INV, InventoryID.WORN})
 		{

@@ -16,8 +16,12 @@ class PlayerState
 	final Set<String> finishedQuests = new HashSet<>();
 	/** Quantity per item id, for the items the data asks about. */
 	final Map<Integer, Integer> items = new HashMap<>();
-	/** Items that were in the group storage since the last check; the player did not get those by coming to own them. */
-	final Set<Integer> fromGroup = new HashSet<>();
+	/** Items that were in the group storage or in another store since the last check; the player did not get those by coming to own them. */
+	final Set<Integer> stored = new HashSet<>();
+	/** Items that are in none of the usual places, with where they are, such as "in your costume room". */
+	final Map<Integer, String> kept = new HashMap<>();
+	/** Names of the stores that the player has opened at least once. */
+	final Set<String> opened = new HashSet<>();
 	final Set<Integer> varbits = new HashSet<>();
 	/** Suggestions the player marked as done or not wanted. */
 	final Set<String> hidden = new HashSet<>();

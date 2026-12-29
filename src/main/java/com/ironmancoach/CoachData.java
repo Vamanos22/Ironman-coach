@@ -12,6 +12,9 @@ class CoachData
 {
 	List<Source> sources;
 	List<Goal> goals;
+	List<Store> stores;
+	/** The bolts that fit in a bolt pouch, by the number the game uses for them there. */
+	List<Integer> boltPouch;
 	List<SkillPlan> skills;
 	List<Master> masters;
 	/** Pattern for the names of items that need a quest to wield, by quest. */
@@ -369,6 +372,21 @@ class CoachData
 		String why;
 		String tip;
 		List<Integer> map;
+	}
+
+	/** A place besides the bank that keeps items, and that only tells what is in there when it is opened. */
+	static class Store
+	{
+		/** Reads well after "in your". */
+		String name;
+		/** The game's number for what is in there. */
+		int container;
+		/** The place itself, when it is an item. */
+		List<Integer> items;
+		/** Levels it takes to have one. */
+		Map<String, Integer> skills;
+		/** Ids of goals that players keep in there. */
+		List<String> goals;
 	}
 
 	/** Owned when any of its item ids is owned. */

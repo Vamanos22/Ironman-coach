@@ -183,6 +183,9 @@ class GearAdvisor
 	private static final String VOID_ROBE = "(void knight|elite void) robe.*";
 	private static final String VOID_GLOVES = "void knight gloves.*";
 	private static final String DAMNED = "amulet of the damned.*";
+	/** Armour that can do more than its bonuses say. */
+	private static final String SPECIAL_ARMOUR = ".*(slayer helmet|black mask|void |crystal (helm|body|legs)|inquisitor's|obsidian|blood moon|eclipse moon|verac's|karil's|ahrim's|virtus"
+		+ "|(chaos|confliction) gauntlets|salve amulet|berserker necklace|elemental amulet|amulet of (the damned|air|water|earth|fire)|brimstone ring|dizana's|tome of).*";
 	private static final List<Outfit> OUTFITS = Arrays.asList(
 		new Outfit(CRYSTAL_BOW, null, "crystal helm.*", "crystal body.*", "crystal legs.*", null, null),
 		new Outfit(OBSIDIAN, null, "obsidian helmet.*", "obsidian platebody.*", "obsidian platelegs.*", null, null),
@@ -341,6 +344,7 @@ class GearAdvisor
 		Setup best = null;
 		for (Style style : styles())
 		{
+			final List<List<Equip>> useful = useful(bySlot, style);
 			final List<Equip> weapons = (only == null || needsShield ? bySlot.get(Equip.WEAPON) : only).stream()
 				.filter(weapon -> weapon.usable() && works(weapon, style) && isLoaded(weapon, style, bySlot.get(Equip.AMMO)))
 				.distinct().collect(Collectors.toList());
@@ -352,9 +356,9 @@ class GearAdvisor
 			{
 				weapons.retainAll(only);
 			}
-			for (Equip weapon : strongest(weapons, style, bySlot))
+			for (Equip weapon : strongest(weapons, style, useful))
 			{
-				final Setup setup = dress(weapon, style, bySlot);
+				final Setup setup = dress(weapon, style, useful);
 				if (only == null)
 				{
 					strongest.merge(weapon, setup, (a, b) -> a.dps >= b.dps ? a : b);
@@ -366,6 +370,48 @@ class GearAdvisor
 			}
 		}
 		return best;
+	}
+
+	/** Leaves out armour that is not better in anything than something else for its slot, because a big bank takes long to go through. */
+	private List<List<Equip>> useful(List<List<Equip>> bySlot, Style style)
+	{
+		final List<List<Equip>> useful = new ArrayList<>(bySlot);
+		for (int slot : ARMOUR_SLOTS)
+		{
+			if (slot == Equip.AMMO)
+			{
+				continue;
+			}
+			final List<Equip> kept = new ArrayList<>();
+			for (Equip item : bySlot.get(slot))
+			{
+				if (isSpecial(item))
+				{
+					kept.add(item);
+				}
+				else if (kept.stream().noneMatch(other -> isAsGood(other, item, style)))
+				{
+					kept.removeIf(other -> !isSpecial(other) && isAsGood(item, other, style));
+					kept.add(item);
+				}
+			}
+			useful.set(slot, kept);
+		}
+		return useful;
+	}
+
+	/** True when something depends on having just this item. */
+	private boolean isSpecial(Equip item)
+	{
+		return item.matches(SPECIAL_ARMOUR) || target.mustWear != null && target.mustWear.items.contains(item.id)
+			|| target.fullSet != null && target.fullSet.stream().anyMatch(part -> part.items.contains(item.id));
+	}
+
+	private static boolean isAsGood(Equip item, Equip other, Style style)
+	{
+		return bonus(item, style) >= bonus(other, style) && item.defence >= other.defence && item.prayer >= other.prayer
+			&& (style == Style.MAGIC ? item.magicDamage >= other.magicDamage
+			: item.strength >= other.strength && (style != Style.RANGED || item.rangedStrength >= other.rangedStrength));
 	}
 
 	/** The weapons worth trying with all armour. */
@@ -1476,13 +1522,18 @@ class GearAdvisor
 
 	static double hitChance(double attack, double defence)
 	{
-		return attack > defence ? 1 - Math.max(0, defence + 2) / (2 * (attack + 1)) : attack / (2 * (defence + 1));
+		if (defence < 0)
+		{
+			// When both are below zero the one that is the furthest below loses.
+			return attack >= 0 ? 1 : hitChance(-defence, -attack);
+		}
+		return attack <= 0 ? 0 : attack > defence ? 1 - (defence + 2) / (2 * (attack + 1)) : attack / (2 * (defence + 1));
 	}
 
 	/** Two attack rolls against one defence roll. */
 	static double twoRolls(double attack, double defence)
 	{
-		return defence < 0 ? 1 : attack > defence ? 1 - (defence + 2) * (2 * defence + 3) / (attack + 1) / (attack + 1) / 6
+		return defence < 0 ? attack >= 0 ? 1 : twoRolls(-defence, -attack) : attack <= 0 ? 0 : attack > defence ? 1 - (defence + 2) * (2 * defence + 3) / (attack + 1) / (attack + 1) / 6
 			: attack * (4 * attack + 5) / 6 / (attack + 1) / (defence + 1);
 	}
 

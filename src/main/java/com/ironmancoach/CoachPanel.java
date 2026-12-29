@@ -15,6 +15,8 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -765,6 +767,7 @@ class CoachPanel extends PluginPanel
 		for (Equip item : GearAdvisor.worn(setup))
 		{
 			list.add(itemLine(item.id, item.name, null, GOOD));
+			addPlace(list, item.id);
 			final String passive = effects.passive(item, setup);
 			if (passive != null)
 			{
@@ -901,7 +904,11 @@ class CoachPanel extends PluginPanel
 		content.add(text("One setup for the whole run: this is what you wear at the start, and what you switch to.", SOFT, FULL_TEXT));
 		content.add(header("WEAR AT THE START"));
 		final JPanel worn = box();
-		GearAdvisor.worn(run.start).forEach(item -> worn.add(itemLine(item.id, item.name, null, GOOD)));
+		for (Equip item : GearAdvisor.worn(run.start))
+		{
+			worn.add(itemLine(item.id, item.name, null, GOOD));
+			addPlace(worn, item.id);
+		}
 		content.add(worn);
 
 		if (!run.switches.isEmpty())
@@ -911,6 +918,7 @@ class CoachPanel extends PluginPanel
 			for (Equip item : run.switches)
 			{
 				list.add(itemLine(item.id, item.name, null, GOOD));
+				addPlace(list, item.id);
 				list.add(text("For " + run.uses(item) + ".", SOFT, FULL_TEXT - 10));
 			}
 			content.add(list);
@@ -922,6 +930,7 @@ class CoachPanel extends PluginPanel
 			run.specials.forEach((item, where) ->
 			{
 				list.add(itemLine(item.id, item.name, null, GOOD));
+				addPlace(list, item.id);
 				list.add(text("At " + where + ".", SOFT, FULL_TEXT - 10));
 			});
 			content.add(list);
@@ -980,6 +989,7 @@ class CoachPanel extends PluginPanel
 		final JPanel grid = new JPanel(new GridLayout(0, 4, 2, 2));
 		grid.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 		grid.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+		final Map<String, Set<String>> stored = new LinkedHashMap<>();
 		for (int i = 0; i < InventoryAdvisor.SIZE; i++)
 		{
 			final JLabel cell = new JLabel();
@@ -991,7 +1001,12 @@ class CoachPanel extends PluginPanel
 			{
 				final InventoryAdvisor.Slot slot = plan.slots.get(i);
 				itemManager.getImage(slot.icon, slot.quantity, slot.quantity > 1).addTo(cell);
-				cell.setToolTipText("<html>" + slot.name + "<br>" + slot.why + (slot.owned ? "" : "<br>You do not have this") + "</html>");
+				final String place = state.kept.get(slot.bankId);
+				cell.setToolTipText("<html>" + slot.name + "<br>" + slot.why + (!slot.owned ? "<br>You do not have this" : place == null ? "" : "<br>Now " + place) + "</html>");
+				if (slot.owned && place != null)
+				{
+					stored.computeIfAbsent(place, k -> new LinkedHashSet<>()).add(slot.name);
+				}
 				if (!slot.owned)
 				{
 					cell.setBorder(BorderFactory.createLineBorder(BAD));
@@ -1008,6 +1023,7 @@ class CoachPanel extends PluginPanel
 		{
 			content.add(text("Missing: " + String.join(", ", plan.missing) + ".", WARN, FULL_TEXT));
 		}
+		stored.forEach((place, names) -> content.add(text("Now " + place + ": " + String.join(", ", names) + ".", WARN, FULL_TEXT)));
 		addTrips(plan);
 		if (source.label().equals(going))
 		{
@@ -1348,6 +1364,16 @@ class CoachPanel extends PluginPanel
 			}
 		}
 		content.add(list);
+	}
+
+	/** A line with where an item is, when it is not in the bank. */
+	private void addPlace(JPanel list, int id)
+	{
+		final String place = state.kept.get(id);
+		if (place != null)
+		{
+			list.add(text("Now " + place + ".", WARN, FULL_TEXT - 10));
+		}
 	}
 
 	private JPanel itemLine(int id, String name, String right, Color color)

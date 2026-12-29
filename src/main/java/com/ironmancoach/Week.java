@@ -23,7 +23,7 @@ class Week
 	final Set<String> done = new HashSet<>();
 	/** Goals the player did not have yet when they were first checked this week. */
 	final Set<String> open = new HashSet<>();
-	/** Open goals the player got without the group storage. Putting the item in there later does not undo that. */
+	/** Open goals the player got, and did not just take from a store. Putting the item away later does not undo that. */
 	final Set<String> got = new HashSet<>();
 
 	static LocalDate mondayOf(LocalDate day)
@@ -62,7 +62,7 @@ class Week
 				}
 				else
 				{
-					// It was in the group storage all along.
+					// It was in the group storage or another store all along.
 					open.remove(goal.id);
 					done.add(goal.id);
 				}
@@ -72,12 +72,12 @@ class Week
 		return changed;
 	}
 
-	/** True when the player has it without anything from the group storage. */
+	/** True when the player has it without anything from the group storage or another store. */
 	private static boolean isOwn(CoachData.Goal goal, PlayerState state)
 	{
 		// A prayer scroll is gone once you have read it.
 		return goal.parts == null || goal.varbits != null || goal.parts.stream().allMatch(part -> part.items.stream()
-			.anyMatch(id -> state.items.containsKey(id) && !state.fromGroup.contains(id)));
+			.anyMatch(id -> state.items.containsKey(id) && !state.stored.contains(id)));
 	}
 
 	/** True while there are items that can only be checked in the bank. */

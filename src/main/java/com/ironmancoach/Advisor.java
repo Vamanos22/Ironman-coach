@@ -325,7 +325,7 @@ class Advisor
 		s.wiki = goal.name;
 		s.where = source == null ? goal.where : source.name + ".";
 		s.why = goal.why;
-		s.tip = goal.tip;
+		s.tip = tip(goal, state);
 		s.map = source == null ? goal.map : source.map;
 		s.source = goal.source;
 		s.missing.addAll(missing);
@@ -338,6 +338,17 @@ class Advisor
 		s.score = value / (1.0 + missing.size() + distance) / 100;
 		work.locked.add(s);
 		return true;
+	}
+
+	/** What to know about a goal, and where the player may already have it without the plugin knowing. */
+	private String tip(CoachData.Goal goal, PlayerState state)
+	{
+		final String places = data.stores.stream()
+			.filter(store -> store.goals.contains(goal.id) && !state.opened.contains(store.name))
+			.filter(store -> store.items == null || state.owns(store.items))
+			.filter(store -> orEmpty(store.skills).entrySet().stream().allMatch(needed -> state.level(needed.getKey()) >= needed.getValue()))
+			.map(store -> store.name).collect(Collectors.joining(" or "));
+		return places.isEmpty() ? goal.tip : (goal.tip == null ? "" : goal.tip + " ") + "Is it in your " + places + "? Open that once, so it counts.";
 	}
 
 	private static Map<String, Integer> advice(CoachData.Goal goal, CoachData.Source source)
@@ -573,7 +584,7 @@ class Advisor
 		}
 		s.where = source == null ? goal.where : source.name + ".";
 		s.why = goal.why;
-		s.tip = goal.tip;
+		s.tip = tip(goal, state);
 		s.icon = goal.icon;
 		s.wiki = goal.name;
 		s.map = source == null ? goal.map : source.map;
