@@ -45,5 +45,7 @@ class Suggestion
 	double hours;
 	/** True when the time comes from the player's own pace. */
 	boolean ownPace;
+	/** True when the time comes from a pace on the wiki; without this and the own pace it is an estimate. */
+	boolean wikiPace;
 	double score;
 }

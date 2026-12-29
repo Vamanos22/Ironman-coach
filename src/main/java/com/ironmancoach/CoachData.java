@@ -75,6 +75,8 @@ class CoachData
 		boolean assumeTask;
 		/** Part of the gear list it is in. */
 		String group;
+		/** Page of the wiki with the completions per hour, or null when they are our own estimate. */
+		String wiki;
 		/** Completions per hour for a typical player, until the player's own pace is known. */
 		double perHour;
 		/** Boss name in the game's kill count message, or null when loot has to be counted instead. */
@@ -334,6 +336,8 @@ class CoachData
 		boolean guaranteed;
 		/** Unlocks that are not items; every varbit has to be 1. */
 		List<Integer> varbits;
+		/** 1 for the early game up to 4 for the end, or 0 for what only helps with one skill. */
+		int phase;
 		/** Slayer points it costs, until the varbit says it was bought; 0 when it is not for points. */
 		int points;
 		int bought;
@@ -483,6 +487,8 @@ class CoachData
 		int until;
 		String name;
 		int xph;
+		/** Page of the wiki with this rate, or null when it is our own estimate. */
+		String wiki;
 		String mode;
 		String quest;
 		/** Id of the goal that has to be reached first, or null. */

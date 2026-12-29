@@ -583,7 +583,7 @@ class CoachPanel extends PluginPanel
 		}
 		else if (s.type != Suggestion.Type.QUEST && s.type != Suggestion.Type.LOCKED && modeBox.getSelectedItem() != Mode.QUICK)
 		{
-			lines.add(text(time(s.hours) + (s.ownPace ? " at your pace" : ""), GOOD, width));
+			lines.add(text(time(s.hours) + (s.ownPace ? " at your pace" : s.wikiPace ? " (wiki)" : " (estimate)"), GOOD, width));
 		}
 	}
 

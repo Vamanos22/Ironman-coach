@@ -3,7 +3,7 @@
   {
    "id": "hydra",
    "name": "Alchemical Hydra",
-   "perHour": 20,
+   "perHour": 25,
    "mode": "ACTIVE",
    "taskOnly": true,
    "map": [
@@ -170,12 +170,13 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "alchemical hydra"
+   "achievements": "alchemical hydra",
+   "wiki": "Money making guide/Killing the Alchemical Hydra"
   },
   {
    "id": "cerberus",
    "name": "Cerberus",
-   "perHour": 38,
+   "perHour": 40,
    "mode": "ACTIVE",
    "taskOnly": true,
    "map": [
@@ -191,7 +192,7 @@
     "cerberus"
    ],
    "adviceSkills": {
-    "ATTACK": 80,
+    "ATTACK": 85,
     "STRENGTH": 80,
     "DEFENCE": 75,
     "HITPOINTS": 80,
@@ -322,7 +323,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "cerberus"
+   "achievements": "cerberus",
+   "wiki": "Money making guide/Killing Cerberus"
   },
   {
    "id": "kraken",
@@ -401,12 +403,13 @@
     "thralls": false,
     "solo": false
    },
-   "achievements": "kraken"
+   "achievements": "kraken",
+   "wiki": "Money making guide/Killing the Kraken"
   },
   {
    "id": "thermy",
    "name": "Thermonuclear smoke devil",
-   "perHour": 60,
+   "perHour": 80,
    "mode": "AFK",
    "taskOnly": true,
    "map": [
@@ -481,12 +484,13 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "thermonuclear smoke devil"
+   "achievements": "thermonuclear smoke devil",
+   "wiki": "Money making guide/Killing the Thermonuclear smoke devil"
   },
   {
    "id": "araxxor",
    "name": "Araxxor",
-   "perHour": 30,
+   "perHour": 43,
    "mode": "ACTIVE",
    "taskOnly": true,
    "map": [
@@ -506,8 +510,8 @@
     "araxxor"
    ],
    "adviceSkills": {
-    "ATTACK": 85,
-    "STRENGTH": 85,
+    "ATTACK": 80,
+    "STRENGTH": 90,
     "DEFENCE": 70,
     "HITPOINTS": 85,
     "PRAYER": 70
@@ -583,7 +587,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "araxxor"
+   "achievements": "araxxor",
+   "wiki": "Money making guide/Killing Araxxor"
   },
   {
    "id": "abyssal",
@@ -665,7 +670,7 @@
   {
    "id": "gorillas",
    "name": "Demonic gorillas",
-   "perHour": 50,
+   "perHour": 70,
    "mode": "ACTIVE",
    "taskOnly": false,
    "npc": "demonic gorilla",
@@ -753,7 +758,8 @@
     "solo": false,
     "note": "They change their prayer, so bring two styles."
    },
-   "achievements": "demonic gorilla"
+   "achievements": "demonic gorilla",
+   "wiki": "Money making guide/Killing demonic gorillas"
   },
   {
    "id": "tds",
@@ -952,7 +958,7 @@
   {
    "id": "cg",
    "name": "Corrupted Gauntlet",
-   "perHour": 5.5,
+   "perHour": 6,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -972,7 +978,8 @@
     "MAGIC": 80,
     "PRAYER": 77
    },
-   "group": "Bosses"
+   "group": "Bosses",
+   "wiki": "Money making guide/Completing The Corrupted Gauntlet"
   },
   {
    "id": "zulrah",
@@ -1143,12 +1150,13 @@
     "thralls": true,
     "solo": true
    },
-   "achievements": "zulrah"
+   "achievements": "zulrah",
+   "wiki": "Money making guide/Killing Zulrah"
   },
   {
    "id": "vorkath",
    "name": "Vorkath",
-   "perHour": 22,
+   "perHour": 30,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -1261,12 +1269,13 @@
     "solo": false,
     "note": "Put runes for Crumble Undead in the rune pouch, for the zombified spawn."
    },
-   "achievements": "vorkath"
+   "achievements": "vorkath",
+   "wiki": "Money making guide/Killing Vorkath (Dragon hunter lance)"
   },
   {
    "id": "muspah",
    "name": "Phantom Muspah",
-   "perHour": 18,
+   "perHour": 25,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -1396,12 +1405,13 @@
     "thralls": true,
     "solo": true
    },
-   "achievements": "phantom muspah"
+   "achievements": "phantom muspah",
+   "wiki": "Money making guide/Killing Phantom Muspah (Twisted bow)"
   },
   {
    "id": "graardor",
    "name": "General Graardor",
-   "perHour": 18,
+   "perHour": 27,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -1505,12 +1515,13 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "general graardor"
+   "achievements": "general graardor",
+   "wiki": "Money making guide/Killing General Graardor"
   },
   {
    "id": "nex",
    "name": "Nex",
-   "perHour": 6,
+   "perHour": 6.5,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -1616,12 +1627,13 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "nex"
+   "achievements": "nex",
+   "wiki": "Money making guide/Killing Nex (Duo)"
   },
   {
    "id": "moons",
    "name": "Moons of Peril",
-   "perHour": 8,
+   "perHour": 10,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -1737,7 +1749,8 @@
     "solo": false,
     "note": "Make the potions and food inside the dungeon: you do not need to bring them. The herbs, fish and lizards are all there."
    },
-   "achievements": "moons of peril"
+   "achievements": "moons of peril",
+   "wiki": "Money making guide/Moons of Peril"
   },
   {
    "id": "cox",
@@ -2551,7 +2564,7 @@
   {
    "id": "archive",
    "name": "The Fractured Archive",
-   "perHour": 2,
+   "perHour": 3,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -2804,12 +2817,13 @@
      "share": 15,
      "noSpecial": true
     }
-   ]
+   ],
+   "wiki": "Money making guide/The Fractured Archive (Duo)"
   },
   {
    "id": "vardorvis",
    "name": "Vardorvis",
-   "perHour": 25,
+   "perHour": 32,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -2888,12 +2902,13 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "vardorvis"
+   "achievements": "vardorvis",
+   "wiki": "Money making guide/Killing Vardorvis"
   },
   {
    "id": "duke",
    "name": "Duke Sucellus",
-   "perHour": 25,
+   "perHour": 34,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -2982,12 +2997,13 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "duke sucellus"
+   "achievements": "duke sucellus",
+   "wiki": "Money making guide/Killing Duke Sucellus"
   },
   {
    "id": "leviathan",
    "name": "The Leviathan",
-   "perHour": 18,
+   "perHour": 24,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -3063,12 +3079,13 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "leviathan"
+   "achievements": "leviathan",
+   "wiki": "Money making guide/Killing The Leviathan"
   },
   {
    "id": "whisperer",
    "name": "The Whisperer",
-   "perHour": 14,
+   "perHour": 20,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -3182,12 +3199,13 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "whisperer"
+   "achievements": "whisperer",
+   "wiki": "Money making guide/Killing The Whisperer"
   },
   {
    "id": "yama",
    "name": "Yama",
-   "perHour": 8,
+   "perHour": 10,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -3274,12 +3292,13 @@
     "thralls": true,
     "solo": true
    },
-   "achievements": "yama"
+   "achievements": "yama",
+   "wiki": "Money making guide/Killing Yama (solo)"
   },
   {
    "id": "doom",
    "name": "Doom of Mokhaiotl",
-   "perHour": 4,
+   "perHour": 6,
    "mode": "ACTIVE",
    "taskOnly": false,
    "map": [
@@ -3403,7 +3422,8 @@
     "thralls": true,
     "solo": false
    },
-   "achievements": "doom of mokhaiotl"
+   "achievements": "doom of mokhaiotl",
+   "wiki": "Money making guide/Killing the Doom of Mokhaiotl (Delve 1-8)"
   },
   {
    "id": "caves",
@@ -3717,11 +3737,11 @@
    "adviceSkills": {
     "ATTACK": 95,
     "STRENGTH": 95,
-    "DEFENCE": 95,
+    "DEFENCE": 90,
     "HITPOINTS": 95,
-    "RANGED": 95,
+    "RANGED": 90,
     "MAGIC": 94,
-    "PRAYER": 85
+    "PRAYER": 77
    },
    "adviceGear": [
     {
@@ -3892,7 +3912,7 @@
    "id": "pest",
    "name": "Pest Control",
    "group": "Minigames",
-   "perHour": 24,
+   "perHour": 26,
    "unit": "commendation points",
    "mode": "ACTIVE",
    "taskOnly": false,
@@ -3966,7 +3986,8 @@
      "points": 5,
      "mostExtra": 3
     }
-   ]
+   ],
+   "wiki": "Pay-to-play Ranged training"
   },
   {
    "id": "wintertodt",
@@ -4840,7 +4861,8 @@
     "thralls": false,
     "solo": false,
     "note": "Fill your watering cans first. You take the seeds from the table inside."
-   }
+   },
+   "wiki": "Tithe Farm"
   },
   {
    "id": "homes",
@@ -5074,7 +5096,8 @@
     "thralls": false,
     "solo": false,
     "note": "From level 85, 19 adamantite and 9 runite bars are faster, but cost a lot more. Without ice gloves you use a bucket of water, that you can get inside."
-   }
+   },
+   "wiki": "Smithing training"
   },
   {
    "id": "mta",
@@ -5171,7 +5194,8 @@
    "map": [
     3208,
     3213
-   ]
+   ],
+   "phase": 1
   },
   {
    "id": "defender",
@@ -5216,7 +5240,8 @@
     "STRENGTH": 65,
     "DEFENCE": 60,
     "HITPOINTS": 60
-   }
+   },
+   "phase": 1
   },
   {
    "id": "slayer-helm",
@@ -5294,7 +5319,8 @@
    },
    "points": 400,
    "bought": 3202,
-   "tip": "Imbuing costs 500 Soul Wars tokens or 1,250,000 Nightmare Zone points, and half of that with the hard Combat Achievements."
+   "tip": "Imbuing costs 500 Soul Wars tokens or 1,250,000 Nightmare Zone points, and half of that with the hard Combat Achievements.",
+   "phase": 1
   },
   {
    "id": "god-cape",
@@ -5355,7 +5381,8 @@
     "MAGIC": 75,
     "DEFENCE": 60,
     "HITPOINTS": 70
-   }
+   },
+   "phase": 1
   },
   {
    "id": "rune-pouch",
@@ -5387,7 +5414,8 @@
     "STRENGTH": 60,
     "HITPOINTS": 60
    },
-   "points": 750
+   "points": 750,
+   "phase": 2
   },
   {
    "id": "herb-sack",
@@ -5419,7 +5447,8 @@
     "STRENGTH": 60,
     "HITPOINTS": 60
    },
-   "points": 750
+   "points": 750,
+   "phase": 2
   },
   {
    "id": "torso",
@@ -5473,7 +5502,8 @@
     "DEFENCE": 45,
     "HITPOINTS": 55
    },
-   "tip": "Costs 375 honour points in each of the four roles, and you need a Penance Queen kill."
+   "tip": "Costs 375 honour points in each of the four roles, and you need a Penance Queen kill.",
+   "phase": 1
   },
   {
    "id": "fire-cape",
@@ -5511,7 +5541,8 @@
      ],
      "rate": 0
     }
-   ]
+   ],
+   "phase": 1
   },
   {
    "id": "infernal",
@@ -5545,7 +5576,8 @@
    "needs": [
     "fire-cape"
    ],
-   "tip": "Hard. Practise the waves on a simulator first."
+   "tip": "Hard. Practise the waves on a simulator first.",
+   "phase": 4
   },
   {
    "id": "quiver",
@@ -5583,7 +5615,8 @@
    "tip": "Hard. Start with easy modifiers.",
    "wear": {
     "RANGED": 75
-   }
+   },
+   "phase": 4
   },
   {
    "id": "assembler",
@@ -5634,7 +5667,8 @@
    "wear": {
     "RANGED": 70
    },
-   "guaranteed": true
+   "guaranteed": true,
+   "phase": 3
   },
   {
    "id": "whip",
@@ -5663,7 +5697,8 @@
    ],
    "wear": {
     "ATTACK": 70
-   }
+   },
+   "phase": 2
   },
   {
    "id": "trident",
@@ -5713,7 +5748,8 @@
    ],
    "wear": {
     "MAGIC": 75
-   }
+   },
+   "phase": 2
   },
   {
    "id": "tentacle",
@@ -5740,7 +5776,8 @@
    ],
    "wear": {
     "ATTACK": 75
-   }
+   },
+   "phase": 2
   },
   {
    "id": "occult",
@@ -5763,7 +5800,8 @@
    ],
    "wear": {
     "MAGIC": 70
-   }
+   },
+   "phase": 3
   },
   {
    "id": "bowfa",
@@ -5799,7 +5837,8 @@
    "wear": {
     "RANGED": 80,
     "AGILITY": 70
-   }
+   },
+   "phase": 2
   },
   {
    "id": "crystal-armour",
@@ -5891,7 +5930,8 @@
    "wear": {
     "DEFENCE": 70,
     "AGILITY": 50
-   }
+   },
+   "phase": 2
   },
   {
    "id": "blowpipe",
@@ -5920,7 +5960,8 @@
    "tip": "Needs 78 Fletching (boostable).",
    "wear": {
     "RANGED": 75
-   }
+   },
+   "phase": 3
   },
   {
    "id": "swamp",
@@ -5966,7 +6007,8 @@
    "skills": {
     "CRAFTING": 59
    },
-   "tip": "Uses a magic fang on your trident of the seas."
+   "tip": "Uses a magic fang on your trident of the seas.",
+   "phase": 3
   },
   {
    "id": "serp",
@@ -5996,7 +6038,8 @@
    },
    "skills": {
     "CRAFTING": 52
-   }
+   },
+   "phase": 3
   },
   {
    "id": "anguish",
@@ -6049,7 +6092,8 @@
    ],
    "wear": {
     "HITPOINTS": 75
-   }
+   },
+   "phase": 3
   },
   {
    "id": "torture",
@@ -6105,7 +6149,8 @@
    ],
    "wear": {
     "HITPOINTS": 75
-   }
+   },
+   "phase": 3
   },
   {
    "id": "tormented",
@@ -6160,7 +6205,8 @@
    ],
    "wear": {
     "HITPOINTS": 75
-   }
+   },
+   "phase": 3
   },
   {
    "id": "suffering",
@@ -6222,7 +6268,8 @@
    ],
    "wear": {
     "HITPOINTS": 75
-   }
+   },
+   "phase": 3
   },
   {
    "id": "ferocious",
@@ -6249,7 +6296,8 @@
     "ATTACK": 80,
     "DEFENCE": 80
    },
-   "guaranteed": false
+   "guaranteed": false,
+   "phase": 3
   },
   {
    "id": "dhl",
@@ -6272,7 +6320,8 @@
    "wear": {
     "ATTACK": 78
    },
-   "tip": "Also needs a Zamorakian hasta, and the firemaking, fishing and smithing parts of Barbarian Training to wield it."
+   "tip": "Also needs a Zamorakian hasta, and the firemaking, fishing and smithing parts of Barbarian Training to wield it.",
+   "phase": 3
   },
   {
    "id": "brimstone",
@@ -6290,7 +6339,8 @@
      ],
      "rate": 543
     }
-   ]
+   ],
+   "phase": 3
   },
   {
    "id": "prims",
@@ -6323,7 +6373,8 @@
     "RUNECRAFT": 60,
     "MAGIC": 60
    },
-   "tip": "Also needs dragon boots, 60 Runecraft and 60 Magic."
+   "tip": "Also needs dragon boots, 60 Runecraft and 60 Magic.",
+   "phase": 3
   },
   {
    "id": "pegasians",
@@ -6356,7 +6407,8 @@
     "RUNECRAFT": 60,
     "MAGIC": 60
    },
-   "tip": "Also needs ranger boots, 60 Runecraft and 60 Magic."
+   "tip": "Also needs ranger boots, 60 Runecraft and 60 Magic.",
+   "phase": 3
   },
   {
    "id": "eternals",
@@ -6390,7 +6442,8 @@
     "RUNECRAFT": 60,
     "MAGIC": 60
    },
-   "tip": "Also needs infinity boots, 60 Runecraft and 60 Magic."
+   "tip": "Also needs infinity boots, 60 Runecraft and 60 Magic.",
+   "phase": 3
   },
   {
    "id": "noxious",
@@ -6433,7 +6486,8 @@
    "skills": {
     "SMITHING": 72,
     "CRAFTING": 72
-   }
+   },
+   "phase": 3
   },
   {
    "id": "rancour",
@@ -6463,7 +6517,8 @@
    "skills": {
     "CRAFTING": 86
    },
-   "tip": "Also needs an amulet of torture."
+   "tip": "Also needs an amulet of torture.",
+   "phase": 3
   },
   {
    "id": "emberlight",
@@ -6488,7 +6543,8 @@
    },
    "skills": {
     "SMITHING": 74
-   }
+   },
+   "phase": 2
   },
   {
    "id": "scorching",
@@ -6513,7 +6569,8 @@
    },
    "skills": {
     "FLETCHING": 74
-   }
+   },
+   "phase": 2
   },
   {
    "id": "burning-claws",
@@ -6541,7 +6598,8 @@
    "tip": "You need two burning claws.",
    "wear": {
     "ATTACK": 60
-   }
+   },
+   "phase": 2
   },
   {
    "id": "dwh",
@@ -6568,7 +6626,8 @@
    ],
    "wear": {
     "STRENGTH": 60
-   }
+   },
+   "phase": 3
   },
   {
    "id": "moons",
@@ -6618,7 +6677,8 @@
    "wear": {
     "DEFENCE": 50,
     "STRENGTH": 75
-   }
+   },
+   "phase": 2
   },
   {
    "id": "bandos",
@@ -6659,7 +6719,8 @@
    ],
    "wear": {
     "DEFENCE": 65
-   }
+   },
+   "phase": 3
   },
   {
    "id": "venator-bow",
@@ -6683,7 +6744,8 @@
    "tip": "You need five venator shards.",
    "wear": {
     "RANGED": 80
-   }
+   },
+   "phase": 3
   },
   {
    "id": "torva",
@@ -6732,7 +6794,8 @@
    },
    "skills": {
     "SMITHING": 90
-   }
+   },
+   "phase": 4
   },
   {
    "id": "zcb",
@@ -6756,7 +6819,8 @@
    "tip": "Chance based on a team of two. Also needs an Armadyl crossbow and 250 nihil shards.",
    "wear": {
     "RANGED": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "zaryte-vambs",
@@ -6779,7 +6843,8 @@
     "DEFENCE": 45,
     "RANGED": 80
    },
-   "tip": "Chance based on a team of two."
+   "tip": "Chance based on a team of two.",
+   "phase": 4
   },
   {
    "id": "rigour",
@@ -6804,7 +6869,8 @@
    "varbits": [
     5451
    ],
-   "tip": "If you already have the scroll, just read it. Chance based on 30,000 points per raid."
+   "tip": "If you already have the scroll, just read it. Chance based on 30,000 points per raid.",
+   "phase": 3
   },
   {
    "id": "augury",
@@ -6829,7 +6895,8 @@
    "varbits": [
     5452
    ],
-   "tip": "Chance based on 30,000 points per raid."
+   "tip": "Chance based on 30,000 points per raid.",
+   "phase": 3
   },
   {
    "id": "tbow",
@@ -6851,7 +6918,8 @@
    "wear": {
     "RANGED": 85
    },
-   "tip": "Chance based on 30,000 points per raid."
+   "tip": "Chance based on 30,000 points per raid.",
+   "phase": 4
   },
   {
    "id": "ancestral",
@@ -6892,7 +6960,8 @@
     "DEFENCE": 65,
     "MAGIC": 75
    },
-   "tip": "Chance based on 30,000 points per raid."
+   "tip": "Chance based on 30,000 points per raid.",
+   "phase": 4
   },
   {
    "id": "avernic",
@@ -6925,7 +6994,8 @@
    "wear": {
     "ATTACK": 70,
     "DEFENCE": 70
-   }
+   },
+   "phase": 4
   },
   {
    "id": "scythe",
@@ -6956,7 +7026,8 @@
    "wear": {
     "ATTACK": 80,
     "STRENGTH": 90
-   }
+   },
+   "phase": 4
   },
   {
    "id": "sang",
@@ -6985,7 +7056,8 @@
    "tip": "Chance based on a team of four.",
    "wear": {
     "MAGIC": 82
-   }
+   },
+   "phase": 4
   },
   {
    "id": "fang",
@@ -7008,7 +7080,8 @@
    ],
    "wear": {
     "ATTACK": 82
-   }
+   },
+   "phase": 3
   },
   {
    "id": "lightbearer",
@@ -7027,7 +7100,8 @@
      ],
      "rate": 86
     }
-   ]
+   ],
+   "phase": 3
   },
   {
    "id": "masori",
@@ -7066,7 +7140,8 @@
    "wear": {
     "DEFENCE": 30,
     "RANGED": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "shadow",
@@ -7090,7 +7165,8 @@
    ],
    "wear": {
     "MAGIC": 85
-   }
+   },
+   "phase": 4
   },
   {
    "id": "obligator",
@@ -7113,7 +7189,8 @@
    "tip": "Chance based on a team of two. Alone it is twice as high per raid.",
    "wear": {
     "ATTACK": 85
-   }
+   },
+   "phase": 4
   },
   {
    "id": "ascension",
@@ -7135,7 +7212,8 @@
    "tip": "Chance based on a team of two. Alone it is twice as high per raid. They only fire ascension bolts.",
    "wear": {
     "RANGED": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "zorya",
@@ -7158,7 +7236,8 @@
    "tip": "Chance based on a team of two. Alone it is twice as high per raid. It uses astral and nature runes.",
    "wear": {
     "MAGIC": 85
-   }
+   },
+   "phase": 4
   },
   {
    "id": "zeal",
@@ -7186,7 +7265,8 @@
    },
    "varbits": [
     16578
-   ]
+   ],
+   "phase": 4
   },
   {
    "id": "rondache",
@@ -7208,7 +7288,8 @@
    "tip": "Chance based on a team of two. Alone it is twice as high per raid.",
    "wear": {
     "DEFENCE": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "ward",
@@ -7234,7 +7315,8 @@
     "DEFENCE": 80,
     "MAGIC": 80,
     "PRAYER": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "ultor",
@@ -7260,7 +7342,8 @@
    "skills": {
     "MAGIC": 90,
     "CRAFTING": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "magus",
@@ -7286,7 +7369,8 @@
    "skills": {
     "MAGIC": 90,
     "CRAFTING": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "venator-ring",
@@ -7311,7 +7395,8 @@
    "skills": {
     "MAGIC": 90,
     "CRAFTING": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "bellator",
@@ -7336,7 +7421,8 @@
    "skills": {
     "MAGIC": 90,
     "CRAFTING": 80
-   }
+   },
+   "phase": 4
   },
   {
    "id": "oathplate",
@@ -7374,7 +7460,8 @@
    "wear": {
     "DEFENCE": 78
    },
-   "tip": "These chances are for a solo kill; in a duo they are about half. You can also make a piece from 450 oathplate shards with 83 Smithing."
+   "tip": "These chances are for a solo kill; in a duo they are about half. You can also make a piece from 450 oathplate shards with 83 Smithing.",
+   "phase": 4
   },
   {
    "id": "ayak",
@@ -7401,7 +7488,8 @@
    "tip": "Chance per run up to delve 8. Every deeper delve adds a chance of 1 in 540.",
    "wear": {
     "MAGIC": 83
-   }
+   },
+   "phase": 4
   },
   {
    "id": "diary-ardougne-hard",
@@ -7438,7 +7526,8 @@
    ],
    "varbits": [
     4460
-   ]
+   ],
+   "phase": 3
   },
   {
    "id": "diary-ardougne-elite",
@@ -7471,7 +7560,8 @@
    "needs": [
     "diary-ardougne-hard"
    ],
-   "tip": "Also needs a salve amulet imbued at Nightmare Zone."
+   "tip": "Also needs a salve amulet imbued at Nightmare Zone.",
+   "phase": 4
   },
   {
    "id": "diary-desert-hard",
@@ -7512,7 +7602,8 @@
    "varbits": [
     4485
    ],
-   "tip": "Also needs a Kalphite Queen kill and a Slayer helmet."
+   "tip": "Also needs a Kalphite Queen kill and a Slayer helmet.",
+   "phase": 3
   },
   {
    "id": "diary-desert-elite",
@@ -7543,7 +7634,8 @@
    "needs": [
     "diary-desert-hard"
    ],
-   "tip": "Also needs the Kalphite Queen's head, mounted in your house."
+   "tip": "Also needs the Kalphite Queen's head, mounted in your house.",
+   "phase": 4
   },
   {
    "id": "diary-falador-hard",
@@ -7578,7 +7670,8 @@
    "varbits": [
     4464
    ],
-   "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill and a prospector helmet."
+   "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill and a prospector helmet.",
+   "phase": 3
   },
   {
    "id": "diary-falador-elite",
@@ -7606,7 +7699,8 @@
    "needs": [
     "diary-falador-hard"
    ],
-   "tip": "Also needs a skillcape or the quest cape, and the rank of White Knight Master."
+   "tip": "Also needs a skillcape or the quest cape, and the rank of White Knight Master.",
+   "phase": 4
   },
   {
    "id": "diary-fremennik-hard",
@@ -7646,7 +7740,8 @@
    ],
    "varbits": [
     4493
-   ]
+   ],
+   "phase": 3
   },
   {
    "id": "diary-fremennik-elite",
@@ -7677,7 +7772,8 @@
    "needs": [
     "diary-fremennik-hard"
    ],
-   "tip": "Also needs a kill of every Dagannoth King and of the four God Wars generals."
+   "tip": "Also needs a kill of every Dagannoth King and of the four God Wars generals.",
+   "phase": 4
   },
   {
    "id": "diary-kandarin-hard",
@@ -7719,7 +7815,8 @@
    "varbits": [
     4477
    ],
-   "tip": "Also needs Barbarian Training and a Penance Queen kill in Barbarian Assault."
+   "tip": "Also needs Barbarian Training and a Penance Queen kill in Barbarian Assault.",
+   "phase": 3
   },
   {
    "id": "diary-kandarin-elite",
@@ -7752,7 +7849,8 @@
    "needs": [
     "diary-kandarin-hard"
    ],
-   "tip": "Also needs level 5 in every role of Barbarian Assault."
+   "tip": "Also needs level 5 in every role of Barbarian Assault.",
+   "phase": 4
   },
   {
    "id": "diary-karamja-elite",
@@ -7790,7 +7888,8 @@
    "tip": "Also needs combat level 100 and all easier Karamja tasks.",
    "needs": [
     "fire-cape"
-   ]
+   ],
+   "phase": 4
   },
   {
    "id": "diary-kourend-hard",
@@ -7831,7 +7930,8 @@
    "varbits": [
     7927
    ],
-   "tip": "Also needs a lizardman shaman kill in the Lizardman Temple."
+   "tip": "Also needs a lizardman shaman kill in the Lizardman Temple.",
+   "phase": 3
   },
   {
    "id": "diary-kourend-elite",
@@ -7861,7 +7961,8 @@
    "needs": [
     "diary-kourend-hard"
    ],
-   "tip": "Also needs a Chambers of Xeric raid, a hydra kill and a Skotizo kill."
+   "tip": "Also needs a Chambers of Xeric raid, a hydra kill and a Skotizo kill.",
+   "phase": 4
   },
   {
    "id": "diary-lumbridge-hard",
@@ -7905,7 +8006,8 @@
    "needs": [
     "barrows-gloves",
     "bones-to-peaches"
-   ]
+   ],
+   "phase": 3
   },
   {
    "id": "diary-lumbridge-elite",
@@ -7941,7 +8043,8 @@
    "needs": [
     "diary-lumbridge-hard"
    ],
-   "tip": "Needs every quest in the game, for the quest point cape."
+   "tip": "Needs every quest in the game, for the quest point cape.",
+   "phase": 4
   },
   {
    "id": "diary-morytania-hard",
@@ -7983,7 +8086,8 @@
    ],
    "varbits": [
     4489
-   ]
+   ],
+   "phase": 3
   },
   {
    "id": "diary-morytania-elite",
@@ -8015,7 +8119,8 @@
    "needs": [
     "diary-morytania-hard"
    ],
-   "tip": "Also needs a full Barrows set to wear while you open the chest there."
+   "tip": "Also needs a full Barrows set to wear while you open the chest there.",
+   "phase": 4
   },
   {
    "id": "diary-varrock-hard",
@@ -8055,7 +8160,8 @@
    "varbits": [
     4481
    ],
-   "tip": "Also needs 153 kudos in the Varrock Museum and a skull sceptre."
+   "tip": "Also needs 153 kudos in the Varrock Museum and a skull sceptre.",
+   "phase": 3
   },
   {
    "id": "diary-varrock-elite",
@@ -8085,7 +8191,8 @@
    ],
    "needs": [
     "diary-varrock-hard"
-   ]
+   ],
+   "phase": 4
   },
   {
    "id": "diary-western-hard",
@@ -8125,7 +8232,8 @@
    "varbits": [
     4473
    ],
-   "tip": "Also needs combat level 100, Mourning's End Part I started, the Monkey Ambassador from Recipe for Disaster freed, a Zulrah kill and 300 chompy birds."
+   "tip": "Also needs combat level 100, Mourning's End Part I started, the Monkey Ambassador from Recipe for Disaster freed, a Zulrah kill and 300 chompy birds.",
+   "phase": 3
   },
   {
    "id": "diary-western-elite",
@@ -8156,7 +8264,8 @@
     "diary-western-hard",
     "void"
    ],
-   "tip": "Also needs a Thermonuclear smoke devil kill and 1,000 chompy birds."
+   "tip": "Also needs a Thermonuclear smoke devil kill and 1,000 chompy birds.",
+   "phase": 4
   },
   {
    "id": "void",
@@ -8238,7 +8347,8 @@
     "STRENGTH": 60,
     "DEFENCE": 50,
     "HITPOINTS": 60
-   }
+   },
+   "phase": 2
   },
   {
    "id": "elite-void",
@@ -8284,7 +8394,8 @@
    "needs": [
     "void",
     "diary-western-hard"
-   ]
+   ],
+   "phase": 2
   },
   {
    "id": "pyromancer",
@@ -8758,7 +8869,8 @@
    "wear": {
     "MAGIC": 60
    },
-   "exact": true
+   "exact": true,
+   "phase": 2
   },
   {
    "id": "bones-to-peaches",
@@ -8775,7 +8887,8 @@
    },
    "varbits": [
     1505
-   ]
+   ],
+   "phase": 2
   },
   {
    "id": "graceful",
@@ -8982,7 +9095,8 @@
     2906,
     3537
    ],
-   "tip": "Canifis gives the most marks for a long time: 16 to 18 per hour."
+   "tip": "Canifis gives the most marks for a long time: 16 to 18 per hour.",
+   "phase": 1
   },
   {
    "id": "dragon-scimitar",
@@ -9020,7 +9134,8 @@
    "wear": {
     "ATTACK": 60
    },
-   "exact": true
+   "exact": true,
+   "phase": 1
   },
   {
    "id": "ibans-staff",
@@ -9080,7 +9195,8 @@
     "MAGIC": 50,
     "ATTACK": 50
    },
-   "exact": true
+   "exact": true,
+   "phase": 1
   },
   {
    "id": "avas",
@@ -9143,7 +9259,8 @@
    "map": [
     3093,
     3357
-   ]
+   ],
+   "phase": 1
   },
   {
    "id": "ectophial",
@@ -9166,7 +9283,8 @@
    "where": "You get it after Ghosts Ahoy.",
    "quests": [
     "GHOSTS_AHOY"
-   ]
+   ],
+   "phase": 1
   },
   {
    "id": "fairy-rings",
@@ -9193,7 +9311,8 @@
    ],
    "skills": {
     "CRAFTING": 31
-   }
+   },
+   "phase": 1
   },
   {
    "id": "broader-fletching",
@@ -9219,7 +9338,8 @@
     "ATTACK": 40,
     "STRENGTH": 40,
     "DEFENCE": 40
-   }
+   },
+   "phase": 1
   },
   {
    "id": "bigger-and-badder",
@@ -9241,7 +9361,8 @@
     "STRENGTH": 40,
     "DEFENCE": 40,
     "SLAYER": 50
-   }
+   },
+   "phase": 2
   },
   {
    "id": "broad-bolts",
@@ -9271,7 +9392,8 @@
     "ATTACK": 40,
     "STRENGTH": 40,
     "DEFENCE": 40
-   }
+   },
+   "phase": 1
   }
  ],
  "skills": [
@@ -9384,7 +9506,8 @@
      "until": 75,
      "skills": {
       "PRAYER": 43
-     }
+     },
+     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 60,
@@ -9396,7 +9519,8 @@
      "quest": "PERILOUS_MOONS",
      "skills": {
       "SLAYER": 48
-     }
+     },
+     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 50,
@@ -9525,7 +9649,8 @@
      "until": 75,
      "skills": {
       "PRAYER": 43
-     }
+     },
+     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 60,
@@ -9537,7 +9662,8 @@
      "quest": "PERILOUS_MOONS",
      "skills": {
       "SLAYER": 48
-     }
+     },
+     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 50,
@@ -9666,7 +9792,8 @@
      "until": 75,
      "skills": {
       "PRAYER": 43
-     }
+     },
+     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 60,
@@ -9678,7 +9805,8 @@
      "quest": "PERILOUS_MOONS",
      "skills": {
       "SLAYER": 48
-     }
+     },
+     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 50,
@@ -9883,107 +10011,116 @@
      "mode": "AFK",
      "xp": 0,
      "until": 54,
-     "quest": "CHILDREN_OF_THE_SUN"
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 20,
      "name": "Finding books in the Arceuus Library",
-     "xph": 25000,
+     "xph": 30000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 29,
      "map": [
       1633,
       3807
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 30,
      "name": "Finding books in the Arceuus Library",
-     "xph": 38000,
+     "xph": 45000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 39,
      "map": [
       1633,
       3807
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 40,
      "name": "Finding books in the Arceuus Library",
-     "xph": 50500,
+     "xph": 60000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 49,
      "map": [
       1633,
       3807
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 50,
      "name": "Finding books in the Arceuus Library",
-     "xph": 63000,
+     "xph": 75000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 59,
      "map": [
       1633,
       3807
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 60,
      "name": "Finding books in the Arceuus Library",
-     "xph": 75500,
+     "xph": 90000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
      "map": [
       1633,
       3807
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 70,
      "name": "Finding books in the Arceuus Library",
-     "xph": 88000,
+     "xph": 105000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 79,
      "map": [
       1633,
       3807
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 80,
      "name": "Finding books in the Arceuus Library",
-     "xph": 101000,
+     "xph": 120000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 89,
      "map": [
       1633,
       3807
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 90,
      "name": "Finding books in the Arceuus Library",
-     "xph": 113500,
+     "xph": 135000,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
       1633,
       3807
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 55,
      "name": "High Alchemy",
-     "xph": 65000,
+     "xph": 78000,
      "mode": "AFK",
      "xp": 65,
      "unit": "casts",
@@ -9997,7 +10134,8 @@
        "where": "Guardians of the Rift, or Slayer drops",
        "perHour": 0
       }
-     ]
+     ],
+     "wiki": "Pay-to-play Magic training"
     },
     {
      "level": 70,
@@ -10041,7 +10179,8 @@
        "where": "hill giants, moss giants or other giants",
        "perHour": 250
       }
-     ]
+     ],
+     "wiki": "Ectofuntus"
     },
     {
      "level": 43,
@@ -10064,12 +10203,13 @@
        "where": "dragons, or Vorkath",
        "perHour": 120
       }
-     ]
+     ],
+     "wiki": "Ectofuntus"
     },
     {
      "level": 43,
      "name": "Dragon bones on a gilded altar",
-     "xph": 640000,
+     "xph": 643000,
      "mode": "ACTIVE",
      "xp": 252,
      "materials": [
@@ -10085,7 +10225,8 @@
      ],
      "skills": {
       "CONSTRUCTION": 75
-     }
+     },
+     "wiki": "Prayer training"
     },
     {
      "level": 30,
@@ -10105,7 +10246,8 @@
        "where": "calcified rocks, Hunters' Rumours or the Moons of Peril",
        "perHour": 2000
       }
-     ]
+     ],
+     "wiki": "Prayer training"
     }
    ],
    "milestones": [
@@ -10205,43 +10347,46 @@
     {
      "level": 1,
      "name": "Draynor Village Rooftop Course; The Tourist Trap and The Grand Tree give a lot more",
-     "xph": 10000,
+     "xph": 9500,
      "mode": "AFK",
      "xp": 0,
      "until": 19,
      "map": [
       3103,
       3279
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 20,
      "name": "Al Kharid Rooftop Course",
-     "xph": 12000,
+     "xph": 11500,
      "mode": "AFK",
      "xp": 0,
      "until": 29,
      "map": [
       3272,
       3195
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 30,
      "name": "Varrock Rooftop Course",
-     "xph": 14000,
+     "xph": 12500,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
      "map": [
       3219,
       3414
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 40,
      "name": "Canifis Rooftop Course",
-     "xph": 19700,
+     "xph": 15500,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
@@ -10249,19 +10394,21 @@
      "map": [
       3505,
       3491
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 50,
      "name": "Falador Rooftop Course",
-     "xph": 28000,
+     "xph": 31500,
      "mode": "AFK",
      "xp": 0,
      "until": 59,
      "map": [
       3035,
       3342
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 60,
@@ -10273,60 +10420,50 @@
      "map": [
       2728,
       3488
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 70,
      "name": "Pollnivneach Rooftop Course",
-     "xph": 54000,
+     "xph": 49000,
      "mode": "AFK",
      "xp": 0,
      "until": 79,
      "map": [
       3349,
       2962
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 80,
      "name": "Rellekka Rooftop Course",
-     "xph": 55000,
+     "xph": 51500,
      "mode": "AFK",
      "xp": 0,
      "until": 89,
      "map": [
       2624,
       3677
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 90,
      "name": "Ardougne Rooftop Course",
-     "xph": 64000,
+     "xph": 68000,
      "mode": "AFK",
      "xp": 0,
      "map": [
       2673,
       3298
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 52,
      "name": "Hallowed Sepulchre, first floor",
-     "xph": 35000,
-     "mode": "ACTIVE",
-     "xp": 0,
-     "quest": "SINS_OF_THE_FATHER",
-     "map": [
-      3654,
-      3384
-     ],
-     "source": "sepulchre",
-     "until": 61
-    },
-    {
-     "level": 62,
-     "name": "Hallowed Sepulchre, up to floor 2",
      "xph": 45000,
      "mode": "ACTIVE",
      "xp": 0,
@@ -10336,12 +10473,28 @@
       3384
      ],
      "source": "sepulchre",
-     "until": 71
+     "until": 61,
+     "wiki": "Agility training"
+    },
+    {
+     "level": 62,
+     "name": "Hallowed Sepulchre, up to floor 2",
+     "xph": 56300,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "SINS_OF_THE_FATHER",
+     "map": [
+      3654,
+      3384
+     ],
+     "source": "sepulchre",
+     "until": 71,
+     "wiki": "Agility training"
     },
     {
      "level": 72,
      "name": "Hallowed Sepulchre, up to floor 3",
-     "xph": 67000,
+     "xph": 68900,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "SINS_OF_THE_FATHER",
@@ -10350,12 +10503,13 @@
       3384
      ],
      "source": "sepulchre",
-     "until": 76
+     "until": 76,
+     "wiki": "Agility training"
     },
     {
      "level": 77,
      "name": "Hallowed Sepulchre, up to floor 4",
-     "xph": 77000,
+     "xph": 79700,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "SINS_OF_THE_FATHER",
@@ -10364,12 +10518,13 @@
       3384
      ],
      "source": "sepulchre",
-     "until": 86
+     "until": 86,
+     "wiki": "Agility training"
     },
     {
      "level": 87,
      "name": "Hallowed Sepulchre, all floors",
-     "xph": 94000,
+     "xph": 98500,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "SINS_OF_THE_FATHER",
@@ -10377,7 +10532,8 @@
       3654,
       3384
      ],
-     "source": "sepulchre"
+     "source": "sepulchre",
+     "wiki": "Agility training"
     },
     {
      "level": 30,
@@ -10401,7 +10557,8 @@
      "map": [
       3347,
       2827
-     ]
+     ],
+     "wiki": "Agility Pyramid"
     },
     {
      "level": 60,
@@ -10413,7 +10570,8 @@
      "map": [
       3347,
       2827
-     ]
+     ],
+     "wiki": "Agility Pyramid"
     },
     {
      "level": 67,
@@ -10425,19 +10583,21 @@
      "map": [
       3347,
       2827
-     ]
+     ],
+     "wiki": "Agility Pyramid"
     },
     {
      "level": 75,
      "name": "Agility Pyramid, which also gives a lot of coins",
-     "xph": 42000,
+     "xph": 42100,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 87,
      "map": [
       3347,
       2827
-     ]
+     ],
+     "wiki": "Agility Pyramid"
     },
     {
      "level": 88,
@@ -10448,7 +10608,8 @@
      "map": [
       3347,
       2827
-     ]
+     ],
+     "wiki": "Agility Pyramid"
     },
     {
      "level": 40,
@@ -10485,7 +10646,8 @@
      "map": [
       1648,
       2929
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 62,
@@ -10497,24 +10659,27 @@
      "map": [
       1648,
       2929
-     ]
+     ],
+     "wiki": "Agility training"
     },
     {
      "level": 75,
      "name": "Prifddinas Agility Course",
-     "xph": 59000,
+     "xph": 60000,
      "mode": "AFK",
      "xp": 0,
      "until": 89,
-     "quest": "SONG_OF_THE_ELVES"
+     "quest": "SONG_OF_THE_ELVES",
+     "wiki": "Agility training"
     },
     {
      "level": 90,
      "name": "Prifddinas Agility Course",
-     "xph": 66000,
+     "xph": 65000,
      "mode": "AFK",
      "xp": 0,
-     "quest": "SONG_OF_THE_ELVES"
+     "quest": "SONG_OF_THE_ELVES",
+     "wiki": "Agility training"
     }
    ],
    "milestones": [
@@ -10543,26 +10708,28 @@
     {
      "level": 5,
      "name": "Cake stalls in East Ardougne",
-     "xph": 16000,
+     "xph": 19200,
      "mode": "AFK",
      "xp": 0,
      "until": 24,
      "map": [
       2667,
       3312
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 25,
      "name": "Fruit stalls in Hosidius",
-     "xph": 34000,
+     "xph": 34200,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
      "map": [
       1797,
       3607
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 36,
@@ -10571,7 +10738,8 @@
      "mode": "ACTIVE",
      "xp": 0,
      "until": 44,
-     "quest": "CHILDREN_OF_THE_SUN"
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Thieving training"
     },
     {
      "level": 45,
@@ -10584,7 +10752,8 @@
      "map": [
       3358,
       2990
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 55,
@@ -10597,7 +10766,8 @@
      "map": [
       3358,
       2990
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 65,
@@ -10610,7 +10780,8 @@
      "map": [
       3358,
       2990
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 75,
@@ -10623,7 +10794,8 @@
      "map": [
       3358,
       2990
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 85,
@@ -10635,7 +10807,8 @@
      "map": [
       3358,
       2990
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 49,
@@ -10647,7 +10820,8 @@
      "map": [
       1844,
       3752
-     ]
+     ],
+     "wiki": "Stealing artefacts"
     },
     {
      "level": 55,
@@ -10659,7 +10833,8 @@
      "map": [
       1844,
       3752
-     ]
+     ],
+     "wiki": "Stealing artefacts"
     },
     {
      "level": 65,
@@ -10671,7 +10846,8 @@
      "map": [
       1844,
       3752
-     ]
+     ],
+     "wiki": "Stealing artefacts"
     },
     {
      "level": 75,
@@ -10683,7 +10859,8 @@
      "map": [
       1844,
       3752
-     ]
+     ],
+     "wiki": "Stealing artefacts"
     },
     {
      "level": 85,
@@ -10695,7 +10872,8 @@
      "map": [
       1844,
       3752
-     ]
+     ],
+     "wiki": "Stealing artefacts"
     },
     {
      "level": 95,
@@ -10706,7 +10884,8 @@
      "map": [
       1844,
       3752
-     ]
+     ],
+     "wiki": "Stealing artefacts"
     },
     {
      "level": 50,
@@ -10715,7 +10894,8 @@
      "mode": "AFK",
      "xp": 0,
      "until": 59,
-     "quest": "CHILDREN_OF_THE_SUN"
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Thieving training"
     },
     {
      "level": 60,
@@ -10724,7 +10904,8 @@
      "mode": "AFK",
      "xp": 0,
      "until": 69,
-     "quest": "CHILDREN_OF_THE_SUN"
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Thieving training"
     },
     {
      "level": 70,
@@ -10733,7 +10914,8 @@
      "mode": "AFK",
      "xp": 0,
      "until": 89,
-     "quest": "CHILDREN_OF_THE_SUN"
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Thieving training"
     },
     {
      "level": 90,
@@ -10741,7 +10923,8 @@
      "xph": 100000,
      "mode": "AFK",
      "xp": 0,
-     "quest": "CHILDREN_OF_THE_SUN"
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Thieving training"
     },
     {
      "level": 55,
@@ -10754,7 +10937,8 @@
      "map": [
       2662,
       3305
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 65,
@@ -10767,7 +10951,8 @@
      "map": [
       2662,
       3305
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 75,
@@ -10780,7 +10965,8 @@
      "map": [
       2662,
       3305
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 85,
@@ -10793,7 +10979,8 @@
      "map": [
       2662,
       3305
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 95,
@@ -10805,12 +10992,13 @@
      "map": [
       2662,
       3305
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 71,
      "name": "Pyramid Plunder",
-     "xph": 120000,
+     "xph": 125000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 80,
@@ -10818,7 +11006,8 @@
      "map": [
       3289,
       2784
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 81,
@@ -10831,7 +11020,8 @@
      "map": [
       3289,
       2784
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 91,
@@ -10843,7 +11033,8 @@
      "map": [
       3289,
       2784
-     ]
+     ],
+     "wiki": "Thieving training"
     },
     {
      "level": 82,
@@ -10852,50 +11043,81 @@
      "mode": "AFK",
      "xp": 306.9,
      "quest": "SINS_OF_THE_FATHER",
-     "unit": "successful pickpockets"
+     "unit": "successful pickpockets",
+     "wiki": "Thieving training"
+    },
+    {
+     "level": 50,
+     "name": "Market stalls in Port Roberts",
+     "xph": 83809,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 64,
+     "skills": {
+      "SAILING": 50
+     },
+     "quest": "PANDEMONIUM",
+     "wiki": "Thieving training"
     },
     {
      "level": 65,
      "name": "Market stalls in Port Roberts",
-     "xph": 120000,
+     "xph": 120300,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 74,
+     "skills": {
+      "SAILING": 50
+     },
+     "quest": "PANDEMONIUM",
+     "wiki": "Thieving training"
+    },
+    {
+     "level": 75,
+     "name": "Market stalls in Port Roberts",
+     "xph": 148370,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 81,
      "skills": {
       "SAILING": 50
      },
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Thieving training"
     },
     {
      "level": 82,
      "name": "Market stalls in Port Roberts",
-     "xph": 204000,
+     "xph": 205312,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 86,
      "skills": {
       "SAILING": 50
      },
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Thieving training"
     },
     {
      "level": 87,
      "name": "Market stalls in Port Roberts",
-     "xph": 250000,
+     "xph": 255437,
      "mode": "ACTIVE",
      "xp": 0,
      "skills": {
       "SAILING": 50
      },
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Thieving training"
     },
     {
      "level": 75,
      "name": "Gem stalls in Civitas illa Fortis, while changing worlds",
-     "xph": 150000,
+     "xph": 100000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "CHILDREN_OF_THE_SUN"
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Thieving training"
     }
    ],
    "milestones": [
@@ -10945,7 +11167,8 @@
      "xp": 0,
      "until": 49,
      "quest": "TEMPLE_OF_THE_EYE",
-     "source": "gotr"
+     "source": "gotr",
+     "wiki": "Runecraft training"
     },
     {
      "level": 50,
@@ -10955,7 +11178,8 @@
      "xp": 0,
      "until": 74,
      "quest": "TEMPLE_OF_THE_EYE",
-     "source": "gotr"
+     "source": "gotr",
+     "wiki": "Runecraft training"
     },
     {
      "level": 75,
@@ -10965,7 +11189,8 @@
      "xp": 0,
      "until": 84,
      "quest": "TEMPLE_OF_THE_EYE",
-     "source": "gotr"
+     "source": "gotr",
+     "wiki": "Runecraft training"
     },
     {
      "level": 85,
@@ -10974,7 +11199,8 @@
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "TEMPLE_OF_THE_EYE",
-     "source": "gotr"
+     "source": "gotr",
+     "wiki": "Runecraft training"
     },
     {
      "level": 77,
@@ -10995,7 +11221,7 @@
     {
      "level": 20,
      "name": "Finding books in the Arceuus Library",
-     "xph": 8500,
+     "xph": 10000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 29,
@@ -11007,7 +11233,7 @@
     {
      "level": 30,
      "name": "Finding books in the Arceuus Library",
-     "xph": 12500,
+     "xph": 15000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 39,
@@ -11019,7 +11245,7 @@
     {
      "level": 40,
      "name": "Finding books in the Arceuus Library",
-     "xph": 17000,
+     "xph": 20000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 49,
@@ -11031,7 +11257,7 @@
     {
      "level": 50,
      "name": "Finding books in the Arceuus Library",
-     "xph": 21000,
+     "xph": 25000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 59,
@@ -11043,7 +11269,7 @@
     {
      "level": 60,
      "name": "Finding books in the Arceuus Library",
-     "xph": 25000,
+     "xph": 30000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
@@ -11055,7 +11281,7 @@
     {
      "level": 70,
      "name": "Finding books in the Arceuus Library",
-     "xph": 30000,
+     "xph": 35000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 76,
@@ -11095,7 +11321,7 @@
     {
      "level": 1,
      "name": "Mahogany Homes, Beginner contracts; Daddy's Home gives a quick start",
-     "xph": 42000,
+     "xph": 42500,
      "mode": "ACTIVE",
      "xp": 865,
      "until": 19,
@@ -11124,12 +11350,13 @@
        "where": "your own iron and coal",
        "perHour": 400
       }
-     ]
+     ],
+     "wiki": "Construction training"
     },
     {
      "level": 20,
      "name": "Mahogany Homes, Novice contracts",
-     "xph": 87000,
+     "xph": 87500,
      "mode": "ACTIVE",
      "xp": 1887.4,
      "until": 49,
@@ -11162,7 +11389,8 @@
         10197
        ]
       }
-     ]
+     ],
+     "wiki": "Construction training"
     },
     {
      "level": 50,
@@ -11199,12 +11427,13 @@
       2990,
       3365
      ],
-     "source": "homes"
+     "source": "homes",
+     "wiki": "Construction training"
     },
     {
      "level": 70,
      "name": "Mahogany Homes, Expert contracts",
-     "xph": 197000,
+     "xph": 197500,
      "mode": "ACTIVE",
      "xp": 4373.4,
      "unit": "contracts",
@@ -11236,7 +11465,8 @@
       2990,
       3365
      ],
-     "source": "homes"
+     "source": "homes",
+     "wiki": "Construction training"
     }
    ],
    "milestones": [
@@ -11292,7 +11522,8 @@
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
-     ]
+     ],
+     "wiki": "Crafting training"
     },
     {
      "level": 33,
@@ -11312,7 +11543,8 @@
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
-     ]
+     ],
+     "wiki": "Crafting training"
     },
     {
      "level": 42,
@@ -11332,7 +11564,8 @@
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
-     ]
+     ],
+     "wiki": "Crafting training"
     },
     {
      "level": 46,
@@ -11352,7 +11585,8 @@
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
-     ]
+     ],
+     "wiki": "Crafting training"
     },
     {
      "level": 61,
@@ -11372,7 +11606,8 @@
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
-     ]
+     ],
+     "wiki": "Crafting training"
     },
     {
      "level": 87,
@@ -11390,12 +11625,13 @@
        "where": "sand with seaweed or soda ash from the Trader Crewmembers at the docks, then a furnace",
        "perHour": 700
       }
-     ]
+     ],
+     "wiki": "Crafting training"
     },
     {
      "level": 84,
      "name": "Black d'hide bodies",
-     "xph": 250000,
+     "xph": 434730,
      "mode": "AFK",
      "xp": 258,
      "unit": "bodies",
@@ -11409,7 +11645,8 @@
        "where": "kill black dragons and tan the hides",
        "perHour": 90
       }
-     ]
+     ],
+     "wiki": "Crafting training"
     },
     {
      "level": 60,
@@ -11454,7 +11691,8 @@
       2597,
       2239
      ],
-     "allIn": true
+     "allIn": true,
+     "wiki": "Golemcrafting"
     },
     {
      "level": 61,
@@ -11478,7 +11716,8 @@
      "quest": "LUNAR_DIPLOMACY",
      "skills": {
       "MAGIC": 77
-     }
+     },
+     "wiki": "Crafting training"
     },
     {
      "level": 87,
@@ -11501,7 +11740,8 @@
      "quest": "LUNAR_DIPLOMACY",
      "skills": {
       "MAGIC": 77
-     }
+     },
+     "wiki": "Crafting training"
     },
     {
      "level": 87,
@@ -11536,7 +11776,7 @@
     {
      "level": 1,
      "name": "Arrow shafts from normal logs, made into headless arrows",
-     "xph": 30000,
+     "xph": 24000,
      "mode": "AFK",
      "xp": 20,
      "until": 24,
@@ -11565,9 +11805,9 @@
     {
      "level": 20,
      "name": "Vale Totems with oak logs",
-     "xph": 22500,
+     "xph": 34240,
      "mode": "ACTIVE",
-     "xp": 254.8,
+     "xp": 320.8,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11585,14 +11825,15 @@
       1411,
       3361
      ],
-     "until": 34
+     "until": 34,
+     "wiki": "Fletching training"
     },
     {
      "level": 35,
      "name": "Vale Totems with willow logs",
-     "xph": 55000,
+     "xph": 81195,
      "mode": "ACTIVE",
-     "xp": 634.4,
+     "xp": 761.3,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11610,7 +11851,8 @@
       1411,
       3361
      ],
-     "until": 49
+     "until": 49,
+     "wiki": "Fletching training"
     },
     {
      "level": 25,
@@ -11630,7 +11872,8 @@
        "where": "chop oaks",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 35,
@@ -11650,7 +11893,8 @@
        "where": "chop willows",
        "perHour": 500
       }
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 40,
@@ -11670,7 +11914,8 @@
        "where": "chop willows",
        "perHour": 500
       }
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 50,
@@ -11690,7 +11935,8 @@
        "where": "chop maples",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 55,
@@ -11709,14 +11955,15 @@
        "where": "chop maples",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 50,
      "name": "Vale Totems with maple logs",
-     "xph": 87500,
+     "xph": 128853,
      "mode": "ACTIVE",
-     "xp": 1007.2,
+     "xp": 1208,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11733,14 +11980,15 @@
      "map": [
       1411,
       3361
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 65,
      "name": "Vale Totems with yew logs",
-     "xph": 140000,
+     "xph": 202880,
      "mode": "ACTIVE",
-     "xp": 1635.2,
+     "xp": 1902,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11761,14 +12009,15 @@
      "map": [
       1411,
       3361
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 80,
      "name": "Vale Totems with magic logs",
-     "xph": 265000,
+     "xph": 366592,
      "mode": "ACTIVE",
-     "xp": 3103.6,
+     "xp": 3436.8,
      "quest": "VALE_TOTEMS",
      "unit": "totems at most",
      "materials": [
@@ -11789,12 +12038,13 @@
      "map": [
       1411,
       3361
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 90,
      "name": "Vale Totems with redwood logs",
-     "xph": 325000,
+     "xph": 400000,
      "mode": "ACTIVE",
      "xp": 3787.2,
      "quest": "VALE_TOTEMS",
@@ -11839,7 +12089,8 @@
         3485
        ]
       }
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 85,
@@ -11861,7 +12112,8 @@
         3484
        ]
       }
-     ]
+     ],
+     "wiki": "Fletching training"
     },
     {
      "level": 22,
@@ -11926,7 +12178,8 @@
       }
      ],
      "unlock": "broader-fletching",
-     "until": 54
+     "until": 54,
+     "wiki": "Fletching training"
     },
     {
      "level": 55,
@@ -11957,7 +12210,8 @@
        "shop": "a fishing shop (feathers) and the Ranging Guild (shafts)"
       }
      ],
-     "unlock": "broader-fletching"
+     "unlock": "broader-fletching",
+     "wiki": "Fletching training"
     },
     {
      "level": 55,
@@ -11988,7 +12242,8 @@
        "price": 2,
        "shop": "a fishing shop"
       }
-     ]
+     ],
+     "wiki": "Fletching training"
     }
    ],
    "milestones": [
@@ -12036,7 +12291,8 @@
        "where": "Betty in Port Sarim",
        "perHour": 0
       }
-     ]
+     ],
+     "wiki": "Herblore training"
     },
     {
      "level": 12,
@@ -12067,7 +12323,8 @@
        "where": "hobgoblins, or a flower patch",
        "perHour": 0
       }
-     ]
+     ],
+     "wiki": "Herblore training"
     },
     {
      "level": 26,
@@ -12098,7 +12355,8 @@
        "where": "the Culinaromancer's Chest, or grind chocolate bars",
        "perHour": 0
       }
-     ]
+     ],
+     "wiki": "Herblore training"
     },
     {
      "level": 38,
@@ -12127,7 +12385,8 @@
        "perHour": 0
       }
      ],
-     "quest": "DRUIDIC_RITUAL"
+     "quest": "DRUIDIC_RITUAL",
+     "wiki": "Herblore training"
     },
     {
      "level": 45,
@@ -12157,7 +12416,8 @@
        "where": "Betty in Port Sarim",
        "perHour": 0
       }
-     ]
+     ],
+     "wiki": "Herblore training"
     },
     {
      "level": 55,
@@ -12187,7 +12447,8 @@
        "where": "a flower patch, or Slayer drops",
        "perHour": 0
       }
-     ]
+     ],
+     "wiki": "Herblore training"
     },
     {
      "level": 60,
@@ -12228,7 +12489,8 @@
      "map": [
       1388,
       2920
-     ]
+     ],
+     "wiki": "Mastering Mixology"
     },
     {
      "level": 63,
@@ -12257,7 +12519,8 @@
        "perHour": 0
       }
      ],
-     "quest": "DRUIDIC_RITUAL"
+     "quest": "DRUIDIC_RITUAL",
+     "wiki": "Herblore training"
     },
     {
      "level": 72,
@@ -12287,7 +12550,8 @@
        "where": "a Chaos Temple",
        "perHour": 0
       }
-     ]
+     ],
+     "wiki": "Herblore training"
     },
     {
      "level": 81,
@@ -12316,7 +12580,8 @@
        "perHour": 0
       }
      ],
-     "quest": "DRUIDIC_RITUAL"
+     "quest": "DRUIDIC_RITUAL",
+     "wiki": "Herblore training"
     },
     {
      "level": 38,
@@ -12420,16 +12685,17 @@
     {
      "level": 85,
      "name": "A magic, dragonfruit, calquat and celastrus tree run once a day, with herbs on the way",
-     "xph": 1600000,
+     "xph": 2400000,
      "mode": "QUICK",
      "xp": 215000,
      "unit": "runs",
-     "main": true
+     "main": true,
+     "wiki": "Farming training"
     },
     {
      "level": 34,
      "name": "Tithe Farm in Hosidius",
-     "xph": 25000,
+     "xph": 30500,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 53,
@@ -12441,7 +12707,7 @@
     {
      "level": 54,
      "name": "Tithe Farm in Hosidius",
-     "xph": 57000,
+     "xph": 71200,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 73,
@@ -12453,7 +12719,7 @@
     {
      "level": 74,
      "name": "Tithe Farm in Hosidius",
-     "xph": 95000,
+     "xph": 116900,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
@@ -12511,7 +12777,8 @@
      "quest": "PANDEMONIUM",
      "skills": {
       "CONSTRUCTION": 10
-     }
+     },
+     "wiki": "Hunter training"
     },
     {
      "level": 29,
@@ -12524,7 +12791,8 @@
      "map": [
       3538,
       3447
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 43,
@@ -12536,7 +12804,8 @@
      "map": [
       2373,
       3606
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 57,
@@ -12548,18 +12817,20 @@
      "map": [
       2373,
       3606
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 69,
      "name": "Falconry: dashing kebbits",
-     "xph": 88000,
+     "xph": 85000,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
       2373,
       3606
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 46,
@@ -12590,14 +12861,15 @@
     {
      "level": 72,
      "name": "Hunters' Rumours, Expert",
-     "xph": 140000,
+     "xph": 160000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "CHILDREN_OF_THE_SUN",
      "map": [
       1557,
       3047
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 91,
@@ -12609,12 +12881,13 @@
      "map": [
       1557,
       3047
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 5,
      "name": "Birdhouse run with normal birdhouses",
-     "xph": 17920,
+     "xph": 20160,
      "mode": "QUICK",
      "xp": 112,
      "until": 13,
@@ -12638,12 +12911,13 @@
        "where": "chop normal trees",
        "perHour": 400
       }
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 14,
      "name": "Birdhouse run with oak birdhouses",
-     "xph": 26880,
+     "xph": 30240,
      "mode": "QUICK",
      "xp": 168,
      "until": 23,
@@ -12667,12 +12941,13 @@
        "where": "chop oak trees",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 24,
      "name": "Birdhouse run with willow birdhouses",
-     "xph": 35840,
+     "xph": 40320,
      "mode": "QUICK",
      "xp": 224,
      "until": 33,
@@ -12696,12 +12971,13 @@
        "where": "chop willow trees",
        "perHour": 500
       }
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 34,
      "name": "Birdhouse run with teak birdhouses",
-     "xph": 44800,
+     "xph": 50400,
      "mode": "QUICK",
      "xp": 280,
      "until": 43,
@@ -12725,12 +13001,13 @@
        "where": "chop teak trees",
        "perHour": 400
       }
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 44,
      "name": "Birdhouse run with maple birdhouses",
-     "xph": 59040,
+     "xph": 66420,
      "mode": "QUICK",
      "xp": 369,
      "until": 48,
@@ -12754,12 +13031,13 @@
        "where": "chop maple trees",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Hunter training"
     },
     {
      "level": 49,
      "name": "Birdhouse run with mahogany birdhouses",
-     "xph": 76800,
+     "xph": 86400,
      "mode": "QUICK",
      "xp": 480,
      "quest": "BONE_VOYAGE",
@@ -12782,12 +13060,13 @@
       3766,
       3867
      ],
-     "allIn": true
+     "allIn": true,
+     "wiki": "Hunter training"
     },
     {
      "level": 59,
      "name": "Birdhouse run with yew birdhouses",
-     "xph": 97920,
+     "xph": 110160,
      "mode": "QUICK",
      "xp": 612,
      "quest": "BONE_VOYAGE",
@@ -12814,12 +13093,13 @@
       3766,
       3867
      ],
-     "allIn": true
+     "allIn": true,
+     "wiki": "Hunter training"
     },
     {
      "level": 74,
      "name": "Birdhouse run with magic birdhouses",
-     "xph": 155040,
+     "xph": 174420,
      "mode": "QUICK",
      "xp": 969,
      "quest": "BONE_VOYAGE",
@@ -12846,12 +13126,13 @@
       3766,
       3867
      ],
-     "allIn": true
+     "allIn": true,
+     "wiki": "Hunter training"
     },
     {
      "level": 89,
      "name": "Birdhouse run with redwood birdhouses",
-     "xph": 192000,
+     "xph": 216000,
      "mode": "QUICK",
      "xp": 1200,
      "quest": "BONE_VOYAGE",
@@ -12878,7 +13159,8 @@
       3766,
       3867
      ],
-     "allIn": true
+     "allIn": true,
+     "wiki": "Hunter training"
     },
     {
      "level": 13,
@@ -12894,7 +13176,8 @@
      "xph": 28500,
      "mode": "ACTIVE",
      "xp": 0,
-     "until": 42
+     "until": 42,
+     "wiki": "Hunter training"
     },
     {
      "level": 39,
@@ -12903,18 +13186,38 @@
      "mode": "AFK",
      "xp": 0,
      "until": 42,
-     "quest": "EAGLES_PEAK"
+     "quest": "EAGLES_PEAK",
+     "wiki": "Hunter training"
     },
     {
      "level": 80,
      "name": "Herbiboar on Fossil Island",
-     "xph": 120000,
+     "xph": 137000,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "BONE_VOYAGE",
      "skills": {
       "HERBLORE": 31
-     }
+     },
+     "wiki": "Hunter training"
+    },
+    {
+     "level": 60,
+     "until": 66,
+     "name": "Red salamanders near the Ourania Altar, with ropes and small fishing nets",
+     "xph": 80000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Hunter training"
+    },
+    {
+     "level": 67,
+     "until": 79,
+     "name": "Red salamanders near the Ourania Altar, with ropes and small fishing nets",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Hunter training"
     }
    ],
    "milestones": []
@@ -12961,13 +13264,14 @@
     {
      "level": 60,
      "name": "Iron ore in the Mining Guild",
-     "xph": 68000,
+     "xph": 75000,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
       3021,
       3339
-     ]
+     ],
+     "wiki": "Mining training"
     },
     {
      "level": 30,
@@ -12980,7 +13284,8 @@
      "map": [
       3060,
       9766
-     ]
+     ],
+     "wiki": "Motherlode Mine"
     },
     {
      "level": 40,
@@ -12993,7 +13298,8 @@
      "map": [
       3060,
       9766
-     ]
+     ],
+     "wiki": "Motherlode Mine"
     },
     {
      "level": 50,
@@ -13006,7 +13312,8 @@
      "map": [
       3060,
       9766
-     ]
+     ],
+     "wiki": "Motherlode Mine"
     },
     {
      "level": 61,
@@ -13019,7 +13326,8 @@
      "map": [
       3060,
       9766
-     ]
+     ],
+     "wiki": "Motherlode Mine"
     },
     {
      "level": 70,
@@ -13032,7 +13340,8 @@
      "map": [
       3060,
       9766
-     ]
+     ],
+     "wiki": "Motherlode Mine"
     },
     {
      "level": 80,
@@ -13045,7 +13354,8 @@
      "map": [
       3060,
       9766
-     ]
+     ],
+     "wiki": "Motherlode Mine"
     },
     {
      "level": 90,
@@ -13057,7 +13367,8 @@
      "map": [
       3060,
       9766
-     ]
+     ],
+     "wiki": "Motherlode Mine"
     },
     {
      "level": 40,
@@ -13068,7 +13379,8 @@
      "until": 49,
      "quest": "SHILO_VILLAGE",
      "varbit": 3599,
-     "after": "the medium Karamja Diary"
+     "after": "the medium Karamja Diary",
+     "wiki": "Mining training"
     },
     {
      "level": 50,
@@ -13079,7 +13391,8 @@
      "until": 59,
      "quest": "SHILO_VILLAGE",
      "varbit": 3599,
-     "after": "the medium Karamja Diary"
+     "after": "the medium Karamja Diary",
+     "wiki": "Mining training"
     },
     {
      "level": 60,
@@ -13090,7 +13403,8 @@
      "until": 69,
      "quest": "SHILO_VILLAGE",
      "varbit": 3599,
-     "after": "the medium Karamja Diary"
+     "after": "the medium Karamja Diary",
+     "wiki": "Mining training"
     },
     {
      "level": 70,
@@ -13101,7 +13415,8 @@
      "until": 79,
      "quest": "SHILO_VILLAGE",
      "varbit": 3599,
-     "after": "the medium Karamja Diary"
+     "after": "the medium Karamja Diary",
+     "wiki": "Mining training"
     },
     {
      "level": 80,
@@ -13112,7 +13427,8 @@
      "until": 89,
      "quest": "SHILO_VILLAGE",
      "varbit": 3599,
-     "after": "the medium Karamja Diary"
+     "after": "the medium Karamja Diary",
+     "wiki": "Mining training"
     },
     {
      "level": 90,
@@ -13122,7 +13438,8 @@
      "xp": 0,
      "quest": "SHILO_VILLAGE",
      "varbit": 3599,
-     "after": "the medium Karamja Diary"
+     "after": "the medium Karamja Diary",
+     "wiki": "Mining training"
     },
     {
      "level": 41,
@@ -13140,7 +13457,8 @@
      "mode": "AFK",
      "xp": 0,
      "until": 59,
-     "quest": "PERILOUS_MOONS"
+     "quest": "PERILOUS_MOONS",
+     "wiki": "Mining training"
     },
     {
      "level": 60,
@@ -13149,7 +13467,8 @@
      "mode": "AFK",
      "xp": 0,
      "until": 69,
-     "quest": "PERILOUS_MOONS"
+     "quest": "PERILOUS_MOONS",
+     "wiki": "Mining training"
     },
     {
      "level": 70,
@@ -13158,7 +13477,8 @@
      "mode": "AFK",
      "xp": 0,
      "until": 79,
-     "quest": "PERILOUS_MOONS"
+     "quest": "PERILOUS_MOONS",
+     "wiki": "Mining training"
     },
     {
      "level": 80,
@@ -13167,7 +13487,8 @@
      "mode": "AFK",
      "xp": 0,
      "until": 89,
-     "quest": "PERILOUS_MOONS"
+     "quest": "PERILOUS_MOONS",
+     "wiki": "Mining training"
     },
     {
      "level": 90,
@@ -13175,7 +13496,8 @@
      "xph": 44000,
      "mode": "AFK",
      "xp": 0,
-     "quest": "PERILOUS_MOONS"
+     "quest": "PERILOUS_MOONS",
+     "wiki": "Mining training"
     },
     {
      "level": 50,
@@ -13184,16 +13506,18 @@
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
-     "quest": "BONE_VOYAGE"
+     "quest": "BONE_VOYAGE",
+     "wiki": "Volcanic Mine"
     },
     {
      "level": 70,
      "name": "Volcanic Mine",
-     "xph": 64000,
+     "xph": 64200,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 79,
-     "quest": "BONE_VOYAGE"
+     "quest": "BONE_VOYAGE",
+     "wiki": "Mining training"
     },
     {
      "level": 80,
@@ -13202,15 +13526,17 @@
      "mode": "ACTIVE",
      "xp": 0,
      "until": 89,
-     "quest": "BONE_VOYAGE"
+     "quest": "BONE_VOYAGE",
+     "wiki": "Mining training"
     },
     {
      "level": 90,
      "name": "Volcanic Mine",
-     "xph": 75000,
+     "xph": 74700,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "BONE_VOYAGE"
+     "quest": "BONE_VOYAGE",
+     "wiki": "Mining training"
     },
     {
      "level": 10,
@@ -13231,24 +13557,27 @@
     {
      "level": 60,
      "name": "Shooting stars",
-     "xph": 24000,
+     "xph": 23500,
      "mode": "AFK",
      "xp": 0,
-     "until": 79
+     "until": 79,
+     "wiki": "Mining training"
     },
     {
      "level": 80,
      "name": "Shooting stars",
-     "xph": 26000,
+     "xph": 25900,
      "mode": "AFK",
-     "xp": 0
+     "xp": 0,
+     "wiki": "Mining training"
     },
     {
      "level": 92,
      "name": "Amethyst",
      "xph": 20000,
      "mode": "AFK",
-     "xp": 0
+     "xp": 0,
+     "wiki": "Mining training"
     },
     {
      "level": 70,
@@ -13256,7 +13585,8 @@
      "xph": 50000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "SONG_OF_THE_ELVES"
+     "quest": "SONG_OF_THE_ELVES",
+     "wiki": "Zalcano/Strategies"
     }
    ],
    "milestones": [
@@ -13288,7 +13618,7 @@
     {
      "level": 15,
      "name": "Giants' Foundry, bronze and iron",
-     "xph": 56000,
+     "xph": 56290,
      "mode": "ACTIVE",
      "xp": 5100,
      "until": 29,
@@ -13322,12 +13652,13 @@
        "price": 25,
        "shop": "Ordan at the Blast Furnace, as ore to smelt"
       }
-     ]
+     ],
+     "wiki": "Ironman Guide/Smithing"
     },
     {
      "level": 30,
      "name": "Giants' Foundry, iron and steel",
-     "xph": 84000,
+     "xph": 84430,
      "mode": "ACTIVE",
      "xp": 7600,
      "until": 49,
@@ -13361,12 +13692,13 @@
        "price": 92,
        "shop": "Ordan at the Blast Furnace, as ore to smelt"
       }
-     ]
+     ],
+     "wiki": "Ironman Guide/Smithing"
     },
     {
      "level": 50,
      "name": "Giants' Foundry, steel and mithril",
-     "xph": 117000,
+     "xph": 116980,
      "mode": "ACTIVE",
      "xp": 9000,
      "until": 69,
@@ -13400,12 +13732,13 @@
        "price": 377,
        "shop": "Ordan at the Blast Furnace, as ore to smelt"
       }
-     ]
+     ],
+     "wiki": "Ironman Guide/Smithing"
     },
     {
      "level": 70,
      "name": "Giants' Foundry, mithril and adamant",
-     "xph": 146000,
+     "xph": 145860,
      "mode": "ACTIVE",
      "xp": 13278,
      "quest": "SLEEPING_GIANTS",
@@ -13440,12 +13773,13 @@
       3361,
       3149
      ],
-     "source": "foundry"
+     "source": "foundry",
+     "wiki": "Ironman Guide/Smithing"
     },
     {
      "level": 85,
      "name": "Giants' Foundry, adamant and rune",
-     "xph": 172000,
+     "xph": 172520,
      "mode": "ACTIVE",
      "xp": 17058,
      "quest": "SLEEPING_GIANTS",
@@ -13482,7 +13816,8 @@
       3361,
       3149
      ],
-     "source": "foundry"
+     "source": "foundry",
+     "wiki": "Ironman Guide/Smithing"
     },
     {
      "level": 30,
@@ -13518,7 +13853,8 @@
        "price": 67,
        "shop": "Ordan at the Blast Furnace"
       }
-     ]
+     ],
+     "wiki": "Smithing training"
     },
     {
      "level": 40,
@@ -13544,7 +13880,8 @@
        "price": 225,
        "shop": "Ordan at the Blast Furnace"
       }
-     ]
+     ],
+     "wiki": "Ironman Guide/Smithing"
     }
    ],
    "milestones": [
@@ -13585,7 +13922,8 @@
      "map": [
       3105,
       3431
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 30,
@@ -13597,7 +13935,8 @@
      "map": [
       3105,
       3431
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 40,
@@ -13609,7 +13948,8 @@
      "map": [
       3105,
       3431
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 50,
@@ -13621,7 +13961,8 @@
      "map": [
       3105,
       3431
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 48,
@@ -13637,7 +13978,8 @@
      "map": [
       2499,
       3508
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 58,
@@ -13652,7 +13994,8 @@
      "map": [
       2499,
       3508
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 70,
@@ -13668,7 +14011,8 @@
      "map": [
       2499,
       3508
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 80,
@@ -13684,7 +14028,8 @@
      "map": [
       2499,
       3508
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 90,
@@ -13699,7 +14044,8 @@
      "map": [
       2499,
       3508
-     ]
+     ],
+     "wiki": "Fishing training"
     },
     {
      "level": 35,
@@ -13708,7 +14054,8 @@
      "mode": "ACTIVE",
      "xp": 0,
      "until": 49,
-     "source": "tempoross"
+     "source": "tempoross",
+     "wiki": "Fishing training"
     },
     {
      "level": 50,
@@ -13726,7 +14073,8 @@
      "mode": "ACTIVE",
      "xp": 0,
      "until": 79,
-     "source": "tempoross"
+     "source": "tempoross",
+     "wiki": "Fishing training"
     },
     {
      "level": 80,
@@ -13735,7 +14083,8 @@
      "mode": "ACTIVE",
      "xp": 0,
      "until": 89,
-     "source": "tempoross"
+     "source": "tempoross",
+     "wiki": "Fishing training"
     },
     {
      "level": 90,
@@ -13743,83 +14092,91 @@
      "xph": 68000,
      "mode": "ACTIVE",
      "xp": 0,
-     "source": "tempoross"
+     "source": "tempoross",
+     "wiki": "Fishing training"
     },
     {
      "level": 47,
      "name": "Drift net fishing on Fossil Island, with Hunter XP",
-     "xph": 50000,
+     "xph": 53130,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 54,
      "quest": "BONE_VOYAGE",
      "skills": {
       "HUNTER": 44
-     }
+     },
+     "wiki": "Fishing training"
     },
     {
      "level": 55,
      "name": "Drift net fishing on Fossil Island, with Hunter XP",
-     "xph": 64000,
+     "xph": 64745,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 59,
      "quest": "BONE_VOYAGE",
      "skills": {
       "HUNTER": 44
-     }
+     },
+     "wiki": "Fishing training"
     },
     {
      "level": 60,
      "name": "Drift net fishing on Fossil Island, with Hunter XP",
-     "xph": 72000,
+     "xph": 72450,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
      "quest": "BONE_VOYAGE",
      "skills": {
       "HUNTER": 44
-     }
+     },
+     "wiki": "Fishing training"
     },
     {
      "level": 70,
      "name": "Drift net fishing on Fossil Island, with Hunter XP",
-     "xph": 88000,
+     "xph": 88550,
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "BONE_VOYAGE",
      "skills": {
       "HUNTER": 44
-     }
+     },
+     "wiki": "Fishing training"
     },
     {
      "level": 65,
      "name": "Karambwans",
-     "xph": 24000,
+     "xph": 29000,
      "mode": "AFK",
      "xp": 50,
      "until": 79,
      "unit": "karambwans",
-     "quest": "TAI_BWO_WANNAI_TRIO"
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "wiki": "Fishing training"
     },
     {
      "level": 80,
      "name": "Karambwans",
-     "xph": 29000,
+     "xph": 34900,
      "mode": "AFK",
      "xp": 50,
      "until": 89,
      "unit": "karambwans",
-     "quest": "TAI_BWO_WANNAI_TRIO"
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "wiki": "Fishing training"
     },
     {
      "level": 90,
      "name": "Karambwans",
-     "xph": 32000,
+     "xph": 38700,
      "mode": "AFK",
      "xp": 50,
      "unit": "karambwans",
-     "quest": "TAI_BWO_WANNAI_TRIO"
+     "quest": "TAI_BWO_WANNAI_TRIO",
+     "wiki": "Fishing training"
     },
     {
      "level": 78,
@@ -13828,7 +14185,8 @@
      "mode": "AFK",
      "xp": 0,
      "until": 89,
-     "quest": "THE_BLOOD_MOON_RISES"
+     "quest": "THE_BLOOD_MOON_RISES",
+     "wiki": "Fishing training"
     },
     {
      "level": 90,
@@ -13836,7 +14194,8 @@
      "xph": 122000,
      "mode": "AFK",
      "xp": 0,
-     "quest": "THE_BLOOD_MOON_RISES"
+     "quest": "THE_BLOOD_MOON_RISES",
+     "wiki": "Fishing training"
     },
     {
      "level": 82,
@@ -13845,15 +14204,17 @@
      "mode": "AFK",
      "xp": 0,
      "until": 89,
-     "quest": "FISHING_CONTEST"
+     "quest": "FISHING_CONTEST",
+     "wiki": "Fishing training"
     },
     {
      "level": 90,
      "name": "Minnows, traded for sharks, in the full Angler's outfit",
-     "xph": 48000,
+     "xph": 45000,
      "mode": "AFK",
      "xp": 0,
-     "quest": "FISHING_CONTEST"
+     "quest": "FISHING_CONTEST",
+     "wiki": "Fishing training"
     }
    ],
    "milestones": []
@@ -13952,7 +14313,7 @@
     {
      "level": 40,
      "name": "Lobsters",
-     "xph": 110000,
+     "xph": 120000,
      "mode": "AFK",
      "xp": 120,
      "until": 64,
@@ -13967,7 +14328,8 @@
        "where": "your fishing training",
        "perHour": 180
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 40,
@@ -14021,7 +14383,8 @@
        "where": "fish them near Tai Bwo Wannai",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 40,
@@ -14042,7 +14405,8 @@
        "where": "fish them near Tai Bwo Wannai",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 50,
@@ -14063,7 +14427,8 @@
        "where": "fish them near Tai Bwo Wannai",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 60,
@@ -14084,7 +14449,8 @@
        "where": "fish them near Tai Bwo Wannai",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 70,
@@ -14105,7 +14471,8 @@
        "where": "fish them near Tai Bwo Wannai",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 80,
@@ -14126,7 +14493,8 @@
        "where": "fish them near Tai Bwo Wannai",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 90,
@@ -14146,7 +14514,8 @@
        "where": "fish them near Tai Bwo Wannai",
        "perHour": 450
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 65,
@@ -14176,12 +14545,13 @@
        "where": "the Vinery in Hosidius, the Culinaromancer's Chest, Zulrah or Vorkath",
        "perHour": 400
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     },
     {
      "level": 80,
      "name": "Sharks",
-     "xph": 210000,
+     "xph": 280000,
      "mode": "AFK",
      "xp": 210,
      "materials": [
@@ -14198,7 +14568,8 @@
         3390
        ]
       }
-     ]
+     ],
+     "wiki": "Cooking training"
     }
    ],
    "milestones": []
@@ -14241,7 +14612,7 @@
     {
      "level": 50,
      "name": "Wintertodt",
-     "xph": 177000,
+     "xph": 161000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 59,
@@ -14249,12 +14620,13 @@
      "map": [
       1624,
       3938
-     ]
+     ],
+     "wiki": "Firemaking training"
     },
     {
      "level": 60,
      "name": "Wintertodt",
-     "xph": 212000,
+     "xph": 193000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 69,
@@ -14262,12 +14634,13 @@
      "map": [
       1624,
       3938
-     ]
+     ],
+     "wiki": "Firemaking training"
     },
     {
      "level": 70,
      "name": "Wintertodt",
-     "xph": 247000,
+     "xph": 226000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 79,
@@ -14275,12 +14648,13 @@
      "map": [
       1624,
       3938
-     ]
+     ],
+     "wiki": "Firemaking training"
     },
     {
      "level": 80,
      "name": "Wintertodt",
-     "xph": 283000,
+     "xph": 258000,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 89,
@@ -14288,19 +14662,21 @@
      "map": [
       1624,
       3938
-     ]
+     ],
+     "wiki": "Firemaking training"
     },
     {
      "level": 90,
      "name": "Wintertodt",
-     "xph": 318000,
+     "xph": 290000,
      "mode": "ACTIVE",
      "xp": 0,
      "source": "wintertodt",
      "map": [
       1624,
       3938
-     ]
+     ],
+     "wiki": "Firemaking training"
     }
    ],
    "milestones": []
@@ -14342,7 +14718,8 @@
      "map": [
       2334,
       3048
-     ]
+     ],
+     "wiki": "Woodcutting training"
     },
     {
      "level": 41,
@@ -14354,7 +14731,8 @@
      "map": [
       2334,
       3048
-     ]
+     ],
+     "wiki": "Woodcutting training"
     },
     {
      "level": 50,
@@ -14366,7 +14744,8 @@
      "map": [
       2334,
       3048
-     ]
+     ],
+     "wiki": "Woodcutting training"
     },
     {
      "level": 61,
@@ -14378,7 +14757,8 @@
      "map": [
       2334,
       3048
-     ]
+     ],
+     "wiki": "Woodcutting training"
     },
     {
      "level": 71,
@@ -14390,7 +14770,8 @@
      "map": [
       2334,
       3048
-     ]
+     ],
+     "wiki": "Woodcutting training"
     },
     {
      "level": 80,
@@ -14402,7 +14783,8 @@
      "map": [
       2334,
       3048
-     ]
+     ],
+     "wiki": "Woodcutting training"
     },
     {
      "level": 90,
@@ -14413,7 +14795,8 @@
      "map": [
       2334,
       3048
-     ]
+     ],
+     "wiki": "Woodcutting training"
     },
     {
      "level": 60,
@@ -14426,47 +14809,52 @@
     {
      "level": 65,
      "name": "Sulliusceps on Fossil Island",
-     "xph": 80000,
+     "xph": 82700,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 79,
-     "quest": "BONE_VOYAGE"
+     "quest": "BONE_VOYAGE",
+     "wiki": "Woodcutting training"
     },
     {
      "level": 80,
      "name": "Sulliusceps on Fossil Island",
-     "xph": 90000,
+     "xph": 91600,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 89,
-     "quest": "BONE_VOYAGE"
+     "quest": "BONE_VOYAGE",
+     "wiki": "Woodcutting training"
     },
     {
      "level": 90,
      "name": "Sulliusceps on Fossil Island",
-     "xph": 97000,
+     "xph": 97400,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "BONE_VOYAGE"
+     "quest": "BONE_VOYAGE",
+     "wiki": "Woodcutting training"
     },
     {
      "level": 62,
      "name": "Blisterwood in Darkmeyer",
-     "xph": 60000,
+     "xph": 69000,
      "mode": "AFK",
      "xp": 0,
-     "quest": "SINS_OF_THE_FATHER"
+     "quest": "SINS_OF_THE_FATHER",
+     "wiki": "Woodcutting training"
     },
     {
      "level": 90,
      "name": "Redwoods in the Woodcutting Guild",
-     "xph": 58000,
+     "xph": 57500,
      "mode": "AFK",
      "xp": 0,
      "map": [
       1575,
       3479
-     ]
+     ],
+     "wiki": "Woodcutting training"
     },
     {
      "level": 77,
@@ -14474,7 +14862,8 @@
      "xph": 130000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "THE_BLOOD_MOON_RISES"
+     "quest": "THE_BLOOD_MOON_RISES",
+     "wiki": "Woodcutting training"
     },
     {
      "level": 80,
@@ -14484,7 +14873,8 @@
      "xp": 0,
      "skills": {
       "SAILING": 72
-     }
+     },
+     "wiki": "Woodcutting training"
     }
    ],
    "milestones": []
@@ -14508,52 +14898,58 @@
      "mode": "AFK",
      "xp": 0,
      "until": 25,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 26,
      "name": "Salvaging shipwrecks",
-     "xph": 5000,
+     "xph": 5250,
      "mode": "AFK",
      "xp": 0,
      "until": 34,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 35,
      "name": "Salvaging shipwrecks",
-     "xph": 13000,
+     "xph": 13500,
      "mode": "AFK",
      "xp": 0,
      "until": 52,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 53,
      "name": "Salvaging shipwrecks",
-     "xph": 25000,
+     "xph": 27500,
      "mode": "AFK",
      "xp": 0,
      "until": 63,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 64,
      "name": "Salvaging shipwrecks",
-     "xph": 44000,
+     "xph": 45500,
      "mode": "AFK",
      "xp": 0,
      "until": 72,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 73,
      "name": "Salvaging shipwrecks",
-     "xph": 62000,
+     "xph": 67500,
      "mode": "AFK",
      "xp": 0,
      "until": 79,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 80,
@@ -14562,32 +14958,36 @@
      "mode": "AFK",
      "xp": 0,
      "until": 86,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 87,
      "name": "Salvaging shipwrecks",
-     "xph": 85000,
+     "xph": 87500,
      "mode": "AFK",
      "xp": 0,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 30,
      "name": "Barracuda Trials: The Tempor Tantrum, with an iron helm, oak mast and linen sails",
-     "xph": 22000,
+     "xph": 21938,
      "mode": "ACTIVE",
      "xp": 0,
      "until": 54,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 55,
      "name": "Barracuda Trials: The Jubbly Jive, with a mithril helm and inoculation station",
-     "xph": 80000,
+     "xph": 80905,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 62,
@@ -14596,23 +14996,26 @@
      "mode": "ACTIVE",
      "xp": 0,
      "until": 64,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 65,
      "name": "Courier tasks from Rellekka and Etceteria",
-     "xph": 95000,
+     "xph": 99000,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "PANDEMONIUM"
+     "quest": "PANDEMONIUM",
+     "wiki": "Sailing training"
     },
     {
      "level": 72,
      "name": "Barracuda Trials: The Gwenith Glide, with an adamant keel",
-     "xph": 145000,
+     "xph": 144543,
      "mode": "ACTIVE",
      "xp": 0,
-     "quest": "REGICIDE"
+     "quest": "REGICIDE",
+     "wiki": "Sailing training"
     }
    ],
    "milestones": [

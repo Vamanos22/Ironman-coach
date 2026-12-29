@@ -28,6 +28,11 @@ class Advisor
 	private static final double ON_TASK = 1.6;
 	private static final double OFF_TASK = 0.4;
 	private static final double PINNED = 3;
+	/** What is left of the value of a goal for every phase it is too far ahead. */
+	private static final double LATER = 0.5;
+	/** How much of what other goals want from a skill counts for its nearest level. */
+	private static final double BACKLOG = 0.15;
+	private static final double MOST_BACKLOG = 40;
 	private static final double PER_ADVICE_MISSING = 0.85;
 	/** What an item for training is still worth when the skill is nearly done. */
 	private static final double TRAINED = 0.05;
@@ -62,6 +67,8 @@ class Advisor
 	private static class Demand
 	{
 		double value;
+		/** What goals that need a higher level add up to. */
+		double later;
 		int level;
 		/** True once the player's own goal asked for this level; that one is then the target. */
 		boolean pinned;
@@ -86,6 +93,8 @@ class Advisor
 		final Map<String, Demand> levels = new HashMap<>();
 		final Map<String, Demand> quests = new LinkedHashMap<>();
 		final Map<String, Double> bonus = new HashMap<>();
+		/** The first phase of the game with something left to get. */
+		int phase;
 		final List<Suggestion> ready = new ArrayList<>();
 		final List<Suggestion> locked = new ArrayList<>();
 		final QuestLog log;
@@ -108,6 +117,8 @@ class Advisor
 				work.open.put(goal.id, goal);
 			}
 		}
+
+		work.phase = work.open.values().stream().mapToInt(goal -> goal.phase).filter(phase -> phase > 0).min().orElse(0);
 
 		final List<CoachData.Goal> playable = new ArrayList<>();
 		for (CoachData.Goal goal : work.open.values())
@@ -167,13 +178,14 @@ class Advisor
 		return goal.source == null ? goal.mode : sources.get(goal.source).mode;
 	}
 
-	private static double value(CoachData.Goal goal, PlayerState state)
+	private static double value(CoachData.Goal goal, Work work)
 	{
+		final PlayerState state = work.state;
 		if (key(goal).equals(state.pinned))
 		{
 			return goal.value * PINNED;
 		}
-		return goal.training == null ? goal.value
+		return goal.training == null ? goal.value * (goal.phase == 0 ? 1 : Math.pow(LATER, goal.phase - work.phase))
 			: goal.value * Math.max(TRAINED, 1 - (double) state.xp.getOrDefault(goal.training, 0) / xpFor(99));
 	}
 
@@ -182,7 +194,7 @@ class Advisor
 	{
 		final PlayerState state = work.state;
 		final CoachData.Source source = sources.get(goal.source);
-		final double value = value(goal, state);
+		final double value = value(goal, work);
 		final double passed = value * PASS_ON;
 		final List<String> missing = new ArrayList<>();
 
@@ -370,6 +382,12 @@ class Advisor
 		}
 	}
 
+	/** From 0 for a new account to 1 at an average level of 60. */
+	private static double grown(PlayerState state)
+	{
+		return Math.max(0, Math.min(1, (state.averageLevel() - 10) / 50.0));
+	}
+
 	/** The next quests for an account of this size, with their value. A young account gains the most from them. */
 	private static Map<String, Double> growingPath(Work work)
 	{
@@ -427,6 +445,7 @@ class Advisor
 		// Aim for the nearest level first; later ones follow once it is reached.
 		if (demand.level == 0 || pinned && !demand.pinned || level < demand.level)
 		{
+			demand.later += demand.value;
 			demand.pinned = pinned;
 			demand.level = level;
 			demand.value = 0;
@@ -436,6 +455,10 @@ class Advisor
 		else if (level == demand.level)
 		{
 			demand.add(value, reason);
+		}
+		else
+		{
+			demand.later += value;
 		}
 	}
 
@@ -474,6 +497,7 @@ class Advisor
 			final double kills = kills(goal, left);
 			final Double own = state.pace.get(source.id);
 			s.ownPace = own != null;
+			s.wikiPace = source.wiki != null && goal.hours == 0;
 			if (kills > 0)
 			{
 				final int points = source.pointsPerWin(state);
@@ -505,7 +529,7 @@ class Advisor
 			s.kills = null;
 		}
 
-		s.score = score(value(goal, state) + work.bonus.getOrDefault(goal.id, 0.0), s.hours) * factor;
+		s.score = score(value(goal, work) + work.bonus.getOrDefault(goal.id, 0.0), s.hours) * factor;
 		return s;
 	}
 
@@ -700,7 +724,8 @@ class Advisor
 		if (demand != null && (demand.pinned || demand.value > value || demand.level < target))
 		{
 			target = demand.level;
-			value = demand.value;
+			// A new account starts with quests; what is far away only counts once it has grown.
+			value = demand.value + Math.min(MOST_BACKLOG, BACKLOG * demand.later) * grown(state);
 			why = "Level " + target + " for: " + shortList(demand.reasons) + ".";
 		}
 
@@ -748,6 +773,7 @@ class Advisor
 		s.map = locked ? null : best.name.contains("{master}") ? new SlayerPoints(data, state).master().map : best.map;
 		s.source = best.source;
 		s.hours = hours(best, xpLeft, state);
+		s.wikiPace = best.wiki != null && !gathers(best, xpLeft, state);
 		if (!locked)
 		{
 			addGathering(best, xpLeft, state, s);
@@ -874,13 +900,20 @@ class Advisor
 	private static String rate(CoachData.Method method, int xpLeft, PlayerState state)
 	{
 		final long thousands = Math.round(xpLeft / hours(method, xpLeft, state) / 1000);
+		final boolean gathering = gathers(method, xpLeft, state);
+		return Math.max(1, thousands) + "k XP per hour" + (gathering ? " with gathering" : "") + (gathering || method.wiki == null ? " (estimate)" : "");
+	}
+
+	/** True when a part of the time goes to getting materials; how fast that goes is always an estimate. */
+	private static boolean gathers(CoachData.Method method, int xpLeft, PlayerState state)
+	{
 		final double[] left = toGather(method, xpLeft, state);
 		boolean gathering = method.allIn;
 		for (int i = 0; i < left.length; i++)
 		{
 			gathering |= gatherHours(method.materials.get(i), left[i]) > 0;
 		}
-		return Math.max(1, thousands) + "k XP per hour" + (gathering ? " with gathering" : "");
+		return gathering;
 	}
 
 	/** Tells where the missing materials come from; the first one is the next step when this skill is the goal. */
@@ -899,7 +932,7 @@ class Advisor
 			final String buy = material.price == 0 ? null : "buy from " + material.shop + ", " + number(material.price) + " coins each, "
 				+ number(missing * material.price) + " in total (you have " + number(state.count(Collections.singletonList(COINS))) + ")";
 			final String gather = material.where == null ? null
-				: material.where + (material.perHour > 0 ? ", " + CoachPanel.time(missing / material.perHour) : "");
+				: material.where + (material.perHour > 0 ? ", " + CoachPanel.time(missing / material.perHour) + " (estimate)" : "");
 			s.gathering.add(number(missing) + " " + material.name + ": " + (buy == null ? gather : gather == null ? buy : gather + ". Or " + buy));
 			if (first && s.key.equals(state.pinned))
 			{
