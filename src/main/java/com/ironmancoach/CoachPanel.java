@@ -368,6 +368,7 @@ class CoachPanel extends PluginPanel
 			final List<Suggestion> rest = playable.subList(1, playable.size());
 			addList("ITEMS", rest, Suggestion.Type.ITEM);
 			addList("QUESTS", rest, Suggestion.Type.QUEST);
+			addList("DIARIES", rest, Suggestion.Type.DIARY);
 			addList("SKILLS", rest, Suggestion.Type.SKILL);
 		}
 		addList("NOT READY YET", all, Suggestion.Type.LOCKED);
@@ -598,6 +599,12 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text(s.where, SOFT, NARROW_TEXT));
 		}
+		if (s.type == Suggestion.Type.DIARY)
+		{
+			// The reward tells diaries apart; what to do for them is the same for all, until only that is left.
+			lines.add(text(s.why.substring(0, s.why.indexOf('.') + 1), SOFT, NARROW_TEXT));
+			lines.add(text(s.kills == null ? s.where : s.kills + ".", s.kills == null ? GOOD : Color.WHITE, NARROW_TEXT));
+		}
 		s.materials.forEach(line -> lines.add(text("- " + line, Color.WHITE, NARROW_TEXT)));
 		if (!s.also.isEmpty() && s.type == Suggestion.Type.ITEM)
 		{
@@ -669,7 +676,8 @@ class CoachPanel extends PluginPanel
 
 	private static String hideTip(Suggestion s)
 	{
-		return s.level > 0 ? "Hide until level " + s.level : "Already have it, or do not want it";
+		return s.level > 0 ? "Hide until level " + s.level
+			: s.type == Suggestion.Type.DIARY ? "Do not want it. This hides the harder diaries of this region too" : "Already have it, or do not want it";
 	}
 
 	private JPopupMenu menu(Suggestion s)
@@ -1540,6 +1548,10 @@ class CoachPanel extends PluginPanel
 		if (now.quests > 0)
 		{
 			goal.add(text(now.quests + (now.quests == 1 ? " quest" : " quests") + " to go.", Color.WHITE, FULL_TEXT - 10));
+		}
+		if (now.tasks != null && !now.done)
+		{
+			goal.add(text(now.tasks + ".", Color.WHITE, FULL_TEXT - 10));
 		}
 		if (now.xp == 0 && now.quests == 0)
 		{

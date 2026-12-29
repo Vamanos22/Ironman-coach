@@ -31,12 +31,22 @@ class QuestLog
 		return state.finishedQuests.contains(quest);
 	}
 
-	/** Every quest that is not finished, in the order that suits a growing account. */
-	List<String> open()
+	/** Every quest, in the order that suits a growing account. */
+	Set<String> all()
 	{
-		final List<String> open = new ArrayList<>(quests.keySet());
-		open.removeIf(this::finished);
-		return open;
+		return quests.keySet();
+	}
+
+	/** True when this quest is started or finished. */
+	boolean isStarted(String quest)
+	{
+		return finished(quest) || state.startedQuests.contains(quest);
+	}
+
+	/** True when this quest is started, or can be: levels only matter further on. */
+	boolean canStart(String quest)
+	{
+		return isStarted(quest) || before(quest).isEmpty() && state.questPoints >= info(quest).points;
 	}
 
 	/** Quests that have to be done right before this one. */

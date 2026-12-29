@@ -217,7 +217,9 @@ class Training
 		if (method.xp > 0 && rest > 0 && method.unit != null
 			&& needs.stream().noneMatch(need -> need.material.amount == 1 && need.material.name.endsWith(method.unit)))
 		{
-			lines.add(Advisor.number(actions()) + " " + method.unit);
+			final long actions = actions();
+			// "1 run", not "1 runs".
+			lines.add(Advisor.number(actions) + " " + (actions == 1 ? method.unit.replaceFirst("(?<!ie|nse)s$", "") : method.unit));
 		}
 		for (Need need : needs)
 		{

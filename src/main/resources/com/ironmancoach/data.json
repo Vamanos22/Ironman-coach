@@ -8640,8 +8640,11 @@
    "wear": {
     "ATTACK": 60
    },
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Outside it, the Kalphite Queen gives one in 400 kills.",
-   "phase": 3
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Without the hard diary you only get in on a boss Slayer task. Outside it, the Kalphite Queen gives one in 400 kills.",
+   "phase": 3,
+   "needs": [
+    "diary-wilderness-hard"
+   ]
   },
   {
    "id": "twinflame",
@@ -8934,8 +8937,11 @@
    "wear": {
     "ATTACK": 75
    },
-   "tip": "This is in the Wilderness: only bring what you can afford to lose. Callisto, Venenatis and Vet'ion give the parts in 1 of 360 kills, but there other players can attack you more easily. Putting it together costs 500,000 coins.",
-   "phase": 4
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Without the hard diary you only get in on a boss Slayer task. Callisto, Venenatis and Vet'ion give the parts in 1 of 360 kills, but there other players can attack you more easily. Putting it together costs 500,000 coins.",
+   "phase": 4,
+   "needs": [
+    "diary-wilderness-hard"
+   ]
   },
   {
    "id": "faceguard",
@@ -9794,782 +9800,6 @@
    "wear": {
     "MAGIC": 83
    },
-   "phase": 5
-  },
-  {
-   "id": "diary-ardougne-hard",
-   "name": "Ardougne Hard Diary",
-   "icon": 19476,
-   "value": 27,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "MAGIC": 66,
-    "THIEVING": 72,
-    "HUNTER": 59,
-    "FARMING": 70,
-    "SMITHING": 68,
-    "CONSTRUCTION": 50,
-    "RUNECRAFT": 65,
-    "AGILITY": 39,
-    "FIREMAKING": 50,
-    "STRENGTH": 38,
-    "RANGED": 21
-   },
-   "quests": [
-    "LEGENDS_QUEST",
-    "MOURNINGS_END_PART_II",
-    "WATCHTOWER",
-    "ENLIGHTENED_JOURNEY",
-    "THE_HAND_IN_THE_SAND",
-    "TOWER_OF_LIFE",
-    "UNDERGROUND_PASS",
-    "MONKEY_MADNESS_I"
-   ],
-   "varbits": [
-    4460
-   ],
-   "phase": 4
-  },
-  {
-   "id": "diary-ardougne-elite",
-   "name": "Ardougne Elite Diary",
-   "icon": 19476,
-   "value": 18,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "FISHING": 81,
-    "COOKING": 91,
-    "THIEVING": 82,
-    "CRAFTING": 10,
-    "SMITHING": 91,
-    "FLETCHING": 69,
-    "FARMING": 85,
-    "AGILITY": 90,
-    "MAGIC": 94
-   },
-   "quests": [
-    "DESERT_TREASURE_I",
-    "HAUNTED_MINE"
-   ],
-   "varbits": [
-    4461
-   ],
-   "needs": [
-    "diary-ardougne-hard"
-   ],
-   "tip": "Also needs a salve amulet imbued at Nightmare Zone.",
-   "phase": 5
-  },
-  {
-   "id": "diary-desert-hard",
-   "name": "Desert Hard Diary",
-   "icon": 19476,
-   "value": 24,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "THIEVING": 65,
-    "MINING": 45,
-    "MAGIC": 68,
-    "AGILITY": 70,
-    "SLAYER": 65,
-    "DEFENCE": 10,
-    "CRAFTING": 55,
-    "ATTACK": 50,
-    "FIREMAKING": 60,
-    "SMITHING": 68,
-    "HUNTER": 47,
-    "CONSTRUCTION": 20,
-    "HERBLORE": 36,
-    "WOODCUTTING": 35
-   },
-   "quests": [
-    "CONTACT",
-    "DESERT_TREASURE_I",
-    "DREAM_MENTOR",
-    "THE_FEUD",
-    "THE_GOLEM",
-    "EAGLES_PEAK",
-    "SPIRITS_OF_THE_ELID",
-    "ENAKHRAS_LAMENT"
-   ],
-   "varbits": [
-    4485
-   ],
-   "tip": "Also needs a Kalphite Queen kill and a Slayer helmet.",
-   "phase": 4
-  },
-  {
-   "id": "diary-desert-elite",
-   "name": "Desert Elite Diary",
-   "icon": 19476,
-   "value": 18,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "COOKING": 85,
-    "MAGIC": 94,
-    "FLETCHING": 95,
-    "CONSTRUCTION": 78,
-    "THIEVING": 91,
-    "PRAYER": 85
-   },
-   "quests": [
-    "DESERT_TREASURE_I",
-    "PRIEST_IN_PERIL",
-    "THE_TOURIST_TRAP"
-   ],
-   "varbits": [
-    4486
-   ],
-   "needs": [
-    "diary-desert-hard"
-   ],
-   "tip": "Also needs the Kalphite Queen's head, mounted in your house.",
-   "phase": 5
-  },
-  {
-   "id": "diary-falador-hard",
-   "name": "Falador Hard Diary",
-   "icon": 19476,
-   "value": 21,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "RUNECRAFT": 56,
-    "PRAYER": 70,
-    "SLAYER": 72,
-    "AGILITY": 50,
-    "MINING": 60,
-    "THIEVING": 50,
-    "DEFENCE": 50,
-    "CONSTRUCTION": 16,
-    "SMITHING": 13
-   },
-   "quests": [
-    "GRIM_TALES",
-    "HEROES_QUEST",
-    "THE_SLUG_MENACE",
-    "DORICS_QUEST",
-    "THE_KNIGHTS_SWORD",
-    "RUNE_MYSTERIES",
-    "SKIPPY_AND_THE_MOGRES"
-   ],
-   "varbits": [
-    4464
-   ],
-   "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill and a prospector helmet.",
-   "phase": 4
-  },
-  {
-   "id": "diary-falador-elite",
-   "name": "Falador Elite Diary",
-   "icon": 19476,
-   "value": 18,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "RUNECRAFT": 88,
-    "FARMING": 91,
-    "WOODCUTTING": 75,
-    "AGILITY": 80,
-    "HERBLORE": 81
-   },
-   "quests": [
-    "WANTED"
-   ],
-   "varbits": [
-    4465
-   ],
-   "needs": [
-    "diary-falador-hard"
-   ],
-   "tip": "Also needs a skillcape or the quest cape, and the rank of White Knight Master.",
-   "phase": 5
-  },
-  {
-   "id": "diary-fremennik-hard",
-   "name": "Fremennik Hard Diary",
-   "icon": 19476,
-   "value": 27,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "MAGIC": 72,
-    "HUNTER": 55,
-    "HERBLORE": 66,
-    "THIEVING": 75,
-    "WOODCUTTING": 56,
-    "MINING": 70,
-    "SMITHING": 60,
-    "CRAFTING": 23,
-    "FIREMAKING": 15,
-    "CONSTRUCTION": 37,
-    "SLAYER": 47,
-    "PRAYER": 43
-   },
-   "quests": [
-    "EADGARS_RUSE",
-    "LUNAR_DIPLOMACY",
-    "THE_FREMENNIK_ISLES",
-    "THRONE_OF_MISCELLANIA",
-    "THE_FREMENNIK_TRIALS",
-    "TROLL_STRONGHOLD",
-    "DEATH_PLATEAU",
-    "EAGLES_PEAK",
-    "BETWEEN_A_ROCK",
-    "HORROR_FROM_THE_DEEP"
-   ],
-   "varbits": [
-    4493
-   ],
-   "phase": 4
-  },
-  {
-   "id": "diary-fremennik-elite",
-   "name": "Fremennik Elite Diary",
-   "icon": 19476,
-   "value": 18,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "RUNECRAFT": 82,
-    "CRAFTING": 80,
-    "AGILITY": 80,
-    "STRENGTH": 70,
-    "HITPOINTS": 70,
-    "RANGED": 70,
-    "SLAYER": 83
-   },
-   "quests": [
-    "LUNAR_DIPLOMACY",
-    "TROLL_STRONGHOLD"
-   ],
-   "varbits": [
-    4494
-   ],
-   "needs": [
-    "diary-fremennik-hard"
-   ],
-   "tip": "Also needs a kill of every Dagannoth King and of the four God Wars generals.",
-   "phase": 5
-  },
-  {
-   "id": "diary-kandarin-hard",
-   "name": "Kandarin Hard Diary",
-   "icon": 19476,
-   "value": 33,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "FISHING": 70,
-    "AGILITY": 60,
-    "STRENGTH": 50,
-    "WOODCUTTING": 60,
-    "FLETCHING": 70,
-    "CRAFTING": 10,
-    "PRAYER": 70,
-    "DEFENCE": 70,
-    "MAGIC": 56,
-    "FIREMAKING": 65,
-    "THIEVING": 53,
-    "CONSTRUCTION": 50,
-    "SMITHING": 75,
-    "FARMING": 26,
-    "COOKING": 43,
-    "HERBLORE": 48,
-    "MINING": 30,
-    "RANGED": 40
-   },
-   "quests": [
-    "KINGS_RANSOM",
-    "TAI_BWO_WANNAI_TRIO",
-    "ALFRED_GRIMHANDS_BARCRAWL",
-    "ELEMENTAL_WORKSHOP_II",
-    "WATERFALL_QUEST"
-   ],
-   "varbits": [
-    4477
-   ],
-   "tip": "Also needs Barbarian Training and a Penance Queen kill in Barbarian Assault.",
-   "phase": 4
-  },
-  {
-   "id": "diary-kandarin-elite",
-   "name": "Kandarin Elite Diary",
-   "icon": 19476,
-   "value": 21,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "FARMING": 79,
-    "FISHING": 76,
-    "COOKING": 80,
-    "HERBLORE": 86,
-    "AGILITY": 60,
-    "SMITHING": 90,
-    "FIREMAKING": 85,
-    "CRAFTING": 85,
-    "MAGIC": 87
-   },
-   "quests": [
-    "FAMILY_CREST",
-    "LUNAR_DIPLOMACY"
-   ],
-   "varbits": [
-    4478
-   ],
-   "needs": [
-    "diary-kandarin-hard"
-   ],
-   "tip": "Also needs level 5 in every role of Barbarian Assault.",
-   "phase": 5
-  },
-  {
-   "id": "diary-karamja-elite",
-   "name": "Karamja Elite Diary",
-   "icon": 19476,
-   "value": 24,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "RUNECRAFT": 91,
-    "FARMING": 72,
-    "HERBLORE": 87,
-    "AGILITY": 53,
-    "MINING": 52,
-    "COOKING": 50,
-    "FISHING": 65,
-    "HUNTER": 41,
-    "WOODCUTTING": 50,
-    "RANGED": 42,
-    "SLAYER": 50,
-    "STRENGTH": 50,
-    "THIEVING": 50
-   },
-   "varbits": [
-    4566
-   ],
-   "quests": [
-    "THE_GRAND_TREE",
-    "SHILO_VILLAGE",
-    "TAI_BWO_WANNAI_TRIO"
-   ],
-   "tip": "Also needs combat level 100 and all easier Karamja tasks.",
-   "needs": [
-    "fire-cape"
-   ],
-   "phase": 5
-  },
-  {
-   "id": "diary-kourend-hard",
-   "name": "Kourend & Kebos Hard Diary",
-   "icon": 19476,
-   "value": 21,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "WOODCUTTING": 60,
-    "SMITHING": 70,
-    "MINING": 65,
-    "FARMING": 74,
-    "THIEVING": 49,
-    "SLAYER": 62,
-    "MAGIC": 66,
-    "CONSTRUCTION": 25,
-    "FISHING": 43,
-    "HERBLORE": 12,
-    "AGILITY": 49,
-    "CRAFTING": 30,
-    "FIREMAKING": 50,
-    "HUNTER": 53
-   },
-   "quests": [
-    "DREAM_MENTOR",
-    "DRUIDIC_RITUAL",
-    "THE_DEPTHS_OF_DESPAIR",
-    "THE_QUEEN_OF_THIEVES",
-    "TALE_OF_THE_RIGHTEOUS",
-    "THE_FORSAKEN_TOWER",
-    "THE_ASCENT_OF_ARCEUUS",
-    "EAGLES_PEAK"
-   ],
-   "varbits": [
-    7927
-   ],
-   "tip": "Also needs a lizardman shaman kill in the Lizardman Temple.",
-   "phase": 4
-  },
-  {
-   "id": "diary-kourend-elite",
-   "name": "Kourend & Kebos Elite Diary",
-   "icon": 19476,
-   "value": 24,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "RUNECRAFT": 77,
-    "MINING": 38,
-    "CRAFTING": 38,
-    "WOODCUTTING": 90,
-    "FISHING": 82,
-    "COOKING": 84,
-    "SLAYER": 95,
-    "MAGIC": 90,
-    "FARMING": 85,
-    "FLETCHING": 40
-   },
-   "varbits": [
-    7928
-   ],
-   "needs": [
-    "diary-kourend-hard"
-   ],
-   "tip": "Also needs a Chambers of Xeric raid, a hydra kill and a Skotizo kill.",
-   "phase": 5
-  },
-  {
-   "id": "diary-lumbridge-hard",
-   "name": "Lumbridge & Draynor Hard Diary",
-   "icon": 19476,
-   "value": 21,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "MAGIC": 60,
-    "AGILITY": 46,
-    "RUNECRAFT": 59,
-    "WOODCUTTING": 57,
-    "FARMING": 63,
-    "FIREMAKING": 65,
-    "PRAYER": 52,
-    "CRAFTING": 70,
-    "FISHING": 30,
-    "MINING": 15,
-    "SLAYER": 7,
-    "HUNTER": 42,
-    "RANGED": 50,
-    "STRENGTH": 19,
-    "THIEVING": 38
-   },
-   "quests": [
-    "ANOTHER_SLICE_OF_HAM",
-    "LOST_CITY",
-    "RECIPE_FOR_DISASTER",
-    "TEARS_OF_GUTHIX",
-    "RUNE_MYSTERIES",
-    "COOKS_ASSISTANT",
-    "ANIMAL_MAGNETISM"
-   ],
-   "varbits": [
-    4497
-   ],
-   "needs": [
-    "barrows-gloves",
-    "bones-to-peaches"
-   ],
-   "phase": 4
-  },
-  {
-   "id": "diary-lumbridge-elite",
-   "name": "Lumbridge & Draynor Elite Diary",
-   "icon": 19476,
-   "value": 27,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "THIEVING": 78,
-    "AGILITY": 70,
-    "RANGED": 70,
-    "STRENGTH": 70,
-    "WOODCUTTING": 75,
-    "SMITHING": 88,
-    "RUNECRAFT": 76
-   },
-   "quests": [
-    "DEATH_TO_THE_DORGESHUUN",
-    "SONG_OF_THE_ELVES",
-    "DRAGON_SLAYER_II",
-    "MONKEY_MADNESS_II",
-    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE",
-    "WHILE_GUTHIX_SLEEPS",
-    "THE_BLOOD_MOON_RISES"
-   ],
-   "varbits": [
-    4498
-   ],
-   "needs": [
-    "diary-lumbridge-hard"
-   ],
-   "tip": "Needs every quest in the game, for the quest point cape.",
-   "phase": 5
-  },
-  {
-   "id": "diary-morytania-hard",
-   "name": "Morytania Hard Diary",
-   "icon": 19476,
-   "value": 33,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "MAGIC": 66,
-    "CONSTRUCTION": 50,
-    "AGILITY": 71,
-    "FARMING": 53,
-    "WOODCUTTING": 50,
-    "FIREMAKING": 50,
-    "SLAYER": 58,
-    "PRAYER": 70,
-    "DEFENCE": 70,
-    "MINING": 55,
-    "COOKING": 40,
-    "CRAFTING": 15,
-    "HERBLORE": 22,
-    "HUNTER": 29,
-    "SMITHING": 35
-   },
-   "quests": [
-    "CABIN_FEVER",
-    "DESERT_TREASURE_I",
-    "HAUNTED_MINE",
-    "IN_AID_OF_THE_MYREQUE",
-    "KINGS_RANSOM",
-    "NATURE_SPIRIT",
-    "LAIR_OF_TARN_RAZORLOR",
-    "DWARF_CANNON",
-    "GHOSTS_AHOY"
-   ],
-   "varbits": [
-    4489
-   ],
-   "phase": 4
-  },
-  {
-   "id": "diary-morytania-elite",
-   "name": "Morytania Elite Diary",
-   "icon": 19476,
-   "value": 27,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "FISHING": 96,
-    "STRENGTH": 76,
-    "FIREMAKING": 80,
-    "MAGIC": 83,
-    "CRAFTING": 84,
-    "SLAYER": 85,
-    "DEFENCE": 70
-   },
-   "quests": [
-    "IN_AID_OF_THE_MYREQUE",
-    "LUNAR_DIPLOMACY",
-    "SHADES_OF_MORTTON"
-   ],
-   "varbits": [
-    4490
-   ],
-   "needs": [
-    "diary-morytania-hard"
-   ],
-   "tip": "Also needs a full Barrows set to wear while you open the chest there.",
-   "phase": 5
-  },
-  {
-   "id": "diary-varrock-hard",
-   "name": "Varrock Hard Diary",
-   "icon": 19476,
-   "value": 21,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "HUNTER": 69,
-    "WOODCUTTING": 60,
-    "MAGIC": 54,
-    "FIREMAKING": 60,
-    "CONSTRUCTION": 50,
-    "FARMING": 68,
-    "PRAYER": 52,
-    "AGILITY": 51,
-    "CRAFTING": 8,
-    "FISHING": 20,
-    "MINING": 15,
-    "RUNECRAFT": 9,
-    "THIEVING": 5
-   },
-   "quests": [
-    "DESERT_TREASURE_I",
-    "RUNE_MYSTERIES",
-    "GARDEN_OF_TRANQUILLITY",
-    "THE_DIG_SITE",
-    "GERTRUDES_CAT",
-    "TREE_GNOME_VILLAGE",
-    "A_SOULS_BANE",
-    "ENLIGHTENED_JOURNEY"
-   ],
-   "varbits": [
-    4481
-   ],
-   "tip": "Also needs 153 kudos in the Varrock Museum and a skull sceptre.",
-   "phase": 4
-  },
-  {
-   "id": "diary-varrock-elite",
-   "name": "Varrock Elite Diary",
-   "icon": 19476,
-   "value": 21,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "HERBLORE": 90,
-    "MAGIC": 86,
-    "COOKING": 95,
-    "SMITHING": 89,
-    "FLETCHING": 81,
-    "RUNECRAFT": 78
-   },
-   "quests": [
-    "DREAM_MENTOR",
-    "DRUIDIC_RITUAL",
-    "THE_TOURIST_TRAP"
-   ],
-   "varbits": [
-    4482
-   ],
-   "needs": [
-    "diary-varrock-hard"
-   ],
-   "phase": 5
-  },
-  {
-   "id": "diary-western-hard",
-   "name": "Western Provinces Hard Diary",
-   "icon": 19476,
-   "value": 27,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 4,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "RANGED": 70,
-    "AGILITY": 56,
-    "FISHING": 62,
-    "COOKING": 70,
-    "HUNTER": 69,
-    "WOODCUTTING": 50,
-    "FIREMAKING": 50,
-    "MINING": 70,
-    "FARMING": 68,
-    "CONSTRUCTION": 65,
-    "MAGIC": 64,
-    "THIEVING": 75,
-    "FLETCHING": 20
-   },
-   "quests": [
-    "BIG_CHOMPY_BIRD_HUNTING",
-    "MONKEY_MADNESS_I",
-    "REGICIDE",
-    "ROVING_ELVES",
-    "SWAN_SONG",
-    "RUNE_MYSTERIES",
-    "THE_EYES_OF_GLOUPHRIE",
-    "EAGLES_PEAK"
-   ],
-   "varbits": [
-    4473
-   ],
-   "tip": "Also needs combat level 100, Mourning's End Part I started, the Monkey Ambassador from Recipe for Disaster freed, a Zulrah kill and 300 chompy birds.",
-   "phase": 4
-  },
-  {
-   "id": "diary-western-elite",
-   "name": "Western Provinces Elite Diary",
-   "icon": 19476,
-   "value": 24,
-   "why": "Achievement diary with lasting perks.",
-   "hours": 6,
-   "inOrder": false,
-   "mode": "ACTIVE",
-   "where": "Follow the tasks in the achievement diary tab.",
-   "skills": {
-    "FLETCHING": 85,
-    "SLAYER": 93,
-    "FARMING": 75,
-    "AGILITY": 85,
-    "THIEVING": 85
-   },
-   "quests": [
-    "BIG_CHOMPY_BIRD_HUNTING",
-    "MOURNINGS_END_PART_I",
-    "UNDERGROUND_PASS"
-   ],
-   "varbits": [
-    4474
-   ],
-   "needs": [
-    "diary-western-hard",
-    "void"
-   ],
-   "tip": "Also needs a Thermonuclear smoke devil kill and 1,000 chompy birds.",
    "phase": 5
   },
   {
@@ -12112,28 +11342,6 @@
    "phase": 1
   },
   {
-   "id": "ardougne-cloak",
-   "name": "Ardougne cloak 1",
-   "icon": 13121,
-   "value": 35,
-   "why": "Free teleports to the monastery near Ardougne, as often as you like.",
-   "hours": 1,
-   "inOrder": false,
-   "where": "Finish the easy Ardougne Diary.",
-   "varbits": [
-    4458
-   ],
-   "skills": {
-    "THIEVING": 5
-   },
-   "quests": [
-    "RUNE_MYSTERIES",
-    "BIOHAZARD"
-   ],
-   "phase": 1,
-   "mode": "ACTIVE"
-  },
-  {
    "id": "secateurs",
    "name": "Magic secateurs",
    "icon": 7409,
@@ -12350,6 +11558,2207 @@
    "source": "scurrius",
    "training": "STRENGTH",
    "tip": "Each one takes a spine: add it to a rune mace (35 Smithing), a yew shortbow (35 Fletching) or a battlestaff with 1,000 chaos runes (35 Crafting). Without the level, Historian Aldo does it for 50,000 coins."
+  },
+  {
+   "id": "ardougne-cloak",
+   "name": "Ardougne Easy Diary",
+   "icon": 13121,
+   "value": 45,
+   "why": "Ardougne cloak 1, with free teleports to the monastery near Ardougne. You can use them as often as you like. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Ardougne Diary",
+   "varbits": [
+    4499
+   ],
+   "skills": {
+    "THIEVING": 5
+   },
+   "phase": 1,
+   "map": [
+    2574,
+    3323
+   ],
+   "quests": [
+    "RUNE_MYSTERIES",
+    "BIOHAZARD"
+   ],
+   "diary": {
+    "tasks": 10,
+    "complete": 4458,
+    "npc": "Two-pints in the Flying Horse Inn in East Ardougne",
+    "count": 6291,
+    "after": "ENTER_THE_ABYSS"
+   }
+  },
+  {
+   "id": "diary-ardougne-medium",
+   "name": "Ardougne Medium Diary",
+   "icon": 13122,
+   "value": 45,
+   "why": "Ardougne cloak 2, with 3 teleports a day to the farming patches near Ardougne. Pickpocketing in Ardougne works 10% more often, and you get 100 pure essence a day from Wizard Cromperty. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Ardougne Diary",
+   "varbits": [
+    4500
+   ],
+   "skills": {
+    "AGILITY": 39,
+    "FARMING": 31,
+    "FIREMAKING": 50,
+    "MAGIC": 51,
+    "STRENGTH": 38,
+    "RANGED": 21,
+    "THIEVING": 38
+   },
+   "phase": 2,
+   "map": [
+    2574,
+    3323
+   ],
+   "quests": [
+    "ENLIGHTENED_JOURNEY",
+    "THE_HAND_IN_THE_SAND",
+    "TOWER_OF_LIFE",
+    "UNDERGROUND_PASS"
+   ],
+   "started": [
+    "SEA_SLUG",
+    "WATCHTOWER"
+   ],
+   "needs": [
+    "ardougne-cloak",
+    "fairy-rings",
+    "mith-grapple"
+   ],
+   "tip": "Also needs the part of Watchtower with the skavid caves, 11 yew logs for the balloon to Castle Wars, and 200,000 coins to upgrade Iban's staff.",
+   "diary": {
+    "tasks": 12,
+    "complete": 4459,
+    "npc": "Two-pints in the Flying Horse Inn in East Ardougne",
+    "count": 6292,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-ardougne-hard",
+   "name": "Ardougne Hard Diary",
+   "icon": 13123,
+   "value": 27,
+   "why": "Ardougne cloak 3, with 5 teleports a day to the farming patches near Ardougne. Pickpocketing works 10% more often everywhere, and you get 150 pure essence a day. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Ardougne Diary",
+   "varbits": [
+    4501
+   ],
+   "skills": {
+    "CONSTRUCTION": 50,
+    "FARMING": 70,
+    "HUNTER": 59,
+    "MAGIC": 66,
+    "RUNECRAFT": 65,
+    "SMITHING": 68,
+    "THIEVING": 72
+   },
+   "phase": 4,
+   "map": [
+    2574,
+    3323
+   ],
+   "quests": [
+    "LEGENDS_QUEST",
+    "MOURNINGS_END_PART_II",
+    "WATCHTOWER",
+    "MONKEY_MADNESS_I"
+   ],
+   "needs": [
+    "diary-ardougne-medium"
+   ],
+   "diary": {
+    "tasks": 12,
+    "complete": 4460,
+    "npc": "Two-pints in the Flying Horse Inn in East Ardougne",
+    "count": 6293
+   }
+  },
+  {
+   "id": "diary-ardougne-elite",
+   "name": "Ardougne Elite Diary",
+   "icon": 13124,
+   "value": 18,
+   "why": "Ardougne cloak 4, with unlimited teleports to the farming patches near Ardougne. You get 84 buckets of sand in your bank every day (not as an ultimate ironman), and 25% more marks of grace on the course in Ardougne. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 6,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Ardougne Diary",
+   "varbits": [
+    4502
+   ],
+   "skills": {
+    "AGILITY": 90,
+    "COOKING": 91,
+    "CRAFTING": 10,
+    "FARMING": 85,
+    "FISHING": 81,
+    "FLETCHING": 69,
+    "MAGIC": 94,
+    "SMITHING": 91,
+    "THIEVING": 82
+   },
+   "phase": 5,
+   "map": [
+    2574,
+    3323
+   ],
+   "quests": [
+    "DESERT_TREASURE_I",
+    "HAUNTED_MINE"
+   ],
+   "needs": [
+    "diary-ardougne-hard"
+   ],
+   "tip": "Also needs a salve amulet imbued at Nightmare Zone.",
+   "diary": {
+    "tasks": 8,
+    "complete": 4461,
+    "npc": "Two-pints in the Flying Horse Inn in East Ardougne",
+    "count": 6294
+   }
+  },
+  {
+   "id": "diary-desert-easy",
+   "name": "Desert Easy Diary",
+   "icon": 13133,
+   "value": 24,
+   "why": "Desert amulet 1, and your Pharaoh's sceptre holds 10 charges. Goats in the desert drop their horns noted. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Desert Diary",
+   "varbits": [
+    4523
+   ],
+   "skills": {
+    "HUNTER": 5,
+    "THIEVING": 21
+   },
+   "phase": 1,
+   "map": [
+    3303,
+    3124
+   ],
+   "started": [
+    "ICTHLARINS_LITTLE_HELPER"
+   ],
+   "diary": {
+    "tasks": 11,
+    "complete": 4483,
+    "npc": "Jarr at the Shantay Pass",
+    "count": 6295,
+    "after": "ZOGRE_FLESH_EATERS"
+   }
+  },
+  {
+   "id": "diary-desert-medium",
+   "name": "Desert Medium Diary",
+   "icon": 13134,
+   "value": 28,
+   "why": "Desert amulet 2, with a teleport to Nardah once a day. Your Pharaoh's sceptre holds 25 charges. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2.5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Desert Diary",
+   "varbits": [
+    4524
+   ],
+   "skills": {
+    "AGILITY": 30,
+    "CONSTRUCTION": 20,
+    "HERBLORE": 36,
+    "HUNTER": 47,
+    "SLAYER": 22,
+    "THIEVING": 25,
+    "WOODCUTTING": 35
+   },
+   "phase": 2,
+   "map": [
+    3303,
+    3124
+   ],
+   "quests": [
+    "THE_GOLEM",
+    "EAGLES_PEAK",
+    "SPIRITS_OF_THE_ELID",
+    "ENAKHRAS_LAMENT"
+   ],
+   "needs": [
+    "diary-desert-easy"
+   ],
+   "tip": "Also takes a visit to your house in Pollnivneach: moving it there costs 7,500 coins.",
+   "diary": {
+    "tasks": 12,
+    "complete": 4484,
+    "npc": "Jarr at the Shantay Pass",
+    "count": 6296,
+    "after": "AT_FIRST_LIGHT"
+   }
+  },
+  {
+   "id": "diary-desert-hard",
+   "name": "Desert Hard Diary",
+   "icon": 13135,
+   "value": 24,
+   "why": "Desert amulet 3, and magic carpets are free. The ropes in the Kalphite Lair stay where they are, Zahur also cleans noted herbs, and the course in Pollnivneach gives more XP. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Desert Diary",
+   "varbits": [
+    4525
+   ],
+   "skills": {
+    "AGILITY": 70,
+    "ATTACK": 50,
+    "DEFENCE": 10,
+    "FIREMAKING": 60,
+    "MAGIC": 68,
+    "MINING": 45,
+    "SMITHING": 68,
+    "SLAYER": 65,
+    "THIEVING": 65,
+    "CRAFTING": 55
+   },
+   "phase": 4,
+   "map": [
+    3303,
+    3124
+   ],
+   "quests": [
+    "CONTACT",
+    "DREAM_MENTOR",
+    "DESERT_TREASURE_I",
+    "THE_FEUD"
+   ],
+   "needs": [
+    "diary-desert-medium",
+    "slayer-helm"
+   ],
+   "tip": "Also needs a Kalphite Queen kill.",
+   "diary": {
+    "tasks": 10,
+    "complete": 4485,
+    "npc": "Jarr at the Shantay Pass",
+    "count": 6297
+   }
+  },
+  {
+   "id": "diary-desert-elite",
+   "name": "Desert Elite Diary",
+   "icon": 13136,
+   "value": 18,
+   "why": "Desert amulet 4, with unlimited teleports to Nardah and the Kalphite Cave. You no longer feel the heat of the desert while you wear it, and the Shantay Pass is free. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 10,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Desert Diary",
+   "varbits": [
+    4526
+   ],
+   "skills": {
+    "CONSTRUCTION": 78,
+    "COOKING": 85,
+    "FLETCHING": 95,
+    "MAGIC": 94,
+    "PRAYER": 85,
+    "THIEVING": 91
+   },
+   "phase": 5,
+   "map": [
+    3303,
+    3124
+   ],
+   "quests": [
+    "DESERT_TREASURE_I",
+    "PRIEST_IN_PERIL",
+    "THE_TOURIST_TRAP"
+   ],
+   "needs": [
+    "diary-desert-hard"
+   ],
+   "tip": "Also needs the Kalphite Queen's head, mounted in your house. It can take many kills to get one.",
+   "diary": {
+    "tasks": 6,
+    "complete": 4486,
+    "npc": "Jarr at the Shantay Pass",
+    "count": 6298
+   }
+  },
+  {
+   "id": "diary-falador-easy",
+   "name": "Falador Easy Diary",
+   "icon": 13117,
+   "value": 26,
+   "why": "Falador shield 1, which restores a quarter of your prayer once a day. It also opens the shortcut from Burthorpe to the Chaos Temple. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Falador Diary",
+   "varbits": [
+    4503
+   ],
+   "skills": {
+    "AGILITY": 5,
+    "CONSTRUCTION": 16,
+    "MINING": 10,
+    "SMITHING": 13
+   },
+   "phase": 1,
+   "map": [
+    2977,
+    3346
+   ],
+   "quests": [
+    "DORICS_QUEST",
+    "THE_KNIGHTS_SWORD",
+    "RUNE_MYSTERIES"
+   ],
+   "diary": {
+    "tasks": 11,
+    "complete": 4462,
+    "npc": "Sir Rebral in the courtyard of the White Knights' Castle",
+    "count": 6299,
+    "after": "TOWER_OF_LIFE"
+   }
+  },
+  {
+   "id": "diary-falador-medium",
+   "name": "Falador Medium Diary",
+   "icon": 13118,
+   "value": 30,
+   "why": "Falador shield 2, which restores half of your prayer once a day. You get 10% more Farming XP from the patches near Falador, and with 54 Agility a shortcut in the Motherlode Mine. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2.5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Falador Diary",
+   "varbits": [
+    4504
+   ],
+   "skills": {
+    "AGILITY": 42,
+    "CRAFTING": 40,
+    "DEFENCE": 20,
+    "FARMING": 47,
+    "FIREMAKING": 49,
+    "MAGIC": 37,
+    "MINING": 40,
+    "PRAYER": 10,
+    "RANGED": 19,
+    "SLAYER": 32,
+    "STRENGTH": 37,
+    "THIEVING": 40,
+    "WOODCUTTING": 30
+   },
+   "phase": 2,
+   "map": [
+    2977,
+    3346
+   ],
+   "quests": [
+    "SKIPPY_AND_THE_MOGRES",
+    "RECRUITMENT_DRIVE"
+   ],
+   "started": [
+    "RATCATCHERS"
+   ],
+   "needs": [
+    "diary-falador-easy",
+    "mith-grapple"
+   ],
+   "tip": "Also needs a crystal key for the chest in Taverley, and a full set of Initiate armour. The 47 Farming is for the watermelon in the scarecrow; a garden pie helps you get there.",
+   "diary": {
+    "tasks": 14,
+    "complete": 4463,
+    "npc": "Sir Rebral in the courtyard of the White Knights' Castle",
+    "count": 6300,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-falador-hard",
+   "name": "Falador Hard Diary",
+   "icon": 13119,
+   "value": 21,
+   "why": "Falador shield 3, which restores all of your prayer once a day. The Giant Mole drops its loot noted and the shield shows you where it is, and you can use the bank in the Crafting Guild. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Falador Diary",
+   "varbits": [
+    4505
+   ],
+   "skills": {
+    "AGILITY": 50,
+    "DEFENCE": 50,
+    "MINING": 60,
+    "PRAYER": 70,
+    "SLAYER": 72,
+    "THIEVING": 50,
+    "RUNECRAFT": 56
+   },
+   "phase": 4,
+   "map": [
+    2977,
+    3346
+   ],
+   "quests": [
+    "GRIM_TALES",
+    "HEROES_QUEST",
+    "THE_SLUG_MENACE"
+   ],
+   "needs": [
+    "diary-falador-medium"
+   ],
+   "tip": "Also needs a Giant Mole kill, a skeletal wyvern kill, a prospector helmet, and Attack and Strength of 130 together to enter the Warriors' Guild.",
+   "diary": {
+    "tasks": 11,
+    "complete": 4464,
+    "npc": "Sir Rebral in the courtyard of the White Knights' Castle",
+    "count": 6301
+   }
+  },
+  {
+   "id": "diary-falador-elite",
+   "name": "Falador Elite Diary",
+   "icon": 13120,
+   "value": 18,
+   "why": "Falador shield 4, which restores all of your prayer twice a day. The tree patch in Falador never gets diseased, and you can mine amethyst in a second spot. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Falador Diary",
+   "varbits": [
+    4506
+   ],
+   "skills": {
+    "AGILITY": 80,
+    "FARMING": 91,
+    "HERBLORE": 81,
+    "WOODCUTTING": 75,
+    "RUNECRAFT": 88
+   },
+   "phase": 5,
+   "map": [
+    2977,
+    3346
+   ],
+   "quests": [
+    "WANTED"
+   ],
+   "needs": [
+    "diary-falador-hard"
+   ],
+   "tip": "Also needs a skillcape or the quest cape, and the rank of White Knight Master.",
+   "diary": {
+    "tasks": 6,
+    "complete": 4465,
+    "npc": "Sir Rebral in the courtyard of the White Knights' Castle",
+    "count": 6302
+   }
+  },
+  {
+   "id": "diary-fremennik-easy",
+   "name": "Fremennik Easy Diary",
+   "icon": 13129,
+   "value": 26,
+   "why": "Fremennik sea boots 1, with a teleport to Rellekka once a day. You can also put things in your bank at Peer the Seer. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Fremennik Diary",
+   "varbits": [
+    4531
+   ],
+   "skills": {
+    "CRAFTING": 23,
+    "FIREMAKING": 15,
+    "HUNTER": 11,
+    "MINING": 20,
+    "SMITHING": 20,
+    "THIEVING": 5,
+    "WOODCUTTING": 15
+   },
+   "phase": 1,
+   "map": [
+    2658,
+    3627
+   ],
+   "quests": [
+    "THE_FREMENNIK_TRIALS",
+    "DEATH_PLATEAU"
+   ],
+   "started": [
+    "THE_GIANT_DWARF",
+    "TROLL_STRONGHOLD"
+   ],
+   "diary": {
+    "tasks": 10,
+    "complete": 4491,
+    "npc": "Thorodin, south of Rellekka",
+    "count": 6303,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-fremennik-medium",
+   "name": "Fremennik Medium Diary",
+   "icon": 13130,
+   "value": 26,
+   "why": "Fremennik sea boots 2, with 3 teleports to Rellekka a day. Your approval in Miscellania goes up faster. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Fremennik Diary",
+   "varbits": [
+    4532
+   ],
+   "skills": {
+    "CONSTRUCTION": 37,
+    "HUNTER": 35,
+    "MINING": 40,
+    "SLAYER": 47,
+    "THIEVING": 42,
+    "FIREMAKING": 40,
+    "WOODCUTTING": 50
+   },
+   "phase": 2,
+   "map": [
+    2658,
+    3627
+   ],
+   "quests": [
+    "EAGLES_PEAK",
+    "BETWEEN_A_ROCK",
+    "HORROR_FROM_THE_DEEP"
+   ],
+   "started": [
+    "OLAFS_QUEST"
+   ],
+   "needs": [
+    "diary-fremennik-easy",
+    "fairy-rings"
+   ],
+   "tip": "One task goes through the dungeon of Waterbirth Island to the Lighthouse: bring a pet rock, a rune thrownaxe and prayer potions.",
+   "diary": {
+    "tasks": 9,
+    "complete": 4492,
+    "npc": "Thorodin, south of Rellekka",
+    "count": 6304,
+    "after": "MONKEY_MADNESS_II"
+   }
+  },
+  {
+   "id": "diary-fremennik-hard",
+   "name": "Fremennik Hard Diary",
+   "icon": 13131,
+   "value": 27,
+   "why": "Fremennik sea boots 3, with 5 teleports to Rellekka a day. Aviansies drop their adamantite bars noted, and the course in Rellekka gives more XP and marks of grace. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Fremennik Diary",
+   "varbits": [
+    4533
+   ],
+   "skills": {
+    "HERBLORE": 66,
+    "HUNTER": 55,
+    "MAGIC": 72,
+    "MINING": 70,
+    "SMITHING": 60,
+    "THIEVING": 75,
+    "WOODCUTTING": 56
+   },
+   "phase": 4,
+   "map": [
+    2658,
+    3627
+   ],
+   "quests": [
+    "EADGARS_RUSE",
+    "LUNAR_DIPLOMACY",
+    "THE_FREMENNIK_ISLES",
+    "THRONE_OF_MISCELLANIA"
+   ],
+   "started": [
+    "THE_GIANT_DWARF"
+   ],
+   "needs": [
+    "diary-fremennik-medium"
+   ],
+   "tip": "Also needs full approval in Miscellania.",
+   "diary": {
+    "tasks": 9,
+    "complete": 4493,
+    "npc": "Thorodin, south of Rellekka",
+    "count": 6305
+   }
+  },
+  {
+   "id": "diary-fremennik-elite",
+   "name": "Fremennik Elite Diary",
+   "icon": 13132,
+   "value": 18,
+   "why": "Fremennik sea boots 4, with unlimited teleports to Rellekka. Dagannoth bones drop noted, and you no longer need the seal of passage. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 8,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Fremennik Diary",
+   "varbits": [
+    4534
+   ],
+   "skills": {
+    "AGILITY": 80,
+    "CRAFTING": 80,
+    "HITPOINTS": 70,
+    "RANGED": 70,
+    "RUNECRAFT": 82,
+    "SLAYER": 83,
+    "STRENGTH": 70
+   },
+   "phase": 5,
+   "map": [
+    2658,
+    3627
+   ],
+   "quests": [
+    "LUNAR_DIPLOMACY",
+    "TROLL_STRONGHOLD",
+    "THE_FREMENNIK_ISLES"
+   ],
+   "needs": [
+    "diary-fremennik-hard"
+   ],
+   "tip": "Also needs a kill of every Dagannoth King and of the four God Wars generals.",
+   "diary": {
+    "tasks": 6,
+    "complete": 4494,
+    "npc": "Thorodin, south of Rellekka",
+    "count": 6306
+   }
+  },
+  {
+   "id": "diary-kandarin-easy",
+   "name": "Kandarin Easy Diary",
+   "icon": 13137,
+   "value": 32,
+   "why": "Kandarin headgear 1, which works as a light source. The flax keeper makes 30 bow strings a day from your flax, and you get 5% more marks of grace in Seers' Village. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Kandarin Diary",
+   "varbits": [
+    4515
+   ],
+   "skills": {
+    "AGILITY": 20,
+    "FARMING": 13,
+    "FISHING": 16
+   },
+   "phase": 1,
+   "map": [
+    2760,
+    3476
+   ],
+   "started": [
+    "ELEMENTAL_WORKSHOP_I"
+   ],
+   "diary": {
+    "tasks": 11,
+    "complete": 4475,
+    "npc": "the 'Wedge' in front of Camelot Castle",
+    "count": 6307,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-kandarin-medium",
+   "name": "Kandarin Medium Diary",
+   "icon": 13138,
+   "value": 35,
+   "why": "Kandarin headgear 2, and more herbs from the patch in Catherby. You get 60 bow strings a day from your flax, and 10% more marks of grace in Seers' Village. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2.5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Kandarin Diary",
+   "varbits": [
+    4516
+   ],
+   "skills": {
+    "AGILITY": 36,
+    "COOKING": 43,
+    "FARMING": 26,
+    "FISHING": 46,
+    "FLETCHING": 50,
+    "HERBLORE": 48,
+    "MAGIC": 45,
+    "MINING": 30,
+    "RANGED": 40,
+    "STRENGTH": 22,
+    "THIEVING": 47
+   },
+   "phase": 2,
+   "map": [
+    2760,
+    3476
+   ],
+   "quests": [
+    "ALFRED_GRIMHANDS_BARCRAWL",
+    "ELEMENTAL_WORKSHOP_II",
+    "WATERFALL_QUEST"
+   ],
+   "needs": [
+    "diary-kandarin-easy",
+    "fairy-rings",
+    "mith-grapple"
+   ],
+   "tip": "Also needs a wave of Barbarian Assault, which takes other players, and a dusty key for Taverley Dungeon.",
+   "diary": {
+    "tasks": 14,
+    "complete": 4476,
+    "npc": "the 'Wedge' in front of Camelot Castle",
+    "count": 6308,
+    "after": "A_SOULS_BANE"
+   }
+  },
+  {
+   "id": "diary-kandarin-hard",
+   "name": "Kandarin Hard Diary",
+   "icon": 13139,
+   "value": 33,
+   "why": "Kandarin headgear 3, and enchanted bolts work 10% more often. Camelot Teleport can take you to the bank in Seers' Village, where you get 15% more marks of grace. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Kandarin Diary",
+   "varbits": [
+    4517
+   ],
+   "skills": {
+    "AGILITY": 60,
+    "CONSTRUCTION": 50,
+    "DEFENCE": 70,
+    "FIREMAKING": 65,
+    "FISHING": 70,
+    "FLETCHING": 70,
+    "PRAYER": 70,
+    "MAGIC": 56,
+    "SMITHING": 75,
+    "STRENGTH": 50,
+    "WOODCUTTING": 60
+   },
+   "phase": 4,
+   "map": [
+    2760,
+    3476
+   ],
+   "quests": [
+    "TAI_BWO_WANNAI_TRIO",
+    "KINGS_RANSOM"
+   ],
+   "started": [
+    "DESERT_TREASURE_I"
+   ],
+   "needs": [
+    "diary-kandarin-medium",
+    "piety"
+   ],
+   "tip": "Also needs the fishing, firemaking and smithing parts of Barbarian Training, the ring of visibility from Desert Treasure I, and a Penance Queen kill in Barbarian Assault.",
+   "diary": {
+    "tasks": 11,
+    "complete": 4477,
+    "npc": "the 'Wedge' in front of Camelot Castle",
+    "count": 6309
+   }
+  },
+  {
+   "id": "diary-kandarin-elite",
+   "name": "Kandarin Elite Diary",
+   "icon": 13140,
+   "value": 21,
+   "why": "Kandarin headgear 4, and 200 coal a day goes from the coal trucks to your bank. The patch in Catherby gives even more herbs, and you get 250 bow strings a day from your flax. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 10,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Kandarin Diary",
+   "varbits": [
+    4518
+   ],
+   "skills": {
+    "AGILITY": 60,
+    "COOKING": 80,
+    "CRAFTING": 85,
+    "FARMING": 79,
+    "FIREMAKING": 85,
+    "FISHING": 76,
+    "HERBLORE": 86,
+    "MAGIC": 87,
+    "SMITHING": 90
+   },
+   "phase": 5,
+   "map": [
+    2760,
+    3476
+   ],
+   "quests": [
+    "FAMILY_CREST",
+    "LUNAR_DIPLOMACY",
+    "BARBARIAN_TRAINING"
+   ],
+   "needs": [
+    "diary-kandarin-hard"
+   ],
+   "tip": "Also needs level 5 in every role of Barbarian Assault.",
+   "diary": {
+    "tasks": 7,
+    "complete": 4478,
+    "npc": "the 'Wedge' in front of Camelot Castle",
+    "count": 6310
+   }
+  },
+  {
+   "id": "diary-karamja-easy",
+   "name": "Karamja Easy Diary",
+   "icon": 11136,
+   "value": 26,
+   "why": "Karamja gloves 1, with better prices in the shops on Karamja. The boats to Karamja are half price too. Also a lamp of 1,000 XP for any skill.",
+   "hours": 0.75,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Karamja Diary",
+   "varbits": [
+    3577
+   ],
+   "skills": {
+    "AGILITY": 15,
+    "MINING": 40
+   },
+   "phase": 1,
+   "map": [
+    2810,
+    3192
+   ],
+   "diary": {
+    "tasks": 10,
+    "complete": 3578,
+    "npc": "Pirate Jackie the Fruit in Brimhaven",
+    "each": {
+     "3566": 5,
+     "3567": 1,
+     "3568": 1,
+     "3569": 1,
+     "3570": 1,
+     "3571": 1,
+     "3572": 1,
+     "3573": 5,
+     "3574": 1,
+     "3575": 1
+    },
+    "after": "ANIMAL_MAGNETISM"
+   }
+  },
+  {
+   "id": "diary-karamja-medium",
+   "name": "Karamja Medium Diary",
+   "icon": 11138,
+   "value": 28,
+   "why": "Karamja gloves 2, and you can mine the gem rocks under Shilo Village. Also 10% more Agility XP in the arena of Brimhaven. Also a lamp of 5,000 XP for a skill from level 30, such as Herblore.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Karamja Diary",
+   "varbits": [
+    3598
+   ],
+   "skills": {
+    "AGILITY": 12,
+    "COOKING": 16,
+    "FARMING": 27,
+    "FISHING": 65,
+    "HUNTER": 41,
+    "MINING": 40,
+    "WOODCUTTING": 50
+   },
+   "phase": 2,
+   "map": [
+    2810,
+    3192
+   ],
+   "quests": [
+    "THE_GRAND_TREE",
+    "SHILO_VILLAGE"
+   ],
+   "started": [
+    "TAI_BWO_WANNAI_TRIO",
+    "DRAGON_SLAYER_I"
+   ],
+   "needs": [
+    "diary-karamja-easy"
+   ],
+   "tip": "Also needs 100% favour in Tai Bwo Wannai Cleanup, and a fruit tree that has to grow for 16 hours: plant it first.",
+   "diary": {
+    "tasks": 19,
+    "complete": 3599,
+    "npc": "Pirate Jackie the Fruit in Brimhaven",
+    "each": {
+     "3579": 1,
+     "3580": 1,
+     "3581": 1,
+     "3582": 1,
+     "3583": 1,
+     "3584": 1,
+     "3585": 1,
+     "3586": 1,
+     "3587": 1,
+     "3588": 1,
+     "3589": 1,
+     "3590": 1,
+     "3591": 1,
+     "3592": 1,
+     "3593": 1,
+     "3594": 1,
+     "3595": 1,
+     "3596": 1,
+     "3597": 1
+    },
+    "after": "DEFENDER_OF_VARROCK"
+   }
+  },
+  {
+   "id": "diary-karamja-hard",
+   "name": "Karamja Hard Diary",
+   "icon": 11140,
+   "value": 21,
+   "why": "Karamja gloves 3, with unlimited teleports to the gem rocks under Shilo Village. Also a lamp of 10,000 XP for a skill from level 40.",
+   "hours": 5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Karamja Diary",
+   "varbits": [
+    3610
+   ],
+   "skills": {
+    "AGILITY": 53,
+    "COOKING": 50,
+    "CRAFTING": 50,
+    "MINING": 52,
+    "RANGED": 42,
+    "RUNECRAFT": 44,
+    "SLAYER": 50,
+    "STRENGTH": 50,
+    "THIEVING": 50,
+    "WOODCUTTING": 34
+   },
+   "phase": 4,
+   "map": [
+    2810,
+    3192
+   ],
+   "quests": [
+    "TAI_BWO_WANNAI_TRIO",
+    "SHILO_VILLAGE"
+   ],
+   "started": [
+    "LEGENDS_QUEST"
+   ],
+   "needs": [
+    "diary-karamja-medium",
+    "mith-grapple"
+   ],
+   "combat": 100,
+   "tip": "Also needs a Ket-Zek kill in the Fight Cave, from wave 31 on, and a win in the Fight Pit, which takes other players.",
+   "diary": {
+    "tasks": 10,
+    "complete": 3611,
+    "npc": "Pirate Jackie the Fruit in Brimhaven",
+    "each": {
+     "3600": 1,
+     "3601": 1,
+     "3602": 1,
+     "3603": 1,
+     "3604": 1,
+     "3605": 1,
+     "3606": 1,
+     "3607": 5,
+     "3608": 1,
+     "3609": 1
+    }
+   }
+  },
+  {
+   "id": "diary-karamja-elite",
+   "name": "Karamja Elite Diary",
+   "icon": 13103,
+   "value": 24,
+   "why": "Karamja gloves 4, with unlimited teleports to Duradel. You get double Tokkul from the Fight Cave and the Inferno, and once a day you get back up in the Fight Cave. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Karamja Diary",
+   "varbits": [
+    4567
+   ],
+   "skills": {
+    "FARMING": 72,
+    "HERBLORE": 87,
+    "RUNECRAFT": 91
+   },
+   "phase": 5,
+   "map": [
+    2810,
+    3192
+   ],
+   "needs": [
+    "diary-karamja-hard",
+    "fire-cape"
+   ],
+   "tip": "The scales for the anti-venom come from Zulrah.",
+   "diary": {
+    "tasks": 5,
+    "complete": 4566,
+    "npc": "Pirate Jackie the Fruit in Brimhaven",
+    "count": 6290
+   }
+  },
+  {
+   "id": "diary-kourend-easy",
+   "name": "Kourend & Kebos Easy Diary",
+   "icon": 22941,
+   "value": 40,
+   "why": "Rada's blessing 1, and your herbs, flowers and allotments in Hosidius never get diseased. Also 3 teleports a day to the Kourend Woodland. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1.25,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Kourend & Kebos Diary",
+   "varbits": [
+    7929
+   ],
+   "skills": {
+    "CONSTRUCTION": 25,
+    "FISHING": 20,
+    "HERBLORE": 12,
+    "MINING": 15,
+    "THIEVING": 25
+   },
+   "phase": 1,
+   "map": [
+    1647,
+    3665
+   ],
+   "quests": [
+    "DRUIDIC_RITUAL"
+   ],
+   "tip": "Moving your house to Hosidius for one of the tasks costs 8,750 coins.",
+   "diary": {
+    "tasks": 12,
+    "complete": 7925,
+    "npc": "Elise in the courtyard of Kourend Castle",
+    "count": 7933,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-kourend-medium",
+   "name": "Kourend & Kebos Medium Diary",
+   "icon": 22943,
+   "value": 28,
+   "why": "Rada's blessing 2, with 5 teleports a day to the Kourend Woodland. Thirus gives you 20 dynamite a day for the Blast Mine. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2.5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Kourend & Kebos Diary",
+   "varbits": [
+    7930
+   ],
+   "skills": {
+    "AGILITY": 49,
+    "CRAFTING": 30,
+    "CONSTRUCTION": 30,
+    "FARMING": 45,
+    "FIREMAKING": 50,
+    "FISHING": 43,
+    "HUNTER": 53,
+    "MINING": 42,
+    "WOODCUTTING": 50
+   },
+   "phase": 2,
+   "map": [
+    1647,
+    3665
+   ],
+   "quests": [
+    "THE_DEPTHS_OF_DESPAIR",
+    "THE_QUEEN_OF_THIEVES",
+    "TALE_OF_THE_RIGHTEOUS",
+    "THE_FORSAKEN_TOWER",
+    "THE_ASCENT_OF_ARCEUUS"
+   ],
+   "started": [
+    "EAGLES_PEAK"
+   ],
+   "needs": [
+    "diary-kourend-easy",
+    "fairy-rings"
+   ],
+   "tip": "Also needs a win at the Wintertodt.",
+   "diary": {
+    "tasks": 13,
+    "complete": 7926,
+    "npc": "Elise in the courtyard of Kourend Castle",
+    "count": 7934,
+    "after": "DEFENDER_OF_VARROCK"
+   }
+  },
+  {
+   "id": "diary-kourend-hard",
+   "name": "Kourend & Kebos Hard Diary",
+   "icon": 22945,
+   "value": 21,
+   "why": "Rada's blessing 3, and an ash sanctifier that scatters demon ashes for you. You also get 3 teleports a day to Mount Karuulm, and your Slayer helmet can protect you from lizardman shamans. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Kourend & Kebos Diary",
+   "varbits": [
+    7931
+   ],
+   "skills": {
+    "FARMING": 74,
+    "MAGIC": 66,
+    "MINING": 65,
+    "SLAYER": 62,
+    "SMITHING": 70,
+    "THIEVING": 49,
+    "WOODCUTTING": 60
+   },
+   "phase": 4,
+   "map": [
+    1647,
+    3665
+   ],
+   "quests": [
+    "DREAM_MENTOR",
+    "THE_FORSAKEN_TOWER"
+   ],
+   "needs": [
+    "diary-kourend-medium"
+   ],
+   "combat": 85,
+   "tip": "Also needs a lizardman shaman kill in the Lizardman Temple.",
+   "diary": {
+    "tasks": 10,
+    "complete": 7927,
+    "npc": "Elise in the courtyard of Kourend Castle",
+    "count": 7935
+   }
+  },
+  {
+   "id": "diary-kourend-elite",
+   "name": "Kourend & Kebos Elite Diary",
+   "icon": 22947,
+   "value": 24,
+   "why": "Rada's blessing 4, and you no longer need special boots in the dungeon of Mount Karuulm. Konar gives you more Slayer points, and you get 10% more blood runes. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 8,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Kourend & Kebos Diary",
+   "varbits": [
+    7932
+   ],
+   "skills": {
+    "COOKING": 84,
+    "CRAFTING": 38,
+    "FARMING": 85,
+    "FISHING": 82,
+    "FLETCHING": 40,
+    "MAGIC": 90,
+    "MINING": 38,
+    "RUNECRAFT": 77,
+    "SLAYER": 95,
+    "WOODCUTTING": 90
+   },
+   "phase": 5,
+   "map": [
+    1647,
+    3665
+   ],
+   "needs": [
+    "diary-kourend-hard"
+   ],
+   "tip": "Also needs a Chambers of Xeric raid, a hydra kill and a Skotizo kill.",
+   "diary": {
+    "tasks": 8,
+    "complete": 7928,
+    "npc": "Elise in the courtyard of Kourend Castle",
+    "count": 7936
+   }
+  },
+  {
+   "id": "diary-lumbridge-easy",
+   "name": "Lumbridge & Draynor Easy Diary",
+   "icon": 13125,
+   "value": 38,
+   "why": "Explorer's ring 1, with 30 free casts of Low Alchemy a day. It also gives back half of your run energy twice a day. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 0.75,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Lumbridge & Draynor Diary",
+   "varbits": [
+    4535
+   ],
+   "skills": {
+    "FIREMAKING": 15,
+    "FISHING": 15,
+    "MINING": 15,
+    "RUNECRAFT": 5,
+    "SLAYER": 7,
+    "WOODCUTTING": 15
+   },
+   "phase": 1,
+   "map": [
+    3235,
+    3213
+   ],
+   "quests": [
+    "RUNE_MYSTERIES",
+    "COOKS_ASSISTANT"
+   ],
+   "diary": {
+    "tasks": 12,
+    "complete": 4495,
+    "npc": "Mikasi in Lumbridge",
+    "count": 6311,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-lumbridge-medium",
+   "name": "Lumbridge & Draynor Medium Diary",
+   "icon": 13126,
+   "value": 40,
+   "why": "Explorer's ring 2, with 3 teleports a day to the cabbages near Falador. The farming patches there are close by, and the ring gives back half of your run energy 3 times a day. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 1.75,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Lumbridge & Draynor Diary",
+   "varbits": [
+    4536
+   ],
+   "skills": {
+    "AGILITY": 20,
+    "CRAFTING": 38,
+    "FISHING": 30,
+    "HUNTER": 42,
+    "MAGIC": 31,
+    "RANGED": 50,
+    "RUNECRAFT": 23,
+    "STRENGTH": 19,
+    "THIEVING": 38,
+    "WOODCUTTING": 30
+   },
+   "phase": 2,
+   "map": [
+    3235,
+    3213
+   ],
+   "quests": [
+    "ANIMAL_MAGNETISM",
+    "LOST_CITY"
+   ],
+   "needs": [
+    "diary-lumbridge-easy",
+    "fairy-rings",
+    "mith-grapple"
+   ],
+   "combat": 70,
+   "diary": {
+    "tasks": 12,
+    "complete": 4496,
+    "npc": "Mikasi in Lumbridge",
+    "count": 6312,
+    "after": "DEFENDER_OF_VARROCK"
+   }
+  },
+  {
+   "id": "diary-lumbridge-hard",
+   "name": "Lumbridge & Draynor Hard Diary",
+   "icon": 13127,
+   "value": 21,
+   "why": "Explorer's ring 3, with unlimited teleports to the cabbages near Falador. The farming patches there are close by, and you get 10% more XP from the Tears of Guthix. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Lumbridge & Draynor Diary",
+   "varbits": [
+    4537
+   ],
+   "skills": {
+    "AGILITY": 46,
+    "CRAFTING": 70,
+    "FARMING": 63,
+    "FIREMAKING": 65,
+    "MAGIC": 60,
+    "PRAYER": 52,
+    "RUNECRAFT": 59,
+    "WOODCUTTING": 57
+   },
+   "phase": 4,
+   "map": [
+    3235,
+    3213
+   ],
+   "quests": [
+    "ANOTHER_SLICE_OF_HAM",
+    "LOST_CITY",
+    "RECIPE_FOR_DISASTER",
+    "TEARS_OF_GUTHIX"
+   ],
+   "needs": [
+    "diary-lumbridge-medium",
+    "barrows-gloves",
+    "bones-to-peaches"
+   ],
+   "diary": {
+    "tasks": 11,
+    "complete": 4497,
+    "npc": "Mikasi in Lumbridge",
+    "count": 6313
+   }
+  },
+  {
+   "id": "diary-lumbridge-elite",
+   "name": "Lumbridge & Draynor Elite Diary",
+   "icon": 13128,
+   "value": 27,
+   "why": "Explorer's ring 4, with 30 free casts of High Alchemy a day. Fairy rings work without a staff, you can block one more Slayer monster, and the Culinaromancer's chest is 20% cheaper. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 3,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Lumbridge & Draynor Diary",
+   "varbits": [
+    4538
+   ],
+   "skills": {
+    "THIEVING": 78,
+    "AGILITY": 70,
+    "RANGED": 70,
+    "STRENGTH": 70,
+    "WOODCUTTING": 75,
+    "SMITHING": 88,
+    "RUNECRAFT": 76,
+    "DEFENCE": 65,
+    "SAILING": 65
+   },
+   "phase": 5,
+   "map": [
+    3235,
+    3213
+   ],
+   "quests": [
+    "DEATH_TO_THE_DORGESHUUN",
+    "SONG_OF_THE_ELVES",
+    "DRAGON_SLAYER_II",
+    "MONKEY_MADNESS_II",
+    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE",
+    "WHILE_GUTHIX_SLEEPS",
+    "THE_BLOOD_MOON_RISES"
+   ],
+   "needs": [
+    "diary-lumbridge-hard"
+   ],
+   "tip": "Needs every quest in the game, for the quest point cape.",
+   "diary": {
+    "tasks": 6,
+    "complete": 4498,
+    "npc": "Mikasi in Lumbridge",
+    "count": 6314
+   }
+  },
+  {
+   "id": "diary-morytania-easy",
+   "name": "Morytania Easy Diary",
+   "icon": 13112,
+   "value": 30,
+   "why": "Morytania legs 1, with 2 teleports a day to the slime under the Ectofuntus. You also get 2.5% more Slayer XP on a task in the Slayer Tower. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1.25,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Morytania Diary",
+   "varbits": [
+    4527
+   ],
+   "skills": {
+    "COOKING": 12,
+    "CRAFTING": 15,
+    "FARMING": 47,
+    "SLAYER": 15
+   },
+   "phase": 1,
+   "map": [
+    3464,
+    3480
+   ],
+   "quests": [
+    "NATURE_SPIRIT"
+   ],
+   "combat": 20,
+   "tip": "The 47 Farming is for the watermelon in the scarecrow; a garden pie helps you get there.",
+   "diary": {
+    "tasks": 11,
+    "complete": 4487,
+    "npc": "Le-Sabre near Canifis",
+    "count": 6315,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-morytania-medium",
+   "name": "Morytania Medium Diary",
+   "icon": 13113,
+   "value": 40,
+   "why": "Morytania legs 2, and Robin gives you slime and bonemeal for 13 bones a day. The legs work as a ghostspeak amulet, and you get 5% more Slayer XP on a task in the Slayer Tower. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2.5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Morytania Diary",
+   "varbits": [
+    4528
+   ],
+   "skills": {
+    "AGILITY": 40,
+    "COOKING": 40,
+    "HERBLORE": 22,
+    "HUNTER": 29,
+    "SLAYER": 42,
+    "SMITHING": 35,
+    "WOODCUTTING": 45,
+    "MINING": 15,
+    "MAGIC": 7
+   },
+   "phase": 2,
+   "map": [
+    3464,
+    3480
+   ],
+   "quests": [
+    "DWARF_CANNON",
+    "GHOSTS_AHOY",
+    "LAIR_OF_TARN_RAZORLOR",
+    "CABIN_FEVER"
+   ],
+   "started": [
+    "IN_AID_OF_THE_MYREQUE"
+   ],
+   "needs": [
+    "diary-morytania-easy"
+   ],
+   "tip": "Also needs a game of Trouble Brewing.",
+   "diary": {
+    "tasks": 11,
+    "complete": 4488,
+    "npc": "Le-Sabre near Canifis",
+    "count": 6316,
+    "after": "DEFENDER_OF_VARROCK"
+   }
+  },
+  {
+   "id": "diary-morytania-hard",
+   "name": "Morytania Hard Diary",
+   "icon": 13114,
+   "value": 33,
+   "why": "Morytania legs 3 and a bonecrusher, which buries bones for you. The Barrows chest gives 50% more runes, Robin takes 26 bones a day, and you get unlimited teleports to Burgh de Rott. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Morytania Diary",
+   "varbits": [
+    4529
+   ],
+   "skills": {
+    "AGILITY": 71,
+    "CONSTRUCTION": 50,
+    "DEFENCE": 70,
+    "FARMING": 53,
+    "FIREMAKING": 50,
+    "MAGIC": 66,
+    "MINING": 55,
+    "PRAYER": 70,
+    "SLAYER": 58,
+    "WOODCUTTING": 50
+   },
+   "phase": 4,
+   "map": [
+    3464,
+    3480
+   ],
+   "quests": [
+    "CABIN_FEVER",
+    "DESERT_TREASURE_I",
+    "HAUNTED_MINE",
+    "IN_AID_OF_THE_MYREQUE",
+    "KINGS_RANSOM",
+    "NATURE_SPIRIT"
+   ],
+   "started": [
+    "THE_GREAT_BRAIN_ROBBERY"
+   ],
+   "needs": [
+    "diary-morytania-medium",
+    "piety"
+   ],
+   "diary": {
+    "tasks": 10,
+    "complete": 4489,
+    "npc": "Le-Sabre near Canifis",
+    "count": 6317
+   }
+  },
+  {
+   "id": "diary-morytania-elite",
+   "name": "Morytania Elite Diary",
+   "icon": 13115,
+   "value": 27,
+   "why": "Morytania legs 4, and your bonecrusher gives full Prayer XP. You can use the herb patch on Harmony Island, which never gets diseased, and you get unlimited teleports to the slime under the Ectofuntus. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Morytania Diary",
+   "varbits": [
+    4530
+   ],
+   "skills": {
+    "CRAFTING": 84,
+    "DEFENCE": 70,
+    "FIREMAKING": 80,
+    "FISHING": 96,
+    "MAGIC": 83,
+    "SLAYER": 85,
+    "STRENGTH": 76
+   },
+   "phase": 5,
+   "map": [
+    3464,
+    3480
+   ],
+   "quests": [
+    "IN_AID_OF_THE_MYREQUE",
+    "LUNAR_DIPLOMACY",
+    "SHADES_OF_MORTTON"
+   ],
+   "needs": [
+    "diary-morytania-hard"
+   ],
+   "tip": "Also needs a full Barrows set to wear while you open the chest there.",
+   "diary": {
+    "tasks": 6,
+    "complete": 4490,
+    "npc": "Le-Sabre near Canifis",
+    "count": 6318
+   }
+  },
+  {
+   "id": "diary-varrock-easy",
+   "name": "Varrock Easy Diary",
+   "icon": 13104,
+   "value": 42,
+   "why": "Varrock armour 1, with a 10% chance to mine two ores at once, up to gold. Zaff sells you 15 battlestaves a day for 7,000 coins each. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1.25,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Varrock Diary",
+   "varbits": [
+    4519
+   ],
+   "skills": {
+    "AGILITY": 13,
+    "CRAFTING": 8,
+    "FISHING": 20,
+    "MINING": 15,
+    "RUNECRAFT": 9,
+    "THIEVING": 5
+   },
+   "phase": 1,
+   "map": [
+    3224,
+    3414
+   ],
+   "quests": [
+    "RUNE_MYSTERIES"
+   ],
+   "tip": "Also needs 50 kudos in the Varrock Museum. The quiz in the basement gives 28, and Historian Minas gives 5 for each quest he likes to hear about.",
+   "diary": {
+    "tasks": 14,
+    "complete": 4479,
+    "npc": "Toby in Varrock",
+    "count": 6319,
+    "after": "ZOGRE_FLESH_EATERS"
+   }
+  },
+  {
+   "id": "diary-varrock-medium",
+   "name": "Varrock Medium Diary",
+   "icon": 13105,
+   "value": 40,
+   "why": "Varrock armour 2, with a 10% chance to mine two ores at once, up to mithril. Zaff sells you 30 battlestaves a day, and Varrock Teleport can take you to the Grand Exchange. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Varrock Diary",
+   "varbits": [
+    4520
+   ],
+   "skills": {
+    "AGILITY": 30,
+    "FARMING": 25,
+    "FIREMAKING": 40,
+    "MAGIC": 25
+   },
+   "phase": 2,
+   "map": [
+    3224,
+    3414
+   ],
+   "quests": [
+    "GARDEN_OF_TRANQUILLITY",
+    "THE_DIG_SITE",
+    "TREE_GNOME_VILLAGE",
+    "GERTRUDES_CAT",
+    "A_SOULS_BANE",
+    "ENLIGHTENED_JOURNEY"
+   ],
+   "needs": [
+    "diary-varrock-easy"
+   ],
+   "combat": 40,
+   "questPoints": 32,
+   "tip": "Also takes 20 mahogany logs, and 30,000 coins to have them sawn into planks.",
+   "diary": {
+    "tasks": 13,
+    "complete": 4480,
+    "npc": "Toby in Varrock",
+    "count": 6320,
+    "after": "A_SOULS_BANE"
+   }
+  },
+  {
+   "id": "diary-varrock-hard",
+   "name": "Varrock Hard Diary",
+   "icon": 13106,
+   "value": 21,
+   "why": "Varrock armour 3, with a 10% chance to mine two ores at once, up to adamantite. Zaff sells you 60 battlestaves a day, and there is a bank for you in the Cooks' Guild. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Varrock Diary",
+   "varbits": [
+    4521
+   ],
+   "skills": {
+    "AGILITY": 51,
+    "CONSTRUCTION": 50,
+    "FARMING": 68,
+    "FIREMAKING": 60,
+    "HUNTER": 69,
+    "MAGIC": 54,
+    "PRAYER": 52,
+    "WOODCUTTING": 60
+   },
+   "phase": 4,
+   "map": [
+    3224,
+    3414
+   ],
+   "quests": [
+    "DESERT_TREASURE_I"
+   ],
+   "needs": [
+    "diary-varrock-medium"
+   ],
+   "tip": "Also needs 153 kudos in the Varrock Museum and a skull sceptre.",
+   "diary": {
+    "tasks": 10,
+    "complete": 4481,
+    "npc": "Toby in Varrock",
+    "count": 6321
+   }
+  },
+  {
+   "id": "diary-varrock-elite",
+   "name": "Varrock Elite Diary",
+   "icon": 13107,
+   "value": 21,
+   "why": "Varrock armour 4, with a 10% chance to mine two ores at once, whatever the ore. It counts as a prospector jacket, and Zaff sells you 120 battlestaves a day. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 3,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Varrock Diary",
+   "varbits": [
+    4522
+   ],
+   "skills": {
+    "COOKING": 95,
+    "FLETCHING": 81,
+    "HERBLORE": 90,
+    "MAGIC": 86,
+    "SMITHING": 89,
+    "RUNECRAFT": 78
+   },
+   "phase": 5,
+   "map": [
+    3224,
+    3414
+   ],
+   "quests": [
+    "DREAM_MENTOR",
+    "DRUIDIC_RITUAL",
+    "THE_TOURIST_TRAP"
+   ],
+   "needs": [
+    "diary-varrock-hard"
+   ],
+   "diary": {
+    "tasks": 5,
+    "complete": 4482,
+    "npc": "Toby in Varrock",
+    "count": 6322
+   }
+  },
+  {
+   "id": "diary-western-easy",
+   "name": "Western Provinces Easy Diary",
+   "icon": 13141,
+   "value": 16,
+   "why": "Western banner 1, and a 25% chance of two chompy birds at once. Rantz gives you 25 ogre arrows a day. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1.75,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Western Provinces Diary",
+   "varbits": [
+    4511
+   ],
+   "skills": {
+    "FLETCHING": 20,
+    "HUNTER": 9,
+    "MINING": 15,
+    "RANGED": 30
+   },
+   "phase": 1,
+   "map": [
+    2466,
+    3460
+   ],
+   "quests": [
+    "BIG_CHOMPY_BIRD_HUNTING",
+    "RUNE_MYSTERIES"
+   ],
+   "combat": 40,
+   "tip": "Also needs 30 chompy birds and a game of Pest Control.",
+   "diary": {
+    "tasks": 11,
+    "complete": 4471,
+    "npc": "the Elder gnome child in the Gnome Stronghold",
+    "count": 6327,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-western-medium",
+   "name": "Western Provinces Medium Diary",
+   "icon": 13142,
+   "value": 18,
+   "why": "Western banner 2, and a 50% chance of two chompy birds at once. A crystal saw holds twice as many charges. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 3.5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Western Provinces Diary",
+   "varbits": [
+    4512
+   ],
+   "skills": {
+    "AGILITY": 37,
+    "COOKING": 42,
+    "FIREMAKING": 35,
+    "FISHING": 46,
+    "HUNTER": 31,
+    "MINING": 40,
+    "WOODCUTTING": 35,
+    "CRAFTING": 25,
+    "HERBLORE": 18,
+    "SMITHING": 30
+   },
+   "phase": 2,
+   "map": [
+    2466,
+    3460
+   ],
+   "quests": [
+    "EAGLES_PEAK",
+    "THE_EYES_OF_GLOUPHRIE",
+    "THE_GRAND_TREE",
+    "TREE_GNOME_VILLAGE"
+   ],
+   "started": [
+    "MONKEY_MADNESS_I",
+    "ONE_SMALL_FAVOUR"
+   ],
+   "needs": [
+    "diary-western-easy"
+   ],
+   "combat": 70,
+   "tip": "Also needs 125 chompy birds and an intermediate game of Pest Control.",
+   "diary": {
+    "tasks": 13,
+    "complete": 4472,
+    "npc": "the Elder gnome child in the Gnome Stronghold",
+    "count": 6328,
+    "after": "AT_FIRST_LIGHT"
+   }
+  },
+  {
+   "id": "diary-western-hard",
+   "name": "Western Provinces Hard Diary",
+   "icon": 13143,
+   "value": 27,
+   "why": "Western banner 3, and you can upgrade void knight armour to elite. Also a teleport to Piscatoris once a day, and your own hunting ground for red chinchompas. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 7,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Western Provinces Diary",
+   "varbits": [
+    4513
+   ],
+   "skills": {
+    "AGILITY": 48,
+    "CONSTRUCTION": 65,
+    "COOKING": 70,
+    "FARMING": 68,
+    "FIREMAKING": 50,
+    "FISHING": 62,
+    "HUNTER": 69,
+    "RANGED": 70,
+    "MAGIC": 64,
+    "MINING": 70,
+    "THIEVING": 75,
+    "WOODCUTTING": 50
+   },
+   "phase": 4,
+   "map": [
+    2466,
+    3460
+   ],
+   "quests": [
+    "MONKEY_MADNESS_I",
+    "REGICIDE",
+    "ROVING_ELVES",
+    "SWAN_SONG"
+   ],
+   "started": [
+    "MOURNINGS_END_PART_I"
+   ],
+   "needs": [
+    "diary-western-medium"
+   ],
+   "combat": 100,
+   "tip": "Also needs the Monkey Ambassador from Recipe for Disaster freed, a Zulrah kill, 300 chompy birds and a veteran game of Pest Control.",
+   "diary": {
+    "tasks": 13,
+    "complete": 4473,
+    "npc": "the Elder gnome child in the Gnome Stronghold",
+    "count": 6329
+   }
+  },
+  {
+   "id": "diary-western-elite",
+   "name": "Western Provinces Elite Diary",
+   "icon": 13144,
+   "value": 24,
+   "why": "Western banner 4, with unlimited teleports to Piscatoris. Nieve and Steve give you as many Slayer points as Duradel, and once a day you get back up when Zulrah kills you. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 12,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Western Provinces Diary",
+   "varbits": [
+    4514
+   ],
+   "skills": {
+    "AGILITY": 85,
+    "FARMING": 75,
+    "FLETCHING": 85,
+    "SLAYER": 93,
+    "THIEVING": 85,
+    "ATTACK": 42,
+    "STRENGTH": 42,
+    "DEFENCE": 42,
+    "HITPOINTS": 42,
+    "PRAYER": 22
+   },
+   "phase": 5,
+   "map": [
+    2466,
+    3460
+   ],
+   "quests": [
+    "MOURNINGS_END_PART_I",
+    "UNDERGROUND_PASS"
+   ],
+   "needs": [
+    "diary-western-hard",
+    "void"
+   ],
+   "tip": "Also needs a Thermonuclear smoke devil kill and 1,000 chompy birds.",
+   "diary": {
+    "tasks": 7,
+    "complete": 4474,
+    "npc": "the Elder gnome child in the Gnome Stronghold",
+    "count": 6330
+   }
+  },
+  {
+   "id": "diary-wilderness-easy",
+   "name": "Wilderness Easy Diary",
+   "icon": 13108,
+   "value": 12,
+   "why": "Wilderness sword 1, which always cuts through webs. The lever in the Wilderness can take you to Edgeville, and Lundail gives you 40 runes a day. Also a lamp of 2,500 XP for a skill from level 30, such as Herblore.",
+   "hours": 1,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Wilderness Diary",
+   "varbits": [
+    4507
+   ],
+   "skills": {
+    "AGILITY": 15,
+    "MAGIC": 21,
+    "MINING": 15
+   },
+   "phase": 1,
+   "map": [
+    3121,
+    3518
+   ],
+   "quests": [
+    "ENTER_THE_ABYSS"
+   ],
+   "tip": "This is in the Wilderness: only bring what you can afford to lose.",
+   "diary": {
+    "tasks": 12,
+    "complete": 4466,
+    "npc": "the Lesser Fanatic in Edgeville",
+    "count": 6323,
+    "after": "A_NEW_LEAF"
+   }
+  },
+  {
+   "id": "diary-wilderness-medium",
+   "name": "Wilderness Medium Diary",
+   "icon": 13109,
+   "value": 18,
+   "why": "Wilderness sword 2, and you can fight Callisto, Venenatis and Vet'ion without a Slayer task. Lundail gives you 80 runes a day. Also a lamp of 7,500 XP for a skill from level 40, such as Herblore.",
+   "hours": 2.5,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Wilderness Diary",
+   "varbits": [
+    4508
+   ],
+   "skills": {
+    "AGILITY": 52,
+    "MAGIC": 60,
+    "MINING": 55,
+    "SLAYER": 50,
+    "SMITHING": 50,
+    "WOODCUTTING": 61
+   },
+   "phase": 2,
+   "map": [
+    3121,
+    3518
+   ],
+   "started": [
+    "BETWEEN_A_ROCK"
+   ],
+   "needs": [
+    "diary-wilderness-easy"
+   ],
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. The God Wars Dungeon there takes 60 Strength or 60 Agility, and the Resource Area costs 7,500 coins to enter.",
+   "diary": {
+    "tasks": 11,
+    "complete": 4467,
+    "npc": "the Lesser Fanatic in Edgeville",
+    "count": 6324,
+    "after": "DEFENDER_OF_VARROCK"
+   }
+  },
+  {
+   "id": "diary-wilderness-hard",
+   "name": "Wilderness Hard Diary",
+   "icon": 13110,
+   "value": 24,
+   "why": "Wilderness sword 3, and you can fight Artio, Spindel and Calvar'ion without a boss task. You choose where an obelisk takes you, and wine of Zamorak comes noted. Also a lamp of 15,000 XP for a skill from level 50.",
+   "hours": 4,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Wilderness Diary",
+   "varbits": [
+    4509
+   ],
+   "skills": {
+    "AGILITY": 64,
+    "FISHING": 53,
+    "HERBLORE": 25,
+    "HUNTER": 67,
+    "MAGIC": 66,
+    "SLAYER": 68,
+    "SMITHING": 75
+   },
+   "phase": 4,
+   "map": [
+    3121,
+    3518
+   ],
+   "quests": [
+    "MAGE_ARENA_I",
+    "DEATH_PLATEAU"
+   ],
+   "needs": [
+    "diary-wilderness-medium"
+   ],
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Also needs a kill of the Chaos Elemental, the Crazy archaeologist, the Chaos Fanatic and Scorpia.",
+   "diary": {
+    "tasks": 10,
+    "complete": 4468,
+    "npc": "the Lesser Fanatic in Edgeville",
+    "count": 6325
+   }
+  },
+  {
+   "id": "diary-wilderness-elite",
+   "name": "Wilderness Elite Diary",
+   "icon": 13111,
+   "value": 12,
+   "why": "Wilderness sword 4, with unlimited teleports to the Fountain of Rune. The Resource Area is free, and dragon bones in the Wilderness drop noted. Also a lamp of 50,000 XP for a skill from level 70.",
+   "hours": 7,
+   "inOrder": false,
+   "mode": "ACTIVE",
+   "where": "Do the tasks in your achievement diary. The Quest Helper plugin shows you how.",
+   "wiki": "Wilderness Diary",
+   "varbits": [
+    4510
+   ],
+   "skills": {
+    "COOKING": 90,
+    "FIREMAKING": 75,
+    "FISHING": 85,
+    "MAGIC": 96,
+    "MINING": 85,
+    "SLAYER": 83,
+    "SMITHING": 90,
+    "THIEVING": 84,
+    "WOODCUTTING": 75
+   },
+   "phase": 5,
+   "map": [
+    3121,
+    3518
+   ],
+   "quests": [
+    "DESERT_TREASURE_I"
+   ],
+   "needs": [
+    "diary-wilderness-hard"
+   ],
+   "tip": "This is in the Wilderness: only bring what you can afford to lose. Also needs a kill of Callisto or Artio, Venenatis or Spindel, and Vet'ion or Calvar'ion.",
+   "diary": {
+    "tasks": 7,
+    "complete": 4469,
+    "npc": "the Lesser Fanatic in Edgeville",
+    "count": 6326
+   }
+  },
+  {
+   "id": "mith-grapple",
+   "name": "Mith grapple",
+   "icon": 9419,
+   "value": 35,
+   "why": "Takes you over walls with a crossbow. Five achievement diaries have a task for it.",
+   "hours": 0.25,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      9419
+     ]
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "Smith a grapple tip from a mithril bar, put it on a mithril bolt and tie a rope to it.",
+   "skills": {
+    "SMITHING": 59,
+    "FLETCHING": 59
+   },
+   "tip": "The monsters in the Ancient Cavern drop one too, in about 1 of 50 kills. You get in there with the firemaking part of Barbarian Training.",
+   "phase": 2
   }
  ],
  "skills": [
@@ -17077,8 +18486,7 @@
      "xp": 0,
      "until": 49,
      "quest": "SHILO_VILLAGE",
-     "varbit": 3599,
-     "after": "the medium Karamja Diary",
+     "unlock": "diary-karamja-medium",
      "wiki": "Mining training"
     },
     {
@@ -17089,8 +18497,7 @@
      "xp": 0,
      "until": 59,
      "quest": "SHILO_VILLAGE",
-     "varbit": 3599,
-     "after": "the medium Karamja Diary",
+     "unlock": "diary-karamja-medium",
      "wiki": "Mining training"
     },
     {
@@ -17101,8 +18508,7 @@
      "xp": 0,
      "until": 69,
      "quest": "SHILO_VILLAGE",
-     "varbit": 3599,
-     "after": "the medium Karamja Diary",
+     "unlock": "diary-karamja-medium",
      "wiki": "Mining training"
     },
     {
@@ -17113,8 +18519,7 @@
      "xp": 0,
      "until": 79,
      "quest": "SHILO_VILLAGE",
-     "varbit": 3599,
-     "after": "the medium Karamja Diary",
+     "unlock": "diary-karamja-medium",
      "wiki": "Mining training"
     },
     {
@@ -17125,8 +18530,7 @@
      "xp": 0,
      "until": 89,
      "quest": "SHILO_VILLAGE",
-     "varbit": 3599,
-     "after": "the medium Karamja Diary",
+     "unlock": "diary-karamja-medium",
      "wiki": "Mining training"
     },
     {
@@ -17136,8 +18540,7 @@
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "SHILO_VILLAGE",
-     "varbit": 3599,
-     "after": "the medium Karamja Diary",
+     "unlock": "diary-karamja-medium",
      "wiki": "Mining training"
     },
     {
@@ -21483,7 +22886,7 @@
      }
     },
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. Freeze him or keep your distance."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Callisto boss task. Freeze him or keep your distance."
    },
    "kit": {
     "boost": 1,
@@ -21566,7 +22969,7 @@
     "element": "fire",
     "severity": 30,
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. Freeze him or keep your distance."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task. Freeze him or keep your distance."
    },
    "kit": {
     "boost": 1,
@@ -21649,7 +23052,7 @@
     "element": "fire",
     "severity": 25,
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Venenatis boss task."
    },
    "kit": {
     "boost": 1,
@@ -21732,7 +23135,7 @@
     "element": "fire",
     "severity": 40,
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task."
    },
    "kit": {
     "boost": 1,
@@ -21816,7 +23219,7 @@
      }
     },
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. Kill the hellhounds when they come. The salve amulet works."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Vet'ion boss task. Kill the hellhounds when they come. The salve amulet works."
    },
    "kit": {
     "boost": 1,
@@ -21895,7 +23298,7 @@
      }
     },
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. Kill the hellhounds when they come. The salve amulet works."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task. Kill the hellhounds when they come. The salve amulet works."
    },
    "kit": {
     "boost": 1,

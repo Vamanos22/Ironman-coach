@@ -363,15 +363,40 @@ class CoachData
 		Map<String, Integer> adviceSkills;
 		/** Levels to wear or wield it. */
 		Map<String, Integer> wear;
+		/** Combat level that is needed, 0 when it does not matter. */
+		int combat;
+		int questPoints;
 		List<String> quests;
+		/** Quests that only have to be started. */
+		List<String> started;
 		List<String> needs;
 		List<Step> steps;
+		/** Only for an achievement diary. */
+		Diary diary;
 		/** Only for goals without a source. */
 		String mode;
 		String where;
 		String why;
 		String tip;
 		List<Integer> map;
+		/** Page on the wiki, null when it is named after the goal. */
+		String wiki;
+	}
+
+	/** One tier of an achievement diary: tasks to do, and then a reward to collect. */
+	static class Diary
+	{
+		int tasks;
+		/** Varbit with the number of tasks done, 0 when every task has its own. */
+		int count;
+		/** A varbit for every task, with the value from which it is done. */
+		Map<Integer, Integer> each;
+		/** Varbit that tells that all tasks are done. */
+		int complete;
+		/** Who gives the reward. */
+		String npc;
+		/** The quest it comes after in the ironman guide of the wiki, or null when it comes after all of them. */
+		String after;
 	}
 
 	/** A place besides the bank that keeps items, and that only tells what is in there when it is opened. */
@@ -547,9 +572,6 @@ class CoachData
 		String quest;
 		/** Id of the goal that has to be reached first, or null. */
 		String unlock;
-		/** Something else that has to be done, which this varbit tells, and what it is called; 0 and null when there is nothing. */
-		int varbit;
-		String after;
 		Map<String, Integer> skills;
 		/** Xp for one action, 0 when it varies too much to count materials. */
 		double xp;

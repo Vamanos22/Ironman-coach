@@ -7,7 +7,7 @@ class Suggestion
 {
 	enum Type
 	{
-		ITEM, QUEST, SKILL, LOCKED
+		ITEM, QUEST, DIARY, SKILL, LOCKED
 	}
 
 	Type type;

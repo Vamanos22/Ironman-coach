@@ -14,6 +14,8 @@ class PlayerState
 	final Map<String, Integer> xp = new HashMap<>();
 	final Map<String, Integer> levels = new HashMap<>();
 	final Set<String> finishedQuests = new HashSet<>();
+	/** Quests that are started, but not finished. */
+	final Set<String> startedQuests = new HashSet<>();
 	/** Quantity per item id, for the items the data asks about. */
 	final Map<Integer, Integer> items = new HashMap<>();
 	/** Items that were in the group storage or in another store since the last check; the player did not get those by coming to own them. */
@@ -23,6 +25,8 @@ class PlayerState
 	/** Names of the stores that the player has opened at least once. */
 	final Set<String> opened = new HashSet<>();
 	final Set<Integer> varbits = new HashSet<>();
+	/** Number of tasks done per achievement diary, by goal id. */
+	final Map<String, Integer> diaryTasks = new HashMap<>();
 	/** Suggestions the player marked as done or not wanted. */
 	final Set<String> hidden = new HashSet<>();
 	/** The level at which a hidden skill comes back. */

@@ -140,8 +140,9 @@ public class IronmanCoachPlugin extends Plugin
 	private static final String SHORTEST_PATH = "shortestpath";
 	/** Ticks between checks; quests and run times are read every tenth check. */
 	private static final int REFRESH_TICKS = 10;
-	/** State of the Knight Waves training grounds once Piety is unlocked. */
-	private static final int KNIGHT_WAVES_DONE = 8;
+	/** Varbits that do not mean done yet when they are 1: the Knight Waves, and three diaries where that means started. */
+	private static final Map<Integer, Integer> DONE_FROM = Map.of(VarbitID.KR_KNIGHTWAVES_STATE, 8, VarbitID.ATJUN_EASY_DONE, 2,
+		VarbitID.ATJUN_MED_DONE, 2, VarbitID.ATJUN_HARD_DONE, 2);
 
 	@Inject
 	private Client client;
@@ -226,6 +227,7 @@ public class IronmanCoachPlugin extends Plugin
 	private BufferedImage icon;
 	private Hidden hidden = new Hidden();
 	private final Set<String> finishedQuests = new HashSet<>();
+	private final Set<String> startedQuests = new HashSet<>();
 	/** Runs that were still growing at the last check, so a notification comes only once. */
 	private final Set<String> growing = new HashSet<>();
 	private boolean profileLoaded;
@@ -398,7 +400,12 @@ public class IronmanCoachPlugin extends Plugin
 			{
 				relevantVarbits.add(goal.bought);
 			}
+			if (goal.diary != null)
+			{
+				relevantVarbits.add(goal.diary.complete);
+			}
 			addQuests(goal.quests);
+			addQuests(goal.started);
 		}
 		data.supplies.values().forEach(kinds -> kinds.forEach(item -> relevantItems.addAll(item.ids)));
 		data.stores.stream().filter(store -> store.items != null).forEach(store -> relevantItems.addAll(store.items));
@@ -421,10 +428,6 @@ public class IronmanCoachPlugin extends Plugin
 				if (method.quest != null)
 				{
 					relevantQuests.add(Quest.valueOf(method.quest));
-				}
-				if (method.varbit > 0)
-				{
-					relevantVarbits.add(method.varbit);
 				}
 				if (method.materials != null)
 				{
@@ -476,6 +479,7 @@ public class IronmanCoachPlugin extends Plugin
 		bankOpened = false;
 		hidden = new Hidden();
 		finishedQuests.clear();
+		startedQuests.clear();
 		growing.clear();
 		paces.clear();
 		xpPaces.clear();
@@ -735,9 +739,19 @@ public class IronmanCoachPlugin extends Plugin
 	{
 		for (Quest quest : relevantQuests)
 		{
-			if (!finishedQuests.contains(quest.name()) && quest.getState(client) == QuestState.FINISHED)
+			if (finishedQuests.contains(quest.name()))
+			{
+				continue;
+			}
+			final QuestState progress = quest.getState(client);
+			if (progress == QuestState.FINISHED)
 			{
 				finishedQuests.add(quest.name());
+				startedQuests.remove(quest.name());
+			}
+			else if (progress == QuestState.IN_PROGRESS)
+			{
+				startedQuests.add(quest.name());
 			}
 		}
 	}
@@ -940,6 +954,7 @@ public class IronmanCoachPlugin extends Plugin
 			}
 		});
 		state.finishedQuests.addAll(finishedQuests);
+		state.startedQuests.addAll(startedQuests);
 		state.questPoints = client.getVarpValue(VarPlayerID.QP);
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.INV)));
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.WORN)));
@@ -967,11 +982,12 @@ public class IronmanCoachPlugin extends Plugin
 		state.bankOpened = bankOpened;
 		for (int varbit : relevantVarbits)
 		{
-			if (client.getVarbitValue(varbit) >= (varbit == VarbitID.KR_KNIGHTWAVES_STATE ? KNIGHT_WAVES_DONE : 1))
+			if (client.getVarbitValue(varbit) >= DONE_FROM.getOrDefault(varbit, 1))
 			{
 				state.varbits.add(varbit);
 			}
 		}
+		data.goals.stream().filter(goal -> goal.diary != null).forEach(goal -> state.diaryTasks.put(goal.id, tasksDone(goal.diary, state)));
 		if (profileLoaded && hidden.bringBack(state.levels))
 		{
 			save(KEY_HIDDEN, hidden.save());
@@ -1011,6 +1027,18 @@ public class IronmanCoachPlugin extends Plugin
 
 		final CoachPanel target = panel;
 		SwingUtilities.invokeLater(() -> target.showState(state));
+	}
+
+	/** Number of tasks done in this diary; it is only complete when the game says so. */
+	private int tasksDone(CoachData.Diary diary, PlayerState state)
+	{
+		if (state.varbits.contains(diary.complete))
+		{
+			return diary.tasks;
+		}
+		final long done = diary.each == null ? client.getVarbitValue(diary.count)
+			: diary.each.entrySet().stream().filter(task -> client.getVarbitValue(task.getKey()) >= task.getValue()).count();
+		return (int) Math.min(done, diary.tasks - 1);
 	}
 
 	private void readSlayerTask(PlayerState state)
