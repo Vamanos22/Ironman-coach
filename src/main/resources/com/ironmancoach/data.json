@@ -1968,7 +1968,7 @@
    "id": "sl-basilisk",
    "name": "Basilisk knights",
    "group": "Slayer",
-   "perHour": 120,
+   "perHour": 80,
    "mode": "ACTIVE",
    "taskOnly": true,
    "target": {
@@ -4706,7 +4706,7 @@
    "id": "tempoross",
    "name": "Tempoross",
    "group": "Minigames",
-   "perHour": 20,
+   "perHour": 50,
    "unit": "reward permits",
    "mode": "ACTIVE",
    "taskOnly": false,
@@ -4778,7 +4778,8 @@
     "solo": false,
     "note": "Rope, hammer and harpoon can also be taken from the crates on the ship. Leave the other slots empty for fish."
    },
-   "achievements": "tempoross"
+   "achievements": "tempoross",
+   "wiki": "Money making guide/Subduing Tempoross"
   },
   {
    "id": "trawler",
@@ -4797,7 +4798,7 @@
    "id": "rumours",
    "name": "Hunters' Rumours, Adept or higher",
    "group": "Minigames",
-   "perHour": 12,
+   "perHour": 18,
    "mode": "ACTIVE",
    "taskOnly": false,
    "unit": "rumours",
@@ -10131,7 +10132,7 @@
       23680,
       23682
      ],
-     "rate": 205
+     "rate": 820
     }
    ],
    "source": "zalcano",
@@ -10142,7 +10143,7 @@
    "skills": {
     "MINING": 71
    },
-   "tip": "From a crystal tool seed, which you can also buy for 100 crystal shards. Making it takes 120 shards, 76 Crafting and 76 Smithing."
+   "tip": "You need a crystal tool seed. The whole team shares one chance of 1 in 205 per kill; this counts a team of four. Making the pickaxe takes 120 crystal shards with 76 Crafting and 76 Smithing, or 180 without."
   },
   {
    "id": "prospector",
@@ -16149,7 +16150,7 @@
     {
      "level": 1,
      "name": "Normal trees; the quest Monk's Friend skips most of these levels",
-     "xph": 12000,
+     "xph": 7000,
      "mode": "AFK",
      "xp": 0,
      "until": 14
