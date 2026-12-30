@@ -104,7 +104,7 @@ class SlayerAdvisor
 					&& (source.skills == null || source.skills.entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue()))
 					&& (source.quests == null || state.finishedQuests.containsAll(source.quests)) && !Advisor.tooSoon(goal, source, state);
 			})
-			.map(goal -> goal.name)
+			.map(goal -> goal.name + data.sources.stream().filter(s -> s.id.equals(goal.source) && s.isLocked(state)).findFirst().map(s -> " (get the " + s.unlock.key.toLowerCase() + " first)").orElse(""))
 			.limit(4)
 			.collect(Collectors.toList());
 	}

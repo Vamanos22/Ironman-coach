@@ -6909,7 +6909,18 @@
    "adviceSkills": {
     "PRAYER": 43
    },
-   "fights": 2
+   "fights": 2,
+   "unlock": {
+    "varbit": 2468,
+    "name": "Open the roof of the Slayer Tower",
+    "key": "Brittle key",
+    "items": [
+     21724
+    ],
+    "hours": 1.25,
+    "where": "Gargoyles drop a brittle key, 1 in 150, and only on a Slayer task. You need it once.",
+    "use": "You have the brittle key: use it on the gate on the top floor."
+   }
   }
  ],
  "goals": [
@@ -8132,7 +8143,7 @@
    },
    "adviceCombat": 90,
    "phase": 3,
-   "tip": "The roof opens with a brittle key, which gargoyles drop on a Slayer task. Until you have the hammer, bring a rock hammer to finish them."
+   "tip": "Until you have the hammer, bring a rock hammer to finish them."
   },
   {
    "id": "dragon-boots",
@@ -23097,7 +23108,10 @@
    "quests": [
     "TROLL_STRONGHOLD"
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "RANGED": 70
+   }
   },
   {
    "id": "prime",
@@ -24007,7 +24021,10 @@
     1642,
     3222
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 48
+   }
   },
   {
    "id": "shellbane",
@@ -24015,7 +24032,7 @@
    "group": "Bosses",
    "perHour": 15,
    "mode": "ACTIVE",
-   "taskOnly": false,
+   "taskOnly": true,
    "target": {
     "traits": [],
     "defence": 120,
@@ -24079,7 +24096,10 @@
     3175,
     2478
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 51
+   }
   },
   {
    "id": "dawn",
@@ -24178,7 +24198,18 @@
     "PRIEST_IN_PERIL"
    ],
    "wiki": "Money making guide/Killing the Grotesque Guardians",
-   "kc": "grotesque guardians"
+   "kc": "grotesque guardians",
+   "unlock": {
+    "varbit": 2468,
+    "name": "Open the roof of the Slayer Tower",
+    "key": "Brittle key",
+    "items": [
+     21724
+    ],
+    "hours": 1.25,
+    "where": "Gargoyles drop a brittle key, 1 in 150, and only on a Slayer task. You need it once.",
+    "use": "You have the brittle key: use it on the gate on the top floor."
+   }
   },
   {
    "id": "artio",
@@ -30745,7 +30776,10 @@
     3037,
     4763
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 85
+   }
   },
   {
    "id": "maggot",
@@ -31326,7 +31360,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 15
+   }
   },
   {
    "id": "sl-basilisks",
@@ -31380,7 +31417,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 40
+   }
   },
   {
    "id": "sl-brine-rats",
@@ -31434,7 +31474,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 47
+   }
   },
   {
    "id": "sl-bronze-dragons",
@@ -31618,7 +31661,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 10
+   }
   },
   {
    "id": "sl-cave-slimes",
@@ -31672,7 +31718,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 17
+   }
   },
   {
    "id": "sl-cockatrices",
@@ -31725,7 +31774,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 25
+   }
   },
   {
    "id": "sl-crocodiles",
@@ -32160,7 +32212,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 45
+   }
   },
   {
    "id": "sl-lesser-demons",
@@ -32272,7 +32327,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 48
+   }
   },
   {
    "id": "sl-mogres",
@@ -32331,7 +32389,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 32
+   }
   },
   {
    "id": "sl-ogres",
@@ -32442,7 +32503,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 30
+   }
   },
   {
    "id": "sl-rockslugs",
@@ -32502,7 +32566,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 20
+   }
   },
   {
    "id": "sl-skeletons",
@@ -32616,7 +32683,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 56
+   }
   },
   {
    "id": "sl-zombies",
@@ -32702,7 +32772,8 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "fire",
-    "severity": 30
+    "severity": 30,
+    "note": "This is for the mature ones, from 67 Slayer. The juvenile ones start at 54 and the elder ones at 76."
    },
    "tasks": [
     "custodian"
@@ -32726,7 +32797,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 54
+   }
   },
   {
    "id": "vasa-crystal",

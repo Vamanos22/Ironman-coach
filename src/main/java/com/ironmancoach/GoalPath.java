@@ -150,12 +150,17 @@ class GoalPath
 			}
 			final Suggestion card = advisor.card(goal, state);
 			addCard(end, card);
+			final CoachData.Unlock unlock = done ? null : advisor.locked(goal, state);
+			if (unlock != null)
+			{
+				addUnlock(unlock, card);
+			}
 			end.note(card.tip);
 			// Only when nothing else is in the way, because the task is the last thing to wait for.
-			waiting = !done && steps.isEmpty() ? card.waiting : null;
+			waiting = !done && steps.stream().allMatch(step -> step.name.equals(unlock == null ? null : unlock.name)) ? card.waiting : null;
 			if (waiting != null)
 			{
-				end.missing.add(waiting);
+				(steps.isEmpty() ? end : steps.get(0)).missing.add(waiting);
 			}
 		}
 		hours = Stream.concat(steps.stream(), Stream.of(end)).mapToDouble(step -> step.hours).sum();
@@ -323,6 +328,20 @@ class GoalPath
 				}
 				steps.add(step);
 			});
+	}
+
+	/** Moves what has to be opened from the goal to a step of its own. */
+	private void addUnlock(CoachData.Unlock unlock, Suggestion card)
+	{
+		final Step step = new Step(unlock.name);
+		step.wiki = unlock.key;
+		step.map = card.map;
+		step.hours = Advisor.hours(unlock, state);
+		step.note(unlock.text(state));
+		steps.add(step);
+		end.hours = Math.max(0, end.hours - step.hours);
+		final List<String> parts = CoachPanel.steps(card.where);
+		end.notes.removeAll(parts.subList(0, parts.size() - 1));
 	}
 
 	private Step goal(Advisor advisor, CoachData.Goal goal)

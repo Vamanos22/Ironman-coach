@@ -401,6 +401,11 @@ public class IronmanCoachPlugin extends Plugin
 			{
 				relevantItems.add(source.currency.item);
 			}
+			if (source.unlock != null)
+			{
+				relevantItems.addAll(source.unlock.items);
+				relevantVarbits.add(source.unlock.varbit);
+			}
 			if (source.target != null)
 			{
 				relevantVarbits.add(source.target.rigourVarbit);

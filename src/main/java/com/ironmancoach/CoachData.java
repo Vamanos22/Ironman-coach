@@ -112,6 +112,8 @@ class CoachData
 		List<String> tasks;
 		/** True when it can only be done on such a task. */
 		boolean taskOnly;
+		/** What the player has to open once before he can get in, or null. */
+		Unlock unlock;
 		/** Null when there is nothing to die from. */
 		Death death;
 		/** Sensible stats and items; not needed to get in. */
@@ -156,6 +158,33 @@ class CoachData
 		String label()
 		{
 			return gearName == null || run != null ? name : gearName;
+		}
+
+		/** True when there is still something to open first. */
+		boolean isLocked(PlayerState state)
+		{
+			return unlock != null && !state.varbits.contains(unlock.varbit);
+		}
+	}
+
+	/** Something that stays open for good, such as a gate that needs a key once. */
+	static class Unlock
+	{
+		/** On when it is open. */
+		int varbit;
+		String name;
+		/** How to get what opens it. */
+		String where;
+		/** What opens it, and what to do with it. */
+		String key;
+		List<Integer> items;
+		String use;
+		/** Time to get it. */
+		double hours;
+
+		String text(PlayerState state)
+		{
+			return state.owns(items) ? use : where;
 		}
 	}
 

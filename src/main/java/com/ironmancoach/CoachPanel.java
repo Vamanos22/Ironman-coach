@@ -1398,6 +1398,7 @@ class CoachPanel extends PluginPanel
 			return;
 		}
 		final CoachData.Source source = place.source;
+		addNotYet(source);
 		if (source.outfit != null)
 		{
 			fillMinigame(source);
@@ -1953,6 +1954,28 @@ class CoachPanel extends PluginPanel
 	private static JLabel tip(String text, Color color)
 	{
 		return signed(Look.dot(color), text, color, BODY_TEXT);
+	}
+
+	/** Says at the top what the player still needs to get in here, so he does not go for nothing. */
+	private void addNotYet(CoachData.Source source)
+	{
+		final List<JLabel> lines = new ArrayList<>();
+		Advisor.orEmpty(source.skills).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
+			.forEach(e -> lines.add(signed(Look.CROSS, "You need " + e.getValue() + " " + Advisor.skillName(e.getKey()) + ", you have " + state.level(e.getKey()) + ".", BAD, BODY_TEXT)));
+		if (source.isLocked(state))
+		{
+			lines.add(signed(Look.CROSS, source.unlock.name + ". " + source.unlock.text(state), WARN, BODY_TEXT));
+		}
+		if (lines.isEmpty())
+		{
+			return;
+		}
+		content.add(Look.section("Not yet", ""));
+		final JPanel body = body();
+		lines.forEach(body::add);
+		final JPanel card = Look.card();
+		card.add(body);
+		content.add(card);
 	}
 
 	/** Everything to know about a place, after what is there already. */

@@ -1117,6 +1117,11 @@ class Advisor
 					s.kills += ". With your gear about " + (pace < 9.5 ? String.format(Locale.ENGLISH, "%.1f", pace) : number(pace)) + " per hour";
 				}
 			}
+			if (source.isLocked(state))
+			{
+				s.where = "Now: " + source.unlock.name + ". " + source.unlock.text(state) + " Then: " + s.where;
+				s.hours += hours(source.unlock, state);
+			}
 			factor = checkAdvice(goal, source, state, s) * checkTask(source, state, s);
 		}
 		else if (goal.adviceSkills != null)
@@ -1141,6 +1146,12 @@ class Advisor
 			putFirst(s, work.own.getOrDefault(goal.id, OTHER), state);
 		}
 		return s;
+	}
+
+	/** Time to open something that is still closed. */
+	static double hours(CoachData.Unlock unlock, PlayerState state)
+	{
+		return state.owns(unlock.items) ? HOURS_TO_COLLECT : unlock.hours;
 	}
 
 	private static void setPart(Suggestion s, double have, double all)
@@ -1327,6 +1338,13 @@ class Advisor
 			.flatMap(other -> inOrder(other, state).stream()).distinct().collect(Collectors.toList());
 		goals.add(goal);
 		return goals;
+	}
+
+	/** What the player still has to open for this goal, or null. */
+	CoachData.Unlock locked(CoachData.Goal goal, PlayerState state)
+	{
+		final CoachData.Source source = sources.get(goal.source);
+		return source != null && source.isLocked(state) ? source.unlock : null;
 	}
 
 	/** The levels that a goal cannot do without: to get it and to use it. */
