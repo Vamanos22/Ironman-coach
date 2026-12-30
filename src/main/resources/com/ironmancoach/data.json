@@ -2169,7 +2169,10 @@
     "MAGIC": 50,
     "PRAYER": 43
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "started": [
+    "HIS_FAITHFUL_SERVANTS"
+   ]
   },
   {
    "id": "hueycoatl",
@@ -12565,6 +12568,152 @@
    "phase": 1
   },
   {
+   "id": "skiff",
+   "name": "Skiff",
+   "icon": 31992,
+   "value": 40,
+   "why": "You need it for the Barracuda Trials, the fastest Sailing XP there is.",
+   "hours": 0.1,
+   "inOrder": false,
+   "boat": 1,
+   "coins": 15000,
+   "skills": {
+    "SAILING": 15
+   },
+   "quests": [
+    "PANDEMONIUM"
+   ],
+   "training": "SAILING",
+   "where": "Buy it from a shipwright, in any port.",
+   "map": [
+    3028,
+    3193
+   ],
+   "wiki": "Skiff",
+   "mode": "ACTIVE"
+  },
+  {
+   "id": "sloop",
+   "name": "Sloop",
+   "icon": 31992,
+   "value": 35,
+   "why": "Room for two salvaging hooks or two trawling nets, and the best boat against sea monsters.",
+   "hours": 0.1,
+   "inOrder": false,
+   "boat": 2,
+   "coins": 200000,
+   "skills": {
+    "SAILING": 50
+   },
+   "quests": [
+    "PANDEMONIUM"
+   ],
+   "training": "SAILING",
+   "where": "Buy it from a shipwright, in any port.",
+   "map": [
+    3028,
+    3193
+   ],
+   "wiki": "Sloop",
+   "mode": "ACTIVE"
+  },
+  {
+   "id": "barrel-stand",
+   "name": "Barrel stand",
+   "icon": 31733,
+   "value": 25,
+   "why": "For a keg on your boat. With whirlpool surprise in it you salvage as if you were 3 levels higher.",
+   "hours": 1,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      31733
+     ],
+     "rate": 0
+    }
+   ],
+   "proof": 18430,
+   "skills": {
+    "SAILING": 30
+   },
+   "quests": [
+    "PANDEMONIUM"
+   ],
+   "needs": [
+    "skiff"
+   ],
+   "training": "SAILING",
+   "where": "Reach the Shark rank in The Tempor Tantrum, one of the Barracuda Trials.",
+   "wiki": "Barracuda Trials",
+   "tip": "The keg takes 33 Sailing. The trial takes an iron helm, oak masts and linen sails on your skiff.",
+   "mode": "ACTIVE"
+  },
+  {
+   "id": "wind-mote",
+   "name": "Captured wind mote",
+   "icon": 31745,
+   "value": 25,
+   "why": "For a wind catcher on your boat: more speed, and 40 Sailing XP every time you use it.",
+   "hours": 1,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      31745
+     ],
+     "rate": 0
+    }
+   ],
+   "proof": 18435,
+   "skills": {
+    "SAILING": 55
+   },
+   "quests": [
+    "PANDEMONIUM"
+   ],
+   "needs": [
+    "skiff"
+   ],
+   "training": "SAILING",
+   "where": "Reach the Shark rank in The Jubbly Jive, one of the Barracuda Trials.",
+   "wiki": "Barracuda Trials",
+   "tip": "The wind catcher takes 47 Construction, 4 teak planks, 16 steel nails, 8 steel bars, 4 lead bars and 10,000 air runes. The trial takes a mithril helm and an inoculation station on your skiff.",
+   "mode": "ACTIVE"
+  },
+  {
+   "id": "heart-of-ithell",
+   "name": "Heart of Ithell",
+   "icon": 31757,
+   "value": 25,
+   "why": "For a crystal extractor on your boat: about 14,000 Sailing XP an hour on top of what you do.",
+   "hours": 1,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      31757
+     ],
+     "rate": 0
+    }
+   ],
+   "proof": 18440,
+   "skills": {
+    "SAILING": 72
+   },
+   "quests": [
+    "REGICIDE"
+   ],
+   "needs": [
+    "skiff"
+   ],
+   "training": "SAILING",
+   "where": "Reach the Shark rank in The Gwenith Glide, one of the Barracuda Trials.",
+   "wiki": "Barracuda Trials",
+   "tip": "The extractor takes 73 Sailing, 67 Construction, 6 ironwood planks, 5 cupronickel bars and 2 magic stones. The trial takes an adamant keel on your skiff.",
+   "mode": "ACTIVE"
+  },
+  {
    "id": "broader-fletching",
    "name": "Broader Fletching",
    "icon": 4160,
@@ -20839,6 +20988,97 @@
      "xp": 0,
      "quest": "FISHING_CONTEST",
      "wiki": "Fishing training"
+    },
+    {
+     "level": 69,
+     "name": "Deep sea trawling for giant krill, with two rope nets and Sailing XP on top",
+     "xph": 21000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "SAILING": 56
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 73,
+     "name": "Deep sea trawling for haddock, with two linen nets and Sailing XP on top",
+     "xph": 21250,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "SAILING": 65
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 83,
+     "name": "Deep sea trawling for halibut, with two linen nets and Sailing XP on top",
+     "xph": 34500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "SAILING": 65
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 73,
+     "name": "Deep sea trawling for haddock, with two cotton nets and Sailing XP on top",
+     "xph": 27000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "SAILING": 84
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 83,
+     "name": "Deep sea trawling for halibut, with two cotton nets and Sailing XP on top",
+     "xph": 36000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "SAILING": 84
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 87,
+     "name": "Deep sea trawling for bluefin, with two cotton nets and Sailing XP on top",
+     "xph": 40000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "SAILING": 84
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 91,
+     "name": "Deep sea trawling for marlin, with two cotton nets and Sailing XP on top",
+     "xph": 47500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "SAILING": 84
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
     }
    ],
    "milestones": []
@@ -21595,7 +21835,7 @@
     },
     {
      "level": 15,
-     "name": "Salvaging shipwrecks",
+     "name": "Salvaging small shipwrecks",
      "xph": 3000,
      "mode": "AFK",
      "xp": 0,
@@ -21605,7 +21845,7 @@
     },
     {
      "level": 26,
-     "name": "Salvaging shipwrecks",
+     "name": "Salvaging fisherman's shipwrecks",
      "xph": 5250,
      "mode": "AFK",
      "xp": 0,
@@ -21615,7 +21855,7 @@
     },
     {
      "level": 35,
-     "name": "Salvaging shipwrecks",
+     "name": "Salvaging barracuda shipwrecks",
      "xph": 13500,
      "mode": "AFK",
      "xp": 0,
@@ -21625,7 +21865,7 @@
     },
     {
      "level": 53,
-     "name": "Salvaging shipwrecks",
+     "name": "Salvaging large shipwrecks",
      "xph": 27500,
      "mode": "AFK",
      "xp": 0,
@@ -21635,7 +21875,7 @@
     },
     {
      "level": 64,
-     "name": "Salvaging shipwrecks",
+     "name": "Salvaging pirate shipwrecks",
      "xph": 45500,
      "mode": "AFK",
      "xp": 0,
@@ -21645,32 +21885,35 @@
     },
     {
      "level": 73,
-     "name": "Salvaging shipwrecks",
+     "name": "Salvaging mercenary shipwrecks, with two hooks",
      "xph": 67500,
      "mode": "AFK",
      "xp": 0,
      "until": 79,
      "quest": "PANDEMONIUM",
-     "wiki": "Sailing training"
+     "wiki": "Sailing training",
+     "unlock": "sloop"
     },
     {
      "level": 80,
-     "name": "Salvaging shipwrecks",
+     "name": "Salvaging Fremennik shipwrecks, with two hooks",
      "xph": 75000,
      "mode": "AFK",
      "xp": 0,
      "until": 86,
      "quest": "PANDEMONIUM",
-     "wiki": "Sailing training"
+     "wiki": "Sailing training",
+     "unlock": "sloop"
     },
     {
      "level": 87,
-     "name": "Salvaging shipwrecks",
+     "name": "Salvaging merchant shipwrecks, with two hooks",
      "xph": 87500,
      "mode": "AFK",
      "xp": 0,
      "quest": "PANDEMONIUM",
-     "wiki": "Sailing training"
+     "wiki": "Sailing training",
+     "unlock": "sloop"
     },
     {
      "level": 30,
@@ -21680,7 +21923,8 @@
      "xp": 0,
      "until": 54,
      "quest": "PANDEMONIUM",
-     "wiki": "Sailing training"
+     "wiki": "Sailing training",
+     "unlock": "skiff"
     },
     {
      "level": 55,
@@ -21689,7 +21933,8 @@
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "PANDEMONIUM",
-     "wiki": "Sailing training"
+     "wiki": "Sailing training",
+     "unlock": "skiff"
     },
     {
      "level": 62,
@@ -21717,19 +21962,203 @@
      "mode": "ACTIVE",
      "xp": 0,
      "quest": "REGICIDE",
-     "wiki": "Sailing training"
+     "wiki": "Sailing training",
+     "unlock": "skiff"
+    },
+    {
+     "level": 45,
+     "name": "Courier tasks from the Summer Shore, on the Great Conch",
+     "xph": 20000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "until": 54,
+     "quest": "TROUBLED_TORTUGANS"
+    },
+    {
+     "level": 76,
+     "name": "Courier tasks from Lunar Isle",
+     "xph": 130000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "quest": "LUNAR_DIPLOMACY"
+    },
+    {
+     "level": 56,
+     "name": "Deep sea trawling for giant krill, with two rope nets and Fishing XP on top",
+     "xph": 8500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "until": 83,
+     "skills": {
+      "FISHING": 69
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 65,
+     "name": "Deep sea trawling for haddock, with two linen nets and Fishing XP on top",
+     "xph": 21950,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "until": 83,
+     "skills": {
+      "FISHING": 73
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 65,
+     "name": "Deep sea trawling for halibut, with two linen nets and Fishing XP on top",
+     "xph": 22250,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "until": 83,
+     "skills": {
+      "FISHING": 83
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 84,
+     "name": "Deep sea trawling for haddock, with two cotton nets and Fishing XP on top",
+     "xph": 44000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "FISHING": 73
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 84,
+     "name": "Deep sea trawling for halibut, with two cotton nets and Fishing XP on top",
+     "xph": 58500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "FISHING": 83
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 84,
+     "name": "Deep sea trawling for bluefin, with two cotton nets and Fishing XP on top",
+     "xph": 58500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "FISHING": 87
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
+    },
+    {
+     "level": 84,
+     "name": "Deep sea trawling for marlin, with two cotton nets and Fishing XP on top",
+     "xph": 58500,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "wiki": "Sailing training",
+     "skills": {
+      "FISHING": 91
+     },
+     "unlock": "sloop",
+     "quest": "PANDEMONIUM"
     }
    ],
    "milestones": [
+    {
+     "level": 15,
+     "text": "salvaging shipwrecks",
+     "value": 0
+    },
+    {
+     "level": 28,
+     "text": "your first cannon",
+     "value": 0
+    },
+    {
+     "level": 30,
+     "text": "The Tempor Tantrum, and bounty tasks",
+     "value": 0
+    },
+    {
+     "level": 33,
+     "text": "a keg on your boat",
+     "value": 0
+    },
+    {
+     "level": 53,
+     "text": "a wind catcher",
+     "value": 0
+    },
+    {
+     "level": 55,
+     "text": "The Jubbly Jive, much faster XP",
+     "value": 0
+    },
+    {
+     "level": 56,
+     "text": "deep sea trawling",
+     "value": 0
+    },
     {
      "level": 62,
      "text": "Golemcrafting",
      "value": 50
     },
     {
+     "level": 65,
+     "text": "courier tasks from Etceteria",
+     "value": 0
+    },
+    {
      "level": 72,
      "text": "The Gwenith Glide, much faster XP",
      "value": 50
+    },
+    {
+     "level": 73,
+     "text": "a crystal extractor, and aquanites on Ynysdail",
+     "value": 0
+    },
+    {
+     "level": 76,
+     "text": "courier tasks from Lunar Isle",
+     "value": 0
+    },
+    {
+     "level": 79,
+     "text": "a gale catcher",
+     "value": 0
+    },
+    {
+     "level": 84,
+     "text": "cotton trawling nets, and a fifth port task",
+     "value": 0
+    },
+    {
+     "level": 87,
+     "text": "frost dragons on Grimstone",
+     "value": 0
+    },
+    {
+     "level": 93,
+     "text": "a rosewood hull, 20% faster",
+     "value": 0
     }
    ]
   }
@@ -21929,7 +22358,10 @@
    "level": 78,
    "verdict": "SKIP",
    "why": "Only for the aquanite tendon and seeds.",
-   "combat": 70
+   "combat": 70,
+   "skills": {
+    "SAILING": 73
+   }
   },
   {
    "name": "Araxytes",
@@ -22044,7 +22476,11 @@
    "level": 51,
    "verdict": "FINE",
    "why": "Quick with a cannon and Venator bow. Poor drops, apart from the Horn of Plenty.",
-   "combat": 50
+   "combat": 50,
+   "skills": {
+    "SAILING": 45
+   },
+   "quest": "TROUBLED_TORTUGANS"
   },
   {
    "name": "Frost dragons",
@@ -22052,7 +22488,11 @@
    "level": 1,
    "verdict": "DO",
    "why": "Good drops: dragon metal sheets and bones for Prayer. You need 87 Sailing to get there.",
-   "combat": 85
+   "combat": 85,
+   "skills": {
+    "SAILING": 87
+   },
+   "quest": "DRAGON_SLAYER_I"
   },
   {
    "name": "Aviansies",
@@ -23196,7 +23636,10 @@
     1911,
     4366
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
   },
   {
    "id": "supreme",
@@ -23281,7 +23724,10 @@
     1911,
     4366
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
   },
   {
    "id": "kq1",
@@ -24024,7 +24470,10 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 48
-   }
+   },
+   "quests": [
+    "THE_HEART_OF_DARKNESS"
+   ]
   },
   {
    "id": "shellbane",
@@ -24098,8 +24547,12 @@
    ],
    "death": "UNSAFE",
    "skills": {
-    "SLAYER": 51
-   }
+    "SLAYER": 51,
+    "SAILING": 45
+   },
+   "quests": [
+    "TROUBLED_TORTUGANS"
+   ]
   },
   {
    "id": "dawn",
@@ -25064,7 +25517,13 @@
     3575,
     3299
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "started": [
+    "HIS_FAITHFUL_SERVANTS"
+   ]
   },
   {
    "id": "barrows-guthan",
@@ -25153,7 +25612,13 @@
     3578,
     3281
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "started": [
+    "HIS_FAITHFUL_SERVANTS"
+   ]
   },
   {
    "id": "barrows-torag",
@@ -25242,7 +25707,13 @@
     3553,
     3281
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "started": [
+    "HIS_FAITHFUL_SERVANTS"
+   ]
   },
   {
    "id": "barrows-verac",
@@ -25331,7 +25802,13 @@
     3556,
     3297
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "started": [
+    "HIS_FAITHFUL_SERVANTS"
+   ]
   },
   {
    "id": "barrows-karil",
@@ -25423,7 +25900,13 @@
     3567,
     3274
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "started": [
+    "HIS_FAITHFUL_SERVANTS"
+   ]
   },
   {
    "id": "barrows-ahrim",
@@ -25512,7 +25995,13 @@
     3564,
     3291
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "started": [
+    "HIS_FAITHFUL_SERVANTS"
+   ]
   },
   {
    "id": "blue-moon",
@@ -25621,7 +26110,10 @@
     1435,
     3128
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PERILOUS_MOONS"
+   ]
   },
   {
    "id": "eclipse-moon",
@@ -25731,7 +26223,10 @@
     1435,
     3128
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PERILOUS_MOONS"
+   ]
   },
   {
    "id": "muspah-melee",
@@ -25814,7 +26309,10 @@
     2977,
     3872
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "SECRETS_OF_THE_NORTH"
+   ]
   },
   {
    "id": "zebak",
@@ -28738,7 +29236,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SAILING": 87
+   }
   },
   {
    "id": "sl-skel",
@@ -29333,7 +29834,8 @@
     "aquanite"
    ],
    "skills": {
-    "SLAYER": 78
+    "SLAYER": 78,
+    "SAILING": 73
    },
    "kit": {
     "boost": 1,
@@ -29417,9 +29919,13 @@
     "solo": false
    },
    "skills": {
-    "SLAYER": 51
+    "SLAYER": 51,
+    "SAILING": 45
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "TROUBLED_TORTUGANS"
+   ]
   },
   {
    "id": "sl-lizard",
@@ -30848,7 +31354,10 @@
     "solo": false
    },
    "achievements": "maggot king",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "THE_BLOOD_MOON_RISES"
+   ]
   },
   {
    "id": "eldric",
@@ -32800,7 +33309,10 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 54
-   }
+   },
+   "quests": [
+    "SHADOWS_OF_CUSTODIA"
+   ]
   },
   {
    "id": "vasa-crystal",
@@ -33735,6 +34247,1172 @@
     "note": "Pick up the piece of your soul after he drains it."
    },
    "death": "UNSAFE"
+  },
+  {
+   "id": "sea-tern",
+   "name": "Tern",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 0,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 22,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 30,
+    "standard": 30,
+    "heavy": 10,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 30 Sailing.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-osprey",
+   "name": "Osprey",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 40,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 72,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 30,
+    "standard": 30,
+    "heavy": 10,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 30 Sailing.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-frigatebird",
+   "name": "Frigatebird",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 40,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 79,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 30,
+    "standard": 30,
+    "heavy": 10,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 45 Sailing.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-albatross",
+   "name": "Albatross",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 60,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 135,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 20,
+    "standard": 25,
+    "heavy": 10,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 50 Sailing. Five swift albatross feathers, 1 in 35 each, make a gale catcher (79 Sailing, 70 Construction).\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-mogre",
+   "name": "Mogre at sea",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 40,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 59,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 0,
+    "standard": 0,
+    "heavy": 0,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 30 Sailing.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   },
+   "skills": {
+    "SLAYER": 32
+   }
+  },
+  {
+   "id": "sea-dolphin",
+   "name": "Dolphin",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 0,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 45,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 15,
+    "standard": 15,
+    "heavy": 0,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "It drops an echo pearl, 1 in 1,200. An orca gives one a lot sooner.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-ray-eagle",
+   "name": "Eagle ray",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 0,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 55,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 50,
+    "standard": 50,
+    "heavy": 20,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 30 Sailing. Ray barbs, 1 in 50, are for the best trawling net. You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-ray-butterfly",
+   "name": "Butterfly ray",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 15,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 83,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 50,
+    "standard": 50,
+    "heavy": 20,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 40 Sailing. Ray barbs, 1 in 45, are for the best trawling net. You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-stingray",
+   "name": "Stingray",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 25,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 106,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 50,
+    "standard": 50,
+    "heavy": 20,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 45 Sailing. Ray barbs, 1 in 30, are for the best trawling net. You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-ray-manta",
+   "name": "Manta ray",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 40,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 194,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 50,
+    "standard": 50,
+    "heavy": 20,
+    "size": 3,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 60 Sailing. Ray barbs, 1 in 20, are for the best trawling net. You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-shark-bull",
+   "name": "Bull shark",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 20,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 81,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 100,
+    "standard": 20,
+    "heavy": 40,
+    "size": 3,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 30 Sailing. You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-shark-hammerhead",
+   "name": "Hammerhead shark",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 50,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 125,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 100,
+    "standard": 20,
+    "heavy": 40,
+    "size": 3,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 40 Sailing. You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-shark-tiger",
+   "name": "Tiger shark",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 60,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 174,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 100,
+    "standard": 20,
+    "heavy": 40,
+    "size": 3,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 55 Sailing. You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-shark-white",
+   "name": "Great white shark",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 70,
+    "magic": 0,
+    "magicAttack": 0,
+    "hp": 243,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 15,
+    "light": 100,
+    "standard": 20,
+    "heavy": 40,
+    "size": 4,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 75 Sailing. A broken dragon hook, 1 in 500 and more often on a bounty task, makes a dragon salvaging hook (86 Sailing, 78 Construction). You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-narwhal",
+   "name": "Narwhal",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 50,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 187,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 20,
+    "light": 65,
+    "standard": 65,
+    "heavy": 40,
+    "size": 5,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 62 Sailing. It drops a narwhal horn, 1 in 20.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-orca",
+   "name": "Orca",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 75,
+    "magic": 1,
+    "magicAttack": 0,
+    "hp": 370,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 150,
+    "standard": 60,
+    "heavy": 40,
+    "size": 4,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 80 Sailing. It drops an echo pearl, 1 in 70 and more often on a bounty task. You find it in the northern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-kraken-pygmy",
+   "name": "Pygmy kraken",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 50,
+    "magic": 90,
+    "magicAttack": 0,
+    "hp": 150,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": -63,
+    "light": 120,
+    "standard": 75,
+    "heavy": 60,
+    "size": 2,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "element": "earth",
+    "severity": 50
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 50 Sailing.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-kraken-spined",
+   "name": "Spined kraken",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 75,
+    "magic": 135,
+    "magicAttack": 0,
+    "hp": 177,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": -63,
+    "light": 120,
+    "standard": 75,
+    "heavy": 60,
+    "size": 3,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "element": "earth",
+    "severity": 50
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 65 Sailing.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-kraken-armoured",
+   "name": "Armoured kraken",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 150,
+    "magic": 175,
+    "magicAttack": 0,
+    "hp": 231,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": -63,
+    "light": 175,
+    "standard": 125,
+    "heavy": 125,
+    "size": 4,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "element": "earth",
+    "severity": 50
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 75 Sailing. It drops a bottled storm, 1 in 500 and more often on a bounty task.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-kraken-vampyre",
+   "name": "Vampyre kraken",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 115,
+    "magic": 215,
+    "magicAttack": 0,
+    "hp": 311,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": -63,
+    "light": 120,
+    "standard": 75,
+    "heavy": 60,
+    "size": 5,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "element": "earth",
+    "severity": 50
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 80 Sailing. It drops a bottled storm, 1 in 350 and more often on a bounty task. You find it in the northern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
+  },
+  {
+   "id": "sea-kraken-veiled",
+   "name": "Veiled kraken",
+   "group": "Sailing",
+   "perHour": 30,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 115,
+    "magic": 100,
+    "magicAttack": 0,
+    "hp": 225,
+    "flat": 15,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 325,
+    "light": 325,
+    "standard": 325,
+    "heavy": 0,
+    "size": 5,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MELEE": {
+      "text": "Melee does not reach it from your boat.",
+      "blocked": true
+     }
+    },
+    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+   },
+   "kit": {
+    "boost": 1,
+    "prayer": 2,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 0,
+    "items": [
+     {
+      "supply": "repairkit",
+      "count": 10,
+      "optional": false
+     }
+    ],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false,
+    "note": "Bounty tasks for it start at 80 Sailing. A dragon cannon barrel, 1 in 500 and more often on a bounty task, makes a dragon cannon (92 Sailing, 84 Construction, 60 Ranged). You find it in the southern seas.\nA cannon on your boat works too. When you fire it yourself, it counts your Ranged level, your prayer and the Ranged bonuses of what you wear, but not of your weapon, shield or ammunition.\nThe damage shown here does not look at how far your weapon reaches."
+   }
   }
  ],
  "supplies": {
@@ -34253,7 +35931,8 @@
     "name": "Rock hammer",
     "ids": [
      4162
-    ]
+    ],
+    "usual": true
    },
    {
     "name": "Rock thrownhammer",
@@ -35655,6 +37334,51 @@
      6100,
      6101,
      6102
+    ],
+    "usual": true
+   }
+  ],
+  "repairkit": [
+   {
+    "name": "Rosewood repair kit",
+    "ids": [
+     31982
+    ]
+   },
+   {
+    "name": "Ironwood repair kit",
+    "ids": [
+     31979
+    ]
+   },
+   {
+    "name": "Camphor repair kit",
+    "ids": [
+     31976
+    ]
+   },
+   {
+    "name": "Mahogany repair kit",
+    "ids": [
+     31973
+    ]
+   },
+   {
+    "name": "Teak repair kit",
+    "ids": [
+     31970
+    ]
+   },
+   {
+    "name": "Oak repair kit",
+    "ids": [
+     31967
+    ]
+   },
+   {
+    "name": "Repair kit",
+    "ids": [
+     31964
     ],
     "usual": true
    }

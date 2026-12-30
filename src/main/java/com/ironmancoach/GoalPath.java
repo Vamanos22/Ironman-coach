@@ -184,6 +184,7 @@ class GoalPath
 		if (now != null)
 		{
 			addCard(step, now);
+			now.faster.forEach(step::note);
 		}
 		addOnTheWay(step, level, next);
 		steps.add(step);

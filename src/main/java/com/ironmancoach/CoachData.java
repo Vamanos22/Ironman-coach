@@ -108,6 +108,8 @@ class CoachData
 		/** Needed to get in at all. */
 		Map<String, Integer> skills;
 		List<String> quests;
+		/** Those of the quests that only have to be started, or null. */
+		List<String> started;
 		/** Slayer tasks this belongs to, as parts of the task name in lower case. */
 		List<String> tasks;
 		/** True when it can only be done on such a task. */
@@ -436,6 +438,10 @@ class CoachData
 		int level;
 		/** Combat level from which a master gives this task. */
 		int combat;
+		/** Other levels it takes to get there, or null. */
+		Map<String, Integer> skills;
+		/** Quest without which no master gives it, or null. */
+		String quest;
 		String verdict;
 		String why;
 		/** True when multi-target spells are the fast way. */
@@ -465,6 +471,10 @@ class CoachData
 		int tier;
 		/** Unlock that is better and makes this goal pointless, 0 when there is none. */
 		int better;
+		/** Is 1 once the player had it, even when he threw it away; 0 when nothing says so. */
+		int proof;
+		/** The boat this goal is about, such as SKIFF, or 0. */
+		int boat;
 		/** 1 for the first unlocks up to 5 for the end, or 0 for what only helps with one skill. */
 		int phase;
 		/** Coins it costs, 0 when that is nothing. */
@@ -789,6 +799,7 @@ class CoachData
 	{
 		int level;
 		String text;
+		/** What it is worth to train for, or 0 when it is only good to know. */
 		int value;
 	}
 }

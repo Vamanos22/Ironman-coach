@@ -899,6 +899,14 @@ class Advisor
 		{
 			return state.achievementTiers >= goal.tier;
 		}
+		if (goal.boat > 0)
+		{
+			return state.boats.contains(goal.boat);
+		}
+		if (goal.proof > 0 && state.varbits.contains(goal.proof))
+		{
+			return true;
+		}
 		if (goal.varbits != null)
 		{
 			return isUnlocked(goal, state) || goal.better != 0 && state.varbits.contains(goal.better);
@@ -909,7 +917,7 @@ class Advisor
 	/** True when only the bank can tell whether the player has it. */
 	static boolean needsBank(CoachData.Goal goal)
 	{
-		return goal.varbits == null && goal.tier == 0;
+		return goal.varbits == null && goal.tier == 0 && goal.boat == 0;
 	}
 
 	/** True when the goal itself is unlocked, and not just something better. */
@@ -958,7 +966,7 @@ class Advisor
 		final int level = state.level(plan.skill);
 		final TreeMap<Integer, Demand> wanted = work.levels.getOrDefault(plan.skill, new TreeMap<>());
 		Aim best = new Aim();
-		final CoachData.Milestone milestone = orEmpty(plan.milestones).stream().filter(next -> next.level > level).findFirst().orElse(null);
+		final CoachData.Milestone milestone = orEmpty(plan.milestones).stream().filter(next -> next.level > level && next.value > 0).findFirst().orElse(null);
 		if (milestone != null)
 		{
 			best.level = milestone.level;
@@ -1580,7 +1588,8 @@ class Advisor
 			.sorted(Comparator.comparingDouble(way -> way.hours))
 			.forEach(way -> later.putIfAbsent(opened(way.method, state) ? way.missingLevels() : needed(way.method, state), way.method));
 		later.entrySet().stream().limit(MAX_LATER)
-			.forEach(entry -> s.tip += " Faster after " + entry.getKey() + ": " + name(entry.getValue(), state) + ".");
+			.forEach(entry -> s.faster.add("Faster after " + entry.getKey() + ": " + name(entry.getValue(), state) + "."));
+		s.tip = Stream.concat(Stream.of(s.tip), s.faster.stream()).collect(Collectors.joining(" "));
 		for (Training other : others)
 		{
 			final List<String> needed = other.materials();

@@ -29,6 +29,8 @@ class PlayerState
 	/** Names of the stores that the player has opened at least once. */
 	final Set<String> opened = new HashSet<>();
 	final Set<Integer> varbits = new HashSet<>();
+	/** The kinds of boat the player owns: 0 for a raft, 1 for a skiff and 2 for a sloop. */
+	final Set<Integer> boats = new HashSet<>();
 	/** What the player has saved up in minigames that count it themselves, by varbit. */
 	final Map<Integer, Integer> points = new HashMap<>();
 	/** Number of tasks done per achievement diary, by goal id. */
@@ -112,6 +114,7 @@ class PlayerState
 		later.items.putAll(items);
 		later.items.keySet().removeAll(used);
 		later.varbits.addAll(varbits);
+		later.boats.addAll(boats);
 		later.diaryTasks.putAll(diaryTasks);
 		later.killCounts.putAll(killCounts);
 		later.points.putAll(points);

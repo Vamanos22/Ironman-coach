@@ -244,7 +244,7 @@ class CoachPanel extends PluginPanel
 	/** What the player opened. */
 	private final Set<String> folds = new HashSet<>();
 	private TaskKind tasks = TaskKind.DO;
-	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer", "Minigames"});
+	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer", "Minigames", "Sailing"});
 	private final List<Place> places = new ArrayList<>();
 	private View view = View.NOW;
 	/** The goal whose page is open, or null. */
@@ -1962,6 +1962,17 @@ class CoachPanel extends PluginPanel
 		final List<JLabel> lines = new ArrayList<>();
 		Advisor.orEmpty(source.skills).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
 			.forEach(e -> lines.add(signed(Look.CROSS, "You need " + e.getValue() + " " + Advisor.skillName(e.getKey()) + ", you have " + state.level(e.getKey()) + ".", BAD, BODY_TEXT)));
+		final QuestLog log = new QuestLog(data, state);
+		for (String quest : Advisor.orEmpty(source.quests))
+		{
+			final boolean start = Advisor.orEmpty(source.started).contains(quest);
+			if (!log.finished(quest) && !(start && log.isStarted(quest)))
+			{
+				final String levels = Advisor.orEmpty(log.info(quest).skills).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
+					.filter(e -> Advisor.orEmpty(source.skills).getOrDefault(e.getKey(), 0) < e.getValue()).map(e -> e.getValue() + " " + Advisor.skillName(e.getKey())).collect(Collectors.joining(", "));
+				lines.add(signed(Look.CROSS, (start ? "First start " : "First finish ") + log.name(quest) + (levels.isEmpty() ? "." : ". That takes " + levels + "."), BAD, BODY_TEXT));
+			}
+		}
 		if (source.isLocked(state))
 		{
 			lines.add(signed(Look.CROSS, source.unlock.name + ". " + source.unlock.text(state), WARN, BODY_TEXT));
@@ -2003,7 +2014,7 @@ class CoachPanel extends PluginPanel
 			plan.switches.forEach(line -> all.add(tip(line, Look.PLAIN)));
 			if (source.kit.note != null)
 			{
-				all.add(tip(source.kit.note, Look.PLAIN));
+				Arrays.stream(source.kit.note.split("\n")).forEach(line -> all.add(tip(line, Look.PLAIN)));
 			}
 			if (plan.slots.size() < InventoryAdvisor.SIZE && (source.kit.note == null || !source.kit.note.contains("other slots")))
 			{

@@ -153,6 +153,10 @@ public class IronmanCoachPlugin extends Plugin
 	/** Varbits that do not mean done yet when they are 1: the Knight Waves, and three diaries where that means started. */
 	private static final Map<Integer, Integer> DONE_FROM = Map.of(VarbitID.KR_KNIGHTWAVES_STATE, 8, VarbitID.ATJUN_EASY_DONE, 2,
 		VarbitID.ATJUN_MED_DONE, 2, VarbitID.ATJUN_HARD_DONE, 2);
+	/** For every boat the player can have: whether he has it, and what kind it is. */
+	private static final int[][] BOATS = {{VarbitID.SAILING_BOAT_1_OWNED, VarbitID.SAILING_BOAT_1_TYPE}, {VarbitID.SAILING_BOAT_2_OWNED, VarbitID.SAILING_BOAT_2_TYPE},
+		{VarbitID.SAILING_BOAT_3_OWNED, VarbitID.SAILING_BOAT_3_TYPE}, {VarbitID.SAILING_BOAT_4_OWNED, VarbitID.SAILING_BOAT_4_TYPE},
+		{VarbitID.SAILING_BOAT_5_OWNED, VarbitID.SAILING_BOAT_5_TYPE}};
 
 	@Inject
 	private Client client;
@@ -464,6 +468,11 @@ public class IronmanCoachPlugin extends Plugin
 			}
 		}
 		data.wearDiaries.forEach(diary -> relevantVarbits.add(diary.varbit));
+		for (int[] boat : BOATS)
+		{
+			relevantVarbits.add(boat[0]);
+			relevantVarbits.add(boat[1]);
+		}
 		relevantItems.add(Advisor.COINS);
 		relevantQuests.add(Quest.DESERT_TREASURE_I);
 		relevantQuests.add(Quest.A_KINGDOM_DIVIDED);
@@ -1098,6 +1107,13 @@ public class IronmanCoachPlugin extends Plugin
 			if (client.getVarbitValue(varbit) >= DONE_FROM.getOrDefault(varbit, 1))
 			{
 				state.varbits.add(varbit);
+			}
+		}
+		for (int[] boat : BOATS)
+		{
+			if (client.getVarbitValue(boat[0]) > 0)
+			{
+				state.boats.add(client.getVarbitValue(boat[1]));
 			}
 		}
 		data.goals.stream().filter(goal -> goal.diary != null).forEach(goal -> state.diaryTasks.put(goal.id, tasksDone(goal.diary, state)));
