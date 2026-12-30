@@ -236,6 +236,8 @@ class CoachPanel extends PluginPanel
 	private final JTextField placeField = new JTextField();
 	private final JPanel placeRow = new JPanel(new BorderLayout(4, 0));
 	private boolean picking;
+	/** True while the name of the place is put in its field. */
+	private boolean filling;
 	/** The item in the gear view that the player clicked on, or 0. */
 	private int piece;
 	private boolean quickest;
@@ -322,7 +324,7 @@ class CoachPanel extends PluginPanel
 		});
 		prepareField(placeField, () ->
 		{
-			if (placeField.isFocusOwner())
+			if (placeField.isFocusOwner() && !filling)
 			{
 				picking = true;
 				rebuild();
@@ -467,7 +469,6 @@ class CoachPanel extends PluginPanel
 	{
 		places.stream().filter(other -> other.source.id.equals(source)).findFirst().ifPresent(this::pick);
 		show(View.GEAR);
-		getScrollPane().getVerticalScrollBar().setValue(0);
 	}
 
 	private Place first(String group)
@@ -1528,10 +1529,15 @@ class CoachPanel extends PluginPanel
 		chosen = null;
 		piece = 0;
 		picking = false;
+		// The name in the field is not something the player typed, although the field can still have the focus.
+		filling = true;
 		placeField.setText(other.toString());
+		filling = false;
 		placeField.setCaretPosition(0);
 		groupBox.setSelectedItem(other.source.group);
 		rebuild();
+		// The list is often longer than the page that takes its place.
+		getScrollPane().getVerticalScrollBar().setValue(0);
 	}
 
 	private static JLabel strong(String text)
