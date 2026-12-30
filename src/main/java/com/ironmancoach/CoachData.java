@@ -440,8 +440,9 @@ class CoachData
 		int combat;
 		/** Other levels it takes to get there, or null. */
 		Map<String, Integer> skills;
-		/** Quest without which no master gives it, or null. */
+		/** Quest without which no master gives it, or null, and whether a part of it is enough. */
 		String quest;
+		boolean started;
 		String verdict;
 		String why;
 		/** True when multi-target spells are the fast way. */

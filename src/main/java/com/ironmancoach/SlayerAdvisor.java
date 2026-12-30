@@ -86,7 +86,7 @@ class SlayerAdvisor
 	List<Advice> with(Verdict verdict)
 	{
 		return data.tasks.stream()
-			.filter(task -> state.level("SLAYER") >= task.level && state.combatLevel() >= task.combat && (task.quest == null || state.finishedQuests.contains(task.quest)))
+			.filter(task -> state.level("SLAYER") >= task.level && state.combatLevel() >= task.combat && (task.quest == null || state.finishedQuests.contains(task.quest) || task.started && state.startedQuests.contains(task.quest)))
 			.filter(task -> Advisor.orEmpty(task.skills).entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue()))
 			.map(task -> advise(task.name))
 			.filter(advice -> advice.verdict == verdict)

@@ -22170,7 +22170,8 @@
    "level": 72,
    "verdict": "SKIP",
    "why": "Useful supplies, but very slow and far from a bank.",
-   "combat": 70
+   "combat": 70,
+   "quest": "ELEMENTAL_WORKSHOP_I"
   },
   {
    "name": "Abyssal demons",
@@ -22179,7 +22180,8 @@
    "verdict": "FINE",
    "why": "Good for money and the whip, and reasonable XP with barrage. Slow with melee.",
    "barrage": true,
-   "combat": 85
+   "combat": 85,
+   "quest": "PRIEST_IN_PERIL"
   },
   {
    "name": "Greater demons",
@@ -22195,7 +22197,9 @@
    "level": 1,
    "verdict": "DO",
    "why": "Bones and leather for Prayer and Crafting.",
-   "combat": 80
+   "combat": 80,
+   "quest": "DRAGON_SLAYER_I",
+   "started": true
   },
   {
    "name": "Metal dragons",
@@ -22203,7 +22207,9 @@
    "level": 1,
    "verdict": "FINE",
    "why": "Good drops with a dragon hunter weapon, but slow XP. Block it when you only want XP.",
-   "combat": 85
+   "combat": 85,
+   "quest": "DRAGON_SLAYER_I",
+   "started": true
   },
   {
    "name": "Smoke devils",
@@ -22220,7 +22226,9 @@
    "level": 1,
    "verdict": "DO",
    "why": "Vorkath counts for this task. Without Vorkath, skip it.",
-   "combat": 65
+   "combat": 65,
+   "quest": "DRAGON_SLAYER_I",
+   "started": true
   },
   {
    "name": "Black demons",
@@ -22236,7 +22244,8 @@
    "level": 58,
    "verdict": "SKIP",
    "why": "Only for the black mask.",
-   "combat": 85
+   "combat": 85,
+   "quest": "CABIN_FEVER"
   },
   {
    "name": "Dust devils",
@@ -22245,7 +22254,9 @@
    "verdict": "DO",
    "why": "Fast XP with barrage.",
    "barrage": true,
-   "combat": 70
+   "combat": 70,
+   "quest": "DESERT_TREASURE_I",
+   "started": true
   },
   {
    "name": "Red dragons",
@@ -22253,7 +22264,9 @@
    "level": 1,
    "verdict": "FINE",
    "why": "Bones for Prayer, if you have a dragon hunter lance.",
-   "combat": 70
+   "combat": 70,
+   "quest": "DRAGON_SLAYER_I",
+   "started": true
   },
   {
    "name": "Dark beasts",
@@ -22261,7 +22274,9 @@
    "level": 90,
    "verdict": "DO",
    "why": "Rare, but good: herbs, gems, and crystal shards in the Iorwerth Dungeon.",
-   "combat": 90
+   "combat": 90,
+   "quest": "MOURNINGS_END_PART_II",
+   "started": true
   },
   {
    "name": "Fire giants",
@@ -22286,7 +22301,8 @@
    "verdict": "DO",
    "why": "Fast XP with barrage, and good drops.",
    "barrage": true,
-   "combat": 85
+   "combat": 85,
+   "quest": "PRIEST_IN_PERIL"
   },
   {
    "name": "Dagannoth",
@@ -22302,7 +22318,8 @@
    "level": 50,
    "verdict": "DO",
    "why": "Easy XP: a lot of health and little defence. Quickest with a cannon.",
-   "combat": 50
+   "combat": 50,
+   "quest": "PRIEST_IN_PERIL"
   },
   {
    "name": "Spiritual creatures",
@@ -22310,7 +22327,8 @@
    "level": 63,
    "verdict": "SKIP",
    "why": "Slow XP. Only worth it when you have too few points to skip.",
-   "combat": 60
+   "combat": 60,
+   "quest": "DEATH_PLATEAU"
   },
   {
    "name": "Hellhounds",
@@ -22326,7 +22344,8 @@
    "level": 75,
    "verdict": "DO",
    "why": "Easy, with good money and alchables.",
-   "combat": 80
+   "combat": 80,
+   "quest": "PRIEST_IN_PERIL"
   },
   {
    "name": "Aberrant spectres",
@@ -22334,7 +22353,8 @@
    "level": 60,
    "verdict": "FINE",
    "why": "Good source of herbs and seeds. Bring a herb sack.",
-   "combat": 65
+   "combat": 65,
+   "quest": "PRIEST_IN_PERIL"
   },
   {
    "name": "Kalphites",
@@ -22350,7 +22370,8 @@
    "level": 57,
    "verdict": "SKIP",
    "why": "Slow for what it gives.",
-   "combat": 60
+   "combat": 60,
+   "quest": "LOST_CITY"
   },
   {
    "name": "Aquanites",
@@ -22369,7 +22390,8 @@
    "level": 92,
    "verdict": "DO",
    "why": "Araxxor has great drops for ironmen. Quick with a cannon and Venator bow.",
-   "combat": 70
+   "combat": 70,
+   "quest": "PRIEST_IN_PERIL"
   },
   {
    "name": "Cave kraken",
@@ -22393,7 +22415,8 @@
    "level": 66,
    "verdict": "SKIP",
    "why": "Slow. You can stop getting it with the Stop the Wyvern unlock.",
-   "combat": 60
+   "combat": 60,
+   "quest": "BONE_VOYAGE"
   },
   {
    "name": "TzHaar",
@@ -22443,7 +22466,8 @@
    "level": 1,
    "verdict": "SKIP",
    "why": "Slow for what it gives.",
-   "combat": 70
+   "combat": 70,
+   "quest": "REGICIDE"
   },
   {
    "name": "Suqahs",
@@ -22451,7 +22475,9 @@
    "level": 1,
    "verdict": "FINE",
    "why": "Decent XP with a cannon, and quickly done. Poor drops. You need good defence.",
-   "combat": 85
+   "combat": 85,
+   "quest": "LUNAR_DIPLOMACY",
+   "started": true
   },
   {
    "name": "Wyrms",
@@ -22524,7 +22550,8 @@
    "level": 1,
    "verdict": "SKIP",
    "why": "Not for XP, only for blood shards. You need special weapons to hurt vyrewatch sentinels.",
-   "combat": 35
+   "combat": 35,
+   "quest": "PRIEST_IN_PERIL"
   },
   {
    "name": "Warped creatures",
@@ -22532,7 +22559,8 @@
    "level": 56,
    "verdict": "FINE",
    "why": "Decent XP with a cannon, slow without one.",
-   "combat": 70
+   "combat": 70,
+   "quest": "THE_PATH_OF_GLOUPHRIE"
   }
  ],
  "effects": [
@@ -24322,7 +24350,10 @@
     3727,
     3299
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "phosani",
@@ -24396,7 +24427,10 @@
     3727,
     3299
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "amoxliatl",
@@ -25428,7 +25462,10 @@
     "solo": false
    },
    "achievements": "deranged archaeologist",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "BONE_VOYAGE"
+   ]
   },
   {
    "id": "barrows-dharok",
@@ -27478,7 +27515,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DESERT_TREASURE_I"
+   ],
+   "started": [
+    "DESERT_TREASURE_I"
+   ]
   },
   {
    "id": "sl-nech",
@@ -27548,7 +27591,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-jelly",
@@ -27789,7 +27835,10 @@
     "solo": false
    },
    "achievements": "bloodveld",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-hellhound",
@@ -27920,7 +27969,10 @@
     "solo": false
    },
    "achievements": "gargoyle",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-spectre",
@@ -27982,7 +28034,10 @@
     "solo": false
    },
    "achievements": "aberrant spectre",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-deviant",
@@ -28043,7 +28098,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-kurask",
@@ -28242,7 +28300,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "MOURNINGS_END_PART_II"
+   ],
+   "started": [
+    "MOURNINGS_END_PART_II"
+   ]
   },
   {
    "id": "sl-kraken",
@@ -28515,7 +28579,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-kalphite",
@@ -28767,7 +28834,13 @@
     "solo": false
    },
    "achievements": "black dragon",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "sl-blue",
@@ -28830,7 +28903,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "sl-red",
@@ -28893,7 +28972,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "sl-steel",
@@ -28963,7 +29048,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "sl-mith",
@@ -29004,7 +29095,7 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead."
+    "note": "The Ancient Cavern opens with the first Firemaking part of Barbarian Training. You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead."
    },
    "tasks": [
     "metal dragon"
@@ -29033,7 +29124,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "BARBARIAN_TRAINING"
+   ],
+   "started": [
+    "BARBARIAN_TRAINING"
+   ]
   },
   {
    "id": "sl-addy",
@@ -29103,7 +29200,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_II"
+   ]
   },
   {
    "id": "sl-rune",
@@ -29173,7 +29273,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_II"
+   ]
   },
   {
    "id": "sl-frost",
@@ -29239,7 +29342,13 @@
    "death": "UNSAFE",
    "skills": {
     "SAILING": 87
-   }
+   },
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "sl-skel",
@@ -29313,7 +29422,10 @@
     "solo": false
    },
    "achievements": "skeletal wyvern",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "ELEMENTAL_WORKSHOP_I"
+   ]
   },
   {
    "id": "sl-fossil",
@@ -29386,7 +29498,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "BONE_VOYAGE"
+   ]
   },
   {
    "id": "sl-fire",
@@ -29553,7 +29668,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "REGICIDE"
+   ]
   },
   {
    "id": "sl-suqah",
@@ -29608,7 +29726,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "LUNAR_DIPLOMACY"
+   ],
+   "started": [
+    "LUNAR_DIPLOMACY"
+   ]
   },
   {
    "id": "sl-water",
@@ -29799,7 +29923,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "LOST_CITY"
+   ]
   },
   {
    "id": "sl-aqua",
@@ -30102,7 +30229,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "TROLL_STRONGHOLD"
+   ]
   },
   {
    "id": "vanguard-melee",
@@ -31204,7 +31334,7 @@
    "group": "Bosses",
    "perHour": 28,
    "mode": "ACTIVE",
-   "taskOnly": false,
+   "taskOnly": true,
    "target": {
     "traits": [
      "demon"
@@ -31240,7 +31370,8 @@
     "note": "This is for phase 2 and 3. In phase 1, stun him with a Shadow spell and destroy the four respiratory systems: any demonbane weapon breaks them in one hit."
    },
    "tasks": [
-    "abyssal demon"
+    "abyssal demon",
+    "abyssal sire"
    ],
    "kit": {
     "boost": 1,
@@ -31275,7 +31406,7 @@
     "wild": false,
     "thralls": false,
     "solo": false,
-    "note": "Put runes for a Shadow spell in the rune pouch, to stun him in phase 1."
+    "note": "Put runes for a Shadow spell in the rune pouch, to stun him in phase 1. You must have been in the Abyss once to get to him."
    },
    "achievements": "abyssal sire",
    "map": [
@@ -31551,7 +31682,13 @@
     3262,
     3294
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "THE_IDES_OF_MILK"
+   ],
+   "started": [
+    "THE_IDES_OF_MILK"
+   ]
   },
   {
    "id": "obor",
@@ -31872,7 +32009,10 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 15
-   }
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-basilisks",
@@ -31986,7 +32126,10 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 47
-   }
+   },
+   "quests": [
+    "OLAFS_QUEST"
+   ]
   },
   {
    "id": "sl-bronze-dragons",
@@ -32049,7 +32192,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "sl-iron-dragons",
@@ -32112,7 +32261,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "sl-cave-crawlers",
@@ -32444,7 +32599,10 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-green-dragons",
@@ -32507,7 +32665,13 @@
     "thralls": true,
     "solo": false
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "sl-hill-giants",
@@ -32724,7 +32888,10 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 45
-   }
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
    "id": "sl-lesser-demons",
@@ -32839,7 +33006,10 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 48
-   }
+   },
+   "quests": [
+    "PERILOUS_MOONS"
+   ]
   },
   {
    "id": "sl-mogres",
@@ -32901,7 +33071,10 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 32
-   }
+   },
+   "quests": [
+    "SKIPPY_AND_THE_MOGRES"
+   ]
   },
   {
    "id": "sl-ogres",
@@ -33195,7 +33368,10 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 56
-   }
+   },
+   "quests": [
+    "THE_PATH_OF_GLOUPHRIE"
+   ]
   },
   {
    "id": "sl-zombies",
