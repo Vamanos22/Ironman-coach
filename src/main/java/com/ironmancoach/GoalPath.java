@@ -79,6 +79,8 @@ class GoalPath
 	String label;
 	/** The same in words. */
 	String text;
+	/** What the player has to wait for, such as a Slayer task, or null. */
+	String waiting;
 	/** Time for all steps together, without the levels. */
 	double hours;
 	/** True when there is nothing left to do. */
@@ -146,7 +148,15 @@ class GoalPath
 					steps.add(ready);
 				}
 			}
-			addCard(end, advisor.card(goal, state));
+			final Suggestion card = advisor.card(goal, state);
+			addCard(end, card);
+			end.note(card.tip);
+			// Only when nothing else is in the way, because the task is the last thing to wait for.
+			waiting = !done && steps.isEmpty() ? card.waiting : null;
+			if (waiting != null)
+			{
+				end.missing.add(waiting);
+			}
 		}
 		hours = Stream.concat(steps.stream(), Stream.of(end)).mapToDouble(step -> step.hours).sum();
 		count(whole, tasks, now);
@@ -408,6 +418,10 @@ class GoalPath
 		else if (now != null && now.part >= 0)
 		{
 			count(now.part, now.left.length() > LONGEST_LABEL ? percent(now.part) : now.left, now.left);
+		}
+		else if (waiting != null)
+		{
+			count(1, "Waiting", CoachPanel.capital(waiting));
 		}
 		else
 		{

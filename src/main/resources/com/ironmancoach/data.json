@@ -6806,6 +6806,110 @@
      3537
     ]
    }
+  },
+  {
+   "id": "dusk",
+   "name": "Grotesque Guardians",
+   "group": "Bosses",
+   "perHour": 24,
+   "mode": "ACTIVE",
+   "taskOnly": true,
+   "target": {
+    "traits": [
+     "golem"
+    ],
+    "defence": 150,
+    "magic": 250,
+    "magicAttack": 0,
+    "hp": 450,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": 0,
+    "slash": 0,
+    "crush": 0,
+    "magicBonus": 0,
+    "light": 0,
+    "standard": 0,
+    "heavy": 0,
+    "size": 6,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "RANGED": {
+      "text": "Dusk is immune to ranged.",
+      "blocked": true
+     },
+     "MAGIC": {
+      "text": "Dusk is immune to magic.",
+      "blocked": true
+     },
+     "MELEE": {
+      "text": "The only style that works on Dusk."
+     }
+    },
+    "element": "earth",
+    "severity": 40,
+    "note": "Finish them with a rock hammer."
+   },
+   "tasks": [
+    "gargoyle",
+    "grotesque guardians"
+   ],
+   "kit": {
+    "boost": 1,
+    "prayer": 8,
+    "brew": 2,
+    "karambwan": 0,
+    "food": 28,
+    "items": [
+     {
+      "supply": "house",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "rockhammer",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "surge",
+      "count": 1,
+      "optional": true
+     }
+    ],
+    "swaps": [
+     {
+      "place": "dawn",
+      "choice": "RANGED",
+      "pieces": 4
+     }
+    ],
+    "restore": true,
+    "wild": false,
+    "thralls": true,
+    "solo": false
+   },
+   "achievements": "grotesque guardians",
+   "map": [
+    3428,
+    3537
+   ],
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 75
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ],
+   "wiki": "Money making guide/Killing the Grotesque Guardians",
+   "kc": "grotesque guardians",
+   "gearName": "Grotesque Guardians: Dusk",
+   "adviceSkills": {
+    "PRAYER": 43
+   },
+   "fights": 2
   }
  ],
  "goals": [
@@ -8001,6 +8105,34 @@
     "MAGIC": 75
    },
    "phase": 3
+  },
+  {
+   "id": "granite-hammer",
+   "name": "Granite hammer",
+   "icon": 21742,
+   "value": 30,
+   "why": "30% stronger against golems, such as Mad Angel and gargoyles, and it finishes gargoyles by itself.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      21742,
+      34715,
+      34717
+     ],
+     "rate": 375
+    }
+   ],
+   "source": "dusk",
+   "exact": true,
+   "wear": {
+    "ATTACK": 50,
+    "STRENGTH": 50
+   },
+   "adviceCombat": 90,
+   "phase": 3,
+   "tip": "The roof opens with a brittle key, which gargoyles drop on a Slayer task. Until you have the hammer, bring a rock hammer to finish them."
   },
   {
    "id": "dragon-boots",
@@ -23950,102 +24082,12 @@
    "death": "UNSAFE"
   },
   {
-   "id": "dusk",
-   "name": "Grotesque Guardians: Dusk",
-   "group": "Bosses",
-   "perHour": 17,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [
-     "golem"
-    ],
-    "defence": 150,
-    "magic": 250,
-    "magicAttack": 0,
-    "hp": 450,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": 0,
-    "slash": 0,
-    "crush": 0,
-    "magicBonus": 0,
-    "light": 0,
-    "standard": 0,
-    "heavy": 0,
-    "size": 6,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "RANGED": {
-      "text": "Dusk is immune to ranged.",
-      "blocked": true
-     },
-     "MAGIC": {
-      "text": "Dusk is immune to magic.",
-      "blocked": true
-     },
-     "MELEE": {
-      "text": "The only style that works on Dusk."
-     }
-    },
-    "element": "earth",
-    "severity": 40,
-    "note": "Finish them with a rock hammer."
-   },
-   "tasks": [
-    "gargoyle"
-   ],
-   "kit": {
-    "boost": 1,
-    "prayer": 8,
-    "brew": 2,
-    "karambwan": 0,
-    "food": 28,
-    "items": [
-     {
-      "supply": "house",
-      "count": 1,
-      "optional": false
-     },
-     {
-      "supply": "rockhammer",
-      "count": 1,
-      "optional": true
-     },
-     {
-      "supply": "surge",
-      "count": 1,
-      "optional": true
-     }
-    ],
-    "swaps": [
-     {
-      "place": "dawn",
-      "choice": "RANGED",
-      "pieces": 4
-     }
-    ],
-    "restore": true,
-    "wild": false,
-    "thralls": true,
-    "solo": false
-   },
-   "achievements": "grotesque guardians",
-   "map": [
-    3428,
-    3537
-   ],
-   "death": "UNSAFE"
-  },
-  {
    "id": "dawn",
    "name": "Grotesque Guardians: Dawn",
    "group": "Bosses",
-   "perHour": 17,
+   "perHour": 24,
    "mode": "ACTIVE",
-   "taskOnly": false,
+   "taskOnly": true,
    "target": {
     "traits": [
      "flying",
@@ -24085,7 +24127,8 @@
     "severity": 70
    },
    "tasks": [
-    "gargoyle"
+    "gargoyle",
+    "grotesque guardians"
    ],
    "kit": {
     "boost": 1,
@@ -24127,7 +24170,15 @@
     3428,
     3537
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "skills": {
+    "SLAYER": 75
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ],
+   "wiki": "Money making guide/Killing the Grotesque Guardians",
+   "kc": "grotesque guardians"
   },
   {
    "id": "artio",
@@ -34119,6 +34170,12 @@
   ],
   "rockhammer": [
    {
+    "name": "Granite hammer",
+    "ids": [
+     21742
+    ]
+   },
+   {
     "name": "Rock hammer",
     "ids": [
      4162
@@ -35750,12 +35807,6 @@
    "item": 26245,
    "name": "Virtus robe bottom",
    "where": "the four Desert Treasure II bosses",
-   "quick": false
-  },
-  {
-   "item": 21742,
-   "name": "Granite hammer",
-   "where": "the Grotesque Guardians, which takes 75 Slayer and a gargoyle task",
    "quick": false
   },
   {

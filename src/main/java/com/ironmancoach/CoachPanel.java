@@ -720,8 +720,8 @@ class CoachPanel extends PluginPanel
 		};
 		tile.setBackground(ColorScheme.DARKER_GRAY_COLOR);
 		tile.setBorder(BorderFactory.createEmptyBorder(3, 0, 0, 0));
-		final boolean ready = way.part >= 1;
-		final JLabel label = Look.small(way.label, ready ? GOOD : Look.PLAIN);
+		final boolean ready = way.part >= 1 && way.waiting == null;
+		final JLabel label = Look.small(way.label, ready ? GOOD : way.waiting != null ? WARN : Look.PLAIN);
 		label.setHorizontalAlignment(SwingConstants.CENTER);
 		tile.add(icon(way.icon, way.skill), BorderLayout.NORTH);
 		tile.add(label, BorderLayout.CENTER);
@@ -790,7 +790,7 @@ class CoachPanel extends PluginPanel
 
 		final JPanel card = Look.card();
 		card.add(head(icon(way.icon, way.skill), way.name, way.text, Look.label(way.hours > 0 && !way.done ? "~" + shortTime(way.hours) : "", FontManager.getRunescapeFont(), Color.WHITE)));
-		card.add(Look.bar(way.part, way.part >= 1 ? GOOD : Look.ORANGE, 4));
+		card.add(Look.bar(way.part, way.part >= 1 && way.waiting == null ? GOOD : Look.ORANGE, 4));
 		final String about = (way.why + (way.hasLevels() && way.hours > 0 && !way.done ? " The time is without the levels you still have to train." : "")).trim();
 		if (!about.isEmpty())
 		{
@@ -2616,12 +2616,12 @@ class CoachPanel extends PluginPanel
 			final JLabel title = text(way.name, Color.WHITE, ITEM_TEXT);
 			title.setFont(FontManager.getRunescapeFont());
 			names.add(title);
-			names.add(Look.small(way.text, way.part >= 1 ? GOOD : SOFT));
+			names.add(Look.small(way.text, way.waiting != null ? WARN : way.part >= 1 ? GOOD : SOFT));
 			if (!way.done && (less > 0 || now.xp > 0))
 			{
 				names.add(Look.sides(Look.small("+" + Advisor.number(Math.max(0, less)) + " XP", less > 0 ? GOOD : SOFT), Look.small(Advisor.number(now.xp) + " to go", SOFT)));
 			}
-			names.add(Look.bar(way.part, way.part >= 1 ? GOOD : Look.ORANGE, 3));
+			names.add(Look.bar(way.part, way.part >= 1 && way.waiting == null ? GOOD : Look.ORANGE, 3));
 			final JPanel row = itemRow(way.icon, names);
 			if (way.icon == 0)
 			{
