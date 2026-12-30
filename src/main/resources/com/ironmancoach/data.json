@@ -6223,6 +6223,33 @@
       29478,
       25555
      ]
+    },
+    {
+     "name": "Charged amulet of glory",
+     "items": [
+      1706,
+      1708,
+      1710,
+      1712,
+      10354,
+      10356,
+      10358,
+      10360,
+      11964,
+      11966,
+      11976,
+      11978,
+      19707
+     ]
+    },
+    {
+     "name": "Celestial ring",
+     "items": [
+      25545,
+      25541,
+      25543,
+      25539
+     ]
     }
    ],
    "kit": {
@@ -6253,7 +6280,7 @@
     "wild": false,
     "thralls": false,
     "solo": false,
-    "note": "The hammer is for the water wheels. Leave the other slots empty for pay-dirt."
+    "note": "You have one slot to spare: use it for a gem bag, a hammer for the water wheels, or a coal bag for the coal from the sack. Leave the others empty for pay-dirt. A charged amulet of glory gives about four times as many gems, but without a gem bag those fill your inventory."
    },
    "trains": {
     "skill": "MINING",
