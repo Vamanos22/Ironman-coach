@@ -1400,6 +1400,7 @@ class CoachPanel extends PluginPanel
 		if (shown == null)
 		{
 			content.add(text("You have no suitable weapon for this boss yet.", WARN, FULL_TEXT));
+			addRoute(source);
 			addTips(source, null, tips);
 			return;
 		}
@@ -1616,6 +1617,15 @@ class CoachPanel extends PluginPanel
 		return row;
 	}
 
+	/** Only the way there, for when there is no gear to show. */
+	private void addRoute(CoachData.Source source)
+	{
+		if (source.map != null)
+		{
+			content.add(routeButton("Route on map", source.name, source.map));
+		}
+	}
+
 	private JButton routeButton(String name, String title, List<Integer> map)
 	{
 		final Suggestion to = new Suggestion();
@@ -1753,12 +1763,14 @@ class CoachPanel extends PluginPanel
 		if (result == null)
 		{
 			content.add(text("Working out the best setup for the whole run...", SOFT, FULL_TEXT));
+			addRoute(source);
 			return;
 		}
 		final RunAdvisor run = result.run;
 		if (run.start == null)
 		{
 			content.add(text("You have no suitable weapons for this yet.", WARN, FULL_TEXT));
+			addRoute(source);
 			addTips(source, null, new ArrayList<>());
 			return;
 		}
@@ -2080,7 +2092,11 @@ class CoachPanel extends PluginPanel
 			{
 				about.append(".<br>").append(option.text);
 			}
-			tile.setToolTipText("<html><body style='width:200px'>" + about + (option.choice == GearAdvisor.Choice.BARRAGE && option.setup != null ? "<br>Damage per second on all targets together" : "") + "</body></html>");
+			if (option.choice == GearAdvisor.Choice.BARRAGE && option.setup != null)
+			{
+				about.append("<br>Damage per second on all targets together");
+			}
+			tile.setToolTipText("<html><body style='width:200px'>" + about + "</body></html>");
 			tiles.add(tile);
 		}
 		content.add(tiles);
