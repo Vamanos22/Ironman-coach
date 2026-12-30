@@ -125,7 +125,7 @@ class GoalPath
 				end.missing.addAll(last.missing);
 				end.notes.addAll(last.notes);
 				end.notes.remove(why);
-				end.note(steps.isEmpty() ? null : log.info(id).tip);
+				end.note(steps.isEmpty() ? null : log.tip(id));
 			}
 		}
 		else
@@ -206,10 +206,10 @@ class GoalPath
 		final List<CoachData.Goal> goals = data.goals.stream().filter(goal -> !Advisor.isDone(goal, state))
 			.sorted(Comparator.comparing((CoachData.Goal goal) -> !state.isGoal("goal:" + goal.id)).thenComparing(goal -> goal.diary != null)).collect(Collectors.toList());
 		goals.stream().filter(goal -> state.isGoal("goal:" + goal.id)).forEach(goal -> addWanted(advisor.required(goal), goal.name));
-		log.all().stream().filter(quest -> state.isGoal("quest:" + quest)).forEach(quest -> addWanted(Advisor.orEmpty(log.info(quest).skills), log.name(quest)));
+		log.all().stream().filter(quest -> state.isGoal("quest:" + quest)).forEach(quest -> addWanted(log.skills(quest), log.name(quest)));
 		Advisor.orEmpty(plan.milestones).forEach(milestone -> addWanted(Collections.singletonMap(skill, milestone.level), milestone.text));
 		goals.stream().filter(goal -> goal.diary == null).forEach(goal -> addWanted(advisor.required(goal), goal.name));
-		log.all().stream().filter(quest -> !log.finished(quest)).forEach(quest -> addWanted(Advisor.orEmpty(log.info(quest).skills), log.name(quest)));
+		log.all().stream().filter(quest -> !log.finished(quest)).forEach(quest -> addWanted(log.skills(quest), log.name(quest)));
 		goals.stream().filter(goal -> goal.diary != null).forEach(goal -> addWanted(advisor.required(goal), goal.name));
 	}
 
@@ -300,7 +300,7 @@ class GoalPath
 		{
 			final CoachData.QuestInfo info = log.info(quest);
 			if (later.finishedQuests.containsAll(Advisor.orEmpty(info.quests)) && later.combatLevel() >= info.combat
-				&& Advisor.orEmpty(info.skills).entrySet().stream().allMatch(e -> later.level(e.getKey()) >= e.getValue()))
+				&& log.skills(quest).entrySet().stream().allMatch(e -> later.level(e.getKey()) >= e.getValue()))
 			{
 				later.finishedQuests.add(quest);
 			}
@@ -317,14 +317,14 @@ class GoalPath
 				final Step step = new Step(log.name(quest));
 				step.wiki = step.name;
 				step.hours = log.info(quest).hours;
-				ask(step, Advisor.orEmpty(log.info(quest).skills));
+				ask(step, log.skills(quest));
 				askCombat(step, log.info(quest).combat, true);
 				askPoints(step, log.info(quest).points);
 				final List<String> before = log.before(quest).stream().map(log::name).collect(Collectors.toList());
 				step.note(before.isEmpty() ? null : "After " + String.join(", ", before).replaceFirst(", ([^,]*)$", " and $1") + ".");
 				if (steps.isEmpty())
 				{
-					step.note(log.info(quest).tip);
+					step.note(log.tip(quest));
 					step.note(log.rewards(quest));
 				}
 				steps.add(step);

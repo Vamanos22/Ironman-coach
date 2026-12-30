@@ -7,7 +7,10 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /** Knows what every quest needs, so that only quests the account is ready for are suggested. */
 class QuestLog
@@ -90,20 +93,35 @@ class QuestLog
 		}
 	}
 
+	/** What the player still has to make for this quest, because he cannot buy it from others. */
+	private List<CoachData.Make> make(String quest)
+	{
+		final List<CoachData.Make> make = info(quest).make;
+		return make == null || state.account == Account.NORMAL || finished(quest) ? Collections.emptyList()
+			: make.stream().filter(item -> !state.owns(item.items)).collect(Collectors.toList());
+	}
+
+	/** The levels for this quest, with those for what an ironman has to make for it. */
+	Map<String, Integer> skills(String quest)
+	{
+		final Map<String, Integer> skills = new LinkedHashMap<>(Advisor.orEmpty(info(quest).skills));
+		make(quest).forEach(item -> item.skills.forEach((skill, level) -> skills.merge(skill, level, Math::max)));
+		return skills;
+	}
+
+	/** What to make first and what else to know, or null. */
+	String tip(String quest)
+	{
+		final String tip = Stream.concat(make(quest).stream().map(item -> item.text), Stream.of(info(quest)).map(info -> info.tip).filter(Objects::nonNull))
+			.collect(Collectors.joining(" "));
+		return tip.isEmpty() ? null : tip;
+	}
+
 	/** The levels the player does not have yet for this quest. */
 	Map<String, Integer> levels(String quest)
 	{
-		final Map<String, Integer> missing = new LinkedHashMap<>();
-		if (info(quest).skills != null)
-		{
-			info(quest).skills.forEach((skill, level) ->
-			{
-				if (state.level(skill) < level)
-				{
-					missing.put(skill, level);
-				}
-			});
-		}
+		final Map<String, Integer> missing = skills(quest);
+		missing.entrySet().removeIf(needed -> state.level(needed.getKey()) >= needed.getValue());
 		return missing;
 	}
 

@@ -310,7 +310,22 @@
    "CRAFTING": 3000,
    "DEFENCE": 2000,
    "HITPOINTS": 2000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     2961,
+     2963,
+     22433,
+     22435,
+     24693
+    ],
+    "skills": {
+     "CRAFTING": 18
+    },
+    "text": "Make a silver sickle first, with a sickle mould and a silver bar at a furnace. The Silver merchant in Ardougne sells the bar."
+   }
+  ]
  },
  "RECRUITMENT_DRIVE": {
   "name": "Recruitment Drive",
@@ -598,7 +613,18 @@
   },
   "xp": {
    "SMITHING": 12725
-  }
+  },
+  "make": [
+   {
+    "items": [
+     2325
+    ],
+    "skills": {
+     "COOKING": 10
+    },
+    "text": "Bake a redberry pie first, and bring 2 iron bars."
+   }
+  ]
  },
  "PRINCE_ALI_RESCUE": {
   "name": "Prince Ali Rescue",
@@ -770,12 +796,24 @@
   "name": "Making History",
   "hours": 0.75,
   "quests": [
-   "PRIEST_IN_PERIL"
+   "PRIEST_IN_PERIL",
+   "THE_RESTLESS_GHOST"
   ],
   "xp": {
    "CRAFTING": 1000,
    "PRAYER": 1000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1694
+    ],
+    "skills": {
+     "CRAFTING": 24
+    },
+    "text": "Make a sapphire amulet first, and string it with a ball of wool."
+   }
+  ]
  },
  "TEMPLE_OF_IKOV": {
   "name": "Temple of Ikov",
@@ -978,7 +1016,18 @@
   "xp": {
    "STRENGTH": 18650,
    "DEFENCE": 18650
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1791
+    ],
+    "skills": {
+     "CRAFTING": 8
+    },
+    "text": "Make an unfired bowl first, from soft clay on a potter's wheel."
+   }
+  ]
  },
  "HORROR_FROM_THE_DEEP": {
   "name": "Horror from the Deep",
@@ -1060,7 +1109,8 @@
   "skills": {
    "CRAFTING": 25,
    "MINING": 15,
-   "MAGIC": 7
+   "MAGIC": 7,
+   "AGILITY": 25
   },
   "quests": [
    "IN_SEARCH_OF_THE_MYREQUE"
@@ -1071,7 +1121,8 @@
    "STRENGTH": 2000,
    "CRAFTING": 2000,
    "DEFENCE": 2000
-  }
+  },
+  "tip": "You need 2 steel bars and a mithril bar. If you cannot smelt them: black knights drop the first, and chaos dwarves the second."
  },
  "DARKNESS_OF_HALLOWVALE": {
   "name": "Darkness of Hallowvale",
@@ -1402,7 +1453,8 @@
    "THE_GRAND_TREE",
    "TREE_GNOME_VILLAGE"
   ],
-  "combat": 50
+  "combat": 50,
+  "tip": "You need a gold bar. Below 40 Smithing you can steal one from the crafting stall in Keldagrim, with 5 Thieving."
  },
  "OLAFS_QUEST": {
   "name": "Olaf's Quest",

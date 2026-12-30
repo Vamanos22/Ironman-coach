@@ -76,6 +76,16 @@ class CoachData
 		String tip;
 		/** For what takes the player into the Wilderness, otherwise null. */
 		Death death;
+		/** What others buy for it, but an ironman has to make. */
+		List<Make> make;
+	}
+
+	/** An item for a quest, with the levels to make it. The game itself does not ask for those. */
+	static class Make
+	{
+		List<Integer> items;
+		Map<String, Integer> skills;
+		String text;
 	}
 
 	/** The contents of wear.json: item ids by the levels they need. */
@@ -407,6 +417,8 @@ class CoachData
 	static class Choice
 	{
 		String text;
+		/** True when this is the style of the guides, also when another one does more damage. */
+		boolean main;
 		/** True when it can be done, but another style is the better idea. */
 		boolean avoid;
 		/** True when it cannot be done at all. */

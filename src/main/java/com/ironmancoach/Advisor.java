@@ -56,6 +56,9 @@ class Advisor
 	/** How much more the reward of a diary counts when only that is left to collect. */
 	private static final double COLLECT = 3;
 	private static final double HOURS_TO_COLLECT = 0.1;
+	/** Of a goal that needs another item first: the time that puts it down as far as one more thing missing, and the time when nobody knows. */
+	private static final double HOURS_LIKE_ONE_MORE = 3;
+	private static final double FAR_AWAY = 10;
 	/** Part of its value that another reason for the same level or quest adds, and the most it can be. */
 	private static final double FOR_ALSO = 0.3;
 	private static final double MOST_FOR_ALSO = 5;
@@ -328,7 +331,7 @@ class Advisor
 					result.add(lockedQuest(quest, work));
 				}
 			}
-			result.addAll(combineLocked(work.locked, state));
+			result.addAll(combineLocked(work));
 		}
 		hitpointsToCombat(work);
 		combatToSlayer(work);
@@ -624,6 +627,15 @@ class Advisor
 		final String fights = goal.diary == null || goal.diary.fights == null ? null : "You fight " + goal.diary.fights + ".";
 		final String tip = fights == null ? goal.tip : goal.tip == null ? fights : fights + " " + goal.tip;
 		return places.isEmpty() ? tip : (tip == null ? "" : tip + " ") + "Is it in your " + places + "? Open that once, so it counts.";
+	}
+
+	/** Something in reach that is a better use of the same Slayer points, or null. A small purchase does not have to wait for it. */
+	private CoachData.Goal pointsFirst(CoachData.Goal goal, Work work)
+	{
+		return work.state.isGoal(key(goal)) ? null : work.open.values().stream()
+			.filter(other -> other.value > goal.value && other.points <= goal.points * 2 && costsPoints(other, work.state))
+			.filter(other -> work.locked.stream().noneMatch(locked -> locked.key.equals(key(other))))
+			.max(Comparator.comparingInt(other -> other.value)).orElse(null);
 	}
 
 	private static Map<String, Integer> advice(CoachData.Goal goal, CoachData.Source source)
@@ -1056,8 +1068,9 @@ class Advisor
 		if (costsPoints(goal, state))
 		{
 			final SlayerPoints points = new SlayerPoints(data, state);
-			s.kills = points.text(goal.points);
-			s.hours += points.hours(goal.points);
+			final CoachData.Goal first = pointsFirst(goal, work);
+			s.kills = points.text(goal.points) + (first == null ? "" : ". Your points are worth more for this first: " + first.name + ", for " + number(first.points));
+			s.hours += points.hours(goal.points + (first == null ? 0 : first.points));
 			s.map = points.master().map;
 		}
 		if (goal.tier > 0 && goal.tier <= state.achievementThresholds.size() && state.achievementThresholds.get(goal.tier - 1) > 0)
@@ -1285,11 +1298,20 @@ class Advisor
 		return new ArrayList<>(best.values());
 	}
 
-	private List<Suggestion> combineLocked(List<Suggestion> locked, PlayerState state)
+	private List<Suggestion> combineLocked(Work work)
 	{
+		final PlayerState state = work.state;
+		final Map<String, Double> times = new HashMap<>();
+		work.ready.forEach(s -> times.put(s.key, s.hours));
+		for (Suggestion s : work.locked)
+		{
+			// An item that needs another item first is further away when that one takes long, such as a dragon harpoon.
+			s.score /= 1 + orEmpty(goal(s.key).needs).stream().filter(work.open::containsKey)
+				.mapToDouble(need -> times.getOrDefault("goal:" + need, FAR_AWAY)).sum() / HOURS_LIKE_ONE_MORE;
+		}
 		final Map<String, Suggestion> best = new LinkedHashMap<>();
-		locked.sort(Comparator.comparingDouble((Suggestion s) -> s.score).reversed());
-		for (Suggestion s : locked)
+		work.locked.sort(Comparator.comparingDouble((Suggestion s) -> s.score).reversed());
+		for (Suggestion s : work.locked)
 		{
 			final CoachData.Goal goal = goal(s.key);
 			final Suggestion lead = best.putIfAbsent(goal.source == null || state.isGoal(s.key) ? s.key : goal.source + s.missing, s);
@@ -1445,7 +1467,7 @@ class Advisor
 		s.where = "Follow the steps with the Quest Helper plugin.";
 		s.why = (pathValue > 0 ? "A good next step for your account. " : "") + (demand == null ? "" : "Needed for: " + demand.text() + ". ")
 			+ work.log.rewards(quest);
-		s.tip = work.log.info(quest).tip;
+		s.tip = work.log.tip(quest);
 		s.reason = demand == null ? "Next in the quest order for ironmen." : "For: " + demand.start() + ".";
 		addRisk(work.log.info(quest).death, work.state, s);
 		s.wiki = name;
@@ -1994,7 +2016,7 @@ class Advisor
 		// Quests need levels and other quests of their own.
 		final Set<String> chain = new LinkedHashSet<>();
 		quests.forEach(quest -> chain.addAll(log.chain(quest)));
-		chain.forEach(quest -> orEmpty(log.info(quest).skills).forEach((skill, level) -> skills.merge(skill, level, Math::max)));
+		chain.forEach(quest -> log.skills(quest).forEach((skill, level) -> skills.merge(skill, level, Math::max)));
 		final Need need = new Need();
 		need.name = name(key);
 		skills.forEach((skill, level) -> need.xp += Math.max(0, xpFor(level) - xp.getOrDefault(skill, 0)));

@@ -107,6 +107,8 @@ class CoachPanel extends PluginPanel
 	private static final Color GOOD = ColorScheme.PROGRESS_COMPLETE_COLOR;
 	private static final Color WARN = ColorScheme.PROGRESS_INPROGRESS_COLOR;
 	private static final Color BAD = new Color(255, 100, 90);
+	/** Above everything to wear. */
+	private static final String OWNED = "Best gear you own";
 	private static final Color SOFT = ColorScheme.LIGHT_GRAY_COLOR;
 
 	/** What the buttons do. Called on the Swing thread. */
@@ -1023,6 +1025,11 @@ class CoachPanel extends PluginPanel
 		final String line = s.type == Suggestion.Type.QUEST ? s.reason : s.type == Suggestion.Type.DIARY && s.kills != null ? s.kills + "."
 			: s.type == Suggestion.Type.SKILL ? steps.get(steps.size() - 1).replaceFirst(", about \\d+k XP per hour.*", "") : s.where;
 		lines.add(text(brief(start(line, LONGEST_LINE)), SOFT, ROW_TEXT));
+		if (s.type == Suggestion.Type.SKILL && s.why != null)
+		{
+			// Without a reason "Construction 90 to 91" looks like a random level.
+			lines.add(text(start(s.why, LONGEST_LINE), Look.PLAIN, ROW_TEXT));
+		}
 		if (s.risk != null && !s.safe)
 		{
 			lines.add(text(s.risk, BAD, ROW_TEXT));
@@ -1047,7 +1054,7 @@ class CoachPanel extends PluginPanel
 		return start.substring(0, Math.max(start.lastIndexOf(' '), most / 2)).replaceFirst("[ ,.:;(]+$", "") + "…";
 	}
 
-	/** What is nearly possible, with the first thing that is missing. A click shows the whole way there. */
+	/** What is not possible yet, closest first, with the first thing that is missing. A click shows the whole way there. */
 	private void addAlmost(List<Suggestion> all)
 	{
 		final List<Suggestion> picked = all.stream().filter(s -> s.type == Suggestion.Type.LOCKED && !state.isGoal(s.key)).limit(PER_LIST).collect(Collectors.toList());
@@ -1055,7 +1062,7 @@ class CoachPanel extends PluginPanel
 		{
 			return;
 		}
-		content.add(Look.section("Almost ready", "click for the way there"));
+		content.add(Look.section("For later", "click for the way there"));
 		final JPanel list = Look.column(2);
 		for (Suggestion s : picked)
 		{
@@ -1379,7 +1386,7 @@ class CoachPanel extends PluginPanel
 		final JPanel card = Look.card();
 		if (!GearAdvisor.worn(outfit.setup).isEmpty())
 		{
-			content.add(Look.section("Wear", "click on an item"));
+			content.add(Look.section(OWNED, "click on an item"));
 			card.add(wearing(outfit.setup, Collections.emptyList(), null, item -> new ArrayList<>()));
 		}
 		else
@@ -1396,6 +1403,13 @@ class CoachPanel extends PluginPanel
 		}
 		addTips(source, plan, tips);
 		addAchievements(source);
+	}
+
+	/** Many players take this for the best gear in the game, so it says plainly that it is about their own. */
+	private void addOwned(boolean start)
+	{
+		content.add(Look.section(OWNED, "click on an item"));
+		content.add(text((start ? "Wear this at the start. It is only" : "Only") + " from what you have now. Better items to aim for are at Upgrades.", Look.PLAIN, FULL_TEXT));
 	}
 
 	private void fillGear()
@@ -1454,7 +1468,7 @@ class CoachPanel extends PluginPanel
 			gain.setToolTipText("What this is worth with full energy, in this order");
 			side.add(gain);
 		}
-		content.add(Look.section("Wear", "click on an item"));
+		addOwned(false);
 		final JPanel card = Look.card();
 		card.add(wearing(setup, others, side, item ->
 		{
@@ -1808,12 +1822,12 @@ class CoachPanel extends PluginPanel
 			addTips(source, null, new ArrayList<>());
 			return;
 		}
-		content.add(Look.section("Wear at the start", "click on an item"));
+		addOwned(true);
 		final InventoryAdvisor.Plan plan = new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run);
 		final JPanel side = Look.column(5);
-		side.add(Look.small("Good for", SOFT));
+		side.add(Look.small("Does", SOFT));
 		side.add(strong(String.format(Locale.ENGLISH, "%.0f%%", run.quality() * 100)));
-		side.add(text("of the damage with unlimited space, switches counted.", SOFT, SIDE_TEXT));
+		side.add(text("of the damage all your gear could do with unlimited space.", SOFT, SIDE_TEXT));
 		final JPanel card = Look.card();
 		card.add(wearing(run.start, Collections.emptyList(), side, item -> new ArrayList<>()));
 		card.add(placeButtons(source, run.start, plan));
@@ -1976,7 +1990,7 @@ class CoachPanel extends PluginPanel
 			final boolean start = Advisor.orEmpty(source.started).contains(quest);
 			if (!log.finished(quest) && !(start && log.isStarted(quest)))
 			{
-				final String levels = Advisor.orEmpty(log.info(quest).skills).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
+				final String levels = log.skills(quest).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
 					.filter(e -> Advisor.orEmpty(source.skills).getOrDefault(e.getKey(), 0) < e.getValue()).map(e -> e.getValue() + " " + Advisor.skillName(e.getKey())).collect(Collectors.joining(", "));
 				lines.add(signed(Look.CROSS, (start ? "First start " : "First finish ") + log.name(quest) + (levels.isEmpty() ? "." : ". That takes " + levels + "."), BAD, BODY_TEXT));
 			}
@@ -2375,7 +2389,7 @@ class CoachPanel extends PluginPanel
 			// Without a bank there is only what the player has with him.
 			return;
 		}
-		lines.add(text(plan.trips == 0 ? "Not enough " + plan.first + " for a full trip." : "Supplies for " + (plan.trips > 99 ? "more than 99" : "about " + plan.trips)
+		lines.add(text(plan.trips == 0 ? "Not enough " + plan.first + " for a full trip." : plan.trips > 99 ? "You have plenty of supplies for this." : "Supplies for about " + plan.trips
 			+ (plan.trips == 1 ? " trip" : " trips") + ". First to run out: " + plan.first + ".", plan.trips < FEW_TRIPS ? WARN : GOOD, width));
 		if (plan.trips < FEW_TRIPS && plan.make != null)
 		{

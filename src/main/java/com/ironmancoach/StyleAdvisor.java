@@ -9,10 +9,12 @@ class StyleAdvisor
 	/** From this share of the best damage a style is as good a choice. */
 	private static final double CLOSE = 0.9;
 	private static final double SLOW = 0.6;
+	/** The style of the guides comes first when it does at least this share of the best damage. */
+	private static final double MAIN = 0.5;
 
 	enum Verdict
 	{
-		BEST("Best choice", "best"), GOOD("Also good", "good"), GROUP("Fastest on groups", "groups"), SLOWER("Works, but slower", "slower"), WEAK("Weak with your gear", "weak"),
+		BEST("Best choice", "best"), GOOD("Also good", "good"), GROUP("Fastest on groups", "groups"), HARDER("More damage, but harder", "harder"), SLOWER("Works, but slower", "slower"), WEAK("Weak with your gear", "weak"),
 		AVOID("Better not", "avoid"), NO_AMMO("No ammo for your weapon", "no ammo"), NO_WEAPON("You have no weapon for this", "no weapon"), BLOCKED("Does not work", "no use");
 
 		final String text;
@@ -73,6 +75,12 @@ class StyleAdvisor
 			}
 			options.add(option);
 		}
+		final Option main = main(source, options, best);
+		if (main != null)
+		{
+			main.verdict = Verdict.BEST;
+			options.stream().filter(option -> option.verdict == null && option.dps > main.dps).forEach(option -> option.verdict = Verdict.HARDER);
+		}
 		for (Option option : options)
 		{
 			if (option.verdict == Verdict.GROUP && best != null && option.dps < best.dps)
@@ -86,6 +94,13 @@ class StyleAdvisor
 			}
 		}
 		return options;
+	}
+
+	/** The style that the guides use here while another one does more damage, or null when there is nothing special. */
+	private static Option main(CoachData.Source source, List<Option> options, Option best)
+	{
+		return options.stream().filter(option -> option.verdict == null && option != best && option.dps >= best.dps * MAIN)
+			.filter(option -> source.target.choices.containsKey(option.choice.name()) && source.target.choices.get(option.choice.name()).main).findFirst().orElse(null);
 	}
 
 	/** The one to show first, or null when the player has no weapon at all. */

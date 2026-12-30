@@ -558,7 +558,9 @@ class RunAdvisor
 		for (Part part : used)
 		{
 			final List<Part> same = parts.stream().filter(other -> other.choice == part.choice).collect(Collectors.toList());
-			text.add(same.size() > 1 && used.containsAll(same) ? "every " + part.choice.toString().toLowerCase() + " fight" : part.fight.name);
+			// A staff is only half of the story: say which spell it is for.
+			final String spell = item.slot == Equip.WEAPON && part.now.spell != null ? " with " + part.now.spell : "";
+			text.add((same.size() > 1 && used.containsAll(same) ? "every " + part.choice.toString().toLowerCase() + " fight" : part.fight.name) + spell);
 		}
 		return String.join(", ", text);
 	}
