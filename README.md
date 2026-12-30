@@ -2,11 +2,11 @@
 
 Tells you which item, quest or skill to go for next on your ironman, and what you still need for it.
 
-![The Now page: what to do now, the quests and diaries you can do, and what you are not ready for yet](docs/now.png)
+![The Now page with one goal: what to do now, the way to the goal, and what is almost ready](docs/now.png)
 
 It also picks your best gear and inventory for every boss, and finds them in your bank.
 
-![The Gear page for Calvar'ion: the best style, what to wear and bring, special attacks and upgrades](docs/gear.png)
+![The Gear page for the Mad Angel: the best style, what to wear and bring, upgrades and Combat Achievements](docs/gear.png)
 
 ![The bank with only that gear and inventory in it](docs/bank.png)
 

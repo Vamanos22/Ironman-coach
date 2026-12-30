@@ -6256,8 +6256,9 @@
    "trains": {
     "skill": "MINING",
     "methods": {
-     "Motherlode Mine": 1
-    }
+     "Motherlode Mine": 0.00041667
+    },
+    "each": true
    },
    "currency": {
     "name": "golden nuggets",
@@ -6280,8 +6281,9 @@
    "trains": {
     "skill": "MINING",
     "methods": {
-     "Shooting stars": 1
-    }
+     "Shooting stars": 0.03125
+    },
+    "each": true
    },
    "currency": {
     "name": "stardust",
@@ -11670,7 +11672,10 @@
    ],
    "source": "stars",
    "training": "MINING",
-   "tip": "Buy it at Dusuri's Star Shop in Falador. The boost also works without charges."
+   "tip": "A star takes 10 Mining for every layer it still has, so with a low level you only get the last ones. Buy it at Dusuri's Star Shop in Falador. The boost also works without charges.",
+   "adviceSkills": {
+    "MINING": 60
+   }
   },
   {
    "id": "dragon-axe",
@@ -11777,6 +11782,9 @@
    "tip": "It also costs 300 oak logs and 300 willow logs.",
    "skills": {
     "WOODCUTTING": 30
+   },
+   "adviceSkills": {
+    "WOODCUTTING": 60
    }
   },
   {

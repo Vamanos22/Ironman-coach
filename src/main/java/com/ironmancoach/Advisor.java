@@ -1102,7 +1102,11 @@ class Advisor
 				}
 				else
 				{
-					s.hours += (kills - have * source.currency.worth) / pace;
+					final double open = kills - have * source.currency.worth;
+					final Road road = own == null && source.trains != null && source.trains.each ? road(source, open, state) : null;
+					s.hours += road != null ? road.hours : open / pace;
+					s.after = road == null ? 0 : road.level;
+					s.wikiPace &= road == null;
 				}
 			}
 			else if (kills > 0)
@@ -1726,7 +1730,7 @@ class Advisor
 	/** What one XP of this method brings of the items of its place. */
 	private double brings(CoachData.Method method)
 	{
-		return spots.get(method).brings / method.xp;
+		return spots.get(method).brings / (method.xp > 0 ? method.xp : 1);
 	}
 
 	/** The level after this many hours in one place, where training gets faster along the way. */

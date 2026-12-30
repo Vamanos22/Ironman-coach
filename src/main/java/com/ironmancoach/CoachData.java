@@ -203,9 +203,9 @@ class CoachData
 	static class Trains
 	{
 		String skill;
-		/** Parts of the names of its methods, and how fast the goals come along there: 1 is the pace of the place. With each it is what one action brings. */
+		/** Parts of the names of its methods, and how fast the goals come along there: 1 is the pace of the place. With each it is what one action brings, or one XP for a method that does not count its actions. */
 		Map<String, Double> methods;
-		/** True where getting the materials takes a good part of the time, so everything is counted by the action. */
+		/** True where the pace is not the same for everyone, because of the materials or the level, so everything is counted by the action. */
 		boolean each;
 		/** True when every method is a place of its own, so the card has to tell which one. */
 		boolean apart;
