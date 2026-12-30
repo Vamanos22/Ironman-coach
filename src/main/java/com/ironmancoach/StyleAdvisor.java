@@ -12,14 +12,17 @@ class StyleAdvisor
 
 	enum Verdict
 	{
-		BEST("Best choice"), GOOD("Also good"), GROUP("Fastest on groups"), SLOWER("Works, but slower"), WEAK("Weak with your gear"), AVOID("Better not"), NO_AMMO("No ammo for your weapon"),
-		NO_WEAPON("You have no weapon for this"), BLOCKED("Does not work");
+		BEST("Best choice", "best"), GOOD("Also good", "good"), GROUP("Fastest on groups", "groups"), SLOWER("Works, but slower", "slower"), WEAK("Weak with your gear", "weak"),
+		AVOID("Better not", "avoid"), NO_AMMO("No ammo for your weapon", "no ammo"), NO_WEAPON("You have no weapon for this", "no weapon"), BLOCKED("Does not work", "no use");
 
 		final String text;
+		/** The same in one or two words. */
+		final String brief;
 
-		Verdict(String text)
+		Verdict(String text, String brief)
 		{
 			this.text = text;
+			this.brief = brief;
 		}
 	}
 

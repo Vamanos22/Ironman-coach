@@ -18,6 +18,11 @@ class SlayerAdvisor
 		String task;
 		Verdict verdict;
 		String text;
+		/** The reason alone, and what skipping or blocking takes or an empty text. */
+		String why;
+		String cost = "";
+		/** True when it is for something the player still wants. */
+		boolean goal;
 	}
 
 	private final CoachData data;
@@ -39,17 +44,22 @@ class SlayerAdvisor
 		if (!wanted.isEmpty())
 		{
 			advice.verdict = Verdict.DO;
-			advice.text = "Do it, for: " + String.join(", ", wanted) + "." + (known != null && known.barrage ? " You can use Ice Barrage." : "");
+			advice.why = "For: " + String.join(", ", wanted) + "." + (known != null && known.barrage ? " You can use Ice Barrage." : "");
+			advice.text = "Do it, f" + advice.why.substring(1);
+			advice.goal = true;
 		}
 		else if (known == null)
 		{
 			advice.verdict = Verdict.FINE;
-			advice.text = "No strong opinion on this one.";
+			advice.why = "No strong opinion on this one.";
+			advice.text = advice.why;
 		}
 		else
 		{
 			advice.verdict = Verdict.valueOf(known.verdict);
-			advice.text = known.why + (known.barrage && !known.why.contains("arrage") ? " You can use Ice Barrage." : "") + cost(advice.verdict);
+			advice.why = known.why + (known.barrage && !known.why.contains("arrage") ? " You can use Ice Barrage." : "");
+			advice.cost = cost(advice.verdict).trim();
+			advice.text = (advice.why + " " + advice.cost).trim();
 		}
 		return advice;
 	}

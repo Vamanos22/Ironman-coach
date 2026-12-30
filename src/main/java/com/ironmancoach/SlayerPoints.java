@@ -123,6 +123,18 @@ class SlayerPoints
 		return text.toString();
 	}
 
+	/** Who gives the next task: another one when it counts for more. */
+	CoachData.Master nextMaster()
+	{
+		return times(state.slayerStreak + 1, master.noPoints) > 1 ? most : master;
+	}
+
+	/** The points for the next task in a row that counts for more. */
+	int tenth()
+	{
+		return times((state.slayerStreak / 10 + 1) * 10, 0) * points(most);
+	}
+
 	/** Where to get the next task. */
 	String next()
 	{

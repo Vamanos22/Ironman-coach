@@ -6,13 +6,17 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Insets;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumMap;
@@ -25,9 +29,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import javax.swing.BorderFactory;
-import javax.swing.DefaultComboBoxModel;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -39,6 +43,7 @@ import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -68,6 +73,15 @@ class CoachPanel extends PluginPanel
 	private static final int HEAD_WIDTH = 162;
 	private static final int ROW_TEXT = 94;
 	private static final int STEP_TEXT = 140;
+	private static final int ITEM_TEXT = 122;
+	private static final int SIDE_TEXT = 48;
+	/** What fits next to the things to wear, in real pixels. */
+	private static final int SIDE_WIDTH = 64;
+	/** Numbers with more letters than this are too long for the large font. */
+	private static final int LARGE_LETTERS = 7;
+	private static final int OPEN_ACHIEVEMENTS = 3;
+	/** The places on the body in rows of three, with -1 where the game has none. */
+	private static final int[] WORN = {-1, Equip.HEAD, -1, Equip.CAPE, Equip.NECK, Equip.AMMO, Equip.WEAPON, Equip.BODY, Equip.SHIELD, -1, Equip.LEGS, -1, Equip.HANDS, Equip.FEET, Equip.RING};
 	/** Letters of a text in a row, which is two or three lines. */
 	private static final int LONGEST_LINE = 62;
 	private static final int SHORT_LINE = 44;
@@ -160,6 +174,29 @@ class CoachPanel extends PluginPanel
 		}
 	}
 
+	/** What to do with Slayer tasks. */
+	private enum TaskKind
+	{
+		DO("Do", "Do it", SlayerAdvisor.Verdict.DO), FINE("Fine", "Fine", SlayerAdvisor.Verdict.FINE), SKIP("Skip", "Skip it", SlayerAdvisor.Verdict.SKIP),
+		BLOCK("Block", "Block it", SlayerAdvisor.Verdict.BLOCK);
+
+		private final String label;
+		private final String advice;
+		private final SlayerAdvisor.Verdict verdict;
+
+		TaskKind(String label, String advice, SlayerAdvisor.Verdict verdict)
+		{
+			this.label = label;
+			this.advice = advice;
+			this.verdict = verdict;
+		}
+
+		private static TaskKind of(SlayerAdvisor.Verdict verdict)
+		{
+			return Arrays.stream(values()).filter(kind -> kind.verdict == verdict).findFirst().orElse(FINE);
+		}
+	}
+
 	/** A boss in the gear list. */
 	private static class Place
 	{
@@ -193,7 +230,17 @@ class CoachPanel extends PluginPanel
 	private final JPanel controls = new JPanel(new DynamicGridLayout(0, 1, 0, 3));
 	private final JPanel content = new JPanel(new DynamicGridLayout(0, 1, 0, 5));
 	private final Map<View, JButton> viewButtons = new EnumMap<>(View.class);
-	private final JComboBox<Place> placeBox = new JComboBox<>();
+	/** The place in the gear view, with the field to look for another one. */
+	private Place place;
+	private final JTextField placeField = new JTextField();
+	private final JPanel placeRow = new JPanel(new BorderLayout(4, 0));
+	private boolean picking;
+	/** The item in the gear view that the player clicked on, or 0. */
+	private int piece;
+	private boolean quickest;
+	/** What the player opened. */
+	private final Set<String> folds = new HashSet<>();
+	private TaskKind tasks = TaskKind.DO;
 	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer", "Minigames"});
 	private final List<Place> places = new ArrayList<>();
 	private View view = View.NOW;
@@ -202,7 +249,6 @@ class CoachPanel extends PluginPanel
 	/** What is open in the list with other things to do, or null. */
 	private String opened;
 	private Kind kind = Kind.ALL;
-	private boolean otherWays;
 	/** True while the player looks for a goal to add. */
 	private boolean adding;
 	private final JTextField search = new JTextField();
@@ -260,49 +306,66 @@ class CoachPanel extends PluginPanel
 		data.sources.stream().filter(source -> source.target != null || source.outfit != null).forEach(source -> places.add(new Place(source)));
 		data.places.forEach(source -> places.add(new Place(source)));
 		// A raid or a series of waves is one run with one set of gear, so its separate rooms are not in the list.
-		places.removeIf(place -> "Raids|Waves".contains(place.source.group) && place.source.run == null);
+		places.removeIf(other -> "Raids|Waves".contains(other.source.group) && other.source.run == null);
 		places.sort(Comparator.comparing(Place::toString));
-		fillPlaces("Bosses");
+		place = first("Bosses");
 		groupBox.setFocusable(false);
+		groupBox.setFont(FontManager.getRunescapeSmallFont());
 		groupBox.addActionListener(e ->
 		{
-			fillPlaces((String) groupBox.getSelectedItem());
-			chosen = null;
-			rebuild();
+			final String group = (String) groupBox.getSelectedItem();
+			if (!group.equals(place.source.group))
+			{
+				pick(first(group));
+			}
 		});
-		placeBox.setFocusable(false);
-		placeBox.addActionListener(e ->
+		prepareField(placeField, () ->
 		{
-			chosen = null;
-			rebuild();
+			if (placeField.isFocusOwner())
+			{
+				picking = true;
+				rebuild();
+			}
 		});
-
-		search.setBackground(ColorScheme.DARKER_GRAY_COLOR);
-		search.setForeground(Color.WHITE);
-		search.setCaretColor(Color.WHITE);
-		search.setFont(FontManager.getRunescapeSmallFont());
-		search.setBorder(BorderFactory.createEmptyBorder(6, 7, 6, 7));
-		search.getDocument().addDocumentListener(new DocumentListener()
+		placeField.setText(place.toString());
+		placeField.setToolTipText("Click to choose, or type a name");
+		placeField.addMouseListener(new MouseAdapter()
 		{
 			@Override
-			public void insertUpdate(DocumentEvent e)
+			public void mousePressed(MouseEvent e)
 			{
-				find();
-			}
-
-			@Override
-			public void removeUpdate(DocumentEvent e)
-			{
-				find();
-			}
-
-			@Override
-			public void changedUpdate(DocumentEvent e)
-			{
-				find();
+				if (!picking)
+				{
+					picking = true;
+					rebuild();
+					SwingUtilities.invokeLater(placeField::selectAll);
+				}
 			}
 		});
+		placeField.addFocusListener(new FocusAdapter()
+		{
+			@Override
+			public void focusLost(FocusEvent e)
+			{
+				// Going to another window and back does not close the list.
+				if (picking && !e.isTemporary())
+				{
+					pick(place);
+				}
+			}
+		});
+		final JPanel searchPlace = new JPanel(new BorderLayout());
+		searchPlace.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		final JLabel glass = new JLabel(Look.GLASS);
+		glass.setBorder(BorderFactory.createEmptyBorder(0, 7, 0, 0));
+		searchPlace.add(glass, BorderLayout.WEST);
+		searchPlace.add(placeField, BorderLayout.CENTER);
+		groupBox.setPreferredSize(new Dimension(82, 25));
+		placeRow.setOpaque(false);
+		placeRow.add(groupBox, BorderLayout.WEST);
+		placeRow.add(searchPlace, BorderLayout.CENTER);
 
+		prepareField(search, this::find);
 		choices.setOpaque(false);
 		choices.add(modeBox);
 		choices.add(timeBox);
@@ -322,6 +385,35 @@ class CoachPanel extends PluginPanel
 		rebuild();
 	}
 
+	private static void prepareField(JTextField field, Runnable typed)
+	{
+		field.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		field.setForeground(Color.WHITE);
+		field.setCaretColor(Color.WHITE);
+		field.setFont(FontManager.getRunescapeSmallFont());
+		field.setBorder(BorderFactory.createEmptyBorder(6, 7, 6, 7));
+		field.getDocument().addDocumentListener(new DocumentListener()
+		{
+			@Override
+			public void insertUpdate(DocumentEvent e)
+			{
+				typed.run();
+			}
+
+			@Override
+			public void removeUpdate(DocumentEvent e)
+			{
+				typed.run();
+			}
+
+			@Override
+			public void changedUpdate(DocumentEvent e)
+			{
+				typed.run();
+			}
+		});
+	}
+
 	/** Shows the advice for an account, or the login hint when there is none. */
 	void showState(PlayerState state)
 	{
@@ -336,7 +428,7 @@ class CoachPanel extends PluginPanel
 			damageFor = null;
 		}
 		// Nothing moves while the player is typing.
-		if (active && !(state != null && adding && search.isFocusOwner()))
+		if (active && !(state != null && (adding && search.isFocusOwner() || picking && placeField.isFocusOwner())))
 		{
 			rebuild();
 		}
@@ -372,20 +464,14 @@ class CoachPanel extends PluginPanel
 	/** Opens the gear for a boss. */
 	void showGear(String source)
 	{
-		chosen = null;
-		places.stream().filter(place -> place.source.id.equals(source)).findFirst().ifPresent(place ->
-		{
-			groupBox.setSelectedItem(place.source.group);
-			placeBox.setSelectedItem(place);
-		});
+		places.stream().filter(other -> other.source.id.equals(source)).findFirst().ifPresent(this::pick);
 		show(View.GEAR);
+		getScrollPane().getVerticalScrollBar().setValue(0);
 	}
 
-	private void fillPlaces(String group)
+	private Place first(String group)
 	{
-		final DefaultComboBoxModel<Place> model = new DefaultComboBoxModel<>();
-		places.stream().filter(place -> group.equals(place.source.group)).forEach(model::addElement);
-		placeBox.setModel(model);
+		return places.stream().filter(other -> group.equals(other.source.group)).findFirst().orElseThrow(IllegalStateException::new);
 	}
 
 	/** Places that count for a Slayer task, the task monster itself first. */
@@ -405,17 +491,17 @@ class CoachPanel extends PluginPanel
 			path = null;
 		}
 		viewButtons.forEach((v, button) -> Look.mark(button, v == view, 3));
-		controls.removeAll();
-		if (view == View.NOW && path == null)
+		final JPanel above = view == View.NOW && path == null ? choices : view == View.GEAR ? placeRow : null;
+		if (above == null || above.getParent() != controls)
 		{
-			controls.add(choices);
+			// Only when it changes, because the player can be typing in there.
+			controls.removeAll();
+			if (above != null)
+			{
+				controls.add(above);
+			}
+			controls.revalidate();
 		}
-		else if (view == View.GEAR)
-		{
-			controls.add(groupBox);
-			controls.add(placeBox);
-		}
-		controls.revalidate();
 		content.removeAll();
 		if (state == null)
 		{
@@ -601,7 +687,11 @@ class CoachPanel extends PluginPanel
 			content.add(found);
 			find();
 		}
-		else if (goals.isEmpty())
+		else if (!goals.isEmpty())
+		{
+			content.add(text("Click on a goal to see the way there.", SOFT, FULL_TEXT));
+		}
+		else
 		{
 			content.add(text("Pick up to " + PlayerState.MOST_GOALS + " goals. What they need comes first in the advice.", SOFT, FULL_TEXT));
 		}
@@ -697,7 +787,7 @@ class CoachPanel extends PluginPanel
 		content.add(back);
 
 		final JPanel card = Look.card();
-		card.add(head(icon(way.icon, way.skill), way.name, way.text, way.hours > 0 && !way.done ? "~" + shortTime(way.hours) : ""));
+		card.add(head(icon(way.icon, way.skill), way.name, way.text, Look.label(way.hours > 0 && !way.done ? "~" + shortTime(way.hours) : "", FontManager.getRunescapeFont(), Color.WHITE)));
 		card.add(Look.bar(way.part, way.part >= 1 ? GOOD : Look.ORANGE, 4));
 		final String about = (way.why + (way.hasLevels() && way.hours > 0 && !way.done ? " The time is without the levels you still have to train." : "")).trim();
 		if (!about.isEmpty())
@@ -937,7 +1027,7 @@ class CoachPanel extends PluginPanel
 		{
 			return;
 		}
-		content.add(Look.section("Almost ready", ""));
+		content.add(Look.section("Almost ready", "click for the way there"));
 		final JPanel list = Look.column(2);
 		for (Suggestion s : picked)
 		{
@@ -984,7 +1074,7 @@ class CoachPanel extends PluginPanel
 	}
 
 	/** The name of what a card is about on a warm ground, with how far the player is and the time. */
-	private static JPanel head(JLabel icon, String name, String left, String time)
+	private static JPanel head(JLabel icon, String name, String left, JLabel right)
 	{
 		final JPanel names = Look.column(3);
 		JLabel title = Look.label(name, FontManager.getRunescapeBoldFont(), Look.ORANGE);
@@ -994,7 +1084,7 @@ class CoachPanel extends PluginPanel
 			title.setFont(FontManager.getRunescapeBoldFont());
 		}
 		names.add(title);
-		names.add(Look.sides(Look.small(left, Look.PLAIN), Look.label(time, FontManager.getRunescapeFont(), Color.WHITE)));
+		names.add(Look.sides(Look.small(left, Look.PLAIN), right));
 		final JPanel head = Look.sides(names, null);
 		head.add(icon, BorderLayout.WEST);
 		head.setOpaque(true);
@@ -1014,7 +1104,8 @@ class CoachPanel extends PluginPanel
 	{
 		final JPanel card = Look.card();
 		card.setComponentPopupMenu(menu(s));
-		card.add(head(icon(s.icon, s.skill), s.title, s.type == Suggestion.Type.QUEST ? "Quest" : s.left != null ? s.left : "Item", clock(s)));
+		card.add(head(icon(s.icon, s.skill), s.title, s.type == Suggestion.Type.QUEST ? "Quest" : s.left != null ? s.left : "Item",
+			Look.label(clock(s), FontManager.getRunescapeFont(), Color.WHITE)));
 		card.add(Look.bar(s.part, Look.ORANGE, 4));
 		final JPanel body = body();
 		addDetails(body, s, true);
@@ -1022,15 +1113,8 @@ class CoachPanel extends PluginPanel
 		card.add(body);
 		if (s.type == Suggestion.Type.SKILL && !s.also.isEmpty())
 		{
-			final JPanel fold = Look.sides(Look.small(s.also.size() + (s.also.size() == 1 ? " other way" : " other ways"), Look.PLAIN), new JLabel(otherWays ? Look.UP : Look.DOWN));
-			fold.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, ColorScheme.DARK_GRAY_COLOR), BorderFactory.createEmptyBorder(6, 7, 6, 7)));
-			Look.click(fold, () ->
-			{
-				otherWays = !otherWays;
-				rebuild();
-			});
-			card.add(fold);
-			if (otherWays)
+			card.add(fold(s.also.size() + (s.also.size() == 1 ? " other way" : " other ways"), "ways", ""));
+			if (open("ways"))
 			{
 				final JPanel ways = body();
 				s.also.forEach(way -> ways.add(text(brief(way) + ".", SOFT, BODY_TEXT)));
@@ -1263,33 +1347,37 @@ class CoachPanel extends PluginPanel
 	private void fillMinigame(CoachData.Source source)
 	{
 		final OutfitAdvisor outfit = new OutfitAdvisor(state, source);
-		final List<Equip> worn = GearAdvisor.worn(outfit.setup);
-		if (!worn.isEmpty())
+		final InventoryAdvisor.Plan plan = new InventoryAdvisor(data, state, source, null, outfit.setup).minigame();
+		final JPanel card = Look.card();
+		if (!GearAdvisor.worn(outfit.setup).isEmpty())
 		{
-			content.add(header("WHAT TO WEAR"));
-			final JPanel list = box();
-			worn.forEach(item -> list.add(itemLine(item.id, item.name, null, GOOD)));
-			content.add(list);
+			content.add(Look.section("Wear", "click on an item"));
+			card.add(wearing(outfit.setup, Collections.emptyList(), null, item -> new ArrayList<>()));
 		}
+		else
+		{
+			card.setBorder(BorderFactory.createEmptyBorder(7, 0, 0, 0));
+		}
+		card.add(placeButtons(source, outfit.setup, plan));
+		content.add(card);
+		addBring(plan);
+		final List<JLabel> tips = new ArrayList<>();
 		if (!outfit.missing.isEmpty())
 		{
-			content.add(text("Would also help: " + String.join(", ", outfit.missing) + ".", SOFT, FULL_TEXT));
+			tips.add(tip("Would also help: " + String.join(", ", outfit.missing) + ".", Look.PLAIN));
 		}
-		addRisk(source);
-		addInventory(source, outfit.setup, new InventoryAdvisor(data, state, source, null, outfit.setup).minigame());
+		addTips(source, plan, tips);
 		addAchievements(source);
 	}
 
 	private void fillGear()
 	{
-		final CoachData.Source source = ((Place) placeBox.getSelectedItem()).source;
-		if (source.map != null)
+		if (picking)
 		{
-			final Suggestion place = new Suggestion();
-			place.title = source.name;
-			place.map = source.map;
-			content.add(button("Show route on the map", "Show or hide it on the world map, with a route when you have the Shortest Path plugin", () -> actions.showOnMap(place)));
+			addPlaces();
+			return;
 		}
+		final CoachData.Source source = place.source;
 		if (source.outfit != null)
 		{
 			fillMinigame(source);
@@ -1303,35 +1391,72 @@ class CoachPanel extends PluginPanel
 		final List<StyleAdvisor.Option> options = StyleAdvisor.compare(state, source);
 		final StyleAdvisor.Option shown = options.stream()
 			.filter(option -> option.choice == chosen && option.setup != null).findFirst().orElse(StyleAdvisor.first(options));
+		addStyles(options, shown);
 		if (source.unit == null)
 		{
-			content.add(text(weakness(source.target), Color.WHITE, FULL_TEXT));
+			content.add(text(weakness(source.target), SOFT, FULL_TEXT));
 		}
-		addStyles(options, shown);
+		final List<JLabel> tips = new ArrayList<>();
 		if (shown == null)
 		{
 			content.add(text("You have no suitable weapon for this boss yet.", WARN, FULL_TEXT));
+			addTips(source, null, tips);
 			return;
 		}
 		final GearAdvisor gear = new GearAdvisor(state, source, shown.choice);
 		final GearAdvisor.Setup setup = gear.best(state.gear);
+		final SpecialAdvisor.Plan specials = new SpecialAdvisor(gear, effects, source.target, setup).plan(gear.wearable(state.gear));
+		final InventoryAdvisor.Plan plan = source.kit == null ? null : inventory(gear, source, shown.choice, setup);
 
-		content.add(header("YOUR " + shown.choice.name() + " SETUP" + (shown.choice == GearAdvisor.Choice.MELEE ? ": " + setup.style.toString().toUpperCase() : "")));
-		final JPanel list = box();
-		for (Equip item : GearAdvisor.worn(setup))
+		final JPanel side = Look.column(5);
+		side.add(Look.small("Attack with", SOFT));
+		side.add(strong(setup.spell == null ? setup.style.toString() : setup.spell));
+		final List<Equip> others = new ArrayList<>();
+		if (specials != null)
 		{
-			list.add(itemLine(item.id, item.name, null, GOOD));
-			addPlace(list, item.id);
-			final String passive = effects.passive(item, setup);
-			if (passive != null)
+			side.add(Look.small("Open with", SOFT));
+			for (int i = 0; i < specials.weapons.size(); i++)
 			{
-				list.add(text(passive, SOFT, FULL_TEXT - 10));
+				others.add(specials.weapons.get(i));
+				side.add(special(specials.weapons.get(i), specials.times.get(i) + "x"));
 			}
-			final String here = GearAdvisor.noteFor(source.target, item);
-			if (here != null)
+			final JLabel gain = Look.small(String.format(Locale.ENGLISH, "+%.0f damage", specials.gain), GOOD);
+			gain.setToolTipText("What this is worth with full energy, in this order");
+			side.add(gain);
+		}
+		content.add(Look.section("Wear", "click on an item"));
+		final JPanel card = Look.card();
+		card.add(wearing(setup, others, side, item ->
+		{
+			final List<JLabel> lines = new ArrayList<>();
+			if (others.contains(item))
 			{
-				list.add(text(here, GOOD, FULL_TEXT - 10));
+				lines.add(text(effects.of(item.key).special, SOFT, BODY_TEXT));
 			}
+			if (Arrays.asList(setup.worn).contains(item))
+			{
+				final String passive = effects.passive(item, setup);
+				final String here = GearAdvisor.noteFor(source.target, item);
+				if (passive != null)
+				{
+					lines.add(text(passive, SOFT, BODY_TEXT));
+				}
+				if (here != null)
+				{
+					lines.add(text(here, GOOD, BODY_TEXT));
+				}
+			}
+			return lines;
+		}));
+		card.add(placeButtons(source, setup, plan));
+		addNextBest(card, gear, setup);
+		content.add(card);
+		addBring(plan);
+
+		if (setup.spell != null)
+		{
+			tips.add(tip("Check that you have the runes for " + setup.spell + "."
+				+ (shown.choice == GearAdvisor.Choice.BARRAGE ? " Counted for " + gear.barrageTargets() + " targets at once." : ""), WARN));
 		}
 		// An item that does a little less damage, but has another reason to bring it here.
 		final Set<String> shownNotes = GearAdvisor.worn(setup).stream().map(item -> GearAdvisor.noteFor(source.target, item)).collect(Collectors.toSet());
@@ -1341,35 +1466,162 @@ class CoachPanel extends PluginPanel
 			final Equip weapon = setup.worn[Equip.WEAPON];
 			if (here != null && !(item.slot == Equip.SHIELD && weapon.twoHanded) && setup.style.melee() && shownNotes.add(here))
 			{
-				list.add(itemLine(item.id, "Option: " + item.name, null, WARN));
-				list.add(text(here, SOFT, FULL_TEXT - 10));
+				tips.add(tip("Option: " + item.name + ". " + here, Look.PLAIN));
 			}
 		}
-		content.add(list);
-		if (setup.spell != null)
+		for (ItemEffects.Match combo : effects.combos(setup, gear.wearable(state.gear)))
 		{
-			content.add(text("Cast " + setup.spell + ". Check that you have the runes."
-				+ (shown.choice == GearAdvisor.Choice.BARRAGE ? " Counted for " + gear.barrageTargets() + " targets at once." : ""), WARN, FULL_TEXT));
+			tips.add(tip(combo.text + (combo.missing == null ? "" : " Still needed: " + combo.missing + "."), combo.missing != null ? WARN : combo.worn ? GOOD : Look.PLAIN));
 		}
-		content.add(text(String.format(Locale.ENGLISH, "About %.1f damage per second.", shown.dps), GOOD, FULL_TEXT));
-		addNextBest(gear, setup);
-		if (source.target.note != null)
-		{
-			content.add(text(source.target.note, WARN, FULL_TEXT));
-		}
-		addRisk(source);
-
-		if (source.kit != null)
-		{
-			addInventory(source, setup, inventory(gear, source, shown.choice, setup));
-		}
-		addSpecials(gear, source, setup);
-		addCombos(setup, gear.wearable(state.gear));
-
+		addTips(source, plan, tips);
 		addUpgrades(gear, setup, source.id + shown.choice);
 		addAchievements(source);
-		content.add(text("Counts your levels, your best prayer, a potion, set effects and special attacks. Percentages are faster kills on average.",
-			ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+		content.add(text("Counts your levels, your best prayer, a potion, set effects and special attacks. Percentages are faster kills on average.", SOFT, FULL_TEXT));
+	}
+
+	/** The places to choose from: those of the group, or everything with what the player typed in its name. */
+	private void addPlaces()
+	{
+		final String words = placeField.getText().trim().toLowerCase();
+		final boolean typed = !placeField.getText().equals(place.toString());
+		final List<Place> all = places.stream()
+			.filter(other -> typed ? other.toString().toLowerCase().contains(words) || other.source.name.toLowerCase().contains(words) : other.source.group.equals(place.source.group))
+			.sorted(Comparator.comparing((Place other) -> typed && !other.toString().toLowerCase().startsWith(words))).collect(Collectors.toList());
+		content.add(Look.section(typed ? "Found" : place.source.group, ""));
+		if (all.isEmpty())
+		{
+			content.add(text("Nothing found.", SOFT, FULL_TEXT));
+		}
+		final JPanel list = Look.column(0);
+		for (Place other : all)
+		{
+			final JButton link = Look.link(other.toString(), null, () -> pick(other));
+			link.setForeground(other == place ? Look.ORANGE : Look.PLAIN);
+			list.add(Look.sides(link, typed ? Look.small(other.source.group, SOFT) : null));
+		}
+		content.add(list);
+	}
+
+	private void pick(Place other)
+	{
+		place = other;
+		chosen = null;
+		piece = 0;
+		picking = false;
+		placeField.setText(other.toString());
+		placeField.setCaretPosition(0);
+		groupBox.setSelectedItem(other.source.group);
+		rebuild();
+	}
+
+	private static JLabel strong(String text)
+	{
+		final JLabel label = Look.label(text, FontManager.getRunescapeBoldFont(), Color.WHITE);
+		if (label.getPreferredSize().width <= SIDE_WIDTH)
+		{
+			return label;
+		}
+		final JLabel small = text(text, Color.WHITE, SIDE_TEXT);
+		small.setFont(FontManager.getRunescapeSmallFont());
+		return small;
+	}
+
+	private JPanel special(Equip weapon, String times)
+	{
+		final JPanel line = Look.sides(Look.small(times, Look.PLAIN), null);
+		line.add(slot(weapon, weapon.id == piece, false), BorderLayout.WEST);
+		return line;
+	}
+
+	private JLabel slot(Equip item, boolean open, boolean more)
+	{
+		final JLabel slot = Look.slot(open, more);
+		if (item != null)
+		{
+			itemManager.getImage(item.id).addTo(slot);
+			slot.setToolTipText(item.name);
+			Look.click(slot, () ->
+			{
+				piece = item.id;
+				rebuild();
+			});
+		}
+		return slot;
+	}
+
+	/** What to wear, laid out like in the game, with something next to it. A click on an item tells more about it. */
+	private JPanel wearing(GearAdvisor.Setup setup, List<Equip> others, JPanel side, Function<Equip, List<JLabel>> about)
+	{
+		final List<Equip> all = new ArrayList<>(GearAdvisor.worn(setup));
+		all.addAll(others);
+		final Map<Equip, List<JLabel>> lines = new LinkedHashMap<>();
+		all.forEach(item -> lines.computeIfAbsent(item, about));
+		final Equip open = all.stream().filter(item -> item.id == piece).findFirst()
+			.orElse(all.stream().filter(item -> !lines.get(item).isEmpty()).findFirst().orElse(all.get(0)));
+		final JPanel grid = new JPanel(new GridLayout(0, 3, 3, 3));
+		grid.setOpaque(false);
+		for (int number : WORN)
+		{
+			final Equip item = number < 0 ? null : setup.worn[number];
+			grid.add(number < 0 ? new JLabel() : slot(item, item == open, item != null && !lines.get(item).isEmpty()));
+		}
+		final JPanel both = new JPanel(new BorderLayout(9, 0));
+		both.setOpaque(false);
+		both.add(grid, BorderLayout.WEST);
+		if (side != null)
+		{
+			final JPanel top = new JPanel(new BorderLayout());
+			top.setOpaque(false);
+			top.add(side, BorderLayout.NORTH);
+			both.add(top, BorderLayout.CENTER);
+		}
+		final JPanel body = body();
+		body.add(both);
+		final JLabel name = text(open.name, Color.WHITE, BODY_TEXT);
+		name.setFont(FontManager.getRunescapeFont());
+		body.add(name);
+		lines.get(open).forEach(body::add);
+		addKept(body, all);
+		return body;
+	}
+
+	/** Where items are that are not in the bank. */
+	private void addKept(JPanel lines, Collection<Equip> items)
+	{
+		final Map<String, Set<String>> kept = new LinkedHashMap<>();
+		items.stream().filter(item -> state.kept.get(item.id) != null).forEach(item -> kept.computeIfAbsent(state.kept.get(item.id), k -> new LinkedHashSet<>()).add(item.name));
+		kept.forEach((where, names) -> lines.add(text("Now " + where + ": " + String.join(", ", names) + ".", WARN, BODY_TEXT)));
+	}
+
+	private JPanel placeButtons(CoachData.Source source, GearAdvisor.Setup setup, InventoryAdvisor.Plan plan)
+	{
+		final JPanel row = new JPanel(new GridLayout(1, 0, 4, 0));
+		row.setOpaque(false);
+		row.setBorder(BorderFactory.createEmptyBorder(0, 7, 7, 7));
+		if (plan != null && source.label().equals(going))
+		{
+			final JButton stop = Look.button("Stop showing", "Shows your whole bank again", () -> go(null));
+			stop.setForeground(Look.ORANGE);
+			row.add(stop);
+		}
+		else if (plan != null && state.account != Account.ULTIMATE)
+		{
+			row.add(Look.button("Show in bank", "Shows only this gear and inventory each time you open your bank, and warns you when you forget something",
+				() -> go(new Trip(source.label(), setup, plan, data.runes))));
+		}
+		if (source.map != null)
+		{
+			row.add(routeButton("Route on map", source.name, source.map));
+		}
+		return row;
+	}
+
+	private JButton routeButton(String name, String title, List<Integer> map)
+	{
+		final Suggestion to = new Suggestion();
+		to.title = title;
+		to.map = map;
+		return Look.button(name, "Show or hide it on the world map, with a route when you have the Shortest Path plugin", () -> actions.showOnMap(to));
 	}
 
 	/**
@@ -1494,16 +1746,6 @@ class CoachPanel extends PluginPanel
 			new HashSet<>(candidates), new HashSet<>(state.finishedQuests), new HashSet<>(state.varbits), String.valueOf(state.slayerTask));
 	}
 
-	/** What dying costs a hardcore in this place. */
-	private void addRisk(CoachData.Source source)
-	{
-		final String risk = Advisor.risk(source.death, state);
-		if (risk != null)
-		{
-			content.add(text(risk, state.account.risks(source.death == CoachData.Death.SAFE) ? BAD : GOOD, FULL_TEXT));
-		}
-	}
-
 	/** One set of gear and switches for a whole raid or all waves. */
 	private void fillRun(CoachData.Source source)
 	{
@@ -1517,67 +1759,54 @@ class CoachPanel extends PluginPanel
 		if (run.start == null)
 		{
 			content.add(text("You have no suitable weapons for this yet.", WARN, FULL_TEXT));
+			addTips(source, null, new ArrayList<>());
 			return;
 		}
-		content.add(text("One setup for the whole run: this is what you wear at the start, and what you switch to.", SOFT, FULL_TEXT));
-		content.add(header("WEAR AT THE START"));
-		final JPanel worn = box();
-		for (Equip item : GearAdvisor.worn(run.start))
-		{
-			worn.add(itemLine(item.id, item.name, null, GOOD));
-			addPlace(worn, item.id);
-		}
-		content.add(worn);
+		content.add(Look.section("Wear at the start", "click on an item"));
+		final InventoryAdvisor.Plan plan = new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run);
+		final JPanel side = Look.column(5);
+		side.add(Look.small("Good for", SOFT));
+		side.add(strong(String.format(Locale.ENGLISH, "%.0f%%", run.quality() * 100)));
+		side.add(text("of the damage with unlimited space, switches counted.", SOFT, SIDE_TEXT));
+		final JPanel card = Look.card();
+		card.add(wearing(run.start, Collections.emptyList(), side, item -> new ArrayList<>()));
+		card.add(placeButtons(source, run.start, plan));
+		content.add(card);
 
 		if (!run.switches.isEmpty())
 		{
-			content.add(header("SWITCHES (" + run.switches.size() + ")"));
-			final JPanel list = box();
-			for (Equip item : run.switches)
-			{
-				list.add(itemLine(item.id, item.name, null, GOOD));
-				addPlace(list, item.id);
-				list.add(text("For " + run.uses(item) + ".", SOFT, FULL_TEXT - 10));
-			}
+			content.add(Look.section("Switch to", run.switches.size() + (run.switches.size() == 1 ? " item" : " items")));
+			final JPanel list = Look.column(2);
+			run.switches.forEach(item -> list.add(itemRow(item.id, item.name, "", "For " + run.uses(item) + ".", state.kept.get(item.id))));
 			content.add(list);
 		}
 		if (!run.specials.isEmpty())
 		{
-			content.add(header("SPECIAL ATTACKS"));
-			final JPanel list = box();
-			run.specials.forEach((item, where) ->
-			{
-				list.add(itemLine(item.id, item.name, null, GOOD));
-				addPlace(list, item.id);
-				list.add(text("At " + where + ".", SOFT, FULL_TEXT - 10));
-			});
+			content.add(Look.section("Special attacks", ""));
+			final JPanel list = Look.column(2);
+			run.specials.forEach((item, where) -> list.add(itemRow(item.id, item.name, "", "At " + where + ".", state.kept.get(item.id))));
 			content.add(list);
 		}
+		addBring(plan);
+		final List<JLabel> tips = new ArrayList<>();
 		if (!run.without.isEmpty())
 		{
-			content.add(text("You have no good weapon yet for: " + String.join(", ", run.without) + ".", WARN, FULL_TEXT));
+			tips.add(tip("You have no good weapon yet for: " + String.join(", ", run.without) + ".", WARN));
 		}
-		content.add(text(String.format(Locale.ENGLISH, "With these switches you do %.0f%% of the damage you could do with unlimited space.", run.quality() * 100), GOOD, FULL_TEXT));
-
-		addInventory(source, run.start, new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run));
+		addTips(source, plan, tips);
 		addFights(source, run);
-		if (source.target.note != null)
-		{
-			content.add(text(source.target.note, WARN, FULL_TEXT));
-		}
-		addRisk(source);
 		// Upgrades for the longest fights, counted for the share of the run they help in.
 		lastUpgrades = result.upgrades;
 		lastUpgradesFor = null;
-		showUpgrades("BEST UPGRADES FOR THE WHOLE RUN");
+		showUpgrades("for the whole run");
 		addAchievements(source);
 	}
 
 	/** What to wear in every fight, as the difference with the start. */
 	private void addFights(CoachData.Source source, RunAdvisor run)
 	{
-		content.add(header("Waves".equals(source.group) ? "WAVE BY WAVE" : "ROOM BY ROOM"));
-		final JPanel list = box();
+		content.add(Look.section("Waves".equals(source.group) ? "Wave by wave" : "Room by room", ""));
+		final JPanel list = Look.column(2);
 		final List<Equip> start = GearAdvisor.worn(run.start);
 		for (RunAdvisor.Part part : run.parts)
 		{
@@ -1586,12 +1815,40 @@ class CoachPanel extends PluginPanel
 				continue;
 			}
 			final Equip weapon = part.now.worn[Equip.WEAPON];
-			list.add(text(part.fight.name + ": " + part.choice.toString().toLowerCase(), Color.WHITE, FULL_TEXT - 10));
 			final String change = GearAdvisor.worn(part.now).stream().filter(item -> item != weapon && !start.contains(item))
 				.map(item -> item.name).collect(Collectors.joining(", "));
-			list.add(text(weapon.name + (part.now.spell == null ? "" : ", " + part.now.spell) + (change.isEmpty() ? "" : "<br>Switch to: " + change), SOFT, FULL_TEXT - 10));
+			list.add(itemRow(weapon.id, part.fight.name, part.choice.toString(), weapon.name + (part.now.spell == null ? "" : ", " + part.now.spell) + ".",
+				change.isEmpty() ? null : "with: " + change));
 		}
 		content.add(list);
+	}
+
+	/** An item with a line about it, and one more in another colour or null. */
+	private JPanel itemRow(int id, String name, String right, String line, String more)
+	{
+		final JPanel names = Look.column(3);
+		final JLabel title = text(name, Color.WHITE, right.isEmpty() ? ITEM_TEXT : ROW_TEXT);
+		title.setFont(FontManager.getRunescapeFont());
+		final JLabel corner = Look.small(right, Look.PLAIN);
+		corner.setVerticalAlignment(SwingConstants.TOP);
+		corner.setBorder(BorderFactory.createEmptyBorder(2, 0, 0, 0));
+		names.add(right.isEmpty() ? title : Look.sides(title, corner));
+		names.add(text(line, SOFT, ITEM_TEXT));
+		if (more != null)
+		{
+			names.add(text(more.startsWith("with: ") ? capital(more) + "." : "Now " + more + ".", more.startsWith("with: ") ? Look.PLAIN : WARN, ITEM_TEXT));
+		}
+		return itemRow(id, names);
+	}
+
+	private JPanel itemRow(int id, JPanel names)
+	{
+		final JPanel row = Look.sides(names, null);
+		row.add(icon(id, null), BorderLayout.WEST);
+		row.setOpaque(true);
+		row.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		row.setBorder(BorderFactory.createEmptyBorder(4, 0, 5, 7));
+		return row;
 	}
 
 	private void go(Trip trip)
@@ -1601,67 +1858,108 @@ class CoachPanel extends PluginPanel
 		rebuild();
 	}
 
-	/** The 28 slots like they look in the game, with what is missing under it. */
-	private void addInventory(CoachData.Source source, GearAdvisor.Setup setup, InventoryAdvisor.Plan plan)
+	/** What goes in the inventory, with the same things together, and what is missing under it. */
+	private void addBring(InventoryAdvisor.Plan plan)
 	{
-		content.add(header("INVENTORY (" + plan.slots.size() + "/" + InventoryAdvisor.SIZE + ")"));
-		final JPanel grid = new JPanel(new GridLayout(0, 4, 2, 2));
-		grid.setBackground(ColorScheme.DARKER_GRAY_COLOR);
-		grid.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
-		final Map<String, Set<String>> stored = new LinkedHashMap<>();
-		for (int i = 0; i < InventoryAdvisor.SIZE; i++)
+		if (plan == null)
 		{
-			final JLabel cell = new JLabel();
-			cell.setHorizontalAlignment(SwingConstants.CENTER);
-			cell.setPreferredSize(new Dimension(36, 32));
-			cell.setOpaque(true);
-			cell.setBackground(ColorScheme.DARK_GRAY_COLOR);
-			if (i < plan.slots.size())
+			return;
+		}
+		content.add(Look.section("Bring", plan.slots.size() + " of " + InventoryAdvisor.SIZE));
+		final Map<String, List<InventoryAdvisor.Slot>> kinds = new LinkedHashMap<>();
+		plan.slots.forEach(slot -> kinds.computeIfAbsent(slot.icon + " " + slot.owned, k -> new ArrayList<>()).add(slot));
+		final JPanel grid = new JPanel(new GridLayout(0, 5, 2, 2));
+		grid.setOpaque(false);
+		final Map<String, Set<String>> stored = new LinkedHashMap<>();
+		for (List<InventoryAdvisor.Slot> kind : kinds.values())
+		{
+			final InventoryAdvisor.Slot slot = kind.get(0);
+			final int count = kind.stream().mapToInt(same -> same.quantity).sum();
+			final JLabel cell = Look.slot(false, false);
+			itemManager.getImage(slot.icon, count, count > 1).addTo(cell);
+			final String place = state.kept.get(slot.bankId);
+			cell.setToolTipText("<html>" + (count > 1 ? Advisor.number(count) + " x " : "") + slot.name + "<br>" + slot.why
+				+ (!slot.owned ? "<br>You do not have this" : place == null ? "" : "<br>Now " + place) + "</html>");
+			if (slot.owned && place != null)
 			{
-				final InventoryAdvisor.Slot slot = plan.slots.get(i);
-				itemManager.getImage(slot.icon, slot.quantity, slot.quantity > 1).addTo(cell);
-				final String place = state.kept.get(slot.bankId);
-				cell.setToolTipText("<html>" + slot.name + "<br>" + slot.why + (!slot.owned ? "<br>You do not have this" : place == null ? "" : "<br>Now " + place) + "</html>");
-				if (slot.owned && place != null)
-				{
-					stored.computeIfAbsent(place, k -> new LinkedHashSet<>()).add(slot.name);
-				}
-				if (!slot.owned)
-				{
-					cell.setBorder(BorderFactory.createLineBorder(BAD));
-				}
+				stored.computeIfAbsent(place, k -> new LinkedHashSet<>()).add(slot.name);
+			}
+			if (!slot.owned)
+			{
+				cell.setBorder(BorderFactory.createLineBorder(BAD));
 			}
 			grid.add(cell);
 		}
-		content.add(grid);
+		final JPanel body = body();
+		if (grid.getComponentCount() > 0)
+		{
+			body.add(grid);
+		}
 		if (plan.nothingFound)
 		{
-			content.add(text(state.account == Account.ULTIMATE ? "You have none of this with you." : "Open your bank once, so your items are counted.", WARN, FULL_TEXT));
+			body.add(text(state.account == Account.ULTIMATE ? "You have none of this with you." : "Open your bank once, so your items are counted.", WARN, BODY_TEXT));
 		}
 		else if (!plan.missing.isEmpty())
 		{
-			content.add(text("Missing: " + String.join(", ", plan.missing) + ".", WARN, FULL_TEXT));
+			body.add(text("Missing: " + String.join(", ", plan.missing) + ".", WARN, BODY_TEXT));
 		}
-		stored.forEach((place, names) -> content.add(text("Now " + place + ": " + String.join(", ", names) + ".", WARN, FULL_TEXT)));
-		addTrips(plan);
-		if (source.label().equals(going))
+		stored.forEach((place, names) -> body.add(text("Now " + place + ": " + String.join(", ", names) + ".", WARN, BODY_TEXT)));
+		addTrips(body, plan, BODY_TEXT);
+		if (body.getComponentCount() > 0)
 		{
-			content.add(button("Stop showing in bank", "Shows your whole bank again", () -> go(null)));
+			final JPanel card = Look.card();
+			card.add(body);
+			content.add(card);
 		}
-		else if (state.account != Account.ULTIMATE)
+	}
+
+	private static JLabel tip(String text, Color color)
+	{
+		return signed(Look.dot(color), text, color, BODY_TEXT);
+	}
+
+	/** Everything to know about a place, after what is there already. */
+	private void addTips(CoachData.Source source, InventoryAdvisor.Plan plan, List<JLabel> tips)
+	{
+		final List<JLabel> all = new ArrayList<>();
+		final String risk = Advisor.risk(source.death, state);
+		if (risk != null)
 		{
-			content.add(button("Show in bank", "Shows only this gear and inventory each time you open your bank, and warns you when you forget something",
-				() -> go(new Trip(source.label(), setup, plan, data.runes))));
+			all.add(tip(risk, state.account.risks(source.death == CoachData.Death.SAFE) ? BAD : GOOD));
 		}
-		plan.switches.forEach(line -> content.add(text(line, Color.WHITE, FULL_TEXT)));
-		if (source.kit.note != null)
+		if (source.target != null && source.target.note != null)
 		{
-			content.add(text(source.kit.note, SOFT, FULL_TEXT));
+			// That it is in the Wilderness stands out, and the rest of the note is a tip like the others.
+			final String[] note = source.target.note.startsWith("In the Wilderness") ? source.target.note.split("(?<=\\.) ", 2) : new String[]{source.target.note};
+			all.add(tip(note[0], note.length > 1 || note[0].startsWith("In the Wilderness") ? WARN : Look.PLAIN));
+			if (note.length > 1)
+			{
+				all.add(tip(note[1], Look.PLAIN));
+			}
 		}
-		if (plan.slots.size() < InventoryAdvisor.SIZE && (source.kit.note == null || !source.kit.note.contains("other slots")))
+		all.addAll(tips);
+		if (plan != null)
 		{
-			content.add(text("The empty slots are for loot, or more of the same.", SOFT, FULL_TEXT));
+			plan.switches.forEach(line -> all.add(tip(line, Look.PLAIN)));
+			if (source.kit.note != null)
+			{
+				all.add(tip(source.kit.note, Look.PLAIN));
+			}
+			if (plan.slots.size() < InventoryAdvisor.SIZE && (source.kit.note == null || !source.kit.note.contains("other slots")))
+			{
+				all.add(tip("The empty slots are for loot, or more of the same.", Look.PLAIN));
+			}
 		}
+		if (all.isEmpty())
+		{
+			return;
+		}
+		content.add(Look.section("Good to know", ""));
+		final JPanel body = body();
+		all.forEach(body::add);
+		final JPanel card = Look.card();
+		card.add(body);
+		content.add(card);
 	}
 
 	/** The lowest defence for melee, and the element it is weak to. */
@@ -1687,8 +1985,31 @@ class CoachPanel extends PluginPanel
 			+ ", ranged " + target.standard + ", magic " + target.magicBonus + ".";
 	}
 
+	/** A line that opens with a click, at the bottom of a card or by itself. */
+	private JPanel fold(String name, String key, String right)
+	{
+		final boolean open = open(key);
+		final JPanel corner = Look.sides(Look.small(right, SOFT), new JLabel(open ? Look.UP : Look.DOWN));
+		final JPanel fold = Look.sides(Look.small(name, Look.PLAIN), corner);
+		fold.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, ColorScheme.DARK_GRAY_COLOR), BorderFactory.createEmptyBorder(6, 7, 6, 7)));
+		Look.click(fold, () ->
+		{
+			if (!folds.remove(key))
+			{
+				folds.add(key);
+			}
+			rebuild();
+		});
+		return fold;
+	}
+
+	private boolean open(String key)
+	{
+		return folds.contains(key);
+	}
+
 	/** Other weapons the player has for this style, to compare with the best one. */
-	private void addNextBest(GearAdvisor gear, GearAdvisor.Setup best)
+	private void addNextBest(JPanel card, GearAdvisor gear, GearAdvisor.Setup best)
 	{
 		// The same weapon can be in the bank twice, for example charged and uncharged.
 		final Set<String> names = new HashSet<>();
@@ -1701,71 +2022,77 @@ class CoachPanel extends PluginPanel
 		{
 			return;
 		}
-		content.add(header("NEXT BEST WEAPONS YOU HAVE"));
-		final JPanel list = box();
+		card.add(fold("Next best weapons you have", "weapons", ""));
+		if (!open("weapons"))
+		{
+			return;
+		}
+		final JPanel body = body();
 		for (GearAdvisor.Setup setup : others)
 		{
 			final Equip weapon = setup.worn[Equip.WEAPON];
-			list.add(itemLine(weapon.id, weapon.name + (setup.style.melee() ? " (" + setup.style.toString().toLowerCase() + ")" : ""),
-				String.format(Locale.ENGLISH, "%.0f%%", (setup.dps / best.dps - 1) * 100), WARN));
+			body.add(Look.sides(text(weapon.name + (setup.style.melee() ? " (" + setup.style.toString().toLowerCase() + ")" : ""), Color.WHITE, BODY_TEXT - 28),
+				Look.small(String.format(Locale.ENGLISH, "%.0f%%", (setup.dps / best.dps - 1) * 100), WARN)));
 		}
-		content.add(list);
+		card.add(body);
 	}
 
-	/** Melee, ranged and magic side by side, with what to choose. */
+	/** Melee, ranged and magic side by side. A click shows the setup for that style. */
 	private void addStyles(List<StyleAdvisor.Option> options, StyleAdvisor.Option shown)
 	{
-		content.add(header("WHICH STYLE?"));
-		final JPanel buttons = new JPanel(new GridLayout(0, options.size() > 3 ? 2 : 3, 4, 4));
-		buttons.setOpaque(false);
+		content.add(Look.section("Which style?", "damage a second"));
+		final JPanel tiles = new JPanel(new GridLayout(1, 0, 2, 0));
+		tiles.setOpaque(false);
+		final List<String> lines = new ArrayList<>();
 		for (StyleAdvisor.Option option : options)
 		{
-			final JPanel card = box();
+			final boolean on = option == shown;
 			final Color color = color(option.verdict);
-			final JPanel line = new JPanel(new BorderLayout(6, 0));
-			line.setOpaque(false);
-			final JLabel name = new JLabel(option.choice + ": " + option.verdict.text);
-			name.setFont(FontManager.getRunescapeSmallFont());
-			name.setForeground(color);
-			line.add(name, BorderLayout.CENTER);
-			if (option.setup != null)
+			final JPanel tile = Look.card();
+			tile.setLayout(new DynamicGridLayout(0, 1, 0, 3));
+			tile.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 0, 3, 0, on ? Look.ORANGE : ColorScheme.DARKER_GRAY_COLOR), BorderFactory.createEmptyBorder(5, 0, 5, 0)));
+			final JLabel number = Look.label(option.setup == null ? "-" : String.format(Locale.ENGLISH, "%.1f", option.dps), FontManager.getRunescapeBoldFont(), color == SOFT ? Look.PLAIN : color);
+			for (JLabel label : new JLabel[]{Look.small(option.choice.toString(), on ? Color.WHITE : SOFT), number, Look.small(option.verdict.brief, color)})
 			{
-				final JLabel dps = new JLabel(String.format(Locale.ENGLISH, "%.1f", option.dps));
-				dps.setFont(FontManager.getRunescapeSmallFont());
-				dps.setForeground(color);
-				dps.setToolTipText(option.choice == GearAdvisor.Choice.BARRAGE ? "Damage per second on all targets together" : "Damage per second with your best gear for it");
-				line.add(dps, BorderLayout.EAST);
+				label.setHorizontalAlignment(SwingConstants.CENTER);
+				tile.add(label);
 			}
-			card.add(line);
+			final StringBuilder about = new StringBuilder(option.verdict.text);
 			if (option.setup != null)
 			{
-				final String weapon = option.setup.worn[Equip.WEAPON].name;
-				card.add(text(option.setup.spell == null ? weapon : weapon + ", " + option.setup.spell, Color.WHITE, FULL_TEXT - 10));
+				about.append(": ").append(option.setup.worn[Equip.WEAPON].name).append(option.setup.spell == null ? "" : ", " + option.setup.spell);
+				Look.click(tile, () ->
+				{
+					chosen = option.choice;
+					piece = 0;
+					rebuild();
+				});
 			}
 			else if (option.choice == GearAdvisor.Choice.BARRAGE)
 			{
-				card.add(text("Needs Desert Treasure I, 70 Magic and a staff for Ancient Magicks, such as the ancient staff.", WARN, FULL_TEXT - 10));
+				lines.add("Barrage needs Desert Treasure I, 70 Magic and a staff for Ancient Magicks, such as the ancient staff.");
 			}
 			else if (option.verdict == StyleAdvisor.Verdict.NO_AMMO)
 			{
-				card.add(text("You need at least " + Equip.HANDFUL + " arrows, bolts or javelins that your weapon can fire.", WARN, FULL_TEXT - 10));
+				lines.add("Ranged needs at least " + Equip.HANDFUL + " arrows, bolts or javelins that your weapon can fire.");
 			}
-			if (option.text != null)
+			if (option.text != null && !on)
 			{
-				card.add(text(option.text, SOFT, FULL_TEXT - 10));
+				about.append(".<br>").append(option.text);
 			}
-			content.add(card);
-
-			final JButton button = button(option.choice.toString(), "Show your setup for this style", () ->
-			{
-				chosen = option.choice;
-				rebuild();
-			});
-			button.setEnabled(option.setup != null);
-			button.setForeground(option == shown ? ColorScheme.BRAND_ORANGE : Color.WHITE);
-			buttons.add(button);
+			tile.setToolTipText("<html><body style='width:200px'>" + about + (option.choice == GearAdvisor.Choice.BARRAGE && option.setup != null ? "<br>Damage per second on all targets together" : "") + "</body></html>");
+			tiles.add(tile);
 		}
-		content.add(buttons);
+		content.add(tiles);
+		if (shown != null && shown.text != null)
+		{
+			content.add(text(shown.text, Look.PLAIN, FULL_TEXT));
+		}
+		lines.forEach(line -> content.add(text(line, WARN, FULL_TEXT)));
+		if (options.stream().filter(option -> option.setup != null).count() > 1)
+		{
+			content.add(text("Click on a style to see that gear.", SOFT, FULL_TEXT));
+		}
 	}
 
 	private static Color color(StyleAdvisor.Verdict verdict)
@@ -1779,7 +2106,7 @@ class CoachPanel extends PluginPanel
 			case SLOWER:
 				return WARN;
 			default:
-				return BAD;
+				return SOFT;
 		}
 	}
 
@@ -1793,7 +2120,7 @@ class CoachPanel extends PluginPanel
 			lastUpgrades = gear.upgrades(state.gear, candidates, setup, effects);
 			lastUpgradesFor = reasons;
 		}
-		showUpgrades("BEST UPGRADES HERE");
+		showUpgrades("");
 	}
 
 	/** Open goals and other strong items. */
@@ -1806,14 +2133,16 @@ class CoachPanel extends PluginPanel
 		return candidates;
 	}
 
-	private void showUpgrades(String title)
+	private void showUpgrades(String right)
 	{
 		final Map<String, String> where = new HashMap<>();
+		final Map<String, String> goals = new HashMap<>();
 		final Set<String> quick = new HashSet<>();
 		state.goalGear.forEach((id, item) -> data.goals.stream().filter(goal -> goal.id.equals(id)).findFirst().ifPresent(goal ->
 		{
 			final CoachData.Source from = goal.source == null ? null : data.place(goal.source);
 			where.put(item.name, from != null ? from.name : goal.where);
+			goals.put(item.name, "goal:" + goal.id);
 		}));
 		for (CoachData.Extra extra : data.extras)
 		{
@@ -1827,30 +2156,59 @@ class CoachPanel extends PluginPanel
 				}
 			}
 		}
-		final List<GearAdvisor.Upgrade> upgrades = lastUpgrades;
-		final List<GearAdvisor.Upgrade> fast = upgrades.stream().filter(u -> quick.contains(u.name)).limit(3).collect(Collectors.toList());
-		final List<GearAdvisor.Upgrade> strong = upgrades.stream().filter(u -> !fast.contains(u)).limit(6).collect(Collectors.toList());
-		addUpgrades("QUICK UPGRADES", fast, where);
-		addUpgrades(title, strong, where);
+		final List<GearAdvisor.Upgrade> big = lastUpgrades.stream().limit(6).collect(Collectors.toList());
+		final List<GearAdvisor.Upgrade> fast = lastUpgrades.stream().filter(upgrade -> quick.contains(upgrade.name)).limit(6).collect(Collectors.toList());
+		if (big.isEmpty())
+		{
+			return;
+		}
+		content.add(Look.section("Upgrades", right.isEmpty() ? "click for the way there" : right));
+		if (!fast.isEmpty())
+		{
+			final JPanel tabs = new JPanel(new GridLayout(1, 0, 0, 0));
+			tabs.setOpaque(false);
+			for (boolean on : new boolean[]{false, true})
+			{
+				tabs.add(Look.tab(on ? "Quickest to get" : "Biggest gain", FontManager.getRunescapeSmallFont(), on == quickest, 2, () ->
+				{
+					quickest = on;
+					rebuild();
+				}));
+			}
+			content.add(tabs);
+		}
+		final double most = big.stream().mapToDouble(upgrade -> upgrade.percent).max().orElse(1);
+		final JPanel list = Look.column(2);
+		(quickest && !fast.isEmpty() ? fast : big).forEach(upgrade -> list.add(upgradeRow(upgrade, where.get(upgrade.name), goals.get(upgrade.name), most)));
+		content.add(list);
 	}
 
-	private void addUpgrades(String name, List<GearAdvisor.Upgrade> upgrades, Map<String, String> where)
+	private JPanel upgradeRow(GearAdvisor.Upgrade upgrade, String from, String goal, double most)
 	{
-		if (!upgrades.isEmpty())
+		final JPanel names = Look.column(3);
+		final JLabel title = text(upgrade.name, Color.WHITE, ITEM_TEXT - 36);
+		title.setFont(FontManager.getRunescapeFont());
+		names.add(Look.sides(title, Look.label(String.format(Locale.ENGLISH, "+%.0f%%", upgrade.percent), FontManager.getRunescapeFont(), upgrade.needs.isEmpty() ? GOOD : WARN)));
+		if (from != null && !upgrade.owned)
 		{
-			content.add(header(name));
-			final JPanel up = box();
-			for (GearAdvisor.Upgrade upgrade : upgrades)
-			{
-				addUpgrade(up, upgrade);
-				final String from = where.get(upgrade.name);
-				if (from != null && !upgrade.owned)
-				{
-					up.add(text("From " + from + (from.endsWith(".") ? "" : "."), SOFT, FULL_TEXT - 10));
-				}
-			}
-			content.add(up);
+			names.add(text(capital(from) + (from.endsWith(".") ? "" : ".") + (upgrade.special ? " For its special attack." : ""), SOFT, ITEM_TEXT));
 		}
+		else if (upgrade.special)
+		{
+			names.add(text("For its special attack.", SOFT, ITEM_TEXT));
+		}
+		if (!upgrade.needs.isEmpty())
+		{
+			names.add(text((upgrade.owned ? "You have it, but you" : "You") + " cannot use it yet: needs " + upgrade.needs + ".", BAD, ITEM_TEXT));
+		}
+		names.add(Look.bar(upgrade.percent / most, Look.GAIN, 2));
+		final JPanel row = itemRow(upgrade.icon, names);
+		if (goal != null && !advisor.isReached(goal, state))
+		{
+			row.setToolTipText("See the way there");
+			Look.click(row, () -> showPath(goal));
+		}
+		return row;
 	}
 
 	/** The Combat Achievements that are still open here, the easiest first. */
@@ -1867,38 +2225,41 @@ class CoachPanel extends PluginPanel
 		}
 		final List<Achievement> open = all.stream().filter(task -> !state.achieved.contains(task.id))
 			.sorted(Comparator.comparingInt(task -> task.tier)).collect(Collectors.toList());
-		content.add(header("COMBAT ACHIEVEMENTS (" + (all.size() - open.size()) + "/" + all.size() + ")"));
+		content.add(Look.section("Combat Achievements", (all.size() - open.size()) + " of " + all.size()));
 		if (open.isEmpty())
 		{
-			content.add(text("All done here!", GOOD, FULL_TEXT));
+			content.add(signed(Look.CHECK, "All done here!", GOOD, FULL_TEXT));
 			return;
 		}
-		final JPanel list = box();
-		for (Achievement task : open.subList(0, Math.min(5, open.size())))
+		final int most = open("achievements") ? open.size() : Math.min(OPEN_ACHIEVEMENTS, open.size());
+		final JPanel card = Look.card();
+		final JPanel body = body();
+		for (Achievement task : open.subList(0, most))
 		{
-			list.add(text(task.name + " (" + Achievement.TIERS[task.tier].toLowerCase() + ")", Color.WHITE, FULL_TEXT - 10));
-			list.add(text(task.description, SOFT, FULL_TEXT - 10));
+			body.add(Look.sides(text(task.name, Color.WHITE, BODY_TEXT - 34), Look.small(Achievement.TIERS[task.tier], Look.PLAIN)));
+			body.add(text(task.description, SOFT, BODY_TEXT));
 		}
-		if (open.size() > 5)
+		card.add(body);
+		if (open.size() > OPEN_ACHIEVEMENTS)
 		{
-			list.add(text("And " + (open.size() - 5) + " more.", SOFT, FULL_TEXT - 10));
+			card.add(fold(open("achievements") ? "Fewer" : (open.size() - most) + " more", "achievements", ""));
 		}
-		content.add(list);
+		content.add(card);
 	}
 
 	/** How long the supplies last, and what to make first. */
-	private void addTrips(InventoryAdvisor.Plan plan)
+	private void addTrips(JPanel lines, InventoryAdvisor.Plan plan, int width)
 	{
 		if (plan.trips < 0 || plan.nothingFound || state.account == Account.ULTIMATE)
 		{
 			// Without a bank there is only what the player has with him.
 			return;
 		}
-		content.add(text(plan.trips == 0 ? "Not enough " + plan.first + " for a full trip." : "Supplies for " + (plan.trips > 99 ? "more than 99" : "about " + plan.trips)
-			+ (plan.trips == 1 ? " trip" : " trips") + ". First to run out: " + plan.first + ".", plan.trips < FEW_TRIPS ? WARN : GOOD, FULL_TEXT));
+		lines.add(text(plan.trips == 0 ? "Not enough " + plan.first + " for a full trip." : "Supplies for " + (plan.trips > 99 ? "more than 99" : "about " + plan.trips)
+			+ (plan.trips == 1 ? " trip" : " trips") + ". First to run out: " + plan.first + ".", plan.trips < FEW_TRIPS ? WARN : GOOD, width));
 		if (plan.trips < FEW_TRIPS && plan.make != null)
 		{
-			content.add(text(plan.make, SOFT, FULL_TEXT));
+			lines.add(text(plan.make, SOFT, width));
 		}
 	}
 
@@ -1922,177 +2283,178 @@ class CoachPanel extends PluginPanel
 			if (result != null && result.run.start != null)
 			{
 				final RunAdvisor run = result.run;
-				addTrips(new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run));
+				addTrips(content, new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run), FULL_TEXT);
 			}
 			return;
 		}
 		final StyleAdvisor.Option best = StyleAdvisor.first(StyleAdvisor.compare(state, source));
 		if (best != null)
 		{
-			addTrips(inventory(new GearAdvisor(state, source, best.choice), source, best.choice, best.setup));
+			addTrips(content, inventory(new GearAdvisor(state, source, best.choice), source, best.choice, best.setup), FULL_TEXT);
 		}
-	}
-
-	private void addUpgrade(JPanel list, GearAdvisor.Upgrade upgrade)
-	{
-		list.add(itemLine(upgrade.icon, upgrade.name, String.format(Locale.ENGLISH, "+%.0f%%", upgrade.percent), upgrade.needs.isEmpty() ? GOOD : WARN));
-		if (upgrade.special)
-		{
-			list.add(text("For its special attack.", SOFT, FULL_TEXT - 10));
-		}
-		if (!upgrade.needs.isEmpty())
-		{
-			list.add(text((upgrade.owned ? "You have it, but you" : "You") + " cannot use it yet: needs " + upgrade.needs + ".", BAD, FULL_TEXT - 10));
-		}
-	}
-
-	/** What to open the fight with. */
-	private void addSpecials(GearAdvisor gear, CoachData.Source source, GearAdvisor.Setup setup)
-	{
-		final SpecialAdvisor.Plan plan = new SpecialAdvisor(gear, effects, source.target, setup).plan(gear.wearable(state.gear));
-		if (plan == null)
-		{
-			return;
-		}
-		content.add(header("SPECIAL ATTACKS TO OPEN WITH"));
-		final JPanel list = box();
-		for (int i = 0; i < plan.weapons.size(); i++)
-		{
-			final Equip weapon = plan.weapons.get(i);
-			list.add(itemLine(weapon.id, weapon.name, plan.times.get(i) + "x", GOOD));
-			list.add(text(effects.of(weapon.key).special, SOFT, FULL_TEXT - 10));
-		}
-		content.add(list);
-		content.add(text(String.format(Locale.ENGLISH, "With full energy this is worth about %.0f damage, in this order.", plan.gain), GOOD, FULL_TEXT));
-	}
-
-	private void addCombos(GearAdvisor.Setup setup, List<Equip> usable)
-	{
-		final List<ItemEffects.Match> combos = effects.combos(setup, usable);
-		if (combos.isEmpty())
-		{
-			return;
-		}
-		content.add(header("WORKS WELL TOGETHER"));
-		final JPanel list = box();
-		for (ItemEffects.Match combo : combos)
-		{
-			list.add(text(combo.text, combo.worn ? GOOD : Color.WHITE, FULL_TEXT - 10));
-			if (combo.missing != null)
-			{
-				list.add(text("Still needed: " + combo.missing + ".", WARN, FULL_TEXT - 10));
-			}
-		}
-		content.add(list);
-	}
-
-	/** A line with where an item is, when it is not in the bank. */
-	private void addPlace(JPanel list, int id)
-	{
-		final String place = state.kept.get(id);
-		if (place != null)
-		{
-			list.add(text("Now " + place + ".", WARN, FULL_TEXT - 10));
-		}
-	}
-
-	private JPanel itemLine(int id, String name, String right, Color color)
-	{
-		final JPanel line = new JPanel(new BorderLayout(6, 0));
-		line.setOpaque(false);
-		final JLabel icon = new JLabel();
-		icon.setPreferredSize(new Dimension(36, 32));
-		itemManager.getImage(id).addTo(icon);
-		line.add(icon, BorderLayout.WEST);
-		line.add(text(name, Color.WHITE, right == null ? WIDE_TEXT : NARROW_TEXT - 10), BorderLayout.CENTER);
-		if (right != null)
-		{
-			final JLabel label = new JLabel(right);
-			label.setFont(FontManager.getRunescapeSmallFont());
-			label.setForeground(color);
-			line.add(label, BorderLayout.EAST);
-		}
-		return line;
 	}
 
 	private void fillSlayer()
 	{
 		final SlayerAdvisor slayer = new SlayerAdvisor(data, state);
-		content.add(text("Slayer points: " + state.slayerPoints, SOFT, FULL_TEXT));
+		content.add(Look.section("Your task", ""));
+		final JPanel card = Look.card();
 		if (state.slayerTask == null)
 		{
-			content.add(text("You have no task right now.", Color.WHITE, FULL_TEXT));
+			final JPanel body = body();
+			body.add(text("You have no task right now.", Color.WHITE, BODY_TEXT));
+			card.add(body);
 		}
 		else
 		{
 			final SlayerAdvisor.Advice now = slayer.advise(state.slayerTask);
-			content.add(header("YOUR TASK"));
-			final JPanel task = box();
-			task.add(text(state.slayerLeft + " " + state.slayerTask, Color.WHITE, FULL_TEXT - 10));
-			task.add(text(now.text, color(now.verdict), FULL_TEXT - 10));
-			content.add(task);
-			for (Place place : placesFor(state.slayerTask))
+			final JLabel verdict = Look.label(TaskKind.of(now.verdict).advice, FontManager.getRunescapeFont(), color(now.verdict));
+			verdict.setIcon(now.verdict == SlayerAdvisor.Verdict.DO ? Look.CHECK : now.verdict == SlayerAdvisor.Verdict.BLOCK ? Look.CROSS : null);
+			card.add(head(icon(0, "SLAYER"), capital(state.slayerTask), state.slayerLeft + " left", verdict));
+			final JPanel body = body();
+			body.add(text(now.why, Color.WHITE, BODY_TEXT));
+			if (!now.cost.isEmpty())
 			{
-				content.add(button("Gear: " + place, "Your best setup for this", () -> showGear(place.source.id)));
+				body.add(text(now.cost, SOFT, BODY_TEXT));
 			}
+			final List<Place> all = placesFor(state.slayerTask);
+			final JPanel row = new JPanel(new GridLayout(1, 0, 4, 0));
+			row.setOpaque(false);
+			all.forEach(place -> (all.size() == 1 ? row : body).add(Look.button(all.size() == 1 ? "Best gear" : "Gear: " + place, "Your best setup for this", () -> showGear(place.source.id))));
+			all.stream().filter(place -> place.source.map != null).findFirst().ifPresent(place -> row.add(routeButton("Map", place.source.name, place.source.map)));
+			row.add(Look.button("Wiki", "Open on the OSRS Wiki", () -> openWiki(state.slayerTask)));
+			body.add(row);
+			card.add(body);
 		}
+		content.add(card);
 		addMasters();
-		addTasks("BEST FOR YOUR GOALS", slayer.with(SlayerAdvisor.Verdict.DO), GOOD, "Do it, for");
-		addTasks("WORTH BLOCKING", slayer.with(SlayerAdvisor.Verdict.BLOCK), BAD, "");
-		addTasks("WORTH SKIPPING", slayer.with(SlayerAdvisor.Verdict.SKIP), WARN, "");
-		addTasks("ALSO GOOD", slayer.with(SlayerAdvisor.Verdict.DO).stream()
-			.filter(advice -> !advice.text.startsWith("Do it, for")).collect(Collectors.toList()), GOOD, "");
-		content.add(text(state.combatLevel() < MANY_TASKS ? "Do every task you get for now. More tasks to look for or to skip show up here from about combat level " + MANY_TASKS + "."
-			: "The list changes with your open goals.", ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+		addTasks(slayer);
 	}
 
 	private void addMasters()
 	{
 		final SlayerPoints points = new SlayerPoints(data, state);
-		content.add(header("SLAYER MASTERS"));
-		final JPanel list = box();
-		list.add(text(points.next(), GOOD, FULL_TEXT - 10));
-		for (CoachData.Master master : data.masters)
+		final CoachData.Master next = points.nextMaster();
+		content.add(Look.section("Next task", ""));
+		final JPanel card = Look.card();
+		final JPanel names = Look.column(3);
+		names.add(Look.label(points.name(next), FontManager.getRunescapeFont(), Color.WHITE));
+		names.add(text(next.where, SOFT, BODY_TEXT - 48));
+		final JPanel right = new JPanel(new GridBagLayout());
+		right.setOpaque(false);
+		final JButton route = routeButton("Route", points.name(next), next.map);
+		route.setPreferredSize(new Dimension(54, route.getPreferredSize().height));
+		right.add(route);
+		final JPanel top = Look.sides(names, right);
+		top.setBorder(BorderFactory.createEmptyBorder(6, 7, 6, 7));
+		card.add(top);
+		card.add(fold("All masters and their points", "masters", ""));
+		if (open("masters"))
 		{
-			final String missing = points.missing(master);
-			if (!missing.isEmpty())
+			final JPanel body = body();
+			for (CoachData.Master master : data.masters)
 			{
-				// What he is like only matters once you can go there.
-				final JLabel later = text(points.name(master) + ": needs " + missing + ".", SOFT, FULL_TEXT - 10);
-				later.setToolTipText("<html><body style='width:200px'>" + points.describe(master) + "</body></html>");
-				list.add(later);
-				continue;
+				final String missing = points.missing(master);
+				if (!missing.isEmpty())
+				{
+					// What he is like only matters once you can go there.
+					final JLabel later = text(points.name(master) + ": needs " + missing + ".", SOFT, BODY_TEXT);
+					later.setToolTipText("<html><body style='width:200px'>" + points.describe(master) + "</body></html>");
+					body.add(later);
+					continue;
+				}
+				body.add(text(points.name(master) + (master == points.master() ? " (best for you now)" : ""), Color.WHITE, BODY_TEXT));
+				body.add(text(points.describe(master), SOFT, BODY_TEXT));
 			}
-			list.add(text(points.name(master) + (master == points.master() ? " (best for you now)" : ""), Color.WHITE, FULL_TEXT - 10));
-			list.add(text(points.describe(master), SOFT, FULL_TEXT - 10));
+			card.add(body);
 		}
-		content.add(list);
-		final Suggestion place = new Suggestion();
-		place.title = points.name(points.master());
-		place.map = points.master().map;
-		content.add(button("Route to " + place.title, "Show or hide it on the world map, with a route when you have the Shortest Path plugin", () -> actions.showOnMap(place)));
+		content.add(card);
+
+		content.add(Look.section("Points", ""));
+		content.add(numbers(Advisor.number(state.slayerPoints), "points", Advisor.number(state.slayerStreak), "tasks in a row"));
+		final JPanel body = body();
+		if (points.points(points.master()) > 0)
+		{
+			body.add(Look.row(state.slayerStreak % 10, Integer.toString(points.tenth())));
+		}
+		body.add(text(points.next(), Look.PLAIN, BODY_TEXT));
+		final JPanel row = Look.card();
+		row.add(body);
+		content.add(row);
 	}
 
-	private void addTasks(String name, List<SlayerAdvisor.Advice> all, Color color, String start)
+	/** Two large numbers next to each other. */
+	private static JPanel numbers(String first, String of, String second, String ofSecond)
 	{
-		final List<SlayerAdvisor.Advice> tasks = all.stream().filter(advice -> advice.text.startsWith(start)).collect(Collectors.toList());
-		if (tasks.isEmpty())
+		final JPanel both = new JPanel(new GridLayout(1, 0, 2, 0));
+		both.setOpaque(false);
+		for (String[] pair : new String[][]{{first, of}, {second, ofSecond}})
 		{
-			return;
+			final JPanel body = Look.column(0);
+			body.setBorder(BorderFactory.createEmptyBorder(4, 7, 6, 4));
+			body.add(Look.label(pair[0], pair[0].length() > LARGE_LETTERS ? FontManager.getRunescapeBoldFont() : FontManager.getRunescapeFont().deriveFont(32f), Color.WHITE));
+			body.add(Look.small(pair[1], SOFT));
+			final JPanel card = Look.card();
+			card.add(body);
+			both.add(card);
 		}
-		content.add(header(name));
-		final JPanel list = box();
-		for (SlayerAdvisor.Advice advice : tasks)
+		return both;
+	}
+
+	/** Every task this account can get, by what to do with it. */
+	private void addTasks(SlayerAdvisor slayer)
+	{
+		content.add(Look.section("Which tasks?", ""));
+		final Map<TaskKind, List<SlayerAdvisor.Advice>> all = new EnumMap<>(TaskKind.class);
+		final JPanel tabs = new JPanel(new GridLayout(1, 0, 0, 0));
+		tabs.setOpaque(false);
+		for (TaskKind other : TaskKind.values())
 		{
-			final JLabel line = text(advice.task, color, FULL_TEXT - 10);
-			line.setToolTipText("<html><body style='width:200px'>" + advice.text + "</body></html>");
-			list.add(line);
-			if (!start.isEmpty())
+			// What brings a goal closer comes first.
+			all.put(other, slayer.with(other.verdict).stream().sorted(Comparator.comparing((SlayerAdvisor.Advice advice) -> !advice.goal)).collect(Collectors.toList()));
+			tabs.add(Look.tab(other.label + " " + all.get(other).size(), FontManager.getRunescapeSmallFont(), other == tasks, 2, () ->
 			{
-				list.add(text(advice.text.substring(start.length() + 2), SOFT, FULL_TEXT - 10));
-			}
+				tasks = other;
+				folds.remove("tasks");
+				rebuild();
+			}));
+		}
+		content.add(tabs);
+		final List<SlayerAdvisor.Advice> picked = all.get(tasks);
+		if (picked.isEmpty())
+		{
+			content.add(text("None of the tasks you can get now.", SOFT, FULL_TEXT));
+		}
+		else if (!picked.get(0).cost.isEmpty())
+		{
+			content.add(text(picked.get(0).cost, SOFT, FULL_TEXT));
+		}
+		final int most = open("tasks") ? picked.size() : Math.min(PER_KIND, picked.size());
+		final JPanel list = Look.column(2);
+		for (SlayerAdvisor.Advice advice : picked.subList(0, most))
+		{
+			final JPanel names = Look.column(3);
+			names.setOpaque(true);
+			names.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+			names.setBorder(BorderFactory.createEmptyBorder(5, 7, 6, 7));
+			names.add(Look.sides(Look.label(advice.task, FontManager.getRunescapeFont(), Color.WHITE), advice.goal ? new JLabel(Look.FLAG) : null));
+			names.add(text(advice.why, SOFT, BODY_TEXT));
+			list.add(names);
 		}
 		content.add(list);
+		if (picked.size() > PER_KIND)
+		{
+			content.add(Look.link(open("tasks") ? "Fewer" : (picked.size() - most) + " more", null, () ->
+			{
+				if (!folds.remove("tasks"))
+				{
+					folds.add("tasks");
+				}
+				rebuild();
+			}));
+		}
+		content.add(text(state.combatLevel() < MANY_TASKS ? "Do every task you get for now. More tasks to look for or to skip show up here from about combat level " + MANY_TASKS + "."
+			: "The list changes with your open goals.", SOFT, FULL_TEXT));
 	}
 
 	private static Color color(SlayerAdvisor.Verdict verdict)
@@ -2119,98 +2481,109 @@ class CoachPanel extends PluginPanel
 			return;
 		}
 
-		content.add(header("SINCE " + week.monday.format(DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH)).toUpperCase()));
+		content.add(Look.section("This week", "since " + week.monday.format(DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH))));
 		final Map<String, Integer> gained = new HashMap<>();
 		week.xp.forEach((skill, xp) -> gained.put(skill, state.xp.getOrDefault(skill, xp) - xp));
 		final long total = gained.values().stream().mapToLong(Integer::longValue).sum();
 		final int levels = week.xp.entrySet().stream()
 			.mapToInt(e -> state.level(e.getKey()) - Advisor.levelFor(e.getValue())).sum();
-		final JPanel sums = box();
-		sums.add(text(String.format(Locale.ENGLISH, "%,d XP", total), Color.WHITE, FULL_TEXT - 10));
-		sums.add(text(levels + (levels == 1 ? " level" : " levels"), Color.WHITE, FULL_TEXT - 10));
-		content.add(sums);
+		content.add(numbers(Advisor.number(total), "XP", Advisor.number(levels), levels == 1 ? "level" : "levels"));
 
-		final List<String> skills = gained.entrySet().stream()
+		final List<Map.Entry<String, Integer>> skills = gained.entrySet().stream()
 			.filter(e -> e.getValue() > 0)
 			.sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
 			.limit(6)
-			.map(e -> String.format(Locale.ENGLISH, "%s: %,d XP", Advisor.skillName(e.getKey()), e.getValue()))
 			.collect(Collectors.toList());
-		addLines("MOST TRAINED", skills, SOFT);
-		addLines("GOALS REACHED", week.reached(state, data.goals).stream()
-			.map(goal -> goal.name).collect(Collectors.toList()), GOOD);
+		if (!skills.isEmpty())
+		{
+			content.add(Look.section("Most trained", "XP"));
+			final JPanel body = body();
+			for (Map.Entry<String, Integer> skill : skills)
+			{
+				final JPanel names = Look.column(4);
+				names.setBorder(BorderFactory.createEmptyBorder(5, 0, 0, 0));
+				names.add(Look.sides(Look.small(Advisor.skillName(skill.getKey()), Color.WHITE), Look.small(Advisor.number(skill.getValue()), Color.WHITE)));
+				names.add(Look.bar((double) skill.getValue() / skills.get(0).getValue(), Look.PLAIN, 3));
+				final JPanel line = Look.sides(names, null);
+				final JLabel icon = icon(0, skill.getKey());
+				icon.setPreferredSize(new Dimension(28, 28));
+				line.add(icon, BorderLayout.WEST);
+				body.add(line);
+			}
+			final JPanel card = Look.card();
+			card.add(body);
+			content.add(card);
+		}
+		addGoalProgress(week);
+		final List<CoachData.Goal> reached = week.reached(state, data.goals);
+		if (!reached.isEmpty())
+		{
+			content.add(Look.section("Goals reached", Integer.toString(reached.size())));
+			final JPanel body = body();
+			reached.forEach(goal -> body.add(signed(Look.CHECK, goal.name, Color.WHITE, BODY_TEXT)));
+			final JPanel card = Look.card();
+			card.add(body);
+			content.add(card);
+		}
 		if (week.needsBank(data.goals))
 		{
 			content.add(text("Open your bank to keep track of the goals you reach this week.", SOFT, FULL_TEXT));
 		}
-		addLines("KILLS", data.sources.stream()
-			.filter(source -> week.kills.containsKey(source.id) && state.killCounts.getOrDefault(source.id, 0) > week.kills.get(source.id))
-			.map(source -> source.name + ": " + (state.killCounts.get(source.id) - week.kills.get(source.id)))
-			.collect(Collectors.toList()), SOFT);
-		addGoalProgress(week);
+		final JPanel kills = body();
+		data.sources.stream().filter(source -> week.kills.containsKey(source.id) && state.killCounts.getOrDefault(source.id, 0) > week.kills.get(source.id))
+			.forEach(source -> kills.add(Look.sides(text(source.name, Color.WHITE, BODY_TEXT - 30),
+				Look.small(Advisor.number(state.killCounts.get(source.id) - week.kills.get(source.id)), Color.WHITE))));
+		if (kills.getComponentCount() > 0)
+		{
+			content.add(Look.section("Kills", ""));
+			final JPanel card = Look.card();
+			card.add(kills);
+			content.add(card);
+		}
 	}
 
 	/** Shows how much closer the goals of the player are than on Monday. */
 	private void addGoalProgress(Week week)
 	{
-		final List<String> goals = state.goals();
+		final List<String> goals = state.goals().stream().filter(key -> advisor.name(key) != null).collect(Collectors.toList());
+		content.add(Look.section("Closer to your goals", ""));
+		if (!goals.isEmpty())
+		{
+			content.add(text("Click on a goal to see the way there.", SOFT, FULL_TEXT));
+		}
 		if (goals.isEmpty())
 		{
-			content.add(text("Set a goal to see how much closer you get each week.", ColorScheme.MEDIUM_GRAY_COLOR, FULL_TEXT));
+			content.add(text("Set a goal to see how much closer you get each week.", SOFT, FULL_TEXT));
 			return;
 		}
+		final List<Suggestion> all = advisor.advise(state, Mode.ALL);
+		final JPanel list = Look.column(2);
 		for (String key : goals)
 		{
 			final Advisor.Need now = advisor.need(key, state, state.xp);
-			if (now != null)
+			final int less = advisor.need(key, state, week.xp).xp - now.xp;
+			final GoalPath way = new GoalPath(data, advisor, state, key, cardOf(key, all));
+			final JPanel names = Look.column(3);
+			final JLabel title = text(way.name, Color.WHITE, ITEM_TEXT);
+			title.setFont(FontManager.getRunescapeFont());
+			names.add(title);
+			names.add(Look.small(way.text, way.part >= 1 ? GOOD : SOFT));
+			if (!way.done && (less > 0 || now.xp > 0))
 			{
-				addProgress(now, advisor.need(key, state, week.xp).xp - now.xp);
+				names.add(Look.sides(Look.small("+" + Advisor.number(Math.max(0, less)) + " XP", less > 0 ? GOOD : SOFT), Look.small(Advisor.number(now.xp) + " to go", SOFT)));
 			}
+			names.add(Look.bar(way.part, way.part >= 1 ? GOOD : Look.ORANGE, 3));
+			final JPanel row = itemRow(way.icon, names);
+			if (way.icon == 0)
+			{
+				row.remove(((BorderLayout) row.getLayout()).getLayoutComponent(BorderLayout.WEST));
+				row.add(icon(0, way.skill), BorderLayout.WEST);
+			}
+			row.setToolTipText("See the way there");
+			Look.click(row, () -> showPath(key));
+			list.add(row);
 		}
-	}
-
-	private void addProgress(Advisor.Need now, int less)
-	{
-		content.add(header("YOUR GOAL: " + now.name.toUpperCase()));
-		final JPanel goal = box();
-		if (now.done)
-		{
-			goal.add(text("You have reached this one!", GOOD, FULL_TEXT - 10));
-			content.add(goal);
-			return;
-		}
-		if (now.xp > 0)
-		{
-			goal.add(text(String.format(Locale.ENGLISH, "%,d XP to go, %,d less than on Monday.", now.xp, less), Color.WHITE, FULL_TEXT - 10));
-		}
-		if (now.quests > 0)
-		{
-			goal.add(text(now.quests + (now.quests == 1 ? " quest" : " quests") + " to go.", Color.WHITE, FULL_TEXT - 10));
-		}
-		if (now.tasks != null)
-		{
-			goal.add(text(now.tasks + ".", Color.WHITE, FULL_TEXT - 10));
-		}
-		if (now.combat > 0)
-		{
-			goal.add(text("Train combat to level " + now.combat + "; you have " + state.combatLevel() + ".", Color.WHITE, FULL_TEXT - 10));
-		}
-		if (now.ready)
-		{
-			goal.add(text("Everything is ready. Go get it!", GOOD, FULL_TEXT - 10));
-		}
-		content.add(goal);
-	}
-
-	private void addLines(String name, List<String> lines, Color color)
-	{
-		if (!lines.isEmpty())
-		{
-			content.add(header(name));
-			final JPanel list = box();
-			lines.forEach(line -> list.add(text(line, color, FULL_TEXT - 10)));
-			content.add(list);
-		}
+		content.add(list);
 	}
 
 	private static JPanel box()
@@ -2264,7 +2637,7 @@ class CoachPanel extends PluginPanel
 	/** What is on the page now, for a report. */
 	private String page()
 	{
-		return path != null ? "the way to " + advisor.name(path) : view == View.GEAR ? "gear for " + ((Place) placeBox.getSelectedItem()).source.label()
+		return path != null ? "the way to " + advisor.name(path) : view == View.GEAR ? "gear for " + place.source.label()
 			: view.label + " page" + (view == View.SLAYER && state.slayerTask != null ? ", task " + state.slayerTask : "");
 	}
 
@@ -2285,31 +2658,11 @@ class CoachPanel extends PluginPanel
 		return "about " + Math.round(hours) + " hours";
 	}
 
-	private static JLabel header(String name)
-	{
-		final JLabel label = new JLabel(name);
-		label.setFont(FontManager.getRunescapeSmallFont());
-		label.setForeground(SOFT);
-		label.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));
-		return label;
-	}
-
 	private static JLabel text(String text, Color color, int width)
 	{
 		final JLabel label = new JLabel("<html><body style='width:" + width + "px'>" + text + "</body></html>");
 		label.setFont(FontManager.getRunescapeSmallFont());
 		label.setForeground(color);
 		return label;
-	}
-
-	private static JButton button(String name, String tooltip, Runnable action)
-	{
-		final JButton button = new JButton(name);
-		button.setFont(FontManager.getRunescapeSmallFont());
-		button.setMargin(new Insets(2, 2, 2, 2));
-		button.setFocusable(false);
-		button.setToolTipText(tooltip);
-		button.addActionListener(e -> action.run());
-		return button;
 	}
 }

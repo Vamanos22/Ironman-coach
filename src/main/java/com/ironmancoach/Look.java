@@ -47,6 +47,12 @@ final class Look
 	static final Icon CHECK = new Pixels(GOOD, "        ##", "        ##", "       ## ", "      ##  ", "##   ##   ", " #####    ", "  ###     ", "   #      ");
 	static final Icon CROSS = new Pixels(BAD, "##    ##", " ##  ## ", "  ####  ", "   ##   ", "   ##   ", "  ####  ", " ##  ## ", "##    ##");
 	static final Icon FLAG = new Pixels(ORANGE, "..#######", "..###### ", "..#####  ", "..###### ", "..#######", "..", "..", "..", "..", "..", "..");
+	static final Icon GLASS = new Pixels(SOFT, "   ###      ", " ##   ##    ", " #     #    ", "#       #   ", "#       #   ", "#       #   ", " #     #    ", " ##   ###   ", "   ### ##   ",
+		"         ## ", "          ##", "          ##");
+	/** For how much better something is. */
+	static final Color GAIN = new Color(47, 158, 58);
+	private static final Color CELL = new Color(43, 43, 43);
+	private static final Color HOVER = new Color(56, 56, 56);
 	/** Size of the number of a step. */
 	static final int SQUARE = 20;
 
@@ -93,6 +99,61 @@ final class Look
 		{
 			return rows.length;
 		}
+	}
+
+	static Icon dot(Color color)
+	{
+		return new Pixels(color, "    ", "    ", "    ", "    ", "####", "####", "####", "####");
+	}
+
+	/** A place for an item, like in the game, with an orange edge when it is the one that is open and a dot when there is more to know. */
+	static JLabel slot(boolean open, boolean more)
+	{
+		final JLabel slot = new JLabel()
+		{
+			@Override
+			protected void paintComponent(Graphics g)
+			{
+				super.paintComponent(g);
+				if (more)
+				{
+					g.setColor(ORANGE);
+					g.fillRect(getWidth() - 7, 3, 4, 4);
+				}
+			}
+		};
+		slot.setHorizontalAlignment(SwingConstants.CENTER);
+		slot.setPreferredSize(new Dimension(40, 36));
+		slot.setOpaque(true);
+		slot.setBackground(CELL);
+		slot.setBorder(open ? BorderFactory.createLineBorder(ORANGE, 2)
+			: BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(1, 1, 0, 0, DARK_EDGE), BorderFactory.createMatteBorder(0, 0, 1, 1, TRACK)));
+		return slot;
+	}
+
+	/** Ten tasks in a row, of which this many are done, with what the last one gives. */
+	static JComponent row(int done, String last)
+	{
+		final JComponent row = new JComponent()
+		{
+			@Override
+			protected void paintComponent(Graphics g)
+			{
+				final int end = 30;
+				final int width = (getWidth() - end) / 9;
+				for (int i = 0; i < 9; i++)
+				{
+					g.setColor(i < done ? ORANGE : TRACK);
+					g.fillRect(i * width, 0, width - 2, getHeight());
+				}
+				g.setColor(ORANGE);
+				g.drawRect(getWidth() - end, 0, end - 1, getHeight() - 1);
+				g.setFont(FontManager.getRunescapeSmallFont());
+				g.drawString(last, getWidth() - end + (end - g.getFontMetrics().stringWidth(last)) / 2, getHeight() - 3);
+			}
+		};
+		row.setPreferredSize(new Dimension(10, 15));
+		return row;
 	}
 
 	/** Things below each other. */
@@ -249,12 +310,30 @@ final class Look
 		return button;
 	}
 
-	/** Lets the player click anywhere on something that is not a button. */
+	/** Lets the player click anywhere on something that is not a button. It gets lighter under the mouse, to show that. */
 	static void click(JComponent on, Runnable action)
 	{
 		on.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+		final boolean opaque = on.isOpaque();
+		final Color ground = on.getBackground();
 		on.addMouseListener(new MouseAdapter()
 		{
+			@Override
+			public void mouseEntered(MouseEvent e)
+			{
+				on.setOpaque(true);
+				on.setBackground(HOVER);
+				on.repaint();
+			}
+
+			@Override
+			public void mouseExited(MouseEvent e)
+			{
+				on.setOpaque(opaque);
+				on.setBackground(ground);
+				on.repaint();
+			}
+
 			@Override
 			public void mouseReleased(MouseEvent e)
 			{
