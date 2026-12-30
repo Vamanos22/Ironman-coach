@@ -59,6 +59,12 @@ class Equip
 			&& needs.entrySet().stream().allMatch(need -> state.level(need.getKey()) >= need.getValue());
 	}
 
+	/** How many levels the player is away from it, all skills together. */
+	int levelsMissing(PlayerState state)
+	{
+		return needs.entrySet().stream().mapToInt(need -> Math.max(0, need.getValue() - state.level(need.getKey()))).sum();
+	}
+
 	/** The levels and the quest the player still lacks, for example "75 Ranged". */
 	String missing(PlayerState state)
 	{

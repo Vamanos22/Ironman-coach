@@ -2593,7 +2593,7 @@
     },
     "element": "earth",
     "severity": 15,
-    "note": "You need the quest Fallen From Grace. Turn off auto retaliate.",
+    "note": "Turn off auto retaliate.",
     "neverBurns": true
    },
    "kit": {

@@ -125,6 +125,8 @@ class GearAdvisor
 		double percent;
 		/** Levels the player still needs to use it, or an empty text. */
 		String needs;
+		/** How many levels that is, all skills together. */
+		int levels;
 		/** True when the player has it already, but not the levels. */
 		boolean owned;
 		/** True when it is worth it for its special attack. */
@@ -485,6 +487,7 @@ class GearAdvisor
 				upgrade.percent = Math.min(MOST, Math.max(normal, extra));
 				upgrade.special = extra > normal;
 				upgrade.needs = item.missing(state);
+				upgrade.levels = item.levelsMissing(state);
 				upgrade.owned = have.contains(item.key);
 				upgrades.add(upgrade);
 			}

@@ -30,7 +30,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Function;
+import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import javax.swing.BorderFactory;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
@@ -62,6 +64,12 @@ class CoachPanel extends PluginPanel
 {
 	private static final Logger log = LoggerFactory.getLogger(CoachPanel.class);
 	/** Text widths in html pixels, which Swing draws about 1.3 times as wide. */
+	/** An upgrade counts as close when the player lacks at most this many levels for it. */
+	private static final int SOON = 10;
+	/** What it counts for, in levels, when the player is still too weak for the place where he gets it. */
+	private static final int TOO_HARD = 20;
+	private static final int MOST_UPGRADES = 6;
+	private static final int MOST_LATER = 4;
 	private static final int FULL_TEXT = 155;
 	private static final int WIDE_TEXT = 112;
 	private static final int NARROW_TEXT = 98;
@@ -2213,8 +2221,20 @@ class CoachPanel extends PluginPanel
 		final Map<String, String> where = new HashMap<>();
 		final Map<String, String> goals = new HashMap<>();
 		final Set<String> quick = new HashSet<>();
+		final Set<String> hard = new HashSet<>();
+		final Map<String, String> toGet = new HashMap<>();
 		state.goalGear.forEach((id, item) -> data.goals.stream().filter(goal -> goal.id.equals(id)).findFirst().ifPresent(goal ->
 		{
+			if (advisor.isTooHard(goal, state))
+			{
+				hard.add(item.name);
+			}
+			final String levels = advisor.toGet(goal).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
+				.map(e -> e.getValue() + " " + Advisor.skillName(e.getKey())).collect(Collectors.joining(", "));
+			if (!levels.isEmpty())
+			{
+				toGet.put(item.name, "To get it you need " + levels + ".");
+			}
 			final CoachData.Source from = goal.source == null ? null : data.place(goal.source);
 			where.put(item.name, from != null ? from.name : goal.where);
 			goals.put(item.name, "goal:" + goal.id);
@@ -2231,9 +2251,8 @@ class CoachPanel extends PluginPanel
 				}
 			}
 		}
-		final List<GearAdvisor.Upgrade> big = lastUpgrades.stream().limit(6).collect(Collectors.toList());
-		final List<GearAdvisor.Upgrade> fast = lastUpgrades.stream().filter(upgrade -> quick.contains(upgrade.name)).limit(6).collect(Collectors.toList());
-		if (big.isEmpty())
+		final List<GearAdvisor.Upgrade> fast = lastUpgrades.stream().filter(upgrade -> quick.contains(upgrade.name)).collect(Collectors.toList());
+		if (lastUpgrades.isEmpty())
 		{
 			return;
 		}
@@ -2252,13 +2271,27 @@ class CoachPanel extends PluginPanel
 			}
 			content.add(tabs);
 		}
-		final double most = big.stream().mapToDouble(upgrade -> upgrade.percent).max().orElse(1);
-		final JPanel list = Look.column(2);
-		(quickest && !fast.isEmpty() ? fast : big).forEach(upgrade -> list.add(upgradeRow(upgrade, where.get(upgrade.name), goals.get(upgrade.name), most)));
-		content.add(list);
+		final List<GearAdvisor.Upgrade> shown = quickest && !fast.isEmpty() ? fast : lastUpgrades;
+		// The best items need levels that take months, so what the player can use soon comes first.
+		final ToIntFunction<GearAdvisor.Upgrade> away = upgrade -> upgrade.levels + (!upgrade.owned && hard.contains(upgrade.name) ? TOO_HARD : 0);
+		final List<GearAdvisor.Upgrade> soon = shown.stream().filter(upgrade -> away.applyAsInt(upgrade) <= SOON).limit(MOST_UPGRADES).collect(Collectors.toList());
+		final List<GearAdvisor.Upgrade> later = shown.stream().filter(upgrade -> away.applyAsInt(upgrade) > SOON)
+			.sorted(Comparator.comparingDouble((GearAdvisor.Upgrade upgrade) -> upgrade.percent / (SOON + away.applyAsInt(upgrade))).reversed()).limit(MOST_LATER)
+			.sorted(Comparator.comparingInt(away)).collect(Collectors.toList());
+		final double most = Stream.concat(soon.stream(), later.stream()).mapToDouble(upgrade -> upgrade.percent).max().orElse(1);
+		for (List<GearAdvisor.Upgrade> part : Arrays.asList(soon, later))
+		{
+			if (part == later && !part.isEmpty())
+			{
+				content.add(Look.section("Later", "with higher levels"));
+			}
+			final JPanel list = Look.column(2);
+			part.forEach(upgrade -> list.add(upgradeRow(upgrade, where.get(upgrade.name), goals.get(upgrade.name), toGet.getOrDefault(upgrade.name, hard.contains(upgrade.name) ? "Still hard to get with your levels." : null), most)));
+			content.add(list);
+		}
 	}
 
-	private JPanel upgradeRow(GearAdvisor.Upgrade upgrade, String from, String goal, double most)
+	private JPanel upgradeRow(GearAdvisor.Upgrade upgrade, String from, String goal, String first, double most)
 	{
 		final JPanel names = Look.column(3);
 		final JLabel title = text(upgrade.name, Color.WHITE, ITEM_TEXT - 36);
@@ -2275,6 +2308,10 @@ class CoachPanel extends PluginPanel
 		if (!upgrade.needs.isEmpty())
 		{
 			names.add(text((upgrade.owned ? "You have it, but you" : "You") + " cannot use it yet: needs " + upgrade.needs + ".", BAD, ITEM_TEXT));
+		}
+		if (first != null && !upgrade.owned)
+		{
+			names.add(text(first, WARN, ITEM_TEXT));
 		}
 		names.add(Look.bar(upgrade.percent / most, Look.GAIN, 2));
 		final JPanel row = itemRow(upgrade.icon, names);

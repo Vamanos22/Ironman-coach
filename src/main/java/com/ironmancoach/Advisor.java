@@ -1358,9 +1358,16 @@ class Advisor
 	/** The levels that a goal cannot do without: to get it and to use it. */
 	Map<String, Integer> required(CoachData.Goal goal)
 	{
+		final Map<String, Integer> levels = toGet(goal);
+		orEmpty(goal.wear).forEach((skill, level) -> levels.merge(skill, level, Math::max));
+		return levels;
+	}
+
+	/** The levels that it takes to get it. */
+	Map<String, Integer> toGet(CoachData.Goal goal)
+	{
 		final CoachData.Source source = sources.get(goal.source);
 		final Map<String, Integer> levels = new LinkedHashMap<>(orEmpty(goal.skills));
-		orEmpty(goal.wear).forEach((skill, level) -> levels.merge(skill, level, Math::max));
 		if (source != null)
 		{
 			orEmpty(source.skills).forEach((skill, level) -> levels.merge(skill, level, Math::max));
