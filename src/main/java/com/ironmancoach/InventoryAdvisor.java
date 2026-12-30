@@ -127,7 +127,8 @@ class InventoryAdvisor
 		{
 			for (String boost : boosts)
 			{
-				supply(boost, boost.equals(boost(choice)) ? kit.boost : 1, false, "Boosts your damage");
+				// A heart or a forgotten brew comes along for who has one. A magic potion is not worth a slot.
+				supply(boost, boost.equals(boost(choice)) ? kit.boost : 1, boost.equals("magic"), "Boosts your damage");
 			}
 		}
 		final String wild = kit.wild ? "-wild" : "";

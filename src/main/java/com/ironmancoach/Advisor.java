@@ -665,7 +665,7 @@ class Advisor
 	 * True when one combat level is so far below the advice that a fight makes no sense yet, however good the others are.
 	 * Who has something to lose by dying waits until he has all of them.
 	 */
-	private static boolean tooWeak(Map<String, Integer> advice, CoachData.Death death, PlayerState state)
+	static boolean tooWeak(Map<String, Integer> advice, CoachData.Death death, PlayerState state)
 	{
 		final int margin = death != null && state.account.risks(death == CoachData.Death.SAFE) ? 0 : TOO_WEAK;
 		return advice.entrySet().stream().filter(e -> COMBAT.contains(e.getKey()))

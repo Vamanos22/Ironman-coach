@@ -107,6 +107,7 @@ class CoachPanel extends PluginPanel
 	private static final Color GOOD = ColorScheme.PROGRESS_COMPLETE_COLOR;
 	private static final Color WARN = ColorScheme.PROGRESS_INPROGRESS_COLOR;
 	private static final Color BAD = new Color(255, 100, 90);
+	private static final String BOSSES = "Bosses";
 	/** Above everything to wear. */
 	private static final String OWNED = "Best gear you own";
 	private static final Color SOFT = ColorScheme.LIGHT_GRAY_COLOR;
@@ -254,7 +255,7 @@ class CoachPanel extends PluginPanel
 	/** What the player opened. */
 	private final Set<String> folds = new HashSet<>();
 	private TaskKind tasks = TaskKind.DO;
-	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{"Bosses", "Raids", "Waves", "Slayer", "Minigames", "Sailing"});
+	private final JComboBox<String> groupBox = new JComboBox<>(new String[]{BOSSES, "Raids", "Waves", "Slayer", "Minigames", "Sailing"});
 	private final List<Place> places = new ArrayList<>();
 	private View view = View.NOW;
 	/** The goal whose page is open, or null. */
@@ -321,7 +322,7 @@ class CoachPanel extends PluginPanel
 		// A raid or a series of waves is one run with one set of gear, so its separate rooms are not in the list.
 		places.removeIf(other -> "Raids|Waves".contains(other.source.group) && other.source.run == null);
 		places.sort(Comparator.comparing(Place::toString));
-		place = first("Bosses");
+		place = first(BOSSES);
 		groupBox.setFocusable(false);
 		groupBox.setFont(FontManager.getRunescapeSmallFont());
 		groupBox.addActionListener(e ->
@@ -1405,6 +1406,23 @@ class CoachPanel extends PluginPanel
 		addAchievements(source);
 	}
 
+	private void addReadiness(Readiness readiness)
+	{
+		if (readiness == null)
+		{
+			return;
+		}
+		content.add(Look.section("Can you do it?", ""));
+		final JPanel body = body();
+		final Color color = readiness.verdict == Readiness.Verdict.READY ? GOOD : readiness.verdict == Readiness.Verdict.NOT_YET ? BAD : WARN;
+		body.add(Look.label(readiness.verdict.text, FontManager.getRunescapeBoldFont(), color));
+		readiness.reasons.forEach(reason -> body.add(text(reason, Look.PLAIN, BODY_TEXT)));
+		body.add(text("Based on your gear and levels.", SOFT, BODY_TEXT));
+		final JPanel card = Look.card();
+		card.add(body);
+		content.add(card);
+	}
+
 	/** Many players take this for the best gear in the game, so it says plainly that it is about their own. */
 	private void addOwned(boolean start)
 	{
@@ -1420,7 +1438,7 @@ class CoachPanel extends PluginPanel
 			return;
 		}
 		final CoachData.Source source = place.source;
-		addNotYet(source);
+		final boolean closed = addNotYet(source);
 		if (source.outfit != null)
 		{
 			fillMinigame(source);
@@ -1446,6 +1464,10 @@ class CoachPanel extends PluginPanel
 			addRoute(source);
 			addTips(source, null, tips);
 			return;
+		}
+		if (!closed && source.group.equals(BOSSES))
+		{
+			addReadiness(Readiness.of(source, shown, state));
 		}
 		final GearAdvisor gear = new GearAdvisor(state, source, shown.choice);
 		final GearAdvisor.Setup setup = gear.best(state.gear);
@@ -1979,7 +2001,7 @@ class CoachPanel extends PluginPanel
 	}
 
 	/** Says at the top what the player still needs to get in here, so he does not go for nothing. */
-	private void addNotYet(CoachData.Source source)
+	private boolean addNotYet(CoachData.Source source)
 	{
 		final List<JLabel> lines = new ArrayList<>();
 		Advisor.orEmpty(source.skills).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
@@ -2001,7 +2023,7 @@ class CoachPanel extends PluginPanel
 		}
 		if (lines.isEmpty())
 		{
-			return;
+			return false;
 		}
 		content.add(Look.section("Not yet", ""));
 		final JPanel body = body();
@@ -2009,6 +2031,7 @@ class CoachPanel extends PluginPanel
 		final JPanel card = Look.card();
 		card.add(body);
 		content.add(card);
+		return true;
 	}
 
 	/** Everything to know about a place, after what is there already. */

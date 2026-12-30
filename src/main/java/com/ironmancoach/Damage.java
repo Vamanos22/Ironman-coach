@@ -9,7 +9,7 @@ class Damage
 	/** Part of the usual time for a kill that goes to other things than fighting, such as banking and waiting. */
 	private static final double NOT_FIGHTING = 0.3;
 	/** From this many times the usual time the gear is not good enough yet. */
-	private static final double TOO_SLOW = 2.5;
+	static final double TOO_SLOW = 2.5;
 
 	private Damage()
 	{
@@ -50,6 +50,12 @@ class Damage
 
 	private static double seconds(CoachData.Source source, PlayerState state)
 	{
-		return source.fights * source.target.hp / state.damage.get(source.id) + NOT_FIGHTING * 3600 / source.perHour;
+		return seconds(source, state.damage.get(source.id));
+	}
+
+	/** The time for one completion with this much damage per second, banking included. */
+	static double seconds(CoachData.Source source, double damage)
+	{
+		return source.fights * source.target.hp / damage + NOT_FIGHTING * 3600 / source.perHour;
 	}
 }

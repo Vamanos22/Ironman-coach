@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 
 /**
  * Picks the setup with the highest damage per second from the items the player owns. It assumes the best prayer the
- * player has and a combat potion, and knows the set and weapon effects that change which item is best.
+ * player has and a combat potion for melee and ranged, and knows the set and weapon effects that change which item is best.
  */
 class GearAdvisor
 {
@@ -24,6 +24,9 @@ class GearAdvisor
 	private static final int ZEAL_UNLOCKED = 16578;
 	private static final int DEADEYE_UNLOCKED = 16097;
 	private static final int VIGOUR_UNLOCKED = 16098;
+	private static final List<Integer> SATURATED_HEART = Collections.singletonList(27641);
+	private static final List<Integer> IMBUED_HEART = Collections.singletonList(20724);
+	private static final List<Integer> FORGOTTEN_BREW = Arrays.asList(27629, 27632, 27635, 27638);
 	private static final int ROUNDS = 2;
 	private static final int WEAPONS_TRIED = 14;
 	private static final int CLOSE_WEAPONS = 3;
@@ -236,6 +239,13 @@ class GearAdvisor
 		this.target = target;
 		this.onTask = other.onTask;
 		this.spells = other.spells;
+	}
+
+	/** Magic with the boost of a heart or a forgotten brew. Hardly anyone drinks a magic potion for 4 levels, so that does not count. */
+	private int magicLevel()
+	{
+		final int level = state.level("MAGIC");
+		return level + (state.owns(SATURATED_HEART) ? 4 + level / 10 : state.owns(FORGOTTEN_BREW) ? 3 + level * 8 / 100 : state.owns(IMBUED_HEART) ? 1 + level / 10 : 0);
 	}
 
 	/** The best spells the player can cast. Runes are not looked at. */
@@ -971,7 +981,7 @@ class GearAdvisor
 		double max;
 		if (style == Style.MAGIC)
 		{
-			final int level = state.level("MAGIC") + 4;
+			final int level = magicLevel();
 			final int times = weapon.key.contains("tumeken's shadow") ? target.tombs ? 4 : 3 : 1;
 			final boolean powered = poweredBase(weapon, 99) > 0;
 			final int prayer = state.varbits.contains(target.auguryVarbit) && state.level("PRAYER") >= 77 ? 25
@@ -1169,7 +1179,7 @@ class GearAdvisor
 					bonus += item != null && item.key.startsWith("virtus ") ? 3 : 0;
 				}
 			}
-			final int top = (spell.kind.equals("dart") && onTask && weapon.key.startsWith("slayer's staff (e)") ? 13 + (state.level("MAGIC") + 4) / 6 : spell.max)
+			final int top = (spell.kind.equals("dart") && onTask && weapon.key.startsWith("slayer's staff (e)") ? 13 + magicLevel() / 6 : spell.max)
 				+ (elemental && neck != null && neck.matches("(elemental amulet|amulet of " + spell.kind + ").*") ? 2 : 0)
 				+ (spell.name.endsWith("Bolt") && is(setup, Equip.HANDS, "chaos gauntlets") ? 3 : 0);
 			// Rounded down once for all magic damage, and once more for the helmet or a special weapon.

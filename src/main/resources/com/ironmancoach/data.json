@@ -35765,27 +35765,6 @@
      27638
     ],
     "doses": true
-   },
-   {
-    "name": "Divine magic potion(4)",
-    "ids": [
-     23745,
-     23748,
-     23751,
-     23754
-    ],
-    "doses": true
-   },
-   {
-    "name": "Magic potion(4)",
-    "ids": [
-     3040,
-     3042,
-     3044,
-     3046
-    ],
-    "doses": true,
-    "usual": true
    }
   ],
   "prayer": [
