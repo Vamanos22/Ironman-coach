@@ -103,6 +103,8 @@ class Advisor
 	private static final int BASE_SKILL_VALUE = 25;
 	private static final int BASE_XP_PER_HOUR = 10000;
 	private static final int MAX_METHODS = 3;
+	/** So much that nobody has the materials for it. */
+	private static final int MUCH_XP = 13000000;
 	private static final int MAX_LATER = 2;
 	static final int COINS = 995;
 	/** How many levels ahead a quest is judged by the time it saves, and in what steps. */
@@ -1327,8 +1329,8 @@ class Advisor
 		return goals;
 	}
 
-	/** All levels of a goal: to get it, to use it, and when it is still too hard for the player, those that make it doable. */
-	Map<String, Integer> levels(CoachData.Goal goal, PlayerState state)
+	/** The levels that a goal cannot do without: to get it and to use it. */
+	Map<String, Integer> required(CoachData.Goal goal)
 	{
 		final CoachData.Source source = sources.get(goal.source);
 		final Map<String, Integer> levels = new LinkedHashMap<>(orEmpty(goal.skills));
@@ -1337,6 +1339,14 @@ class Advisor
 		{
 			orEmpty(source.skills).forEach((skill, level) -> levels.merge(skill, level, Math::max));
 		}
+		return levels;
+	}
+
+	/** The same with those that make it doable, when it is still too hard for the player. */
+	Map<String, Integer> levels(CoachData.Goal goal, PlayerState state)
+	{
+		final CoachData.Source source = sources.get(goal.source);
+		final Map<String, Integer> levels = required(goal);
 		if (goal.sum != null)
 		{
 			goal.sum.missing(state).forEach((skill, level) -> levels.merge(skill, level, Math::max));
@@ -1708,6 +1718,35 @@ class Advisor
 		return level;
 	}
 
+	/** The fastest way to train at this level, or null when there is none. What a goal still has to open counts as well. The amount of XP is only there to compare. */
+	Training fastest(CoachData.SkillPlan plan, int level, int xpLeft, PlayerState state)
+	{
+		final List<CoachData.Method> open = plan.methods.stream().filter(method -> works(method, level, state)).collect(Collectors.toList());
+		// Short runs are for next to something else, unless there is nothing else.
+		final List<CoachData.Method> main = open.stream().filter(method -> method.main || Mode.ALL.accepts(method.mode)).collect(Collectors.toList());
+		return (main.isEmpty() ? open : main).stream().map(method -> new Training(method, null, xpLeft, state))
+			.min(Comparator.comparingDouble(way -> way.hours)).orElse(null);
+	}
+
+	/** This way to train at another level, or null when it does not work there. */
+	Training at(CoachData.Method method, int level, int xpLeft, PlayerState state)
+	{
+		return works(method, level, state) ? new Training(method, null, xpLeft, state) : null;
+	}
+
+	private static boolean works(CoachData.Method method, int level, PlayerState state)
+	{
+		return level >= method.level && (method.until == 0 || level <= method.until)
+			&& (method.quest == null || state.finishedQuests.contains(method.quest)) && hasSkills(method, state);
+	}
+
+	/** Everything the player still has to do or reach before he can train like this, or an empty text. */
+	String needs(CoachData.Method method, PlayerState state)
+	{
+		final String gather = new Training(method, null, MUCH_XP, state).missingLevels();
+		return Stream.of(needed(method, state), gather).filter(text -> !text.isEmpty()).collect(Collectors.joining(", "));
+	}
+
 	/** Ways to train, without those with materials the player cannot gather yet and does not have; a lower kind then takes their place. */
 	private List<Training> ways(CoachData.SkillPlan plan, List<CoachData.Method> methods, int level, int xpLeft, PlayerState state, Mode mode)
 	{
@@ -1740,6 +1779,11 @@ class Advisor
 	private static boolean costsPoints(CoachData.Goal goal, PlayerState state)
 	{
 		return goal.points > 0 && (goal.bought == 0 || !state.varbits.contains(goal.bought));
+	}
+
+	String nameOf(Training way, PlayerState state)
+	{
+		return name(way.method, state);
 	}
 
 	private String name(CoachData.Method method, PlayerState state)

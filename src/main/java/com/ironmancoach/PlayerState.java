@@ -101,6 +101,28 @@ class PlayerState
 		return key.equals(pinned) || extraGoals.contains(key);
 	}
 
+	/** The same account later on, without the materials that are used up by then. */
+	PlayerState later(Set<Integer> used)
+	{
+		final PlayerState later = new PlayerState();
+		later.account = account;
+		later.levels.putAll(levels);
+		later.xp.putAll(xp);
+		later.finishedQuests.addAll(finishedQuests);
+		later.items.putAll(items);
+		later.items.keySet().removeAll(used);
+		later.varbits.addAll(varbits);
+		later.diaryTasks.putAll(diaryTasks);
+		later.killCounts.putAll(killCounts);
+		later.points.putAll(points);
+		later.gear.addAll(gear);
+		later.earner = earner;
+		later.slayerPoints = slayerPoints;
+		later.slayerStreak = slayerStreak;
+		later.questPoints = questPoints;
+		return later;
+	}
+
 	int coins()
 	{
 		return items.getOrDefault(Advisor.COINS, 0);

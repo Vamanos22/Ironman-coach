@@ -79,6 +79,7 @@ class CoachPanel extends PluginPanel
 	private static final int SIDE_WIDTH = 64;
 	/** Numbers with more letters than this are too long for the large font. */
 	private static final int LARGE_LETTERS = 7;
+	private static final int LEVEL_WIDTH = 16;
 	private static final int OPEN_ACHIEVEMENTS = 3;
 	/** The places on the body in rows of three, with -1 where the game has none. */
 	private static final int[] WORN = {-1, Equip.HEAD, -1, Equip.CAPE, Equip.NECK, Equip.AMMO, Equip.WEAPON, Equip.BODY, Equip.SHIELD, -1, Equip.LEGS, -1, Equip.HANDS, Equip.FEET, Equip.RING};
@@ -657,7 +658,7 @@ class CoachPanel extends PluginPanel
 		tiles.setOpaque(false);
 		for (String key : goals)
 		{
-			tiles.add(tile(new GoalPath(data, advisor, state, key, cardOf(key, all)), key, tiles.getComponentCount() + 1));
+			tiles.add(tile(new GoalPath(data, advisor, state, key, cardOf(key, all), false), key, tiles.getComponentCount() + 1));
 		}
 		if (full() == null)
 		{
@@ -777,7 +778,7 @@ class CoachPanel extends PluginPanel
 	private void addPath(List<Suggestion> all)
 	{
 		final String key = path;
-		final GoalPath way = new GoalPath(data, advisor, state, key, cardOf(key, all));
+		final GoalPath way = new GoalPath(data, advisor, state, key, cardOf(key, all), true);
 		final JButton back = Look.link("All goals", "Back to the page with all your goals", () ->
 		{
 			path = null;
@@ -800,6 +801,10 @@ class CoachPanel extends PluginPanel
 
 		final int size = way.steps.size();
 		content.add(Look.section("The way there", size == 0 ? "" : size + (size == 1 ? " step" : " steps")));
+		if (way.steps.stream().anyMatch(step -> !step.onTheWay.isEmpty()))
+		{
+			content.add(text("An orange number is the level that something needs.", SOFT, FULL_TEXT));
+		}
 		final JPanel steps = Look.column(0);
 		for (int i = 0; i < size; i++)
 		{
@@ -847,6 +852,20 @@ class CoachPanel extends PluginPanel
 		step.missing.forEach(line -> lines.add(signed(Look.CROSS, capital(line), BAD, STEP_TEXT)));
 		step.levels.forEach((skill, level) -> lines.add(amount(Advisor.skillName(skill), state.level(skill), level)));
 		step.notes.forEach(note -> lines.add(text(brief(note), SOFT, STEP_TEXT)));
+		step.onTheWay.forEach((level, names) ->
+		{
+			final JLabel number = Look.small(Integer.toString(level), Look.ORANGE);
+			number.setVerticalAlignment(SwingConstants.TOP);
+			number.setToolTipText("Needs level " + level);
+			number.setPreferredSize(new Dimension(LEVEL_WIDTH, number.getPreferredSize().height));
+			final JPanel line = Look.sides(text(capital(String.join(", ", names)), Look.PLAIN, STEP_TEXT - 17), null);
+			line.add(number, BorderLayout.WEST);
+			lines.add(line);
+		});
+		if (step.more > 0)
+		{
+			lines.add(text("and " + step.more + " more", SOFT, STEP_TEXT));
+		}
 		if (now && (step.map != null || step.wiki != null))
 		{
 			final JPanel buttons = new JPanel(new GridLayout(1, 0, 4, 0));
@@ -1037,7 +1056,7 @@ class CoachPanel extends PluginPanel
 			names.add(title);
 			final int more = s.missing.size() - 1;
 			names.add(text(capital(brief(start(s.missing.get(0).replace("levels that make this doable: ", "advised: "), SHORT_LINE))) + (more > 0 ? " and " + more + " more" : ""), BAD, ROW_TEXT - 6));
-			names.add(Look.bar(new GoalPath(data, advisor, state, s.key, s).part, Look.PLAIN, 2));
+			names.add(Look.bar(new GoalPath(data, advisor, state, s.key, s, false).part, Look.PLAIN, 2));
 			final JPanel right = new JPanel(new GridBagLayout());
 			right.setOpaque(false);
 			final JButton goal = goalButton(s.key, "Goal");
@@ -2578,7 +2597,7 @@ class CoachPanel extends PluginPanel
 		{
 			final Advisor.Need now = advisor.need(key, state, state.xp);
 			final int less = advisor.need(key, state, week.xp).xp - now.xp;
-			final GoalPath way = new GoalPath(data, advisor, state, key, cardOf(key, all));
+			final GoalPath way = new GoalPath(data, advisor, state, key, cardOf(key, all), false);
 			final JPanel names = Look.column(3);
 			final JLabel title = text(way.name, Color.WHITE, ITEM_TEXT);
 			title.setFont(FontManager.getRunescapeFont());

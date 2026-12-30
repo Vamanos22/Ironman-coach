@@ -1,19 +1,33 @@
 package com.ironmancoach;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /** The way to a goal: its quests, the goals it needs and its levels, in an order that works. */
 class GoalPath
 {
+	/** Things to show next to their level in one step. */
+	private static final int MOST_ON_THE_WAY = 6;
+	private static final String SAME = "The same way as before.";
+	/** Levels after which a step ends at a round number, and those that are too few for one more step. */
+	private static final int LONG = 8;
+	private static final int SHORT = 5;
+	/** How many levels the other skills are behind when the account grows along. */
+	private static final int BEHIND = 10;
+	/** To compare ways to train, enough to make a single run or item not matter. */
+	private static final int COMPARE_XP = 200000;
+	private static final double CLEARLY_FASTER = 0.9;
 	/** From this many points on, a part of them is easier to read as a percentage. */
 	private static final int LONGEST_LABEL = 8;
 
@@ -29,6 +43,9 @@ class GoalPath
 		/** What else is in the way. */
 		final List<String> missing = new ArrayList<>();
 		final List<String> notes = new ArrayList<>();
+		/** What needs a level that is reached in this step, by that level, and how much more there is. */
+		final TreeMap<Integer, List<String>> onTheWay = new TreeMap<>();
+		int more;
 		/** World map x and y, or null. */
 		List<Integer> map;
 
@@ -71,9 +88,11 @@ class GoalPath
 	private final QuestLog log;
 	/** The highest level the steps up to here ask for, by skill. */
 	private final Map<String, Integer> asked = new HashMap<>();
+	/** The level in this skill that things need, with what says the most to the player first. */
+	private final Map<String, Integer> wanted = new LinkedHashMap<>();
 
-	/** Now is the card of this goal in the advice, or null when it is not in there. */
-	GoalPath(CoachData data, Advisor advisor, PlayerState state, String key, Suggestion now)
+	/** Now is the card of this goal in the advice, or null when it is not in there. Without all, the steps of a skill stop at its next level, which is faster. */
+	GoalPath(CoachData data, Advisor advisor, PlayerState state, String key, Suggestion now, boolean all)
 	{
 		this.state = state;
 		log = new QuestLog(data, state);
@@ -85,7 +104,7 @@ class GoalPath
 		if (key.startsWith("skill:"))
 		{
 			skill = id;
-			addSkill(data.skills.stream().filter(plan -> plan.skill.equals(id)).findFirst().orElseThrow(IllegalStateException::new), advisor.need(key, state, state.xp), now);
+			addSkill(data, advisor, data.skills.stream().filter(plan -> plan.skill.equals(id)).findFirst().orElseThrow(IllegalStateException::new), advisor.need(key, state, state.xp), now, all);
 			return;
 		}
 		final Set<String> whole = new LinkedHashSet<>();
@@ -133,8 +152,8 @@ class GoalPath
 		count(whole, tasks, now);
 	}
 
-	/** The next level of a skill, and the levels after it that open something. */
-	private void addSkill(CoachData.SkillPlan plan, Advisor.Need need, Suggestion now)
+	/** The next level of a skill, and then every level where the way to train changes, with what opens on the way. */
+	private void addSkill(CoachData data, Advisor advisor, CoachData.SkillPlan plan, Advisor.Need need, Suggestion now, boolean whole)
 	{
 		final int level = state.level(skill);
 		final int next = now == null ? Advisor.levelFor(need.xp + state.xp.getOrDefault(skill, 0)) : now.level;
@@ -145,29 +164,131 @@ class GoalPath
 			count(1, "Done", "You have reached this one");
 			return;
 		}
-		if (next < 99)
+		addWanted(data, advisor, plan);
+		final Step step = new Step("Level " + level + " to " + next);
+		if (now != null)
 		{
-			final Step step = new Step("Level " + next);
-			if (now != null)
-			{
-				addCard(step, now);
-			}
-			steps.add(step);
-			Advisor.orEmpty(plan.milestones).stream().filter(milestone -> milestone.level > next).sorted(Comparator.comparingInt(milestone -> milestone.level)).forEach(milestone ->
-			{
-				final Step later = new Step("Level " + milestone.level);
-				later.note("For " + milestone.text);
-				steps.add(later);
-			});
+			addCard(step, now);
 		}
-		else if (now != null)
+		addOnTheWay(step, level, next);
+		steps.add(step);
+		if (whole)
 		{
-			addCard(end, now);
+			addLater(data, advisor, plan, next);
 		}
+		end.hours = steps.stream().allMatch(other -> other.hours > 0) ? steps.stream().mapToDouble(other -> other.hours).sum() : 0;
+		end.note(end.hours > 0 && steps.size() > 1 ? "The time is for all steps together, when your other skills and your quests grow along." : null);
 		why = now == null ? "" : now.why;
 		hours = now == null ? 0 : now.hours;
 		final double share = 1 - left / Advisor.xpFor(next);
 		count(share, percent(share), Advisor.number(left) + " XP to level " + next);
+	}
+
+	/** What needs a level in this skill and is not done yet, by level. What says the most to the player comes first. */
+	private void addWanted(CoachData data, Advisor advisor, CoachData.SkillPlan plan)
+	{
+		final List<CoachData.Goal> goals = data.goals.stream().filter(goal -> !Advisor.isDone(goal, state))
+			.sorted(Comparator.comparing((CoachData.Goal goal) -> !state.isGoal("goal:" + goal.id)).thenComparing(goal -> goal.diary != null)).collect(Collectors.toList());
+		goals.stream().filter(goal -> state.isGoal("goal:" + goal.id)).forEach(goal -> addWanted(advisor.required(goal), goal.name));
+		log.all().stream().filter(quest -> state.isGoal("quest:" + quest)).forEach(quest -> addWanted(Advisor.orEmpty(log.info(quest).skills), log.name(quest)));
+		Advisor.orEmpty(plan.milestones).forEach(milestone -> addWanted(Collections.singletonMap(skill, milestone.level), milestone.text));
+		goals.stream().filter(goal -> goal.diary == null).forEach(goal -> addWanted(advisor.required(goal), goal.name));
+		log.all().stream().filter(quest -> !log.finished(quest)).forEach(quest -> addWanted(Advisor.orEmpty(log.info(quest).skills), log.name(quest)));
+		goals.stream().filter(goal -> goal.diary != null).forEach(goal -> addWanted(advisor.required(goal), goal.name));
+	}
+
+	private void addWanted(Map<String, Integer> levels, String name)
+	{
+		if (levels.containsKey(skill))
+		{
+			wanted.putIfAbsent(name, levels.get(skill));
+		}
+	}
+
+	/** Puts what needs one of the levels after the first one up to the last one in a step. */
+	private void addOnTheWay(Step step, int from, int to)
+	{
+		final List<String> names = wanted.entrySet().stream().filter(e -> e.getValue() > from && e.getValue() <= to).map(Map.Entry::getKey).collect(Collectors.toList());
+		names.stream().limit(MOST_ON_THE_WAY).forEach(name -> step.onTheWay.computeIfAbsent(wanted.get(name), k -> new ArrayList<>()).add(name));
+		step.more = Math.max(0, names.size() - MOST_ON_THE_WAY);
+	}
+
+	/** The way to train for every level after this one, for an account that grows along: its other skills are a little behind, and the quests for those levels are done. */
+	private void addLater(CoachData data, Advisor advisor, CoachData.SkillPlan plan, int from)
+	{
+		final Set<Integer> used = new HashSet<>(Collections.singleton(Advisor.COINS));
+		plan.methods.stream().flatMap(method -> Advisor.orEmpty(method.materials).stream()).forEach(material ->
+		{
+			used.addAll(material.items);
+			Advisor.orEmpty(material.from).forEach(part -> used.addAll(part.items));
+		});
+		final PlayerState later = state.later(used);
+		// Hitpoints comes along with combat, so a time of its own says nothing.
+		final boolean timed = !"HITPOINTS".equals(skill);
+		final Map<Integer, Training> ways = new HashMap<>();
+		final TreeMap<Integer, String> changes = new TreeMap<>();
+		Training old = null;
+		for (int level = from; level < 99; level++)
+		{
+			grow(data, later, level);
+			final Training fastest = advisor.fastest(plan, level, COMPARE_XP, later);
+			final Training same = old == null ? null : advisor.at(old.method, level, COMPARE_XP, later);
+			// The same way goes on until something is clearly faster.
+			old = same == null || fastest.hours < same.hours * CLEARLY_FASTER ? fastest : same;
+			ways.put(level, old);
+			final String title = old == null ? "" : advisor.nameOf(old, later) + ".";
+			if (changes.isEmpty() || !changes.lastEntry().getValue().equals(title))
+			{
+				changes.put(level, title);
+			}
+		}
+		// A long step ends at a round number, when there is something to reach on both sides of it.
+		for (int level = (from / 10 + 1) * 10; level < 99; level += 10)
+		{
+			final int start = changes.floorKey(level);
+			final Integer next = changes.higherKey(level);
+			final int stop = next == null ? 99 : next;
+			if (level - start >= LONG && stop - level >= SHORT && isWanted(start, level) && isWanted(level, stop))
+			{
+				changes.put(level, SAME);
+			}
+		}
+		for (Map.Entry<Integer, String> change : changes.entrySet())
+		{
+			final int start = change.getKey();
+			final Integer next = changes.higherKey(start);
+			final int stop = next == null ? 99 : next;
+			final Step step = new Step("Level " + start + " to " + stop);
+			step.note(change.getValue());
+			final String needs = ways.get(start) == null || change.getValue().equals(SAME) ? "" : advisor.needs(ways.get(start).method, state);
+			step.note(needs.isEmpty() ? null : "Needs " + needs + ".");
+			for (int level = start; level < stop && timed; level++)
+			{
+				step.hours += ways.get(level) == null ? 0 : ways.get(level).hours * (Advisor.xpFor(level + 1) - Advisor.xpFor(level)) / COMPARE_XP;
+			}
+			addOnTheWay(step, start, stop);
+			steps.add(step);
+		}
+	}
+
+	private boolean isWanted(int from, int to)
+	{
+		return wanted.values().stream().anyMatch(level -> level > from && level <= to);
+	}
+
+	private void grow(CoachData data, PlayerState later, int level)
+	{
+		data.skills.forEach(plan -> later.levels.merge(plan.skill, level - BEHIND, Math::max));
+		later.levels.put(skill, level);
+		for (String quest : log.all())
+		{
+			final CoachData.QuestInfo info = log.info(quest);
+			if (later.finishedQuests.containsAll(Advisor.orEmpty(info.quests)) && later.combatLevel() >= info.combat
+				&& Advisor.orEmpty(info.skills).entrySet().stream().allMatch(e -> later.level(e.getKey()) >= e.getValue()))
+			{
+				later.finishedQuests.add(quest);
+			}
+		}
 	}
 
 	/** The quests that are left. What can be done now comes first, and the others follow in the usual order. */
