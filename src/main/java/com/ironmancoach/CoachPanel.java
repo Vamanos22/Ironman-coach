@@ -2203,7 +2203,7 @@ class CoachPanel extends PluginPanel
 		{
 			return;
 		}
-		content.add(Look.section("Upgrades", right.isEmpty() ? "click for the way there" : right));
+		content.add(Look.section("Upgrades", right.isEmpty() ? "click for more" : right));
 		if (!fast.isEmpty())
 		{
 			final JPanel tabs = new JPanel(new GridLayout(1, 0, 0, 0));
@@ -2244,11 +2244,19 @@ class CoachPanel extends PluginPanel
 		}
 		names.add(Look.bar(upgrade.percent / most, Look.GAIN, 2));
 		final JPanel row = itemRow(upgrade.icon, names);
-		if (goal != null && !advisor.isReached(goal, state))
+		final boolean way = goal != null && !advisor.isReached(goal, state);
+		row.setToolTipText(way ? "See the way there" : "Open on the OSRS Wiki");
+		Look.click(row, () ->
 		{
-			row.setToolTipText("See the way there");
-			Look.click(row, () -> showPath(goal));
-		}
+			if (way)
+			{
+				showPath(goal);
+			}
+			else
+			{
+				openWiki(upgrade.name);
+			}
+		});
 		return row;
 	}
 

@@ -22686,7 +22686,13 @@
   },
   {
    "match": "granite hammer.*",
-   "passive": "30% more accuracy and damage against golems, and finishes gargoyles by itself."
+   "passive": "30% more accuracy and damage against golems, and finishes gargoyles by itself.",
+   "special": "Hammer Blow (60%): 50% more accurate and 5 extra damage, also on a miss.",
+   "use": {
+    "energy": 60,
+    "accuracy": 1.5,
+    "extra": 5
+   }
   },
   {
    "match": "slayer's staff \\(e\\)",
@@ -35744,6 +35750,42 @@
    "item": 26245,
    "name": "Virtus robe bottom",
    "where": "the four Desert Treasure II bosses",
+   "quick": false
+  },
+  {
+   "item": 21742,
+   "name": "Granite hammer",
+   "where": "the Grotesque Guardians, which takes 75 Slayer and a gargoyle task",
+   "quick": false
+  },
+  {
+   "item": 25981,
+   "name": "Keris partisan of breaching",
+   "where": "a jewel from the Tombs of Amascut, on a Keris partisan",
+   "quick": false
+  },
+  {
+   "item": 26233,
+   "name": "Ancient godsword",
+   "where": "a hilt from Nex and the shards of any God Wars boss",
+   "quick": false
+  },
+  {
+   "item": 11802,
+   "name": "Armadyl godsword",
+   "where": "a hilt from Kree'arra and the shards of any God Wars boss",
+   "quick": false
+  },
+  {
+   "item": 28922,
+   "name": "Tonalztics of Ralos",
+   "where": "the Fortis Colosseum, from wave 7 on",
+   "quick": false
+  },
+  {
+   "item": 31088,
+   "name": "Avernic treads",
+   "where": "the Doom of Mokhaiotl",
    "quick": false
   }
  ],
