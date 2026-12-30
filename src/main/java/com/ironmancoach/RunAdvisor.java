@@ -33,6 +33,9 @@ class RunAdvisor
 	/** Another style has to be at least this much better before a fight changes to it. */
 	private static final double BETTER_STYLE = 1.03;
 
+	/** Changing gear for a fight has to add more than this share of the damage there. */
+	private static final double WORTH_A_CHANGE = 0.01;
+
 	/** One fight of the run. */
 	static class Part
 	{
@@ -167,6 +170,16 @@ class RunAdvisor
 		fill(room);
 		settle();
 		prune();
+		for (int round = 0; round < 2; round++)
+		{
+			keepOn();
+			prune();
+			if (round == 0)
+			{
+				// Something that nobody has to bring any more makes room for another item.
+				fill(room);
+			}
+		}
 		start = atTheStart();
 		final List<Equip> worn = GearAdvisor.worn(start);
 		bag.stream().filter(item -> !worn.contains(item)).forEach(switches::add);
@@ -307,6 +320,49 @@ class RunAdvisor
 			}
 		});
 		return setup;
+	}
+
+	/**
+	 * Keeps on what is worn at the start in every fight where another item does next to nothing. Without this a salve
+	 * amulet for one undead boss would also be worn for a magic fight, just because it is in the bag.
+	 */
+	private void keepOn()
+	{
+		final GearAdvisor.Setup start = atTheStart();
+		for (Part part : parts)
+		{
+			if (part.now == null)
+			{
+				continue;
+			}
+			final double enough = part.gear.dps(part.now) * (1 - WORTH_A_CHANGE);
+			GearAdvisor.Setup best;
+			do
+			{
+				best = null;
+				for (int slot = 0; slot < start.worn.length; slot++)
+				{
+					final Equip keep = start.worn[slot];
+					final Equip old = part.now.worn[slot];
+					if (keep == null || old == null || keep == old || slot == Equip.WEAPON || slot == Equip.AMMO
+						|| slot == Equip.SHIELD && part.now.worn[Equip.WEAPON].twoHanded)
+					{
+						continue;
+					}
+					final List<Equip> items = GearAdvisor.worn(part.now).stream().filter(item -> item != old).collect(Collectors.toList());
+					items.add(keep);
+					final GearAdvisor.Setup setup = part.best(items);
+					// An empty slot means that nothing helps there, so the player can leave on what he has.
+					if (setup != null && setup.worn[Equip.WEAPON] == part.now.worn[Equip.WEAPON]
+						&& part.gear.dps(setup) >= enough && (best == null || part.gear.dps(setup) > part.gear.dps(best)))
+					{
+						best = setup;
+					}
+				}
+				part.now = best == null ? part.now : best;
+			}
+			while (best != null);
+		}
 	}
 
 	private int slots()

@@ -348,7 +348,12 @@ class GoalPath
 	private Step goal(Advisor advisor, CoachData.Goal goal)
 	{
 		final Step step = new Step(goal.name);
-		addCard(step, advisor.card(goal, state));
+		final Suggestion card = advisor.card(goal, state);
+		addCard(step, card);
+		if (card != null && card.waiting != null)
+		{
+			step.note(CoachPanel.capital(card.waiting) + ".");
+		}
 		addNeeds(step, advisor, goal);
 		return step;
 	}
@@ -438,6 +443,12 @@ class GoalPath
 		else if (now != null && now.part >= 0)
 		{
 			count(now.part, now.left.length() > LONGEST_LABEL ? percent(now.part) : now.left, now.left);
+		}
+		else if (!steps.isEmpty())
+		{
+			// Something else comes first, such as the dragon harpoon for a crystal one.
+			final String left = steps.size() + (steps.size() == 1 ? " step" : " steps");
+			count(0, left, left + " to go");
 		}
 		else if (waiting != null)
 		{
