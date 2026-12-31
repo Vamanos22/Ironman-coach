@@ -1934,7 +1934,7 @@ class CoachPanel extends PluginPanel
 		{
 			tips.add(tip("You have no good weapon yet for: " + String.join(", ", run.without) + ".", WARN));
 		}
-		final String lowered = run.parts.stream().filter(part -> part.now != null && part.choice != GearAdvisor.Choice.BARRAGE && part.gear.isLowered()).map(part -> part.fight.name).distinct().collect(Collectors.joining(", "));
+		final String lowered = run.parts.stream().filter(part -> part.now != null && part.choice != GearAdvisor.Choice.BARRAGE && !part.fight.noSpecial && part.gear.isLowered()).map(part -> part.fight.name).distinct().collect(Collectors.joining(", "));
 		if (!lowered.isEmpty())
 		{
 			tips.add(tip("Lower the Defence first with your special attacks at " + lowered + ". Your weapon there is chosen for that.", Look.PLAIN));

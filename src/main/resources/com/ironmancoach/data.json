@@ -3507,7 +3507,7 @@
      "noSpecial": true
     },
     {
-     "name": "Nylocas boss, melee form",
+     "name": "Nylocas boss melee form",
      "place": "vasilias",
      "styles": [
       "MELEE"
@@ -3515,7 +3515,7 @@
      "share": 8
     },
     {
-     "name": "Nylocas boss, ranged form",
+     "name": "Nylocas boss ranged form",
      "place": "vasilias",
      "styles": [
       "RANGED"
@@ -3524,7 +3524,7 @@
      "noSpecial": true
     },
     {
-     "name": "Nylocas boss, magic form",
+     "name": "Nylocas boss magic form",
      "place": "vasilias",
      "styles": [
       "MAGIC"
@@ -3550,7 +3550,7 @@
      "share": 50
     },
     {
-     "name": "Verzik, phase 2",
+     "name": "Verzik phase 2",
      "place": "verzik-2",
      "styles": [
       "MELEE"
@@ -3558,7 +3558,7 @@
      "share": 35
     },
     {
-     "name": "Verzik, phase 3",
+     "name": "Verzik phase 3",
      "place": "tob",
      "styles": [
       "MELEE"
@@ -3832,10 +3832,10 @@
    ],
    "adviceSkills": {
     "ATTACK": 90,
-    "STRENGTH": 90,
+    "STRENGTH": 95,
     "DEFENCE": 75,
-    "HITPOINTS": 90,
-    "RANGED": 90,
+    "HITPOINTS": 95,
+    "RANGED": 95,
     "MAGIC": 75,
     "PRAYER": 77
    },
@@ -3898,7 +3898,8 @@
       "avoid": true
      }
     },
-    "note": "You fight five of the eight bosses: the Archive Guardian first, Ocellus last, and in between you choose one of two doors each time. Leave the switches for bosses you do not choose at home. Lower their Defence first, for example with an elder maul or dragon warhammer. For the Dagon'hai one player has to be on the standard spellbook, with runes for all four elements. Ice spells help against Dreadnoth and Xarth."
+    "note": "You fight five of the eight bosses: the Archive Guardian first, Ocellus last, and in between you choose one of two doors each time. Leave the switches for bosses you do not choose at home. Lower their Defence first, for example with an elder maul or dragon warhammer. For the Dagon'hai one player has to be on the standard spellbook, with runes for all four elements. Ice spells help against Dreadnoth and Xarth. A Venator bow is great against Moia's binders and the Dagon'hai, because it hits more than one.",
+    "lowered": 150
    },
    "group": "Raids",
    "gearName": "TFA: Ocellus, phase 3",
@@ -3918,6 +3919,11 @@
       "supply": "surge",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "venator",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [
@@ -3935,7 +3941,7 @@
    "achievements": "fractured archive",
    "run": [
     {
-     "name": "Archive Guardian, flying",
+     "name": "Archive Guardian flying",
      "place": "tfa-guardian-air",
      "styles": [
       "RANGED"
@@ -3943,7 +3949,7 @@
      "share": 11
     },
     {
-     "name": "Archive Guardian, on the ground",
+     "name": "Archive Guardian on the ground",
      "place": "tfa-guardian",
      "styles": [
       "MELEE",
@@ -3983,7 +3989,8 @@
      "styles": [
       "RANGED"
      ],
-     "share": 12
+     "share": 12,
+     "noSpecial": true
     },
     {
      "name": "Moia alone",
@@ -4010,25 +4017,26 @@
      "share": 19
     },
     {
-     "name": "Xarth, phase 1",
+     "name": "Xarth phase 1",
      "place": "tfa-xarth",
      "styles": [
-      "MELEE",
+      "RANGED",
       "MAGIC"
-     ],
-     "share": 13
-    },
-    {
-     "name": "Xarth, phase 2",
-     "place": "tfa-xarth",
-     "styles": [
-      "RANGED"
      ],
      "share": 13,
      "noSpecial": true
     },
     {
-     "name": "Ocellus, phase 1",
+     "name": "Xarth phase 2",
+     "place": "tfa-xarth",
+     "styles": [
+      "RANGED",
+      "MELEE"
+     ],
+     "share": 13
+    },
+    {
+     "name": "Ocellus phase 1",
      "place": "tfa-ocellus-1",
      "styles": [
       "RANGED"
@@ -4036,17 +4044,16 @@
      "share": 50
     },
     {
-     "name": "Ocellus, phase 2",
+     "name": "Ocellus phase 2",
      "place": "tfa-ocellus-2",
      "styles": [
-      "RANGED",
-      "MELEE"
+      "RANGED"
      ],
      "share": 15,
      "noSpecial": true
     },
     {
-     "name": "Ocellus, phase 3",
+     "name": "Ocellus phase 3",
      "place": "archive",
      "styles": [
       "MELEE"
@@ -4054,7 +4061,7 @@
      "share": 75
     },
     {
-     "name": "Ocellus, last phase in the air",
+     "name": "Ocellus last phase in the air",
      "place": "tfa-ocellus-4",
      "styles": [
       "RANGED"
@@ -4063,7 +4070,7 @@
      "noSpecial": true
     },
     {
-     "name": "Ocellus, last phase on the ground",
+     "name": "Ocellus last phase on the ground",
      "place": "tfa-ocellus-4",
      "styles": [
       "MELEE"
@@ -35610,7 +35617,7 @@
     "magicAttack": 350,
     "hp": 550,
     "flat": 0,
-    "floor": 0,
+    "floor": 156,
     "demonbane": 100,
     "stab": 120,
     "slash": 110,
@@ -35656,7 +35663,7 @@
     "magicAttack": 350,
     "hp": 1100,
     "flat": 0,
-    "floor": 0,
+    "floor": 156,
     "demonbane": 100,
     "stab": 120,
     "slash": 90,
@@ -35699,7 +35706,7 @@
     "magicAttack": 250,
     "hp": 3000,
     "flat": 0,
-    "floor": 0,
+    "floor": 120,
     "demonbane": 100,
     "stab": 150,
     "slash": 90,
@@ -35729,7 +35736,8 @@
     "note": "Make his flying swords hit him, or he heals.",
     "attacks": {
      "magic": 65626
-    }
+    },
+    "lowered": 120
    },
    "death": "UNSAFE"
   },
@@ -35838,7 +35846,7 @@
     "magicAttack": 300,
     "hp": 1900,
     "flat": 0,
-    "floor": 0,
+    "floor": 117,
     "demonbane": 100,
     "stab": 20,
     "slash": 110,
@@ -35864,7 +35872,8 @@
     "attacks": {
      "ranged": 86526,
      "magic": 130676
-    }
+    },
+    "lowered": 117
    },
    "death": "UNSAFE"
   },
@@ -35985,13 +35994,13 @@
     "auguryVarbit": 5452,
     "choices": {
      "MELEE": {
-      "text": "Works well in the first phase, on crush."
+      "text": "Only in phase 2, on crush. In phase 1 his fire shield stops all melee damage."
      },
      "MAGIC": {
       "text": "Very weak to water spells."
      },
      "RANGED": {
-      "text": "The style for the second phase, mostly light ranged."
+      "text": "Works in both phases, mostly light ranged."
      }
     },
     "element": "water",
@@ -36041,7 +36050,8 @@
     "attacks": {
      "magic": 76826,
      "ranged": 55426
-    }
+    },
+    "lowered": 129
    },
    "death": "UNSAFE"
   },
@@ -36073,10 +36083,11 @@
     "auguryVarbit": 5452,
     "choices": {
      "RANGED": {
-      "text": "The usual style, because you have to move."
+      "text": "The style for this phase. Crossbows and the twisted bow are the best."
      },
      "MELEE": {
-      "text": "Weakest to crush."
+      "text": "He is weak to crush, but melee does not fit this phase.",
+      "avoid": true
      }
     },
     "attacks": {
@@ -39496,6 +39507,15 @@
      31964
     ],
     "usual": true
+   }
+  ],
+  "venator": [
+   {
+    "name": "Venator bow",
+    "ids": [
+     27610,
+     30434
+    ]
    }
   ]
  },
