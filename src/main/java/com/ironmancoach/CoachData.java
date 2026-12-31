@@ -540,6 +540,8 @@ class CoachData
 		Map<String, Integer> adviceSkills;
 		/** Levels to wear or wield it. */
 		Map<String, Integer> wear;
+		/** Levels from which something better takes its place, or null when nothing does. */
+		Map<String, Integer> outgrown;
 		/** Combat level that is needed, 0 when it does not matter. */
 		int combat;
 		/** Combat level from which its fights are doable, 0 when there are none. */

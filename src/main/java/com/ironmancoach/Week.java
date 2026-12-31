@@ -90,7 +90,7 @@ class Week
 	List<CoachData.Goal> reached(PlayerState state, Collection<CoachData.Goal> goals)
 	{
 		return goals.stream()
-			.filter(goal -> open.contains(goal.id) && Advisor.isDone(goal, state))
+			.filter(goal -> open.contains(goal.id) && Advisor.isDone(goal, state) && !Advisor.isOutgrown(goal, state))
 			.filter(goal -> !goal.exact || state.items.containsKey(goal.icon))
 			.filter(goal -> goal.varbits == null || Advisor.isUnlocked(goal, state))
 			.collect(Collectors.toList());

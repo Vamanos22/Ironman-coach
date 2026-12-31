@@ -12982,6 +12982,76 @@
    "phase": 1
   },
   {
+   "id": "ring-of-dueling",
+   "name": "Ring of dueling",
+   "icon": 2552,
+   "value": 40,
+   "why": "Teleports to Ferox Enclave and Castle Wars, both with a bank.",
+   "hours": 0.25,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      2552,
+      2554,
+      2556,
+      2558,
+      2560,
+      2562,
+      2564,
+      2566
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "Put an emerald and a gold bar in a furnace with a ring mould, and cast Lvl-2 Enchant on the ring with a cosmic rune and 3 air runes.",
+   "skills": {
+    "CRAFTING": 27,
+    "MAGIC": 27
+   },
+   "tip": "Make a few at once, because each one has 8 charges. The Waterfall Quest gives you 2 gold bars; later you smelt them with 40 Smithing. The rune shop in Tal Teklan sells cosmic runes.",
+   "phase": 1,
+   "outgrown": {
+    "CONSTRUCTION": 81
+   }
+  },
+  {
+   "id": "games-necklace",
+   "name": "Games necklace",
+   "icon": 3853,
+   "value": 32,
+   "why": "Teleports to Burthorpe, the Barbarian Outpost and the Wintertodt Camp.",
+   "hours": 0.25,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      3853,
+      3855,
+      3857,
+      3859,
+      3861,
+      3863,
+      3865,
+      3867
+     ],
+     "rate": 0
+    }
+   ],
+   "mode": "ACTIVE",
+   "where": "Put a sapphire and a gold bar in a furnace with a necklace mould, and cast Lvl-1 Enchant on the necklace with a cosmic rune and a water rune.",
+   "skills": {
+    "CRAFTING": 22,
+    "MAGIC": 7
+   },
+   "tip": "Make a few at once, because each one has 8 charges. The Waterfall Quest gives you 2 gold bars; later you smelt them with 40 Smithing. The rune shop in Tal Teklan sells cosmic runes.",
+   "phase": 1,
+   "outgrown": {
+    "CONSTRUCTION": 81
+   }
+  },
+  {
    "id": "secateurs",
    "name": "Magic secateurs",
    "icon": 7409,

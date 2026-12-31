@@ -913,10 +913,16 @@ class Advisor
 		return goal.accounts == null || goal.accounts.contains(state.account);
 	}
 
+	/** True when the player can have something better by now, such as a jewellery box instead of a teleport that runs out. */
+	static boolean isOutgrown(CoachData.Goal goal, PlayerState state)
+	{
+		return orEmpty(goal.outgrown).entrySet().stream().anyMatch(e -> state.level(e.getKey()) >= e.getValue());
+	}
+
 	/** True when there is nothing left to do for it; also for what this kind of account does not need. */
 	static boolean isDone(CoachData.Goal goal, PlayerState state)
 	{
-		if (!isFor(goal, state))
+		if (!isFor(goal, state) || isOutgrown(goal, state))
 		{
 			return true;
 		}
