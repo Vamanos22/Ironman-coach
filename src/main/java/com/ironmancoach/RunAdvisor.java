@@ -9,6 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -50,6 +51,8 @@ class RunAdvisor
 		double most;
 		/** This fight with every style that works, this one included. */
 		List<Part> styles;
+		/** True when a style that is only good with certain weapons does not count without them. */
+		boolean strict;
 
 		/** The same fight for another try. */
 		Part copy()
@@ -61,15 +64,21 @@ class RunAdvisor
 			part.gear = gear;
 			part.full = full;
 			part.most = most;
+			part.strict = strict;
 			return part;
 		}
 
-		/** The best setup from these items, without the weapons that do not suit this fight unless there is nothing else. */
+		/** The best setup from these items, or null when there is no good weapon for this style. */
 		GearAdvisor.Setup best(Collection<Equip> items)
 		{
-			final GearAdvisor.Setup setup = fight.avoid == null ? null
-				: gear.best(items.stream().filter(item -> !item.matches(fight.avoid)).collect(Collectors.toList()));
-			return setup == null ? gear.best(items) : setup;
+			final GearAdvisor.Setup setup = gear.best(items);
+			if (setup == null || strict && !StyleAdvisor.suits(place, choice, setup))
+			{
+				return null;
+			}
+			// A weapon that does not reach far enough is only for who has no other at all.
+			final String avoid = place.target.avoid;
+			return avoid != null && full != null && setup.worn[Equip.WEAPON].matches(avoid) && !full.worn[Equip.WEAPON].matches(avoid) ? null : setup;
 		}
 	}
 
@@ -94,6 +103,23 @@ class RunAdvisor
 	static RunAdvisor of(CoachData data, PlayerState state, CoachData.Source source, ItemEffects effects)
 	{
 		final List<List<Part>> fights = source.run.stream().map(fight -> styles(data, state, fight)).collect(Collectors.toList());
+		RunAdvisor best = together(data, state, source, fights);
+		final Set<GearAdvisor.Book> books = best.books();
+		if (books.size() > 1)
+		{
+			// Nobody can change spellbooks on the way, so the one that is worth the most stays.
+			best = books.stream().map(book -> together(data, state, source, fights.stream().map(fight -> with(book, state, fight)).collect(Collectors.toList())))
+				.max(Comparator.comparingDouble(RunAdvisor::score)).orElse(best);
+		}
+		if (!best.parts.isEmpty())
+		{
+			best.addSpecials(state, effects);
+		}
+		return best;
+	}
+
+	private static RunAdvisor together(CoachData data, PlayerState state, CoachData.Source source, List<List<Part>> fights)
+	{
 		RunAdvisor best = new RunAdvisor(data, state, source, fights, null, false);
 		best = better(best, new RunAdvisor(data, state, source, fights, null, true));
 		final Set<String> needed = needed(source);
@@ -107,11 +133,34 @@ class RunAdvisor
 				best = better(best, new RunAdvisor(data, state, source, fights, style, true));
 			}
 		}
-		if (!best.parts.isEmpty())
-		{
-			best.addSpecials(state, effects);
-		}
 		return best;
+	}
+
+	/** The spellbooks that the setups ask for. */
+	private Set<GearAdvisor.Book> books()
+	{
+		return parts.stream().filter(part -> part.now != null && part.now.spell != null).map(part -> GearAdvisor.Book.of(part.now.spell)).collect(Collectors.toCollection(LinkedHashSet::new));
+	}
+
+	/** The same fight with only the spells of this book. */
+	private static List<Part> with(GearAdvisor.Book book, PlayerState state, List<Part> styles)
+	{
+		final List<Part> all = new ArrayList<>();
+		for (Part old : styles)
+		{
+			final Part part = old.copy();
+			if (part.choice == GearAdvisor.Choice.MAGIC || part.choice == GearAdvisor.Choice.BARRAGE)
+			{
+				part.gear = new GearAdvisor(state, part.place, part.choice, book);
+				part.full = null;
+				part.full = part.best(state.gear);
+			}
+			if (part.full != null)
+			{
+				all.add(part);
+			}
+		}
+		return all;
 	}
 
 	private static RunAdvisor better(RunAdvisor one, RunAdvisor other)
@@ -122,11 +171,18 @@ class RunAdvisor
 	/** Every style that works for a fight, with the best the player owns for it. */
 	private static List<Part> styles(CoachData data, PlayerState state, CoachData.Fight fight)
 	{
+		final List<Part> good = styles(data, state, fight, true);
+		return good.isEmpty() ? styles(data, state, fight, false) : good;
+	}
+
+	private static List<Part> styles(CoachData data, PlayerState state, CoachData.Fight fight, boolean strict)
+	{
 		final List<Part> styles = new ArrayList<>();
 		for (String style : fight.styles)
 		{
 			final Part part = new Part();
 			part.fight = fight;
+			part.strict = strict;
 			part.place = data.place(fight.place);
 			part.choice = GearAdvisor.Choice.valueOf(style);
 			part.gear = new GearAdvisor(state, part.place, part.choice);
@@ -598,7 +654,8 @@ class RunAdvisor
 			final List<Part> same = parts.stream().filter(other -> other.choice == part.choice).collect(Collectors.toList());
 			// A staff is only half of the story: say which spell it is for.
 			final String spell = item.slot == Equip.WEAPON && part.now.spell != null ? " with " + part.now.spell : "";
-			text.add((same.size() > 1 && used.containsAll(same) ? "every " + part.choice.toString().toLowerCase() + " fight" : part.fight.name) + spell);
+			final boolean sameSpell = item.slot != Equip.WEAPON || same.stream().allMatch(other -> other.now == null || Objects.equals(other.now.spell, part.now.spell));
+			text.add((same.size() > 1 && sameSpell && used.containsAll(same) ? "every " + part.choice.toString().toLowerCase() + " fight" : part.fight.name) + spell);
 		}
 		return String.join(", ", text);
 	}

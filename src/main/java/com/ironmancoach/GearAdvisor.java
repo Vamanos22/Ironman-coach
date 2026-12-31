@@ -38,6 +38,8 @@ class GearAdvisor
 	private static final int ROUNDS = 2;
 	/** A burn does its 10 damage in this time. */
 	private static final double BURN_SECONDS = 24;
+	/** Weapons with a special attack that lowers Defence a lot. */
+	private static final String LOWERS_DEFENCE = "(dragon warhammer|elder maul|bandos godsword).*";
 	/** With this share of the best damage the slayer helmet is the better choice on a task. */
 	private static final double HELMET = 0.95;
 	/** From this price on an ironman does not want to lose an item. */
@@ -127,6 +129,18 @@ class GearAdvisor
 			this.name = name;
 			this.max = max;
 			this.kind = kind;
+		}
+	}
+
+	/** Spellbooks: there is no way to change them during a raid. */
+	enum Book
+	{
+		STANDARD, ANCIENT, ARCEUUS;
+
+		/** The book of a spell by its name, or null for no spell. */
+		static Book of(String spell)
+		{
+			return spell == null ? null : spell.startsWith("Ice ") ? ANCIENT : spell.contains("Demonbane") ? ARCEUUS : STANDARD;
 		}
 	}
 
@@ -237,6 +251,8 @@ class GearAdvisor
 	/** The style the player wants to use, or null for the best one. */
 	private final Choice choice;
 	private final List<Spell> spells;
+	/** The Defence to choose gear for: lowered by special attacks at a boss where that is what everyone does. */
+	private final int defence;
 
 	GearAdvisor(PlayerState state, CoachData.Source source)
 	{
@@ -245,12 +261,19 @@ class GearAdvisor
 
 	GearAdvisor(PlayerState state, CoachData.Source source, Choice choice)
 	{
+		this(state, source, choice, null);
+	}
+
+	/** With only the spells of one spellbook, or all of them for null. */
+	GearAdvisor(PlayerState state, CoachData.Source source, Choice choice, Book book)
+	{
 		this.choice = choice;
 		this.state = state;
 		this.source = source;
 		this.target = source.target;
 		this.onTask = source.taskOnly || source.assumeTask || source.isFor(state.slayerTask);
-		this.spells = spells();
+		this.spells = spells().stream().filter(spell -> book == null || Book.of(spell.name) == book).collect(Collectors.toList());
+		this.defence = target.lowered > 0 && state.gear.stream().anyMatch(item -> item.matches(LOWERS_DEFENCE) && item.wearable(state)) ? target.lowered : target.defence;
 	}
 
 	/** The same for another form of the target. */
@@ -262,6 +285,7 @@ class GearAdvisor
 		this.target = target;
 		this.onTask = other.onTask;
 		this.spells = other.spells;
+		this.defence = other.defence;
 	}
 
 	/** Attack or Strength with the best potion that the player has or can make. */
@@ -371,10 +395,19 @@ class GearAdvisor
 			.collect(Collectors.toList());
 	}
 
-	/** The best setup from what the player owns and can wear, or null when there is no weapon that works here. */
+	/** The best setup from what the player owns and can wear, or null when there is no weapon that works here. Weapons to avoid are only for who has nothing else. */
 	Setup best(Collection<Equip> owned)
 	{
 		final List<Equip> items = wearable(owned);
+		if (target.avoid != null)
+		{
+			final List<Equip> good = items.stream().filter(item -> !item.matches(target.avoid)).collect(Collectors.toList());
+			final Setup setup = atRisk(helmet(pick(good, null), good), good);
+			if (setup != null)
+			{
+				return setup;
+			}
+		}
 		return atRisk(helmet(pick(items, null), items), items);
 	}
 
@@ -588,6 +621,10 @@ class GearAdvisor
 		final List<Upgrade> upgrades = new ArrayList<>();
 		for (Equip item : candidates.values())
 		{
+			if (target.avoid != null && item.slot == Equip.WEAPON && item.matches(target.avoid))
+			{
+				continue;
+			}
 			final List<Equip> with = new ArrayList<>(usable);
 			with.add(item);
 			// Another weapon only competes with itself, and armour only with the weapons that were close.
@@ -861,7 +898,7 @@ class GearAdvisor
 			{
 				return !spells.isEmpty() && weapon.matches(ANCIENT);
 			}
-			return poweredBase(weapon, 99) > 0 || !spells.isEmpty() && casts(weapon);
+			return poweredBase(weapon, 99) > 0 || casts(weapon) && spells.stream().anyMatch(spell -> fits(spell, weapon));
 		}
 		if (style == Style.RANGED)
 		{
@@ -1041,9 +1078,15 @@ class GearAdvisor
 		return weapon.key.startsWith("warped sceptre") ? (8 * magic + 96) / 37 : 0;
 	}
 
+	/** True when the gear is chosen for a Defence that special attacks have lowered. */
+	boolean isLowered()
+	{
+		return defence < target.defence;
+	}
+
 	double dps(Setup setup)
 	{
-		return dps(setup, target.defence, target.magicBonus);
+		return dps(setup, defence, target.magicBonus);
 	}
 
 	double dps(Setup setup, double defence, double magicBonus)
@@ -1300,6 +1343,12 @@ class GearAdvisor
 		return result;
 	}
 
+	/** True when this staff or wand can cast the spell by itself. */
+	private static boolean fits(Spell spell, Equip weapon)
+	{
+		return !(spell.kind.equals("ancient") && !weapon.matches(ANCIENT) || spell.kind.equals("iban") && !weapon.key.startsWith("iban's staff"));
+	}
+
 	/** One cast of the spell that does the most damage with this setup. */
 	private Attack cast(Setup setup, double base, double magicDamage, double accuracy, double damage, double magicBonus, double share)
 	{
@@ -1314,11 +1363,11 @@ class GearAdvisor
 		Attack best = null;
 		for (Spell spell : spells)
 		{
-			final boolean ancient = spell.kind.equals("ancient");
-			if (ancient && !weapon.matches(ANCIENT) || spell.kind.equals("iban") && !weapon.key.startsWith("iban's staff"))
+			if (!fits(spell, weapon))
 			{
 				continue;
 			}
+			final boolean ancient = spell.kind.equals("ancient");
 			final boolean demonbane = spell.kind.equals("demonbane");
 			final boolean elemental = ELEMENTS.contains(spell.kind);
 			final boolean standard = !ancient && !demonbane;
@@ -1395,7 +1444,7 @@ class GearAdvisor
 		{
 			return choice == Choice.BARRAGE ? setup.dps * barrageTargets() : setup.dps;
 		}
-		return target.forms.stream().mapToDouble(form -> new GearAdvisor(this, target.as(form)).dps(setup, target.defence, form.magicBonus)).average().orElse(0);
+		return target.forms.stream().mapToDouble(form -> new GearAdvisor(this, target.as(form)).dps(setup, defence, form.magicBonus)).average().orElse(0);
 	}
 
 	/**

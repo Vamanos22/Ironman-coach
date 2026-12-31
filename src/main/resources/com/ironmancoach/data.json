@@ -3275,8 +3275,7 @@
       "RANGED"
      ],
      "share": 28,
-     "noSpecial": true,
-     "avoid": ".*blowpipe.*"
+     "noSpecial": true
     },
     {
      "name": "Vespula's portal",
@@ -3286,8 +3285,7 @@
       "RANGED"
      ],
      "share": 12,
-     "noSpecial": true,
-     "avoid": ".*blowpipe.*"
+     "noSpecial": true
     },
     {
      "name": "Small Muttadile",
@@ -3538,7 +3536,8 @@
      "name": "Sotetseg",
      "place": "sotetseg",
      "styles": [
-      "MELEE"
+      "MELEE",
+      "RANGED"
      ],
      "share": 40
     },
@@ -4985,8 +4984,7 @@
       "RANGED"
      ],
      "share": 40,
-     "noSpecial": true,
-     "avoid": ".*blowpipe.*"
+     "noSpecial": true
     },
     {
      "name": "Jads",
@@ -27533,7 +27531,8 @@
     "attacks": {
      "crush": 10176,
      "ranged": 576
-    }
+    },
+    "lowered": 60
    },
    "kit": {
     "boost": 1,
@@ -27602,13 +27601,18 @@
     "auguryVarbit": 5452,
     "choices": {
      "RANGED": {
-      "text": "A good second choice, mostly with a twisted bow."
+      "text": "The style without a scythe. A twisted bow is great here."
+     },
+     "MELEE": {
+      "only": ".*scythe of vitur.*",
+      "text": "With a scythe this is the best style. Without one, use ranged."
      }
     },
     "note": "Bring Ice Barrage for the nylocas that walk to her.",
     "attacks": {
      "magic": 130676
-    }
+    },
+    "lowered": 85
    },
    "kit": {
     "boost": 1,
@@ -27802,13 +27806,18 @@
     "choices": {
      "MELEE": {
       "text": "The usual style."
+     },
+     "RANGED": {
+      "only": "twisted bow.*",
+      "text": "Only with a twisted bow, once his Defence is low."
      }
     },
     "note": "His Defence comes back after every maze, so use your specials again then.",
     "attacks": {
      "crush": 22976,
      "magic": 13986
-    }
+    },
+    "lowered": 100
    },
    "kit": {
     "boost": 1,
@@ -27946,7 +27955,8 @@
      }
     },
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "lowered": 50
    },
    "kit": {
     "boost": 1,
@@ -31702,6 +31712,10 @@
     "choices": {
      "RANGED": {
       "text": "The style this one is weak to."
+     },
+     "MAGIC": {
+      "only": "tumeken's shadow.*",
+      "text": "Only with Tumeken's shadow."
      }
     },
     "note": "Keep the health of all three close together, or they heal.",
@@ -31944,7 +31958,8 @@
     "element": "water",
     "severity": 40,
     "note": "Kill this one first when you can. It revives others.",
-    "fireproof": true
+    "fireproof": true,
+    "avoid": ".*blowpipe.*"
    },
    "kit": {
     "boost": 2,
@@ -35170,7 +35185,15 @@
     "size": 2,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {},
+    "choices": {
+     "MAGIC": {
+      "only": "tumeken's shadow.*",
+      "text": "Only with Tumeken's shadow."
+     },
+     "RANGED": {
+      "text": "The usual style. An imbued salve amulet helps a lot."
+     }
+    },
     "attacks": {
      "magic": 15496
     }
@@ -35208,7 +35231,8 @@
     "choices": {},
     "attacks": {
      "ranged": 16680
-    }
+    },
+    "avoid": ".*(blowpipe|atlatl|venator bow|eye of ayak|dorgeshuun|blisterwood stake).*"
    },
    "death": "UNSAFE"
   },
@@ -35247,7 +35271,8 @@
      }
     },
     "element": "fire",
-    "severity": 50
+    "severity": 50,
+    "avoid": ".*(blowpipe|atlatl|venator bow|eye of ayak|dorgeshuun|blisterwood stake).*"
    },
    "death": "UNSAFE"
   },
@@ -35265,7 +35290,7 @@
     "magicAttack": 0,
     "hp": 570,
     "flat": 0,
-    "floor": 0,
+    "floor": 60,
     "demonbane": 100,
     "stab": 70,
     "slash": 70,
@@ -35278,7 +35303,8 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "tombs": true
+    "tombs": true,
+    "lowered": 60
    },
    "death": "UNSAFE"
   },
@@ -35312,7 +35338,8 @@
     "tombs": true,
     "element": "earth",
     "severity": 50,
-    "maxHits": true
+    "maxHits": true,
+    "avoid": "soulreaper axe.*"
    },
    "death": "UNSAFE"
   },
@@ -35412,7 +35439,8 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "Specials that lower Defence do nothing here. Hit the purple nylocas with poison or venom, and it damages her."
+    "note": "Specials that lower Defence do nothing here. Hit the purple nylocas with poison or venom, and it damages her.",
+    "avoid": "noxious halberd.*"
    },
    "death": "UNSAFE"
   },

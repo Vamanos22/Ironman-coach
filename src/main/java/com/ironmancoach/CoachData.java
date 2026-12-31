@@ -310,8 +310,6 @@ class CoachData
 		double share;
 		/** True when it is handy, but can be done without. */
 		boolean optional;
-		/** Pattern for weapons in lower case that cannot be used well here, for example because of their range, or null. */
-		String avoid;
 		/** True when a special attack in another style is a bad idea here. */
 		boolean noSpecial;
 	}
@@ -407,6 +405,10 @@ class CoachData
 		int flat;
 		/** Defence cannot be lowered past this. */
 		int floor;
+		/** The Defence that the guides choose gear for, after the usual special attacks, or 0 when they do not say. */
+		int lowered;
+		/** Weapons that cannot be used well here, for example because of their range, as an expression, or null. */
+		String avoid;
 		/** True when every melee hit lands and does the most it can. */
 		boolean maxHits;
 		/** How well demonbane weapons work here, in percent. */

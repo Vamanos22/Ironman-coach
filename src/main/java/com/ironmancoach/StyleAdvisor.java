@@ -74,7 +74,7 @@ class StyleAdvisor
 			}
 			options.add(option);
 		}
-		final Option best = Stream.of(true, false).map(strict -> options.stream().filter(option -> option.verdict == null && (!strict || suits(source, option)))
+		final Option best = Stream.of(true, false).map(strict -> options.stream().filter(option -> option.verdict == null && (!strict || suits(source, option.choice, option.setup)))
 			.max(Comparator.comparingDouble(option -> option.dps))).filter(Optional::isPresent).map(Optional::get).findFirst().orElse(null);
 		final Option main = main(source, options, best);
 		if (main != null)
@@ -108,10 +108,10 @@ class StyleAdvisor
 	}
 
 	/** False for a style that is only good here with a weapon that the player does not have. */
-	private static boolean suits(CoachData.Source source, Option option)
+	static boolean suits(CoachData.Source source, GearAdvisor.Choice choice, GearAdvisor.Setup setup)
 	{
-		final CoachData.Choice notes = source.target.choices.get(option.choice.name());
-		return notes == null || notes.only == null || option.setup.worn[Equip.WEAPON].matches(notes.only);
+		final CoachData.Choice notes = source.target.choices.get(choice.name());
+		return notes == null || notes.only == null || setup.worn[Equip.WEAPON].matches(notes.only);
 	}
 
 	/** The style that the guides use here while another one does more damage, or null when there is nothing special. */
