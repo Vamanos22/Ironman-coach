@@ -34086,26 +34086,26 @@
      "undead",
      "spectral"
     ],
-    "defence": 50,
+    "defence": 22,
     "magic": 1,
     "magicAttack": 0,
-    "hp": 100,
+    "hp": 22,
     "flat": 0,
     "floor": 0,
     "demonbane": 100,
-    "stab": 15,
-    "slash": 15,
-    "crush": 15,
+    "stab": 5,
+    "slash": 5,
+    "crush": 5,
     "magicBonus": 0,
-    "light": 15,
-    "standard": 15,
-    "heavy": 15,
+    "light": 5,
+    "standard": 5,
+    "heavy": 5,
     "size": 2,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
     "element": "air",
-    "severity": 25,
+    "severity": 30,
     "note": "Wear earmuffs or a slayer helmet.",
     "mustWear": {
      "slot": 0,
@@ -40212,7 +40212,7 @@
     }
    ],
    "where": "Dagannoth Supreme, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
-   "hours": 9,
+   "hours": 6.1,
    "value": 10,
    "adviceSkills": {
     "DEFENCE": 60,
@@ -40238,7 +40238,7 @@
     }
    ],
    "where": "Dagannoth Prime, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
-   "hours": 9,
+   "hours": 7.9,
    "value": 10,
    "adviceSkills": {
     "DEFENCE": 60,
@@ -40288,7 +40288,7 @@
     }
    ],
    "where": "Callisto or Artio, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
-   "hours": 20,
+   "hours": 15.3,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 80,
@@ -40369,7 +40369,7 @@
      "rate": 0
     }
    ],
-   "where": "ancient shards from the Catacombs of Kourend, used on Darklight",
+   "where": "Darklight and 3 ancient shards, at the altar in the Catacombs of Kourend",
    "hours": 3,
    "value": 10,
    "adviceSkills": {
@@ -40441,7 +40441,7 @@
     }
    ],
    "where": "Sarachnis",
-   "hours": 13,
+   "hours": 15.4,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 65,
@@ -40522,7 +40522,7 @@
     }
    ],
    "where": "the four Desert Treasure II bosses",
-   "hours": 150,
+   "hours": 112.8,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 90,
@@ -40685,7 +40685,7 @@
     }
    ],
    "where": "the Theatre of Blood",
-   "hours": 150,
+   "hours": 173.0,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 90,
@@ -40741,7 +40741,7 @@
     }
    ],
    "where": "the Chambers of Xeric",
-   "hours": 300,
+   "hours": 434.0,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 80,
@@ -40766,7 +40766,7 @@
     }
    ],
    "where": "the Chambers of Xeric",
-   "hours": 100,
+   "hours": 217.0,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 80,
@@ -40818,7 +40818,7 @@
     }
    ],
    "where": "the Abyssal Sire",
-   "hours": 60,
+   "hours": 22.1,
    "value": 10,
    "skills": {
     "SLAYER": 85
@@ -40844,7 +40844,7 @@
     }
    ],
    "where": "the Abyssal Sire",
-   "hours": 40,
+   "hours": 17.6,
    "value": 10,
    "skills": {
     "SLAYER": 85
@@ -40896,8 +40896,8 @@
      "rate": 0
     }
    ],
-   "where": "the Shellbane gryphon",
-   "hours": 15,
+   "where": "the Shellbane gryphon, then polish it at the Giants' Foundry",
+   "hours": 1.8,
    "value": 10,
    "skills": {
     "SLAYER": 51,
@@ -40910,7 +40910,8 @@
     "PRAYER": 43
    },
    "quests": [
-    "TROUBLED_TORTUGANS"
+    "TROUBLED_TORTUGANS",
+    "SLEEPING_GIANTS"
    ]
   },
   {
@@ -40998,7 +40999,7 @@
     }
    ],
    "where": "the four Desert Treasure II bosses",
-   "hours": 100,
+   "hours": 63.5,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 90,
@@ -41026,7 +41027,7 @@
     }
    ],
    "where": "the four Desert Treasure II bosses",
-   "hours": 100,
+   "hours": 63.5,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 90,
@@ -41054,7 +41055,7 @@
     }
    ],
    "where": "the four Desert Treasure II bosses",
-   "hours": 100,
+   "hours": 63.5,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 90,
