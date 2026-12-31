@@ -770,6 +770,11 @@ class GearAdvisor
 		return setup;
 	}
 
+	private static boolean isHelmet(Equip item)
+	{
+		return item.key.contains("slayer helmet");
+	}
+
 	/** True for the slot where this monster asks for something, such as a mirror shield. */
 	private boolean isRule(int slot)
 	{
@@ -795,7 +800,8 @@ class GearAdvisor
 				}
 			}
 		}
-		return fitsRule(candidate);
+		// A slayer helmet does what a nose peg or facemask does and protects a lot better, so nobody takes it off for one of those.
+		return fitsRule(candidate) && (!isRule(slot) || isHelmet(candidate) || bySlot.get(slot).stream().noneMatch(item -> isHelmet(item) && fitsRule(item)));
 	}
 
 	/** Damage first; defence and prayer only decide between items that hit the same. */
