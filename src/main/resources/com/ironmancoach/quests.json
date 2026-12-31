@@ -2649,7 +2649,8 @@
    "MINING": 1000,
    "FISHING": 1000,
    "FARMING": 1000
-  }
+  },
+  "tip": "You get a kingdom: put all 10 workers on herbs, or on what you need. Keep 500,000 coins in the coffer: it takes 50,000 a day at most. Not for ultimate ironmen."
  },
  "ROYAL_TROUBLE": {
   "name": "Royal Trouble",
@@ -2666,7 +2667,8 @@
    "AGILITY": 5000,
    "SLAYER": 5000,
    "HITPOINTS": 5000
-  }
+  },
+  "tip": "Your kingdom gets 15 workers and brings 50% more. Keep 750,000 coins in the coffer from then on: it takes 75,000 a day at most."
  },
  "DESERT_TREASURE_I": {
   "name": "Desert Treasure I",
