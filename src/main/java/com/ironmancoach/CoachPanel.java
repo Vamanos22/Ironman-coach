@@ -1560,6 +1560,15 @@ class CoachPanel extends PluginPanel
 			tips.add(tip("Check that you have the runes for " + setup.spell + "."
 				+ (shown.choice == GearAdvisor.Choice.BARRAGE ? " Counted for " + gear.barrageTargets() + " targets at once." : ""), WARN));
 		}
+		final CoachData.MustWear must = source.target.mustWear;
+		if (must != null && must.text != null && !state.owns(must.items) && !state.varbits.contains(must.unlessVarbit))
+		{
+			tips.add(tip(must.text, WARN));
+		}
+		if (setup.careful)
+		{
+			tips.add(tip("Only " + GearAdvisor.KEPT + " of these are expensive, because you keep " + GearAdvisor.KEPT + " items when you die in the Wilderness. Your better gear stays in the bank.", Look.PLAIN));
+		}
 		// An item that does a little less damage, but has another reason to bring it here.
 		final Set<String> shownNotes = GearAdvisor.worn(setup).stream().map(item -> GearAdvisor.noteFor(source.target, item)).collect(Collectors.toSet());
 		for (Equip item : gear.wearable(state.gear))

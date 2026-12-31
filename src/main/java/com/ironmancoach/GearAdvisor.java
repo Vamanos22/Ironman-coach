@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Picks the setup with the highest damage per second from the items the player owns. It assumes the best prayer the
@@ -35,6 +36,12 @@ class GearAdvisor
 	private static final List<Integer> IMBUED_HEART = Collections.singletonList(20724);
 	private static final List<Integer> FORGOTTEN_BREW = Arrays.asList(27629, 27632, 27635, 27638);
 	private static final int ROUNDS = 2;
+	/** A burn does its 10 damage in this time. */
+	private static final double BURN_SECONDS = 24;
+	/** From this price on an ironman does not want to lose an item. */
+	private static final int EXPENSIVE = 500000;
+	/** So many items stay with a player who dies. */
+	static final int KEPT = 3;
 	/** Two ways to fight that differ less than this are as good. */
 	private static final double AS_GOOD = 0.98;
 	private static final int WEAPONS_TRIED = 14;
@@ -128,6 +135,8 @@ class GearAdvisor
 		double dps;
 		/** Spell to cast, or null when the weapon does not need one. */
 		String spell;
+		/** True when something expensive stays in the bank, because this is in the Wilderness. */
+		boolean careful;
 	}
 
 	static class Upgrade
@@ -364,12 +373,53 @@ class GearAdvisor
 	/** The best setup from what the player owns and can wear, or null when there is no weapon that works here. */
 	Setup best(Collection<Equip> owned)
 	{
-		return pick(wearable(owned), null);
+		final List<Equip> items = wearable(owned);
+		return atRisk(pick(items, null), items);
+	}
+
+	/**
+	 * Other players can attack in the Wilderness, and who dies only keeps three items. So the weapon and the two expensive
+	 * items that do the most stay on, and the others make way for something cheap.
+	 */
+	private Setup atRisk(Setup best, List<Equip> items)
+	{
+		if (best == null || !target.wilderness)
+		{
+			return best;
+		}
+		final List<Equip> expensive = worn(best).stream().filter(item -> item.price >= EXPENSIVE).collect(Collectors.toList());
+		if (expensive.size() <= KEPT)
+		{
+			return best;
+		}
+		final Map<Equip, Double> without = new HashMap<>();
+		expensive.forEach(item -> without.put(item, item.slot == Equip.WEAPON ? 0 : score(cheaper(best, item.slot, items))));
+		expensive.sort(Comparator.comparingDouble(without::get));
+		Setup setup = best;
+		for (Equip item : expensive.subList(KEPT, expensive.size()))
+		{
+			setup = cheaper(setup, item.slot, items);
+		}
+		setup.dps = dps(setup);
+		setup.careful = true;
+		return setup;
+	}
+
+	/** The same with the best cheap item in this slot, or with nothing there. */
+	private Setup cheaper(Setup now, int slot, List<Equip> items)
+	{
+		final Setup empty = with(now, now.worn[slot]);
+		empty.worn[slot] = null;
+		return Stream.concat(Stream.of(empty), items.stream().filter(item -> item.slot == slot && item.usable() && item.price < EXPENSIVE)
+			.filter(item -> slot != Equip.AMMO || fits(now.worn[Equip.WEAPON], item, now.style))
+			.filter(this::fitsRule)
+			.map(item -> with(now, item))).max(Comparator.comparingDouble(this::score)).orElse(empty);
 	}
 
 	List<Equip> wearable(Collection<Equip> items)
 	{
-		return items.stream().filter(item -> item.wearable(state)).collect(Collectors.toList());
+		// A salve amulet does nothing for the living, so it is not worn there for its bit of defence.
+		return items.stream().filter(item -> item.wearable(state) && (target.is("undead") || !item.key.startsWith("salve amulet"))).collect(Collectors.toList());
 	}
 
 	/** When weapons are given, only those are tried. */
@@ -523,10 +573,11 @@ class GearAdvisor
 			final List<Equip> with = new ArrayList<>(usable);
 			with.add(item);
 			// Another weapon only competes with itself, and armour only with the weapons that were close.
-			final Setup setup = pick(with, item.slot == Equip.WEAPON ? Collections.singleton(item) : close);
+			final Setup setup = atRisk(pick(with, item.slot == Equip.WEAPON ? Collections.singleton(item) : close), with);
 			final double normal = setup == null ? 0 : (setup.dps / now.dps - 1) * 100;
 			final double extra = item.slot != Equip.WEAPON ? 0 : (gain(specials.plan(with)) - special) / target.hp * 100 * energyPerKill();
-			final Setup armour = item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded ? null : with(now, item);
+			final Setup armour = item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded
+				|| !fitsRule(item) || target.wilderness && item.price >= EXPENSIVE ? null : with(now, item);
 			final double safer = armour == null || target.attacks == null ? 0 : (1 - taken(armour) / taken(now)) * 100;
 			if (Math.max(normal, extra) > 0.5 || safer > 0.5)
 			{
@@ -696,7 +747,8 @@ class GearAdvisor
 					continue;
 				}
 				Equip pick = setup.worn[slot];
-				double pickScore = score(setup);
+				// A facemask or mirror shield can be worse than nothing on paper, but nothing is no option there.
+				double pickScore = pick == null && isRule(slot) ? Double.NEGATIVE_INFINITY : score(setup);
 				for (Equip candidate : bySlot.get(slot))
 				{
 					if (slot == Equip.AMMO && !fits(weapon, candidate, style) || !allowed(slot, candidate, bySlot))
@@ -718,6 +770,19 @@ class GearAdvisor
 		return setup;
 	}
 
+	/** True for the slot where this monster asks for something, such as a mirror shield. */
+	private boolean isRule(int slot)
+	{
+		final CoachData.MustWear must = target.mustWear;
+		return must != null && must.slot == slot && (must.unlessVarbit == 0 || !state.varbits.contains(must.unlessVarbit));
+	}
+
+	/** False for an item in the slot where this monster asks for something else. */
+	private boolean fitsRule(Equip item)
+	{
+		return !isRule(item.slot) || target.mustWear.items.contains(item.id);
+	}
+
 	private boolean allowed(int slot, Equip candidate, List<List<Equip>> bySlot)
 	{
 		if (target.fullSet != null && target.fullSet.stream().allMatch(part -> bySlot.get(part.slot).stream().anyMatch(e -> part.items.contains(e.id))))
@@ -730,9 +795,7 @@ class GearAdvisor
 				}
 			}
 		}
-		final CoachData.MustWear must = target.mustWear;
-		return must == null || must.slot != slot || must.items.contains(candidate.id)
-			|| must.unlessVarbit != 0 && state.varbits.contains(must.unlessVarbit);
+		return fitsRule(candidate);
 	}
 
 	/** Damage first; defence and prayer only decide between items that hit the same. */
@@ -1191,7 +1254,7 @@ class GearAdvisor
 			if (atlatl && wears(setup, "eclipse moon"))
 			{
 				// One hit in five burns for 10.
-				result.average += result.hit * 2 * burns(true);
+				result.average += result.hit * 2 * burns(true) * burnt(target.hp * seconds * TICK / Math.max(result.average, ALMOST_NOTHING));
 			}
 		}
 		else
@@ -1545,6 +1608,12 @@ class GearAdvisor
 		}
 		final double times = target.hp / Math.max(highest, 0.1);
 		return 2 * times / (times < 1 ? Math.exp(times) : 2 * times + 2 / 3.0);
+	}
+
+	/** The part of a burn that is done before the target dies, for this many seconds to kill it. What is left then is lost. */
+	private static double burnt(double fight)
+	{
+		return fight > BURN_SECONDS ? 1 - BURN_SECONDS / 2 / fight : fight / BURN_SECONDS / 2;
 	}
 
 	/** The part of a burn that gets through here. It counts as ranged damage, whatever the weapon is. */

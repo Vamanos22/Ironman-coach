@@ -99,6 +99,7 @@ public class IronmanCoachPlugin extends Plugin
 	private static final String KEY_WEEK = "week";
 	private static final String KEY_POTIONS = "potions";
 	private static final String KEY_GROUP = "groupStorage";
+	private static final String FEAST = "RECIPE_FOR_DISASTER";
 	private static final String KEY_GROUP_GEAR = "groupGear";
 	private static final String KEY_STORE = "store";
 	private static final String BANK_TAG = "_ironmancoach_";
@@ -939,6 +940,7 @@ public class IronmanCoachPlugin extends Plugin
 				equip.questName = data.quests.get(quest).name;
 			}
 		});
+		equip.price = itemManager.getItemPrice(id);
 		equip.twoHanded = bonuses.isTwoHanded();
 		equip.stab = bonuses.getAstab();
 		equip.slash = bonuses.getAslash();
@@ -1080,6 +1082,11 @@ public class IronmanCoachPlugin extends Plugin
 			}
 		});
 		state.finishedQuests.addAll(finishedQuests);
+		if (finishedQuests.contains(FEAST))
+		{
+			// In case the game does not say it of the parts.
+			state.finishedQuests.addAll(data.quests.get(FEAST).quests);
+		}
 		state.startedQuests.addAll(startedQuests);
 		state.questPoints = client.getVarpValue(VarPlayerID.QP);
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.INV)));

@@ -650,6 +650,45 @@
    "CRAFTING": 5000
   }
  },
+ "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST": {
+  "name": "Recipe for Disaster: Another Cook's Quest",
+  "wiki": "Recipe for Disaster/Another Cook's Quest",
+  "hours": 0.25,
+  "skills": {
+   "COOKING": 10
+  },
+  "quests": [
+   "COOKS_ASSISTANT"
+  ],
+  "tip": "Opens the Culinaromancer's Chest, which sells better gloves after every part of the quest.",
+  "make": [
+   {
+    "items": [
+     1909
+    ],
+    "text": "Buy a greenman's ale at the Dragon Inn in Yanille."
+   },
+   {
+    "items": [
+     2518
+    ],
+    "text": "Buy a rotten tomato at Pelters' Veg Stall in Yanille."
+   },
+   {
+    "items": [
+     2084,
+     9514
+    ],
+    "text": "Get a fruit blast from Haig Halen in the Varrock Museum, for the certificate of The Dig Site, or mix one in the Grand Tree."
+   },
+   {
+    "items": [
+     221
+    ],
+    "text": "Buy an eye of newt from Betty in Port Sarim."
+   }
+  ]
+ },
  "GOBLIN_DIPLOMACY": {
   "name": "Goblin Diplomacy",
   "hours": 0.25,
@@ -695,6 +734,50 @@
     ],
     "text": "Pickpocket H.A.M. members until you have two full sets of robes.",
     "count": 2
+   }
+  ]
+ },
+ "RECIPE_FOR_DISASTER__WARTFACE__BENTNOZE": {
+  "name": "Recipe for Disaster: Goblin generals",
+  "wiki": "Recipe for Disaster/Freeing the Goblin generals",
+  "hours": 0.25,
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+   "GOBLIN_DIPLOMACY"
+  ],
+  "xp": {
+   "COOKING": 1000,
+   "FARMING": 1000,
+   "CRAFTING": 1000
+  },
+  "make": [
+   {
+    "items": [
+     2108
+    ],
+    "text": "Buy an orange in the Grand Tree."
+   },
+   {
+    "items": [
+     2007,
+     2169
+    ],
+    "text": "Buy gnome spice in the Grand Tree, or spice in the Culinaromancer's Chest."
+   },
+   {
+    "items": [
+     1767,
+     1771,
+     1773,
+     4622
+    ],
+    "text": "Bring a blue, green, purple or black dye. A purple one lies on the Khazard Battlefield, east of the spirit tree."
+   },
+   {
+    "items": [
+     973
+    ],
+    "text": "Buy charcoal in Jiminua's Jungle Store on Karamja."
    }
   ]
  },
@@ -845,6 +928,29 @@
    "FISHING": 2437
   }
  },
+ "RECIPE_FOR_DISASTER__MOUNTAIN_DWARF": {
+  "name": "Recipe for Disaster: Mountain Dwarf",
+  "wiki": "Recipe for Disaster/Freeing the Mountain Dwarf",
+  "hours": 0.25,
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+   "FISHING_CONTEST"
+  ],
+  "xp": {
+   "COOKING": 1000,
+   "SLAYER": 1000
+  },
+  "tip": "Bring 320 coins, and ice gloves or Telekinetic Grab for the hot cake. Milk, flour, eggs and a cake tin are for sale in the Culinaromancer's Chest.",
+  "make": [
+   {
+    "items": [
+     1905
+    ],
+    "text": "Buy 4 Asgarnian ales at the Rising Sun in Falador.",
+    "count": 4
+   }
+  ]
+ },
  "THE_RIBBITING_TALE_OF_A_LILY_PAD_LABOUR_DISPUTE": {
   "name": "The Ribbiting Tale of a Lily Pad Labour Dispute",
   "hours": 0.25,
@@ -901,6 +1007,29 @@
      24
     ],
     "text": "Take rat poison from the basement of the Clock Tower. You do not have to make it."
+   }
+  ]
+ },
+ "RECIPE_FOR_DISASTER__EVIL_DAVE": {
+  "name": "Recipe for Disaster: Evil Dave",
+  "wiki": "Recipe for Disaster/Freeing Evil Dave",
+  "hours": 0.75,
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+   "GERTRUDES_CAT",
+   "SHADOW_OF_THE_STORM"
+  ],
+  "xp": {
+   "COOKING": 7000
+  },
+  "tip": "Bring a grown cat, but not an overgrown one. The kitten from Gertrude's Cat has to grow up first.",
+  "make": [
+   {
+    "items": [
+     2003
+    ],
+    "text": "Buy 9 bowls of stew at The Cloak and Stagger in Shayzien.",
+    "count": 9
    }
   ]
  },
@@ -1846,6 +1975,52 @@
    }
   ]
  },
+ "RECIPE_FOR_DISASTER__PIRATE_PETE": {
+  "name": "Recipe for Disaster: Pirate Pete",
+  "wiki": "Recipe for Disaster/Freeing Pirate Pete",
+  "hours": 0.5,
+  "skills": {
+   "COOKING": 31
+  },
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST"
+  ],
+  "combat": 30,
+  "xp": {
+   "COOKING": 1000,
+   "CRAFTING": 1000,
+   "FISHING": 1000,
+   "SMITHING": 1000
+  },
+  "make": [
+   {
+    "items": [
+     6667
+    ],
+    "text": "Blow a fishbowl from molten glass. Rum Deal gives one too.",
+    "skills": {
+     "CRAFTING": 42
+    }
+   },
+   {
+    "items": [
+     1794
+    ],
+    "text": "Smith 3 bronze wires at an anvil.",
+    "count": 3,
+    "skills": {
+     "SMITHING": 4
+    }
+   },
+   {
+    "items": [
+     341
+    ],
+    "text": "Buy 3 raw cod from Frankie in Port Piscarilius.",
+    "count": 3
+   }
+  ]
+ },
  "A_SHELL_OF_A_FRIEND": {
   "name": "A Shell of a Friend",
   "hours": 0.25,
@@ -1923,6 +2098,71 @@
    "COOKING": 8000
   }
  },
+ "RECIPE_FOR_DISASTER__LUMBRIDGE_GUIDE": {
+  "name": "Recipe for Disaster: Lumbridge Guide",
+  "wiki": "Recipe for Disaster/Freeing the Lumbridge Guide",
+  "hours": 0.25,
+  "skills": {
+   "COOKING": 40
+  },
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+   "BIG_CHOMPY_BIRD_HUNTING",
+   "BIOHAZARD",
+   "DEMON_SLAYER",
+   "MURDER_MYSTERY",
+   "NATURE_SPIRIT",
+   "WITCHS_HOUSE"
+  ],
+  "xp": {
+   "COOKING": 2500,
+   "MAGIC": 2500
+  },
+  "tip": "Milk, flour, eggs and a cake tin are for sale in the Culinaromancer's Chest."
+ },
+ "RECIPE_FOR_DISASTER__SKRACH_UGLOGWEE": {
+  "name": "Recipe for Disaster: Skrach Uglogwee",
+  "wiki": "Recipe for Disaster/Freeing Skrach Uglogwee",
+  "hours": 0.5,
+  "skills": {
+   "COOKING": 41,
+   "FIREMAKING": 20
+  },
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+   "BIG_CHOMPY_BIRD_HUNTING"
+  ],
+  "xp": {
+   "WOODCUTTING": 1500,
+   "COOKING": 1500,
+   "CRAFTING": 1500,
+   "RANGED": 1500
+  },
+  "make": [
+   {
+    "items": [
+     7225
+    ],
+    "text": "Smith an iron spit at an anvil.",
+    "skills": {
+     "SMITHING": 17
+    }
+   },
+   {
+    "items": [
+     2883,
+     4827
+    ],
+    "text": "Bring your ogre bow and ogre arrows. Rantz sells the bow."
+   },
+   {
+    "items": [
+     2876
+    ],
+    "text": "Kill a few chompy birds for raw chompy. It can burn."
+   }
+  ]
+ },
  "HAUNTED_MINE": {
   "name": "Haunted Mine",
   "hours": 0.75,
@@ -1964,7 +2204,8 @@
     ],
     "text": "Get a gold bar. Below 40 Smithing you can steal one from the crafting stall in Keldagrim, with 5 Thieving."
    }
-  ]
+  ],
+  "tip": "Make the gorilla, ninja and zombie greegrees for Recipe for Disaster on the same trip."
  },
  "OLAFS_QUEST": {
   "name": "Olaf's Quest",
@@ -2572,6 +2813,53 @@
    }
   ]
  },
+ "RECIPE_FOR_DISASTER__SIR_AMIK_VARZE": {
+  "name": "Recipe for Disaster: Sir Amik Varze",
+  "wiki": "Recipe for Disaster/Freeing Sir Amik Varze",
+  "hours": 1.5,
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+   "FAMILY_CREST",
+   "HEROES_QUEST",
+   "SHILO_VILLAGE",
+   "UNDERGROUND_PASS",
+   "WATERFALL_QUEST",
+   "DRAGON_SLAYER_I"
+  ],
+  "points": 107,
+  "combat": 70,
+  "xp": {
+   "COOKING": 4000,
+   "HITPOINTS": 4000
+  },
+  "tip": "You have to start Legends' Quest for the Kharazi Jungle, and kill the Evil Chicken and a black dragon.",
+  "make": [
+   {
+    "items": [
+     7465
+    ],
+    "text": "Pick a vanilla pod in the south-west of the Kharazi Jungle."
+   },
+   {
+    "items": [
+     7468
+    ],
+    "text": "Grind sweetcorn in a windmill. It grows in the fields south of Civitas illa Fortis."
+   },
+   {
+    "items": [
+     771
+    ],
+    "text": "Cut a dramen branch under Entrana."
+   },
+   {
+    "items": [
+     2130
+    ],
+    "text": "Buy a pot of cream in the Culinaromancer's Chest."
+   }
+  ]
+ },
  "CURSE_OF_THE_EMPTY_LORD": {
   "name": "Curse of the Empty Lord",
   "hours": 1.5,
@@ -2715,6 +3003,46 @@
    "HUNTER": 5000,
    "FISHING": 5000
   }
+ },
+ "RECIPE_FOR_DISASTER__KING_AWOWOGEI": {
+  "name": "Recipe for Disaster: King Awowogei",
+  "wiki": "Recipe for Disaster/Freeing King Awowogei",
+  "hours": 1,
+  "skills": {
+   "COOKING": 70,
+   "AGILITY": 48
+  },
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+   "MONKEY_MADNESS_I"
+  ],
+  "combat": 60,
+  "xp": {
+   "COOKING": 10000,
+   "AGILITY": 10000
+  },
+  "make": [
+   {
+    "items": [
+     4026
+    ],
+    "text": "Get a gorilla greegree: bring the bones of a monkey guard and a monkey talisman to Zooknock."
+   },
+   {
+    "items": [
+     4024,
+     4025
+    ],
+    "text": "Get a ninja greegree: bring the bones of a monkey archer and a monkey talisman to Zooknock."
+   },
+   {
+    "items": [
+     4029,
+     4030
+    ],
+    "text": "Get a zombie greegree: bring the bones of a zombie monkey and a monkey talisman to Zooknock."
+   }
+  ]
  },
  "REGICIDE": {
   "name": "Regicide",
@@ -2934,6 +3262,35 @@
      4436
     ],
     "text": "Make a pot lid on a potter's wheel."
+   }
+  ]
+ },
+ "RECIPE_FOR_DISASTER": {
+  "name": "Recipe for Disaster",
+  "hours": 1,
+  "quests": [
+   "RECIPE_FOR_DISASTER__ANOTHER_COOKS_QUEST",
+   "RECIPE_FOR_DISASTER__WARTFACE__BENTNOZE",
+   "RECIPE_FOR_DISASTER__MOUNTAIN_DWARF",
+   "RECIPE_FOR_DISASTER__EVIL_DAVE",
+   "RECIPE_FOR_DISASTER__PIRATE_PETE",
+   "RECIPE_FOR_DISASTER__LUMBRIDGE_GUIDE",
+   "RECIPE_FOR_DISASTER__SKRACH_UGLOGWEE",
+   "RECIPE_FOR_DISASTER__SIR_AMIK_VARZE",
+   "RECIPE_FOR_DISASTER__KING_AWOWOGEI",
+   "DESERT_TREASURE_I",
+   "HORROR_FROM_THE_DEEP"
+  ],
+  "points": 175,
+  "combat": 70,
+  "tip": "The part that is left is the fight with the Culinaromancer. Prayer does not work there. Bring fire spells for Karamel, and spells of all four elements and a ranged weapon for the Gelatinnoth Mother.",
+  "make": [
+   {
+    "items": [
+     1580,
+     27031
+    ],
+    "text": "Get ice gloves from the Ice Queen, under White Wolf Mountain."
    }
   ]
  },
@@ -3531,39 +3888,6 @@
    "HERBLORE": 75000,
    "HUNTER": 50000
   }
- },
- "RECIPE_FOR_DISASTER": {
-  "name": "Recipe for Disaster",
-  "hours": 6,
-  "skills": {
-   "COOKING": 70,
-   "CRAFTING": 42,
-   "AGILITY": 48,
-   "FIREMAKING": 20
-  },
-  "quests": [
-   "COOKS_ASSISTANT",
-   "FISHING_CONTEST",
-   "GOBLIN_DIPLOMACY",
-   "BIG_CHOMPY_BIRD_HUNTING",
-   "BIOHAZARD",
-   "DEMON_SLAYER",
-   "MURDER_MYSTERY",
-   "NATURE_SPIRIT",
-   "WITCHS_HOUSE",
-   "GERTRUDES_CAT",
-   "SHADOW_OF_THE_STORM",
-   "MONKEY_MADNESS_I",
-   "FAMILY_CREST",
-   "HEROES_QUEST",
-   "SHILO_VILLAGE",
-   "UNDERGROUND_PASS",
-   "WATERFALL_QUEST",
-   "DESERT_TREASURE_I",
-   "HORROR_FROM_THE_DEEP"
-  ],
-  "points": 175,
-  "combat": 70
  },
  "HOPESPEARS_WILL": {
   "name": "Hopespear's Will",

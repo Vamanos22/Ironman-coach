@@ -74,6 +74,8 @@ class CoachData
 		/** Experience it gives, the most first. */
 		Map<String, Integer> xp;
 		String tip;
+		/** Its page on the wiki, when that is not called the same. */
+		String wiki;
 		/** For what takes the player into the Wilderness, otherwise null. */
 		Death death;
 		/** What others buy for it, but an ironman has to make, gather or get from an NPC. */
@@ -423,6 +425,8 @@ class CoachData
 		String text;
 		/** True when this is the style of the guides, also when another one does more damage. */
 		boolean main;
+		/** Weapons without which another style is the better choice, as an expression, or null. */
+		String only;
 		/** True when it can be done, but another style is the better idea. */
 		boolean avoid;
 		/** True when it cannot be done at all. */
@@ -444,6 +448,8 @@ class CoachData
 		List<Integer> items;
 		/** Unlock that lifts the rule, or 0. */
 		int unlessVarbit;
+		/** What to say to who does not have it, or null. */
+		String text;
 	}
 
 	static class Task
@@ -521,6 +527,8 @@ class CoachData
 		Sum sum;
 		int questPoints;
 		List<String> quests;
+		/** How many parts of Recipe for Disaster have to be done, whichever those are. */
+		int dishes;
 		/** Quests that only have to be started. */
 		List<String> started;
 		List<String> needs;

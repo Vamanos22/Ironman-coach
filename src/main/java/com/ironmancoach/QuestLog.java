@@ -13,6 +13,8 @@ import java.util.stream.Collectors;
 /** Knows what every quest needs, so that only quests the account is ready for are suggested. */
 class QuestLog
 {
+	private static final String DISH = "RECIPE_FOR_DISASTER__";
+
 	private final Map<String, CoachData.QuestInfo> quests;
 	private final PlayerState state;
 
@@ -167,6 +169,20 @@ class QuestLog
 		xp.forEach((skill, amount) -> parts.add(String.format(Locale.ENGLISH, "%,d %s", amount, Advisor.skillName(skill))));
 		final int more = parts.size() - 3;
 		return "Gives " + String.join(", ", parts.subList(0, Math.min(3, parts.size()))) + " XP" + (more > 0 ? " and more" : "") + ".";
+	}
+
+	/** The page on the wiki. */
+	String wiki(String quest)
+	{
+		return info(quest).wiki == null ? name(quest) : info(quest).wiki;
+	}
+
+	/** The parts of Recipe for Disaster to do for this many in total, in the usual order. */
+	List<String> dishes(int needed)
+	{
+		final List<String> parts = quests.keySet().stream().filter(quest -> quest.startsWith(DISH)).collect(Collectors.toList());
+		final long done = parts.stream().filter(this::finished).count();
+		return parts.stream().filter(quest -> !finished(quest)).limit(Math.max(0, needed - done)).collect(Collectors.toList());
 	}
 
 	String name(String quest)

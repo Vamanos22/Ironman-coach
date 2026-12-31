@@ -478,6 +478,7 @@ class Advisor
 
 		final Map<String, Integer> skills = new LinkedHashMap<>(orEmpty(goal.skills));
 		final List<String> quests = new ArrayList<>(orEmpty(goal.quests));
+		quests.addAll(work.log.dishes(goal.dishes));
 		if (source != null)
 		{
 			orEmpty(source.skills).forEach((skill, level) -> skills.merge(skill, level, Math::max));
@@ -1476,6 +1477,7 @@ class Advisor
 		final CoachData.Source source = sources.get(goal.source);
 		final QuestLog log = new QuestLog(data, state);
 		final Set<String> quests = new LinkedHashSet<>(orEmpty(goal.quests));
+		quests.addAll(log.dishes(goal.dishes));
 		orEmpty(goal.started).stream().filter(quest -> !log.isStarted(quest)).forEach(quest -> quests.addAll(log.before(quest)));
 		if (source != null)
 		{
@@ -1495,7 +1497,7 @@ class Advisor
 		s.type = Suggestion.Type.LOCKED;
 		s.key = "quest:" + quest;
 		s.title = work.log.name(quest);
-		s.wiki = s.title;
+		s.wiki = work.log.wiki(quest);
 		s.where = "Follow the steps with the Quest Helper plugin.";
 		s.why = work.log.rewards(quest);
 		s.missing.addAll(work.log.missing(quest));
@@ -1518,7 +1520,7 @@ class Advisor
 		s.bring.addAll(work.log.bring(quest));
 		s.reason = demand == null ? "Next in the quest order for ironmen." : "For: " + demand.start() + ".";
 		addRisk(work.log.info(quest).death, work.state, s);
-		s.wiki = name;
+		s.wiki = work.log.wiki(quest);
 		s.hours = work.log.info(quest).hours;
 		s.score = score(Math.max(pathValue, demand == null ? 0 : demand.value), s.hours);
 		putFirst(s, demand == null ? OTHER : demand.rank, work.state);

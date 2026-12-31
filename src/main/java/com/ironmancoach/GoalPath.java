@@ -104,7 +104,7 @@ class GoalPath
 		log = new QuestLog(data, state);
 		name = advisor.name(key);
 		end = new Step(key.startsWith("skill:") ? "Level 99" : name);
-		end.wiki = name;
+		end.wiki = key.startsWith("quest:") ? log.wiki(key.substring(6)) : name;
 		done = advisor.isReached(key, state);
 		final String id = key.substring(key.indexOf(':') + 1);
 		if (key.startsWith("skill:"))
@@ -320,7 +320,7 @@ class GoalPath
 			.sorted(Comparator.comparing((String quest) -> !log.ready(quest)).thenComparingInt(order::indexOf)).forEach(quest ->
 			{
 				final Step step = new Step(log.name(quest));
-				step.wiki = step.name;
+				step.wiki = log.wiki(quest);
 				step.hours = log.info(quest).hours;
 				ask(step, log.skills(quest));
 				askCombat(step, log.info(quest).combat, true);

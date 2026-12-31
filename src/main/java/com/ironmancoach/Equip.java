@@ -42,6 +42,8 @@ class Equip
 	double magicDamage;
 	int prayer;
 	int speed;
+	/** What it costs on the Grand Exchange, 0 when it is not sold there. */
+	long price;
 	/** All defence bonuses together. */
 	int defence;
 	/** The defence bonus against every style, by its name. */

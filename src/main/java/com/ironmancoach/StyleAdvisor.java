@@ -1,7 +1,10 @@
 package com.ironmancoach;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
 
 /** Compares melee, ranged and magic at one boss, each with the best the player owns for it. */
 class StyleAdvisor
@@ -9,6 +12,7 @@ class StyleAdvisor
 	/** From this share of the best damage a style is as good a choice. */
 	private static final double CLOSE = 0.9;
 	private static final double SLOW = 0.6;
+	private static final String SLAYER = "Slayer";
 	/** The style of the guides comes first when it does at least this share of the best damage. */
 	private static final double MAIN = 0.5;
 
@@ -47,7 +51,6 @@ class StyleAdvisor
 	static List<Option> compare(PlayerState state, CoachData.Source source)
 	{
 		final List<Option> options = new ArrayList<>();
-		Option best = null;
 		for (GearAdvisor.Choice choice : GearAdvisor.Choice.values())
 		{
 			if (choice == GearAdvisor.Choice.BARRAGE && source.target.barrage == null)
@@ -69,17 +72,25 @@ class StyleAdvisor
 				// Hits several targets, so it is not compared with the others.
 				option.verdict = Verdict.GROUP;
 			}
-			if (option.verdict == null && (best == null || option.dps > best.dps))
-			{
-				best = option;
-			}
 			options.add(option);
 		}
+		final Option best = Stream.of(true, false).map(strict -> options.stream().filter(option -> option.verdict == null && (!strict || suits(source, option)))
+			.max(Comparator.comparingDouble(option -> option.dps))).filter(Optional::isPresent).map(Optional::get).findFirst().orElse(null);
 		final Option main = main(source, options, best);
 		if (main != null)
 		{
 			main.verdict = Verdict.BEST;
 			options.stream().filter(option -> option.verdict == null && option.dps > main.dps).forEach(option -> option.verdict = Verdict.HARDER);
+		}
+		else if (best != null && SLAYER.equals(source.group) && source.target.choices.values().stream().noneMatch(choice -> choice.main))
+		{
+			// On a long task melee is the better choice when it is nearly as fast: it costs no ammo, charges or runes.
+			options.stream().filter(option -> option.verdict == null && option != best && option.choice == GearAdvisor.Choice.MELEE && option.dps >= best.dps * CLOSE).findFirst()
+				.ifPresent(melee ->
+				{
+					melee.verdict = Verdict.BEST;
+					best.verdict = Verdict.GOOD;
+				});
 		}
 		for (Option option : options)
 		{
@@ -94,6 +105,13 @@ class StyleAdvisor
 			}
 		}
 		return options;
+	}
+
+	/** False for a style that is only good here with a weapon that the player does not have. */
+	private static boolean suits(CoachData.Source source, Option option)
+	{
+		final CoachData.Choice notes = source.target.choices.get(option.choice.name());
+		return notes == null || notes.only == null || option.setup.worn[Equip.WEAPON].matches(notes.only);
 	}
 
 	/** The style that the guides use here while another one does more damage, or null when there is nothing special. */

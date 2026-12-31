@@ -133,7 +133,8 @@
       22951,
       21643
      ],
-     "unlessVarbit": 7928
+     "unlessVarbit": 7928,
+     "text": "You still need boots of stone for the hot floor. Slayer masters sell them."
     },
     "hp": 1100,
     "floor": 0,
@@ -145,7 +146,8 @@
       "text": "Strong with a dragon hunter lance, but luring it over the vents is harder."
      },
      "RANGED": {
-      "text": "Its lowest defence, and luring it over the vents is easier."
+      "text": "Its lowest defence, and luring it over the vents is easier.",
+      "main": true
      },
      "MAGIC": {
       "text": "Its high Magic level makes spells miss a lot.",
@@ -474,7 +476,75 @@
      }
     },
     "element": "air",
-    "severity": 20
+    "severity": 20,
+    "mustWear": {
+     "slot": 0,
+     "items": [
+      11864,
+      11865,
+      19639,
+      19641,
+      19643,
+      19645,
+      19647,
+      19649,
+      21264,
+      21266,
+      21888,
+      21890,
+      23073,
+      23075,
+      24370,
+      24444,
+      25177,
+      25179,
+      25181,
+      25183,
+      25185,
+      25187,
+      25189,
+      25191,
+      25898,
+      25900,
+      25902,
+      25904,
+      25906,
+      25908,
+      25910,
+      25912,
+      25914,
+      26674,
+      26675,
+      26676,
+      26677,
+      26678,
+      26679,
+      26680,
+      26681,
+      26682,
+      26683,
+      26684,
+      29816,
+      29818,
+      29820,
+      29822,
+      33066,
+      33068,
+      33070,
+      33072,
+      33338,
+      33340,
+      33439,
+      33441,
+      33443,
+      33445,
+      33447,
+      33449,
+      4164,
+      1506
+     ],
+     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet."
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -540,6 +610,16 @@
     "attacks": {
      "magic": 5696,
      "slash": 6016
+    },
+    "mustWear": {
+     "slot": 10,
+     "items": [
+      23037,
+      22951,
+      21643
+     ],
+     "unlessVarbit": 7928,
+     "text": "You still need boots of stone for the hot floor. Slayer masters sell them."
     }
    },
    "tasks": [
@@ -601,7 +681,75 @@
     "element": "air",
     "severity": 30,
     "note": "Wear a slayer helmet or facemask.",
-    "barrage": "In the Smoke Devil Dungeon. A cannon in the middle helps to lure them."
+    "barrage": "In the Smoke Devil Dungeon. A cannon in the middle helps to lure them.",
+    "mustWear": {
+     "slot": 0,
+     "items": [
+      11864,
+      11865,
+      19639,
+      19641,
+      19643,
+      19645,
+      19647,
+      19649,
+      21264,
+      21266,
+      21888,
+      21890,
+      23073,
+      23075,
+      24370,
+      24444,
+      25177,
+      25179,
+      25181,
+      25183,
+      25185,
+      25187,
+      25189,
+      25191,
+      25898,
+      25900,
+      25902,
+      25904,
+      25906,
+      25908,
+      25910,
+      25912,
+      25914,
+      26674,
+      26675,
+      26676,
+      26677,
+      26678,
+      26679,
+      26680,
+      26681,
+      26682,
+      26683,
+      26684,
+      29816,
+      29818,
+      29820,
+      29822,
+      33066,
+      33068,
+      33070,
+      33072,
+      33338,
+      33340,
+      33439,
+      33441,
+      33443,
+      33445,
+      33447,
+      33449,
+      4164,
+      1506
+     ],
+     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet."
+    }
    },
    "tasks": [
     "smoke devil"
@@ -689,7 +837,8 @@
       "text": "Weakest to crush."
      },
      "RANGED": {
-      "text": "Mostly for the twisted bow."
+      "text": "Mostly for the twisted bow.",
+      "only": "twisted bow.*"
      },
      "MAGIC": {
       "text": "High magic defence, and in robes you take more damage.",
@@ -1061,7 +1210,8 @@
       "text": "Works well with stab, but ranged is easier to dodge with."
      },
      "RANGED": {
-      "text": "Recommended: it leaves you room to dodge."
+      "text": "Recommended: it leaves you room to dodge.",
+      "main": true
      },
      "MAGIC": {
       "text": "It has good magic defence.",
@@ -1740,7 +1890,8 @@
       "text": "Good alone: with a fast bow you can dodge his damage. Takes practice."
      },
      "MAGIC": {
-      "text": "Very strong with Tumeken's shadow, a lot weaker with lower staves."
+      "text": "Very strong with Tumeken's shadow, a lot weaker with lower staves.",
+      "only": "tumeken's shadow.*"
      }
     },
     "element": "earth",
@@ -1813,7 +1964,8 @@
       "avoid": true
      },
      "MAGIC": {
-      "text": "Only with Tumeken's shadow and very good robes."
+      "text": "Only with Tumeken's shadow and very good robes.",
+      "only": "tumeken's shadow.*"
      }
     },
     "note": "Wear a Saradomin item to stay safe from the minions.",
@@ -2341,7 +2493,8 @@
     "auguryVarbit": 5452,
     "choices": {
      "MAGIC": {
-      "text": "The usual style, from a distance."
+      "text": "The usual style, from a distance.",
+      "main": true
      }
     },
     "wilderness": true,
@@ -2494,7 +2647,8 @@
       4156,
       24266,
       24265
-     ]
+     ],
+     "text": "You still need a mirror shield here. Slayer masters sell it."
     },
     "attacks": {
      "slash": 12480,
@@ -4125,7 +4279,8 @@
       "text": "The main style."
      },
      "MAGIC": {
-      "text": "Only competes with Tumeken's shadow and good robes."
+      "text": "Only competes with Tumeken's shadow and good robes.",
+      "only": "tumeken's shadow.*"
      }
     },
     "attacks": {
@@ -23769,7 +23924,8 @@
       "text": "The usual style."
      },
      "MAGIC": {
-      "text": "Only strong with Tumeken's shadow."
+      "text": "Only strong with Tumeken's shadow.",
+      "only": "tumeken's shadow.*"
      }
     },
     "element": "air",
@@ -24942,6 +25098,13 @@
     "note": "Wear 40 kg or more against the knockback, and a Tortugan shield.",
     "attacks": {
      "ranged": 13356
+    },
+    "mustWear": {
+     "slot": 1,
+     "items": [
+      31398
+     ],
+     "text": "You still need a Tortugan shield here. Elder Blunn of the Tortugans sells it."
     }
    },
    "tasks": [
@@ -25139,7 +25302,8 @@
       "avoid": true
      },
      "MAGIC": {
-      "text": "Works, mostly with an Accursed sceptre."
+      "text": "Works, mostly with an Accursed sceptre.",
+      "only": "(accursed sceptre|thammaron's sceptre|tumeken's shadow).*"
      }
     },
     "wilderness": true,
@@ -25235,7 +25399,8 @@
       "avoid": true
      },
      "MAGIC": {
-      "text": "Works, mostly with an Accursed sceptre."
+      "text": "Works, mostly with an Accursed sceptre.",
+      "only": "(accursed sceptre|thammaron's sceptre|tumeken's shadow).*"
      }
     },
     "element": "fire",
@@ -25705,7 +25870,8 @@
     "auguryVarbit": 5452,
     "choices": {
      "RANGED": {
-      "text": "The usual style."
+      "text": "The usual style.",
+      "main": true
      },
      "MELEE": {
       "text": "Works with a strong weapon."
@@ -28135,7 +28301,75 @@
     "element": "air",
     "severity": 35,
     "note": "Wear a slayer helmet or facemask.",
-    "barrage": "In the Catacombs of Kourend, or the quieter Smoke Dungeon on task. Lure them together first."
+    "barrage": "In the Catacombs of Kourend, or the quieter Smoke Dungeon on task. Lure them together first.",
+    "mustWear": {
+     "slot": 0,
+     "items": [
+      11864,
+      11865,
+      19639,
+      19641,
+      19643,
+      19645,
+      19647,
+      19649,
+      21264,
+      21266,
+      21888,
+      21890,
+      23073,
+      23075,
+      24370,
+      24444,
+      25177,
+      25179,
+      25181,
+      25183,
+      25185,
+      25187,
+      25189,
+      25191,
+      25898,
+      25900,
+      25902,
+      25904,
+      25906,
+      25908,
+      25910,
+      25912,
+      25914,
+      26674,
+      26675,
+      26676,
+      26677,
+      26678,
+      26679,
+      26680,
+      26681,
+      26682,
+      26683,
+      26684,
+      29816,
+      29818,
+      29820,
+      29822,
+      33066,
+      33068,
+      33070,
+      33072,
+      33338,
+      33340,
+      33439,
+      33441,
+      33443,
+      33445,
+      33447,
+      33449,
+      4164,
+      1506
+     ],
+     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet."
+    }
    },
    "tasks": [
     "dust devil"
@@ -28676,6 +28910,73 @@
     "note": "Wear a slayer helmet or nose peg.",
     "attacks": {
      "magic": 7296
+    },
+    "mustWear": {
+     "slot": 0,
+     "items": [
+      11864,
+      11865,
+      19639,
+      19641,
+      19643,
+      19645,
+      19647,
+      19649,
+      21264,
+      21266,
+      21888,
+      21890,
+      23073,
+      23075,
+      24370,
+      24444,
+      25177,
+      25179,
+      25181,
+      25183,
+      25185,
+      25187,
+      25189,
+      25191,
+      25898,
+      25900,
+      25902,
+      25904,
+      25906,
+      25908,
+      25910,
+      25912,
+      25914,
+      26674,
+      26675,
+      26676,
+      26677,
+      26678,
+      26679,
+      26680,
+      26681,
+      26682,
+      26683,
+      26684,
+      29816,
+      29818,
+      29820,
+      29822,
+      33066,
+      33068,
+      33070,
+      33072,
+      33338,
+      33340,
+      33439,
+      33441,
+      33443,
+      33445,
+      33447,
+      33449,
+      4168
+     ],
+     "text": "You still need a nose peg here. Slayer masters sell it, and it is part of a slayer helmet."
     }
    },
    "tasks": [
@@ -28744,6 +29045,73 @@
     "note": "Wear a slayer helmet or nose peg.",
     "attacks": {
      "magic": 13696
+    },
+    "mustWear": {
+     "slot": 0,
+     "items": [
+      11864,
+      11865,
+      19639,
+      19641,
+      19643,
+      19645,
+      19647,
+      19649,
+      21264,
+      21266,
+      21888,
+      21890,
+      23073,
+      23075,
+      24370,
+      24444,
+      25177,
+      25179,
+      25181,
+      25183,
+      25185,
+      25187,
+      25189,
+      25191,
+      25898,
+      25900,
+      25902,
+      25904,
+      25906,
+      25908,
+      25910,
+      25912,
+      25914,
+      26674,
+      26675,
+      26676,
+      26677,
+      26678,
+      26679,
+      26680,
+      26681,
+      26682,
+      26683,
+      26684,
+      29816,
+      29818,
+      29820,
+      29822,
+      33066,
+      33068,
+      33070,
+      33072,
+      33338,
+      33340,
+      33439,
+      33441,
+      33443,
+      33445,
+      33447,
+      33449,
+      4168
+     ],
+     "text": "You still need a nose peg here. Slayer masters sell it, and it is part of a slayer helmet."
     }
    },
    "tasks": [
@@ -29105,6 +29473,16 @@
     "attacks": {
      "magic": 14016,
      "ranged": 14016
+    },
+    "mustWear": {
+     "slot": 10,
+     "items": [
+      23037,
+      22951,
+      21643
+     ],
+     "unlessVarbit": 7928,
+     "text": "You still need boots of stone for the hot floor. Slayer masters sell them."
     }
    },
    "tasks": [
@@ -29175,6 +29553,16 @@
     "note": "Without the elite Kourend diary you need boots of stone, brimstone or granite here.",
     "attacks": {
      "ranged": 15496
+    },
+    "mustWear": {
+     "slot": 10,
+     "items": [
+      23037,
+      22951,
+      21643
+     ],
+     "unlessVarbit": 7928,
+     "text": "You still need boots of stone for the hot floor. Slayer masters sell them."
     }
    },
    "tasks": [
@@ -30124,7 +30512,8 @@
       22003,
       2890,
       9731
-     ]
+     ],
+     "text": "You still need a shield against their icy breath. The elemental shield of Elemental Workshop I is the easiest."
     },
     "attacks": {
      "ranged": 8256,
@@ -30205,7 +30594,8 @@
       22003,
       2890,
       9731
-     ]
+     ],
+     "text": "You still need a shield against their icy breath. The elemental shield of Elemental Workshop I is the easiest."
     }
    },
    "tasks": [
@@ -30581,7 +30971,14 @@
     },
     "element": "fire",
     "severity": 30,
-    "note": "Wear a witchwood icon and bring a light."
+    "note": "Wear a witchwood icon and bring a light.",
+    "mustWear": {
+     "slot": 2,
+     "items": [
+      8923
+     ],
+     "text": "You still need a witchwood icon here. Slayer masters sell it."
+    }
    },
    "tasks": [
     "cave horror"
@@ -32163,7 +32560,8 @@
       "text": "Good with a Scorching bow, that also does phase 1."
      },
      "MAGIC": {
-      "text": "Only with Tumeken's shadow. Bring Shadow spells for the stun."
+      "text": "Only with Tumeken's shadow. Bring Shadow spells for the stun.",
+      "only": "tumeken's shadow.*"
      }
     },
     "note": "This is for phase 2 and 3. In phase 1, stun him with a Shadow spell and destroy the four respiratory systems: any demonbane weapon breaks them in one hit."
@@ -32253,13 +32651,15 @@
     "auguryVarbit": 5452,
     "choices": {
      "MELEE": {
-      "text": "Only needed in the second phase. Weakest to crush."
+      "text": "Only needed in the second phase. Weakest to crush.",
+      "avoid": true
      },
      "RANGED": {
       "text": "Heavy ranged works: use a crossbow."
      },
      "MAGIC": {
-      "text": "The guide prefers fire spells: he is very weak to them."
+      "text": "The guide prefers fire spells: he is very weak to them.",
+      "main": true
      }
     },
     "element": "fire",
@@ -32878,7 +33278,74 @@
     "choices": {},
     "element": "air",
     "severity": 25,
-    "note": "Wear earmuffs or a slayer helmet."
+    "note": "Wear earmuffs or a slayer helmet.",
+    "mustWear": {
+     "slot": 0,
+     "items": [
+      11864,
+      11865,
+      19639,
+      19641,
+      19643,
+      19645,
+      19647,
+      19649,
+      21264,
+      21266,
+      21888,
+      21890,
+      23073,
+      23075,
+      24370,
+      24444,
+      25177,
+      25179,
+      25181,
+      25183,
+      25185,
+      25187,
+      25189,
+      25191,
+      25898,
+      25900,
+      25902,
+      25904,
+      25906,
+      25908,
+      25910,
+      25912,
+      25914,
+      26674,
+      26675,
+      26676,
+      26677,
+      26678,
+      26679,
+      26680,
+      26681,
+      26682,
+      26683,
+      26684,
+      29816,
+      29818,
+      29820,
+      29822,
+      33066,
+      33068,
+      33070,
+      33072,
+      33338,
+      33340,
+      33439,
+      33441,
+      33443,
+      33445,
+      33447,
+      33449,
+      4166
+     ],
+     "text": "You still need earmuffs here. Slayer masters sell them, and they are part of a slayer helmet."
+    }
    },
    "tasks": [
     "banshee"
@@ -32941,7 +33408,17 @@
     "severity": 40,
     "attacks": {
      "slash": 2496
-    }
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      4156,
+      24266,
+      24265
+     ],
+     "text": "You still need a mirror shield here. Slayer masters sell it."
+    },
+    "note": "You need a mirror shield or V shield."
    },
    "tasks": [
     "basilisk"
@@ -33272,7 +33749,8 @@
     "severity": 50,
     "attacks": {
      "stab": 1408
-    }
+    },
+    "note": "Bring a light, and an antipoison."
    },
    "tasks": [
     "cave slime"
@@ -33286,6 +33764,11 @@
     "items": [
      {
       "supply": "house",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "antipoison",
       "count": 1,
       "optional": false
      }
@@ -33331,6 +33814,15 @@
     "note": "You need a mirror shield.",
     "attacks": {
      "stab": 1984
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      4156,
+      24266,
+      24265
+     ],
+     "text": "You still need a mirror shield here. Slayer masters sell it."
     }
    },
    "tasks": [
@@ -40293,6 +40785,84 @@
    "value": 10,
    "coins": 21632,
    "questPoints": 32
+  },
+  {
+   "id": "x-black-gloves",
+   "name": "Black gloves",
+   "icon": 7457,
+   "parts": [
+    {
+     "items": [
+      7457
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Culinaromancer's Chest, after 5 parts of Recipe for Disaster",
+   "hours": 0.1,
+   "value": 10,
+   "coins": 1300,
+   "dishes": 5
+  },
+  {
+   "id": "x-mithril-gloves",
+   "name": "Mithril gloves",
+   "icon": 7458,
+   "parts": [
+    {
+     "items": [
+      7458
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Culinaromancer's Chest, after 6 parts of Recipe for Disaster",
+   "hours": 0.1,
+   "value": 10,
+   "coins": 1950,
+   "dishes": 6
+  },
+  {
+   "id": "x-adamant-gloves",
+   "name": "Adamant gloves",
+   "icon": 7459,
+   "parts": [
+    {
+     "items": [
+      7459
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Culinaromancer's Chest, after 7 parts of Recipe for Disaster",
+   "hours": 0.1,
+   "value": 10,
+   "coins": 3250,
+   "dishes": 7,
+   "wear": {
+    "DEFENCE": 13
+   }
+  },
+  {
+   "id": "x-rune-gloves",
+   "name": "Rune gloves",
+   "icon": 7460,
+   "parts": [
+    {
+     "items": [
+      7460
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Culinaromancer's Chest, after 8 parts of Recipe for Disaster",
+   "hours": 0.1,
+   "value": 10,
+   "coins": 6500,
+   "dishes": 8,
+   "wear": {
+    "DEFENCE": 40
+   }
   },
   {
    "id": "x-mystic-hat",

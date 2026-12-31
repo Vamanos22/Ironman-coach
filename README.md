@@ -28,6 +28,7 @@ It also picks your best gear and inventory for every boss, and finds them in you
 - **Knows what you can wear.** Items you do not have the levels for are never part of your setup. They show the level you need, and you can make that your goal.
 - **Knows what items do.** Set effects such as Void, crystal and obsidian, bonuses against dragons, demons and undead, enchanted bolts and more all count, and the panel explains them.
 - **Special attacks.** Shows which special attacks to open with at each boss, for example lowering its Defence first.
+- **Safe choices.** What a monster asks for, such as a mirror shield, nose peg or boots of stone, is always part of the setup. In the Wilderness no more than three items are expensive ones, because that is what you keep when you die.
 - **Inventory setup.** For every boss, raid and Slayer monster it fills the 28 slots with what you own: switches, special attack weapons, potions, tools and food. What you are missing is marked in red. Potions in your potion storage count too. Choose which food to bring in the settings.
 - **Show in bank.** One click shows only that gear and inventory in your bank, laid out like your equipment and inventory. When you close the bank without something you own, or without the right runes, you get a warning.
 - **Minigames.** Rewards such as Void, the coal bag and the skilling outfits are goals too. Pick a minigame in the Gear tab to see what to wear and bring, and show just that in your bank. Rewards for training count for less when there is less of that skill left to train.
