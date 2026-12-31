@@ -44,6 +44,8 @@ class Equip
 	int speed;
 	/** All defence bonuses together. */
 	int defence;
+	/** The defence bonus against every style, by its name. */
+	Map<String, Integer> defences = Collections.emptyMap();
 
 	/** Levels needed to wear it, by skill enum name. */
 	Map<String, Integer> needs = Collections.emptyMap();

@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Function;
+import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -63,13 +64,18 @@ import org.slf4j.LoggerFactory;
 class CoachPanel extends PluginPanel
 {
 	private static final Logger log = LoggerFactory.getLogger(CoachPanel.class);
-	/** Text widths in html pixels, which Swing draws about 1.3 times as wide. */
-	/** An upgrade counts as close when the player lacks at most this many levels for it. */
+	/** Levels to go that make an upgrade half as interesting for the list of later. */
 	private static final int SOON = 10;
-	/** What it counts for, in levels, when the player is still too weak for the place where he gets it. */
-	private static final int TOO_HARD = 20;
+	/** Levels to go from which an upgrade says nothing any more to the player. */
+	private static final int TOO_FAR = 75;
 	private static final int MOST_UPGRADES = 6;
+	private static final int MOST_IN_A_SLOT = 2;
 	private static final int MOST_LATER = 4;
+	private static final int MOST_IN_THE_WAY = 2;
+	/** Upgrades that add less than this are left out, in percent. In a run they only count for a part of the fights. */
+	private static final double SMALL = 2.5;
+	private static final double SMALL_IN_A_RUN = 1;
+	/** Text widths in html pixels, which Swing draws about 1.3 times as wide. */
 	private static final int FULL_TEXT = 155;
 	private static final int WIDE_TEXT = 112;
 	private static final int NARROW_TEXT = 98;
@@ -156,6 +162,18 @@ class CoachPanel extends PluginPanel
 		public String toString()
 		{
 			return label;
+		}
+	}
+
+	private enum UpgradeTab
+	{
+		DAMAGE("More damage"), QUICKEST("Quickest"), PROTECTION("Protection");
+
+		private final String text;
+
+		UpgradeTab(String text)
+		{
+			this.text = text;
 		}
 	}
 
@@ -251,7 +269,7 @@ class CoachPanel extends PluginPanel
 	private boolean filling;
 	/** The item in the gear view that the player clicked on, or 0. */
 	private int piece;
-	private boolean quickest;
+	private UpgradeTab upgradeTab = UpgradeTab.DAMAGE;
 	/** What the player opened. */
 	private final Set<String> folds = new HashSet<>();
 	private TaskKind tasks = TaskKind.DO;
@@ -1542,7 +1560,7 @@ class CoachPanel extends PluginPanel
 		addTips(source, plan, tips);
 		addUpgrades(gear, setup, source.id + shown.choice);
 		addAchievements(source);
-		content.add(text("Counts your levels, your best prayer, a potion, set effects and special attacks. Percentages are faster kills on average.", SOFT, FULL_TEXT));
+		content.add(text("Counts your levels, your best prayer, a potion that you have or can make, set effects and special attacks. Percentages are faster kills on average.", SOFT, FULL_TEXT));
 	}
 
 	/** The places to choose from: those of the group, or everything with what the player typed in its name. */
@@ -1880,7 +1898,7 @@ class CoachPanel extends PluginPanel
 		// Upgrades for the longest fights, counted for the share of the run they help in.
 		lastUpgrades = result.upgrades;
 		lastUpgradesFor = null;
-		showUpgrades("for the whole run");
+		showUpgrades(true);
 		addAchievements(source);
 	}
 
@@ -2240,125 +2258,150 @@ class CoachPanel extends PluginPanel
 			lastUpgrades = gear.upgrades(state.gear, candidates, setup, effects);
 			lastUpgradesFor = reasons;
 		}
-		showUpgrades("");
+		showUpgrades(false);
 	}
 
-	/** Open goals and other strong items. */
+	/** Open goals and other items that can be of use. */
 	private Map<String, Equip> candidates()
 	{
-		final Map<String, Equip> candidates = new HashMap<>(state.goalGear);
-		// Some goals are in both lists; the other one knows that they are quick to get.
-		candidates.values().removeIf(item -> state.extraGear.values().stream().anyMatch(extra -> extra.id == item.id));
-		candidates.putAll(state.extraGear);
+		final Map<String, Equip> candidates = new HashMap<>(state.extraGear);
+		candidates.values().removeIf(item -> state.goalGear.values().stream().anyMatch(goal -> goal.id == item.id));
+		candidates.putAll(state.goalGear);
 		return candidates;
 	}
 
-	private void showUpgrades(String right)
+	/** The goal behind every upgrade, by the name of the item: the closest one when there are more ways to get it. */
+	private Map<String, CoachData.Goal> behindUpgrades(Map<String, Advisor.Reach> ways)
 	{
-		final Map<String, String> where = new HashMap<>();
-		final Map<String, String> goals = new HashMap<>();
-		final Set<String> quick = new HashSet<>();
-		final Set<String> hard = new HashSet<>();
-		final Map<String, String> toGet = new HashMap<>();
-		state.goalGear.forEach((id, item) -> data.goals.stream().filter(goal -> goal.id.equals(id)).findFirst().ifPresent(goal ->
-		{
-			if (advisor.isTooHard(goal, state))
-			{
-				hard.add(item.name);
-			}
-			final String levels = advisor.toGet(goal).entrySet().stream().filter(e -> state.level(e.getKey()) < e.getValue())
-				.map(e -> e.getValue() + " " + Advisor.skillName(e.getKey())).collect(Collectors.joining(", "));
-			if (!levels.isEmpty())
-			{
-				toGet.put(item.name, "To get it you need " + levels + ".");
-			}
-			final CoachData.Source from = goal.source == null ? null : data.place(goal.source);
-			where.put(item.name, from != null ? from.name : goal.where);
-			goals.put(item.name, "goal:" + goal.id);
-		}));
-		for (CoachData.Extra extra : data.extras)
-		{
-			final Equip item = state.extraGear.get(extra.name);
-			if (item != null)
-			{
-				where.put(item.name, extra.where);
-				if (extra.quick)
-				{
-					quick.add(item.name);
-				}
-			}
-		}
-		final List<GearAdvisor.Upgrade> fast = lastUpgrades.stream().filter(upgrade -> quick.contains(upgrade.name)).collect(Collectors.toList());
-		if (lastUpgrades.isEmpty())
+		final Set<String> names = lastUpgrades.stream().map(upgrade -> upgrade.name).collect(Collectors.toSet());
+		final Map<CoachData.Goal, String> all = new LinkedHashMap<>();
+		data.goals.stream().filter(goal -> state.goalGear.containsKey(goal.id)).forEach(goal -> all.put(goal, state.goalGear.get(goal.id).name));
+		data.extras.stream().filter(extra -> state.extraGear.containsKey(extra.id)).forEach(extra -> all.put(extra, state.extraGear.get(extra.id).name));
+		all.values().retainAll(names);
+		ways.putAll(advisor.reach(all.keySet(), state));
+		final Map<String, CoachData.Goal> goals = new HashMap<>();
+		all.forEach((goal, name) -> goals.merge(name, goal, (one, other) -> ways.get(other.id).away < ways.get(one.id).away ? other : one));
+		return goals;
+	}
+
+	/** What the player can go and get right now comes first, and what still needs levels, quests or a stronger account after that. */
+	private void showUpgrades(boolean run)
+	{
+		final Map<String, Advisor.Reach> ways = new HashMap<>();
+		final Map<String, CoachData.Goal> goals = behindUpgrades(ways);
+		final double least = lastUpgrades.stream().anyMatch(upgrade -> upgrade.percent >= (run ? SMALL_IN_A_RUN : SMALL)) ? run ? SMALL_IN_A_RUN : SMALL : 0.5;
+		final List<GearAdvisor.Upgrade> damage = lastUpgrades.stream().filter(upgrade -> upgrade.percent >= least).collect(Collectors.toList());
+		final List<GearAdvisor.Upgrade> armour = run ? Collections.emptyList()
+			: lastUpgrades.stream().filter(upgrade -> upgrade.safer >= SMALL && upgrade.weaker <= upgrade.safer).collect(Collectors.toList());
+		if (damage.isEmpty() && armour.isEmpty())
 		{
 			return;
 		}
-		content.add(Look.section("Upgrades", right.isEmpty() ? "click for more" : right));
-		if (!fast.isEmpty())
+		content.add(Look.section("Upgrades", run ? "for the whole run" : "click for more"));
+		final JPanel tabs = new JPanel(new GridLayout(1, 0, 0, 0));
+		tabs.setOpaque(false);
+		for (UpgradeTab tab : UpgradeTab.values())
 		{
-			final JPanel tabs = new JPanel(new GridLayout(1, 0, 0, 0));
-			tabs.setOpaque(false);
-			for (boolean on : new boolean[]{false, true})
+			if (tab != UpgradeTab.PROTECTION || !armour.isEmpty())
 			{
-				tabs.add(Look.tab(on ? "Quickest to get" : "Biggest gain", FontManager.getRunescapeSmallFont(), on == quickest, 2, () ->
+				tabs.add(Look.tab(tab.text, FontManager.getRunescapeSmallFont(), tab == upgradeTab, 2, () ->
 				{
-					quickest = on;
+					upgradeTab = tab;
 					rebuild();
 				}));
 			}
-			content.add(tabs);
 		}
-		final List<GearAdvisor.Upgrade> shown = quickest && !fast.isEmpty() ? fast : lastUpgrades;
-		// The best items need levels that take months, so what the player can use soon comes first.
-		final ToIntFunction<GearAdvisor.Upgrade> away = upgrade -> upgrade.levels + (!upgrade.owned && hard.contains(upgrade.name) ? TOO_HARD : 0);
-		final List<GearAdvisor.Upgrade> soon = shown.stream().filter(upgrade -> away.applyAsInt(upgrade) <= SOON).limit(MOST_UPGRADES).collect(Collectors.toList());
-		final List<GearAdvisor.Upgrade> later = shown.stream().filter(upgrade -> away.applyAsInt(upgrade) > SOON)
-			.sorted(Comparator.comparingDouble((GearAdvisor.Upgrade upgrade) -> upgrade.percent / (SOON + away.applyAsInt(upgrade))).reversed()).limit(MOST_LATER)
-			.sorted(Comparator.comparingInt(away)).collect(Collectors.toList());
-		final double most = Stream.concat(soon.stream(), later.stream()).mapToDouble(upgrade -> upgrade.percent).max().orElse(1);
-		for (List<GearAdvisor.Upgrade> part : Arrays.asList(soon, later))
+		content.add(tabs);
+		final boolean safe = upgradeTab == UpgradeTab.PROTECTION && !armour.isEmpty();
+		if (safe)
 		{
-			if (part == later && !part.isEmpty())
+			content.add(text("Less damage taken without a protection prayer.", SOFT, FULL_TEXT));
+		}
+
+		final ToDoubleFunction<GearAdvisor.Upgrade> gain = upgrade -> safe ? upgrade.safer : upgrade.percent;
+		final ToDoubleFunction<GearAdvisor.Upgrade> hours = upgrade -> ways.get(goals.get(upgrade.name).id).card.hours;
+		final List<GearAdvisor.Upgrade> now = new ArrayList<>();
+		final List<GearAdvisor.Upgrade> later = new ArrayList<>();
+		for (GearAdvisor.Upgrade upgrade : safe ? armour : damage)
+		{
+			final CoachData.Goal goal = goals.get(upgrade.name);
+			(upgrade.needs.isEmpty() && !upgrade.owned && goal != null && ways.get(goal.id).missing.isEmpty() ? now : later).add(upgrade);
+		}
+		// Of two weapons only the better one counts, unless it takes longer.
+		final List<GearAdvisor.Upgrade> best = now.stream().filter(upgrade -> now.stream().noneMatch(other -> other.slot == upgrade.slot && other != upgrade
+			&& gain.applyAsDouble(other) >= gain.applyAsDouble(upgrade) && hours.applyAsDouble(other) <= hours.applyAsDouble(upgrade)
+			&& (gain.applyAsDouble(other) > gain.applyAsDouble(upgrade) || hours.applyAsDouble(other) < hours.applyAsDouble(upgrade)))).collect(Collectors.toList());
+		final Map<Integer, Integer> slots = new HashMap<>();
+		final Comparator<GearAdvisor.Upgrade> strongest = Comparator.comparingDouble(gain).reversed();
+		final List<GearAdvisor.Upgrade> first = best.stream().sorted(upgradeTab == UpgradeTab.QUICKEST ? Comparator.comparingDouble(hours).thenComparing(strongest) : strongest)
+			.filter(upgrade -> slots.merge(upgrade.slot, 1, Integer::sum) <= MOST_IN_A_SLOT).limit(MOST_UPGRADES).collect(Collectors.toList());
+
+		final ToIntFunction<GearAdvisor.Upgrade> away = upgrade -> upgrade.levels + (upgrade.owned || !goals.containsKey(upgrade.name) ? 0 : ways.get(goals.get(upgrade.name).id).away);
+		final List<GearAdvisor.Upgrade> next = later.stream().filter(upgrade -> away.applyAsInt(upgrade) <= TOO_FAR)
+			.sorted(Comparator.comparingDouble((GearAdvisor.Upgrade upgrade) -> gain.applyAsDouble(upgrade) / (SOON + away.applyAsInt(upgrade))).reversed()).limit(MOST_LATER)
+			.sorted(Comparator.comparingInt(away)).collect(Collectors.toList());
+		final double most = Stream.concat(first.stream(), next.stream()).mapToDouble(gain).max().orElse(1);
+		if (first.isEmpty())
+		{
+			content.add(text(next.isEmpty() ? "Nothing you can get now or soon makes much of a difference here." : "Nothing you can get right now makes much of a difference here.", Look.PLAIN, FULL_TEXT));
+		}
+		for (List<GearAdvisor.Upgrade> part : Arrays.asList(first, next))
+		{
+			if (part == next && !part.isEmpty())
 			{
-				content.add(Look.section("Later", "with higher levels"));
+				content.add(Look.section("Later", "not possible yet"));
 			}
 			final JPanel list = Look.column(2);
-			part.forEach(upgrade -> list.add(upgradeRow(upgrade, where.get(upgrade.name), goals.get(upgrade.name), toGet.getOrDefault(upgrade.name, hard.contains(upgrade.name) ? "Still hard to get with your levels." : null), most)));
+			part.forEach(upgrade ->
+			{
+				final CoachData.Goal goal = goals.get(upgrade.name);
+				list.add(upgradeRow(upgrade, goal, goal == null ? null : ways.get(goal.id), safe, most));
+			});
 			content.add(list);
 		}
 	}
 
-	private JPanel upgradeRow(GearAdvisor.Upgrade upgrade, String from, String goal, String first, double most)
+	private JPanel upgradeRow(GearAdvisor.Upgrade upgrade, CoachData.Goal goal, Advisor.Reach way, boolean safe, double most)
 	{
+		final boolean now = upgrade.needs.isEmpty() && !upgrade.owned && way != null && way.missing.isEmpty();
+		final double gain = safe ? upgrade.safer : upgrade.percent;
 		final JPanel names = Look.column(3);
 		final JLabel title = text(upgrade.name, Color.WHITE, ITEM_TEXT - 36);
 		title.setFont(FontManager.getRunescapeFont());
-		names.add(Look.sides(title, Look.label(String.format(Locale.ENGLISH, "+%.0f%%", upgrade.percent), FontManager.getRunescapeFont(), upgrade.needs.isEmpty() ? GOOD : WARN)));
+		names.add(Look.sides(title, Look.label(String.format(Locale.ENGLISH, safe ? "-%.0f%%" : "+%.0f%%", gain), FontManager.getRunescapeFont(), now ? GOOD : WARN)));
+		final CoachData.Source source = goal == null || goal.source == null ? null : data.place(goal.source);
+		final String from = source != null ? source.name : goal == null ? null : goal.where;
 		if (from != null && !upgrade.owned)
 		{
-			names.add(text(capital(from) + (from.endsWith(".") ? "" : ".") + (upgrade.special ? " For its special attack." : ""), SOFT, ITEM_TEXT));
+			final String coins = goal.coins == 0 || from.contains("coins") ? "" : ", for " + Advisor.number(goal.coins) + " coins";
+			names.add(text(capital(from.endsWith(".") ? from.substring(0, from.length() - 1) : from) + coins + "." + (now ? " ~" + shortTime(way.card.hours) + "." : "")
+				+ (upgrade.special && !safe ? " For its special attack." : ""), SOFT, ITEM_TEXT));
 		}
-		else if (upgrade.special)
+		else if (upgrade.special && !safe)
 		{
 			names.add(text("For its special attack.", SOFT, ITEM_TEXT));
+		}
+		if (safe && upgrade.weaker >= 1)
+		{
+			names.add(text(String.format(Locale.ENGLISH, "Costs you %.0f%% of your damage.", upgrade.weaker), WARN, ITEM_TEXT));
 		}
 		if (!upgrade.needs.isEmpty())
 		{
 			names.add(text((upgrade.owned ? "You have it, but you" : "You") + " cannot use it yet: needs " + upgrade.needs + ".", BAD, ITEM_TEXT));
 		}
-		if (first != null && !upgrade.owned)
+		if (way != null && !upgrade.owned)
 		{
-			names.add(text(first, WARN, ITEM_TEXT));
+			inTheWay(way.missing).forEach(line -> names.add(text(line, WARN, ITEM_TEXT)));
 		}
-		names.add(Look.bar(upgrade.percent / most, Look.GAIN, 2));
+		names.add(Look.bar(gain / most, Look.GAIN, 2));
 		final JPanel row = itemRow(upgrade.icon, names);
-		final boolean way = goal != null && !advisor.isReached(goal, state);
-		row.setToolTipText(way ? "See the way there" : "Open on the OSRS Wiki");
+		final boolean path = goal != null && data.goals.contains(goal) && !advisor.isReached("goal:" + goal.id, state);
+		row.setToolTipText(path ? "See the way there" : "Open on the OSRS Wiki");
 		Look.click(row, () ->
 		{
-			if (way)
+			if (path)
 			{
-				showPath(goal);
+				showPath("goal:" + goal.id);
 			}
 			else
 			{
@@ -2366,6 +2409,21 @@ class CoachPanel extends PluginPanel
 			}
 		});
 		return row;
+	}
+
+	/** What comes before an upgrade, in one or two short lines. */
+	private static List<String> inTheWay(List<String> missing)
+	{
+		final String advice = "levels that make this doable: ";
+		final List<String> lines = new ArrayList<>();
+		missing.stream().filter(line -> line.startsWith(advice)).findFirst().ifPresent(line -> lines.add("Too hard now. Advised: " + line.substring(advice.length()) + "."));
+		// The levels to use it are in the line above.
+		final List<String> others = missing.stream().filter(line -> !line.startsWith(advice) && !line.contains(" to use it")).collect(Collectors.toList());
+		if (!others.isEmpty())
+		{
+			lines.add("First: " + others.stream().limit(MOST_IN_THE_WAY).collect(Collectors.joining(", ")) + (others.size() > MOST_IN_THE_WAY ? " and " + (others.size() - MOST_IN_THE_WAY) + " more" : "") + ".");
+		}
+		return lines;
 	}
 
 	/** The Combat Achievements that are still open here, the easiest first. */

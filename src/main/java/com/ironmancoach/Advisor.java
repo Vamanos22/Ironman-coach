@@ -3,6 +3,7 @@ package com.ironmancoach;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
@@ -58,6 +59,9 @@ class Advisor
 	private static final double HOURS_TO_COLLECT = 0.1;
 	/** Of a goal that needs another item first: the time that puts it down as far as one more thing missing, and the time when nobody knows. */
 	private static final double HOURS_LIKE_ONE_MORE = 3;
+	/** How many levels a quest and another item are worth, to say how far away something is. */
+	private static final int LIKE_A_QUEST = 5;
+	private static final int LIKE_AN_ITEM = 10;
 	private static final double FAR_AWAY = 10;
 	/** Part of its value that another reason for the same level or quest adds, and the most it can be. */
 	private static final double FOR_ALSO = 0.3;
@@ -266,9 +270,15 @@ class Advisor
 		}
 	}
 
-	List<Suggestion> advise(PlayerState state, Mode mode)
+	/** The best way for this account to make money. */
+	private void findEarner(PlayerState state)
 	{
 		state.earner = data.earners.stream().filter(way -> way.isOpen(state)).max(Comparator.comparingInt(way -> way.perHour)).orElse(data.earners.get(0));
+	}
+
+	List<Suggestion> advise(PlayerState state, Mode mode)
+	{
+		findEarner(state);
 		final Work work = new Work(data, state, mode);
 		for (CoachData.Goal goal : data.goals)
 		{
@@ -1362,7 +1372,44 @@ class Advisor
 	/** The card of a goal, also when something is still in the way. */
 	Suggestion card(CoachData.Goal goal, PlayerState state)
 	{
+		findEarner(state);
 		return goalSuggestion(goal, new Work(data, state, Mode.ALL));
+	}
+
+	/** How far away an item is. */
+	static class Reach
+	{
+		/** With the time it takes. */
+		Suggestion card;
+		/** What is in the way, empty when the player can go and get it now. */
+		List<String> missing = Collections.emptyList();
+		/** A number that grows with the levels, quests and other items to go. */
+		int away;
+	}
+
+	/** For every item: whether the player can get it now, and if not what comes first. */
+	Map<String, Reach> reach(Collection<CoachData.Goal> goals, PlayerState state)
+	{
+		findEarner(state);
+		final Map<String, CoachData.Goal> open = data.goals.stream().filter(goal -> !isDone(goal, state)).collect(Collectors.toMap(goal -> goal.id, goal -> goal));
+		final Map<String, Reach> all = new HashMap<>();
+		for (CoachData.Goal goal : goals)
+		{
+			final Work work = new Work(data, state, Mode.ALL);
+			work.open.putAll(open);
+			final Reach reach = new Reach();
+			if (passOnBlockers(goal, work) && !work.locked.isEmpty())
+			{
+				reach.missing = work.locked.get(0).missing;
+				reach.away = levels(goal, state).entrySet().stream().mapToInt(e -> Math.max(0, e.getValue() - state.level(e.getKey()))).sum()
+					+ (int) quests(goal, state).stream().filter(quest -> !state.finishedQuests.contains(quest)).mapToLong(quest -> work.log.chain(quest).size()).sum() * LIKE_A_QUEST
+					+ (int) orEmpty(goal.needs).stream().filter(open::containsKey).count() * LIKE_AN_ITEM
+					+ Math.max(0, goal.questPoints - state.questPoints) + Math.max(0, Math.max(goal.combat, goal.adviceCombat) - state.combatLevel()) + 1;
+			}
+			reach.card = goalSuggestion(goal, work);
+			all.put(goal.id, reach);
+		}
+		return all;
 	}
 
 	/** The goals this one needs that are not reached, with those that come first at the start and the goal itself at the end. */

@@ -153,7 +153,11 @@
      }
     },
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "ranged": 29321,
+     "magic": 29321
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -297,7 +301,12 @@
     },
     "element": "water",
     "severity": 40,
-    "fireproof": true
+    "fireproof": true,
+    "attacks": {
+     "stab": 26106,
+     "ranged": 26106,
+     "magic": 26106
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -527,7 +536,11 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "For a quick task, kill wyrmlings with a cannon on Wyrmscraig. Otherwise you need boots for the hot floor in Karuulm."
+    "note": "For a quick task, kill wyrmlings with a cannon on Wyrmscraig. Otherwise you need boots for the hot floor in Karuulm.",
+    "attacks": {
+     "magic": 5696,
+     "slash": 6016
+    }
    },
    "tasks": [
     "wyrm"
@@ -684,7 +697,11 @@
      }
     },
     "element": "fire",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "crush": 92778,
+     "ranged": 75993
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -773,7 +790,10 @@
       "text": "Works best with a demonbane weapon. Fine for the Slayer Tower."
      }
     },
-    "barrage": "In the Catacombs of Kourend. Use a goading potion and stack them. Smoke Barrage or Burst is better than Ice here, because they teleport."
+    "barrage": "In the Catacombs of Kourend. Use a goading potion and stack them. Smoke Barrage or Burst is better than Ice here, because they teleport.",
+    "attacks": {
+     "stab": 6784
+    }
    },
    "group": "Slayer",
    "assumeTask": true,
@@ -860,7 +880,12 @@
      }
     },
     "element": "water",
-    "severity": 35
+    "severity": 35,
+    "attacks": {
+     "crush": 22898,
+     "ranged": 21828,
+     "magic": 21216
+    }
    },
    "group": "Slayer",
    "kit": {
@@ -1069,7 +1094,11 @@
        13378
       ]
      }
-    ]
+    ],
+    "attacks": {
+     "crush": 14061,
+     "ranged": 14061
+    }
    },
    "group": "Slayer",
    "kit": {
@@ -1295,7 +1324,11 @@
       "magicBonus": 300,
       "ranged": 0
      }
-    ]
+    ],
+    "attacks": {
+     "ranged": 35226,
+     "magic": 35226
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -1420,7 +1453,12 @@
      }
     },
     "element": "fire",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "slash": 45520,
+     "magic": 34026,
+     "ranged": 45014
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -1564,7 +1602,12 @@
      }
     },
     "element": "air",
-    "severity": 65
+    "severity": 65,
+    "attacks": {
+     "stab": 132073,
+     "ranged": 44032,
+     "magic": 64672
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -1701,7 +1744,11 @@
      }
     },
     "element": "earth",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "crush": 53176,
+     "ranged": 58876
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -1769,7 +1816,11 @@
       "text": "Only with Tumeken's shadow and very good robes."
      }
     },
-    "note": "Wear a Saradomin item to stay safe from the minions."
+    "note": "Wear a Saradomin item to stay safe from the minions.",
+    "attacks": {
+     "crush": 74851,
+     "magic": 81576
+    }
    },
    "kit": {
     "boost": 3,
@@ -1859,7 +1910,11 @@
     },
     "element": "water",
     "severity": 30,
-    "note": "Wear a Zamorak item to stay safe from the minions."
+    "note": "Wear a Zamorak item to stay safe from the minions.",
+    "attacks": {
+     "slash": 78176,
+     "magic": 13376
+    }
    },
    "tasks": [
     "greater demon"
@@ -1997,6 +2052,11 @@
       "text": "High magic defence, not a main style here.",
       "avoid": true
      }
+    },
+    "attacks": {
+     "magic": 39196,
+     "ranged": 76826,
+     "crush": 85536
     }
    },
    "group": "Bosses",
@@ -2210,7 +2270,11 @@
     },
     "element": "earth",
     "severity": 60,
-    "note": "This is for the head. Bring a crush weapon with two hits, such as the dual macuahuitl or Glacial temotli, for the tail. Lowering its Defence hardly works."
+    "note": "This is for the head. Bring a crush weapon with two hits, such as the dual macuahuitl or Glacial temotli, for the tail. Lowering its Defence hardly works.",
+    "attacks": {
+     "magic": 15576,
+     "ranged": 18526
+    }
    },
    "kit": {
     "boost": 1,
@@ -2281,7 +2345,11 @@
      }
     },
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose."
+    "note": "In the Wilderness: only bring what you can afford to lose.",
+    "attacks": {
+     "ranged": 26271,
+     "crush": 53066
+    }
    },
    "kit": {
     "boost": 1,
@@ -2350,7 +2418,11 @@
     "size": 3,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "magic": 12626,
+     "ranged": 12626
+    }
    },
    "kit": {
     "boost": 2,
@@ -2423,6 +2495,10 @@
       24266,
       24265
      ]
+    },
+    "attacks": {
+     "slash": 12480,
+     "magic": 12480
     }
    },
    "tasks": [
@@ -2504,7 +2580,10 @@
     },
     "element": "water",
     "severity": 50,
-    "note": "You need more than one style here. Kill the elementals with the opposite spell: water for fire, fire for ice."
+    "note": "You need more than one style here. Kill the elementals with the opposite spell: water for fire, fire for ice.",
+    "attacks": {
+     "crush": 66126
+    }
    },
    "kit": {
     "boost": 1,
@@ -2595,7 +2674,10 @@
     "element": "earth",
     "severity": 15,
     "note": "Turn off auto retaliate.",
-    "neverBurns": true
+    "neverBurns": true,
+    "attacks": {
+     "magic": 54696
+    }
    },
    "kit": {
     "boost": 1,
@@ -2667,7 +2749,10 @@
      }
     },
     "element": "earth",
-    "severity": 35
+    "severity": 35,
+    "attacks": {
+     "slash": 16896
+    }
    },
    "tasks": [
     "dagannoth"
@@ -3856,7 +3941,10 @@
      }
     },
     "element": "fire",
-    "severity": 35
+    "severity": 35,
+    "attacks": {
+     "slash": 73406
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -3942,6 +4030,10 @@
       "text": "High magic defence, and he uses his heavy magic attack.",
       "avoid": true
      }
+    },
+    "attacks": {
+     "magic": 68266,
+     "crush": 81576
     }
    },
    "group": "Bosses",
@@ -4035,6 +4127,10 @@
      "MAGIC": {
       "text": "Only competes with Tumeken's shadow and good robes."
      }
+    },
+    "attacks": {
+     "ranged": 61516,
+     "magic": 37856
     }
    },
    "group": "Bosses",
@@ -4244,7 +4340,11 @@
      }
     },
     "element": "water",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "ranged": 35916,
+     "magic": 42476
+    }
    },
    "group": "Bosses",
    "kit": {
@@ -4365,6 +4465,10 @@
       "text": "Only for the larvae.",
       "avoid": true
      }
+    },
+    "attacks": {
+     "magic": 53676,
+     "ranged": 21896
     }
    },
    "group": "Bosses",
@@ -5982,7 +6086,11 @@
     },
     "element": "fire",
     "severity": 100,
-    "note": "Bring something fast, such as darts, for the flowers."
+    "note": "Bring something fast, such as darts, for the flowers.",
+    "attacks": {
+     "ranged": 34026,
+     "magic": 28890
+    }
    },
    "kit": {
     "boost": 1,
@@ -6884,7 +6992,11 @@
     },
     "element": "earth",
     "severity": 40,
-    "note": "Finish them with a rock hammer."
+    "note": "Finish them with a rock hammer.",
+    "attacks": {
+     "slash": 19776,
+     "ranged": 16576
+    }
    },
    "tasks": [
     "gargoyle",
@@ -23639,7 +23751,10 @@
     },
     "element": "air",
     "severity": 30,
-    "note": "Wear an Armadyl item to stay safe from the minions."
+    "note": "Wear an Armadyl item to stay safe from the minions.",
+    "attacks": {
+     "ranged": 71576
+    }
    },
    "tasks": [
     "aviansie"
@@ -23713,7 +23828,10 @@
      }
     },
     "element": "earth",
-    "severity": 35
+    "severity": 35,
+    "attacks": {
+     "magic": 16896
+    }
    },
    "tasks": [
     "dagannoth"
@@ -23801,7 +23919,10 @@
      }
     },
     "element": "earth",
-    "severity": 35
+    "severity": 35,
+    "attacks": {
+     "ranged": 16896
+    }
    },
    "tasks": [
     "dagannoth"
@@ -23892,7 +24013,12 @@
     },
     "element": "fire",
     "severity": 40,
-    "note": "This is her first form. Look at the airborne form as well."
+    "note": "This is her first form. Look at the airborne form as well.",
+    "attacks": {
+     "stab": 19776,
+     "ranged": 640,
+     "magic": 10176
+    }
    },
    "tasks": [
     "kalphite"
@@ -23969,7 +24095,12 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "fire",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "stab": 19776,
+     "ranged": 640,
+     "magic": 10176
+    }
    },
    "tasks": [
     "kalphite"
@@ -24054,7 +24185,11 @@
     "element": "earth",
     "severity": 10,
     "halved": true,
-    "note": "Lower his stats with specials first. Only stabbing with a spear, halberd or fang, and magic, do full damage. A hasta does half."
+    "note": "Lower his stats with specials first. Only stabbing with a spear, halberd or fang, and magic, do full damage. A hasta does half.",
+    "attacks": {
+     "crush": 37506,
+     "magic": 22976
+    }
    },
    "kit": {
     "boost": 1,
@@ -24118,7 +24253,10 @@
     },
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire."
+    "note": "You need dragonfire protection: a shield, or an antifire.",
+    "attacks": {
+     "stab": 15936
+    }
    },
    "tasks": [
     "black dragon"
@@ -24194,7 +24332,10 @@
      }
     },
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "crush": 13376
+    }
    },
    "kit": {
     "boost": 3,
@@ -24273,7 +24414,10 @@
      }
     },
     "element": "fire",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "ranged": 24411
+    }
    },
    "tasks": [
     "spider"
@@ -24346,7 +24490,11 @@
     },
     "element": "water",
     "severity": 40,
-    "note": "Open with two Arclight or Emberlight specials. They also break an altar in one hit, and altars protect him."
+    "note": "Open with two Arclight or Emberlight specials. They also break an altar in one hit, and altars protect him.",
+    "attacks": {
+     "stab": 55776,
+     "magic": 18496
+    }
    },
    "kit": {
     "boost": 1,
@@ -24423,7 +24571,12 @@
       "avoid": true
      }
     },
-    "note": "Bring magic for the totems. Fire spells work best on them."
+    "note": "Bring magic for the totems. Fire spells work best on them.",
+    "attacks": {
+     "slash": 32436,
+     "ranged": 32436,
+     "magic": 32436
+    }
    },
    "kit": {
     "boost": 3,
@@ -24494,7 +24647,12 @@
       "avoid": true
      }
     },
-    "note": "Bring magic for the totems. Fire spells work best on them."
+    "note": "Bring magic for the totems. Fire spells work best on them.",
+    "attacks": {
+     "slash": 45156,
+     "ranged": 45156,
+     "magic": 45156
+    }
    },
    "kit": {
     "boost": 1,
@@ -24575,7 +24733,10 @@
     },
     "element": "fire",
     "severity": 30,
-    "note": "Weak to crush, and every hit that lands does 2 extra. Break the unstable ice with melee, or it heals."
+    "note": "Weak to crush, and every hit that lands does 2 extra. Break the unstable ice with melee, or it heals.",
+    "attacks": {
+     "magic": 40096
+    }
    },
    "kit": {
     "boost": 1,
@@ -24650,7 +24811,10 @@
     },
     "element": "air",
     "severity": 50,
-    "note": "Wear 40 kg or more against the knockback, and a Tortugan shield."
+    "note": "Wear 40 kg or more against the knockback, and a Tortugan shield.",
+    "attacks": {
+     "ranged": 13356
+    }
    },
    "tasks": [
     "gryphon"
@@ -24731,7 +24895,11 @@
      }
     },
     "element": "earth",
-    "severity": 70
+    "severity": 70,
+    "attacks": {
+     "slash": 9536,
+     "ranged": 9536
+    }
    },
    "tasks": [
     "gargoyle",
@@ -24837,7 +25005,12 @@
      }
     },
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Callisto boss task. Freeze him or keep your distance."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Callisto boss task. Freeze him or keep your distance.",
+    "attacks": {
+     "crush": 16576,
+     "magic": 6336,
+     "ranged": 15996
+    }
    },
    "kit": {
     "boost": 1,
@@ -24921,7 +25094,12 @@
     "element": "fire",
     "severity": 30,
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task. Freeze him or keep your distance."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task. Freeze him or keep your distance.",
+    "attacks": {
+     "crush": 22976,
+     "magic": 9536,
+     "ranged": 34276
+    }
    },
    "kit": {
     "boost": 1,
@@ -25005,7 +25183,12 @@
     "element": "fire",
     "severity": 25,
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Venenatis boss task."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Venenatis boss task.",
+    "attacks": {
+     "stab": 13376,
+     "magic": 15616,
+     "ranged": 18880
+    }
    },
    "kit": {
     "boost": 1,
@@ -25089,7 +25272,12 @@
     "element": "fire",
     "severity": 40,
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task.",
+    "attacks": {
+     "stab": 19776,
+     "magic": 19776,
+     "ranged": 22976
+    }
    },
    "kit": {
     "boost": 1,
@@ -25174,7 +25362,11 @@
      }
     },
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Vet'ion boss task. Kill the hellhounds when they come. The salve amulet works."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the hard Wilderness Diary, or on a Vet'ion boss task. Kill the hellhounds when they come. The salve amulet works.",
+    "attacks": {
+     "slash": 16576,
+     "magic": 11968
+    }
    },
    "kit": {
     "boost": 1,
@@ -25254,7 +25446,11 @@
      }
     },
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task. Kill the hellhounds when they come. The salve amulet works."
+    "note": "In the Wilderness: only bring what you can afford to lose. You get in with the medium Wilderness Diary, or on a Slayer task. Kill the hellhounds when they come. The salve amulet works.",
+    "attacks": {
+     "slash": 28096,
+     "magic": 19776
+    }
    },
    "kit": {
     "boost": 1,
@@ -25329,7 +25525,11 @@
     "element": "air",
     "severity": 50,
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose."
+    "note": "In the Wilderness: only bring what you can afford to lose.",
+    "attacks": {
+     "magic": 17856,
+     "ranged": 17856
+    }
    },
    "kit": {
     "boost": 1,
@@ -25401,7 +25601,10 @@
     "element": "fire",
     "severity": 35,
     "wilderness": true,
-    "note": "In the Wilderness: only bring what you can afford to lose."
+    "note": "In the Wilderness: only bring what you can afford to lose.",
+    "attacks": {
+     "stab": 32116
+    }
    },
    "kit": {
     "boost": 1,
@@ -25535,6 +25738,10 @@
      "MAGIC": {
       "text": "The usual style, from a distance."
      }
+    },
+    "attacks": {
+     "ranged": 50666,
+     "crush": 99416
     }
    },
    "kit": {
@@ -25601,7 +25808,10 @@
      }
     },
     "element": "air",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "slash": 6976
+    }
    },
    "kit": {
     "boost": 1,
@@ -25696,7 +25906,10 @@
      }
     },
     "element": "air",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "crush": 6976
+    }
    },
    "kit": {
     "boost": 1,
@@ -25791,7 +26004,10 @@
      }
     },
     "element": "air",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "crush": 6976
+    }
    },
    "kit": {
     "boost": 1,
@@ -25886,7 +26102,10 @@
      }
     },
     "element": "air",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "stab": 6976
+    }
    },
    "kit": {
     "boost": 1,
@@ -25984,7 +26203,10 @@
      }
     },
     "element": "air",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "ranged": 21582
+    }
    },
    "kit": {
     "boost": 1,
@@ -26079,7 +26301,10 @@
      }
     },
     "element": "air",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "magic": 14933
+    }
    },
    "kit": {
     "boost": 1,
@@ -26487,7 +26712,11 @@
      }
     },
     "note": "Lowering his Defence helps, down to 50.",
-    "tombs": true
+    "tombs": true,
+    "attacks": {
+     "ranged": 36636,
+     "magic": 30411
+    }
    },
    "kit": {
     "boost": 1,
@@ -26572,7 +26801,10 @@
     "element": "fire",
     "severity": 40,
     "note": "Her Defence comes back in the last phase.",
-    "tombs": true
+    "tombs": true,
+    "attacks": {
+     "magic": 25326
+    }
    },
    "kit": {
     "boost": 1,
@@ -26641,7 +26873,12 @@
     "auguryVarbit": 5452,
     "choices": {},
     "note": "He blocks one style at a time, so bring two strong ones. At the end only melee works.",
-    "tombs": true
+    "tombs": true,
+    "attacks": {
+     "slash": 19511,
+     "magic": 19511,
+     "ranged": 19511
+    }
    },
    "kit": {
     "boost": 1,
@@ -26716,7 +26953,11 @@
       "text": "A good alternative."
      }
     },
-    "tombs": true
+    "tombs": true,
+    "attacks": {
+     "crush": 10176,
+     "ranged": 576
+    }
    },
    "kit": {
     "boost": 1,
@@ -26788,7 +27029,10 @@
       "text": "A good second choice, mostly with a twisted bow."
      }
     },
-    "note": "Bring Ice Barrage for the nylocas that walk to her."
+    "note": "Bring Ice Barrage for the nylocas that walk to her.",
+    "attacks": {
+     "magic": 130676
+    }
    },
    "kit": {
     "boost": 1,
@@ -26918,7 +27162,12 @@
     "choices": {},
     "element": "fire",
     "severity": 15,
-    "note": "Its form changes all the time. Use the matching style, because the wrong one heals it. Bring all three."
+    "note": "Its form changes all the time. Use the matching style, because the wrong one heals it. Bring all three.",
+    "attacks": {
+     "stab": 26176,
+     "magic": 39176,
+     "ranged": 22976
+    }
    },
    "kit": {
     "boost": 1,
@@ -26979,7 +27228,11 @@
       "text": "The usual style."
      }
     },
-    "note": "His Defence comes back after every maze, so use your specials again then."
+    "note": "His Defence comes back after every maze, so use your specials again then.",
+    "attacks": {
+     "crush": 22976,
+     "magic": 13986
+    }
    },
    "kit": {
     "boost": 1,
@@ -27283,7 +27536,12 @@
     },
     "element": "water",
     "severity": 20,
-    "note": "Open with a Dragon warhammer or Elder maul special: the first one always hits. Follow with Bandos godsword specials."
+    "note": "Open with a Dragon warhammer or Elder maul special: the first one always hits. Follow with Bandos godsword specials.",
+    "attacks": {
+     "stab": 51072,
+     "slash": 51072,
+     "crush": 51072
+    }
    },
    "kit": {
     "boost": 1,
@@ -27360,7 +27618,11 @@
       "text": "For the crystals: use stab."
      }
     },
-    "note": "Break his crystals with a stab weapon: they are immune to ranged and resist the rest."
+    "note": "Break his crystals with a stab weapon: they are immune to ranged and resist the rest.",
+    "attacks": {
+     "magic": 15296,
+     "ranged": 39196
+    }
    },
    "kit": {
     "boost": 1,
@@ -27518,7 +27780,10 @@
     },
     "element": "air",
     "severity": 40,
-    "barrage": "In the Catacombs of Kourend. Lure them together first."
+    "barrage": "In the Catacombs of Kourend. Lure them together first.",
+    "attacks": {
+     "crush": 5376
+    }
    },
    "tasks": [
     "ankou"
@@ -27659,7 +27924,10 @@
       "text": "A demonbane weapon is highly recommended. The Iorwerth Dungeon is quieter for melee."
      }
     },
-    "barrage": "In the Catacombs of Kourend. They do not come to you: use a goading potion or tag them. Blood Barrage heals you."
+    "barrage": "In the Catacombs of Kourend. They do not come to you: use a goading potion or tag them. Blood Barrage heals you.",
+    "attacks": {
+     "crush": 13184
+    }
    },
    "tasks": [
     "nechryael"
@@ -27792,7 +28060,10 @@
     "choices": {},
     "element": "water",
     "severity": 40,
-    "barrage": "In inner Mor Ul Rek: you need a fire cape to get in. About 4 or 5 Ket come at once."
+    "barrage": "In inner Mor Ul Rek: you need a fire cape to get in. About 4 or 5 Ket come at once.",
+    "attacks": {
+     "crush": 8256
+    }
    },
    "tasks": [
     "tzhaar"
@@ -27852,7 +28123,10 @@
     "choices": {},
     "element": "earth",
     "severity": 35,
-    "note": "Quickest with a cannon in the Lighthouse or Jormungand's Prison."
+    "note": "Quickest with a cannon in the Lighthouse or Jormungand's Prison.",
+    "attacks": {
+     "stab": 4928
+    }
    },
    "tasks": [
     "dagannoth"
@@ -27971,7 +28245,10 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You can use a safespot."
+    "note": "You can use a safespot.",
+    "attacks": {
+     "stab": 7296
+    }
    },
    "tasks": [
     "hellhound"
@@ -28036,7 +28313,10 @@
     },
     "element": "earth",
     "severity": 40,
-    "note": "Bring a rock hammer, or wield a granite hammer, to finish them."
+    "note": "Bring a rock hammer, or wield a granite hammer, to finish them.",
+    "attacks": {
+     "slash": 5376
+    }
    },
    "tasks": [
     "gargoyle"
@@ -28106,7 +28386,10 @@
     "choices": {},
     "element": "air",
     "severity": 50,
-    "note": "Wear a slayer helmet or nose peg."
+    "note": "Wear a slayer helmet or nose peg.",
+    "attacks": {
+     "magic": 7296
+    }
    },
    "tasks": [
     "aberrant"
@@ -28171,7 +28454,10 @@
     "choices": {},
     "element": "air",
     "severity": 30,
-    "note": "Wear a slayer helmet or nose peg."
+    "note": "Wear a slayer helmet or nose peg.",
+    "attacks": {
+     "magic": 13696
+    }
    },
    "tasks": [
     "aberrant"
@@ -28242,7 +28528,10 @@
       "text": "Only Magic Dart, best with an enchanted Slayer's staff."
      }
     },
-    "note": "Only leaf-bladed weapons, broad arrows or bolts, and Magic Dart hurt them."
+    "note": "Only leaf-bladed weapons, broad arrows or bolts, and Magic Dart hurt them.",
+    "attacks": {
+     "crush": 4864
+    }
    },
    "tasks": [
     "kurask"
@@ -28311,7 +28600,10 @@
       "text": "Only Magic Dart, best with an enchanted Slayer's staff."
      }
     },
-    "note": "Only leaf-bladed weapons, broad arrows or bolts, and Magic Dart hurt them."
+    "note": "Only leaf-bladed weapons, broad arrows or bolts, and Magic Dart hurt them.",
+    "attacks": {
+     "stab": 4288
+    }
    },
    "tasks": [
     "turoth"
@@ -28373,7 +28665,11 @@
     },
     "element": "earth",
     "severity": 60,
-    "note": "Bring gear with prayer bonus."
+    "note": "Bring gear with prayer bonus.",
+    "attacks": {
+     "crush": 9536,
+     "magic": 10816
+    }
    },
    "tasks": [
     "dark beast"
@@ -28450,7 +28746,10 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "Use a fishing explosive to start quickly."
+    "note": "Use a fishing explosive to start quickly.",
+    "attacks": {
+     "magic": 8256
+    }
    },
    "tasks": [
     "kraken"
@@ -28515,7 +28814,11 @@
     "choices": {},
     "element": "earth",
     "severity": 40,
-    "note": "Without the elite Kourend diary you need boots of stone, brimstone or granite here."
+    "note": "Without the elite Kourend diary you need boots of stone, brimstone or granite here.",
+    "attacks": {
+     "magic": 14016,
+     "ranged": 14016
+    }
    },
    "tasks": [
     "hydra"
@@ -28582,7 +28885,10 @@
     },
     "element": "water",
     "severity": 50,
-    "note": "Without the elite Kourend diary you need boots of stone, brimstone or granite here."
+    "note": "Without the elite Kourend diary you need boots of stone, brimstone or granite here.",
+    "attacks": {
+     "ranged": 15496
+    }
    },
    "tasks": [
     "drake"
@@ -28647,7 +28953,10 @@
     "severity": 50,
     "note": "Bring an anti-venom.",
     "barrage": "Works, but they are large, so it is hard to hit more than two. A cannon with a Venator bow is quicker.",
-    "barrageTargets": 2
+    "barrageTargets": 2,
+    "attacks": {
+     "crush": 10816
+    }
    },
    "tasks": [
     "araxyte"
@@ -28719,7 +29028,10 @@
     },
     "element": "fire",
     "severity": 40,
-    "note": "For a quick task use a cannon on workers. Soldiers give more XP."
+    "note": "For a quick task use a cannon on workers. Soldiers give more XP.",
+    "attacks": {
+     "crush": 5056
+    }
    },
    "tasks": [
     "kalphite"
@@ -28782,7 +29094,10 @@
      }
     },
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "slash": 9856
+    }
    },
    "tasks": [
     "black demon"
@@ -28845,7 +29160,10 @@
      }
     },
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "slash": 5440
+    }
    },
    "tasks": [
     "greater demon"
@@ -28904,7 +29222,10 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire."
+    "note": "You need dragonfire protection: a shield, or an antifire.",
+    "attacks": {
+     "slash": 13376
+    }
    },
    "tasks": [
     "black dragon"
@@ -28974,7 +29295,10 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, use a cannon on the baby dragons in Taverley Dungeon."
+    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, use a cannon on the baby dragons in Taverley Dungeon.",
+    "attacks": {
+     "slash": 6656
+    }
    },
    "tasks": [
     "blue dragon"
@@ -29043,7 +29367,10 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire."
+    "note": "You need dragonfire protection: a shield, or an antifire.",
+    "attacks": {
+     "slash": 8896
+    }
    },
    "tasks": [
     "red dragon"
@@ -29119,7 +29446,10 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead."
+    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead.",
+    "attacks": {
+     "slash": 14336
+    }
    },
    "tasks": [
     "metal dragon"
@@ -29195,7 +29525,11 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "The Ancient Cavern opens with the first Firemaking part of Barbarian Training. You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead."
+    "note": "The Ancient Cavern opens with the first Firemaking part of Barbarian Training. You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead.",
+    "attacks": {
+     "stab": 17728,
+     "magic": 11328
+    }
    },
    "tasks": [
     "metal dragon"
@@ -29271,7 +29605,12 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead."
+    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead.",
+    "attacks": {
+     "slash": 18496,
+     "ranged": 12480,
+     "magic": 12480
+    }
    },
    "tasks": [
     "metal dragon"
@@ -29344,7 +29683,12 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead."
+    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead.",
+    "attacks": {
+     "slash": 18752,
+     "ranged": 16320,
+     "magic": 13120
+    }
    },
    "tasks": [
     "metal dragon"
@@ -29494,6 +29838,10 @@
       2890,
       9731
      ]
+    },
+    "attacks": {
+     "ranged": 8256,
+     "slash": 8576
     }
    },
    "tasks": [
@@ -29633,7 +29981,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "water",
-    "severity": 100
+    "severity": 100,
+    "attacks": {
+     "slash": 6882
+    }
    },
    "tasks": [
     "fire giant"
@@ -29692,7 +30043,10 @@
      }
     },
     "element": "fire",
-    "severity": 100
+    "severity": 100,
+    "attacks": {
+     "crush": 13516
+    }
    },
    "tasks": [
     "troll"
@@ -29744,7 +30098,10 @@
     "size": 1,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "stab": 6656
+    }
    },
    "tasks": [
     "elves"
@@ -29802,7 +30159,11 @@
     "choices": {},
     "element": "earth",
     "severity": 20,
-    "note": "Quickest with a cannon on Lunar Isle."
+    "note": "Quickest with a cannon on Lunar Isle.",
+    "attacks": {
+     "stab": 6656,
+     "magic": 640
+    }
    },
    "tasks": [
     "suqah"
@@ -29871,7 +30232,10 @@
      }
     },
     "element": "earth",
-    "severity": 100
+    "severity": 100,
+    "attacks": {
+     "magic": 7296
+    }
    },
    "tasks": [
     "waterfiend"
@@ -30055,7 +30419,10 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "Cannons do not work here."
+    "note": "Cannons do not work here.",
+    "attacks": {
+     "magic": 20406
+    }
    },
    "tasks": [
     "aquanite"
@@ -30121,7 +30488,10 @@
     },
     "element": "air",
     "severity": 50,
-    "note": "Wear 30 kg or more, or their special attack hurts. Quickest with a cannon and Venator bow. Bring a Tortugan shield for the superior."
+    "note": "Wear 30 kg or more, or their special attack hurts. Quickest with a cannon and Venator bow. Bring a Tortugan shield for the superior.",
+    "attacks": {
+     "crush": 4736
+    }
    },
    "tasks": [
     "gryphon"
@@ -30181,7 +30551,11 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "Quickest with a cannon in the Lizardman Canyon."
+    "note": "Quickest with a cannon in the Lizardman Canyon.",
+    "attacks": {
+     "crush": 7252,
+     "ranged": 980
+    }
    },
    "tasks": [
     "lizardmen"
@@ -30243,7 +30617,10 @@
     },
     "element": "air",
     "severity": 45,
-    "note": "Wear an Armadyl item in the God Wars Dungeon."
+    "note": "Wear an Armadyl item in the God Wars Dungeon.",
+    "attacks": {
+     "ranged": 5120
+    }
    },
    "tasks": [
     "aviansie"
@@ -30302,7 +30679,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "air",
-    "severity": 30
+    "severity": 30,
+    "attacks": {
+     "magic": 10816
+    }
    },
    "tasks": [
     "spiritual"
@@ -30441,7 +30821,10 @@
       "text": "The style this one is weak to."
      }
     },
-    "note": "Keep the health of all three close together, or they heal."
+    "note": "Keep the health of all three close together, or they heal.",
+    "attacks": {
+     "ranged": 16536
+    }
    },
    "kit": {
     "boost": 1,
@@ -30515,7 +30898,10 @@
       "text": "The style this one is weak to."
      }
     },
-    "note": "Keep the health of all three close together, or they heal."
+    "note": "Keep the health of all three close together, or they heal.",
+    "attacks": {
+     "magic": 16536
+    }
    },
    "kit": {
     "boost": 1,
@@ -30592,7 +30978,11 @@
     },
     "element": "earth",
     "severity": 40,
-    "note": "At half health it eats from the tree to heal. Freeze it, or chop the tree first."
+    "note": "At half health it eats from the tree to heal. Freeze it, or chop the tree first.",
+    "attacks": {
+     "ranged": 37814,
+     "magic": 16576
+    }
    },
    "kit": {
     "boost": 1,
@@ -30669,7 +31059,10 @@
     },
     "element": "earth",
     "severity": 40,
-    "note": "At half health it eats from the tree to heal. Freeze it, or chop the tree first."
+    "note": "At half health it eats from the tree to heal. Freeze it, or chop the tree first.",
+    "attacks": {
+     "ranged": 23373
+    }
    },
    "kit": {
     "boost": 1,
@@ -31115,7 +31508,10 @@
     "size": 1,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "magic": 26106
+    }
    },
    "kit": {
     "boost": 1,
@@ -31170,7 +31566,10 @@
     "size": 3,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "ranged": 32841
+    }
    },
    "kit": {
     "boost": 1,
@@ -31225,7 +31624,11 @@
     "size": 3,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "ranged": 22976,
+     "magic": 19776
+    }
    },
    "kit": {
     "boost": 1,
@@ -31280,7 +31683,10 @@
     "size": 3,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "magic": 42721
+    }
    },
    "kit": {
     "boost": 1,
@@ -31340,6 +31746,9 @@
       "text": "It hits very hard up close: keep your distance.",
       "avoid": true
      }
+    },
+    "attacks": {
+     "crush": 24411
     }
    },
    "kit": {
@@ -31399,6 +31808,9 @@
      "MELEE": {
       "text": "Better than ranged here, when it is safe."
      }
+    },
+    "attacks": {
+     "slash": 13376
     }
    },
    "kit": {
@@ -31557,7 +31969,11 @@
     },
     "element": "fire",
     "severity": 80,
-    "note": "Bring a normal bow for the larvae, and an anti-venom."
+    "note": "Bring a normal bow for the larvae, and an anti-venom.",
+    "attacks": {
+     "ranged": 81576,
+     "magic": 55176
+    }
    },
    "kit": {
     "boost": 1,
@@ -31627,7 +32043,10 @@
     },
     "element": "fire",
     "severity": 50,
-    "note": "You need more than one style here. Kill the elementals with the opposite spell: water for fire, fire for ice."
+    "note": "You need more than one style here. Kill the elementals with the opposite spell: water for fire, fire for ice.",
+    "attacks": {
+     "crush": 66126
+    }
    },
    "kit": {
     "boost": 1,
@@ -31702,7 +32121,11 @@
       "text": "Its lowest defence. The usual style."
      }
     },
-    "note": "Open with your strongest special attack."
+    "note": "Open with your strongest special attack.",
+    "attacks": {
+     "crush": 38606,
+     "magic": 16836
+    }
    },
    "kit": {
     "boost": 1,
@@ -31762,7 +32185,10 @@
     },
     "element": "earth",
     "severity": 25,
-    "note": "You can fight him from the quest The Ides of Milk on, so also on a new account."
+    "note": "You can fight him from the quest The Ides of Milk on, so also on a new account.",
+    "attacks": {
+     "crush": 1344
+    }
    },
    "kit": {
     "boost": 0,
@@ -31818,7 +32244,11 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "earth",
-    "severity": 20
+    "severity": 20,
+    "attacks": {
+     "crush": 16236,
+     "ranged": 21156
+    }
    },
    "kit": {
     "boost": 1,
@@ -31880,7 +32310,11 @@
     "choices": {},
     "element": "fire",
     "severity": 50,
-    "note": "Bring an axe or secateurs for the growthlings."
+    "note": "Bring an axe or secateurs for the growthlings.",
+    "attacks": {
+     "crush": 13483,
+     "magic": 6336
+    }
    },
    "kit": {
     "boost": 1,
@@ -31950,7 +32384,11 @@
     "element": "fire",
     "severity": 150,
     "note": "It only takes full damage from fire spells and demonbane weapons. Everything else does a third.",
-    "fireOnly": true
+    "fireOnly": true,
+    "attacks": {
+     "ranged": 25536,
+     "magic": 25536
+    }
    },
    "kit": {
     "boost": 1,
@@ -32019,7 +32457,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "note": "These are in the Wilderness.",
-    "barrage": "Works in the Wilderness camp. You can hit up to 7 or 8 of the strongest ones together."
+    "barrage": "Works in the Wilderness camp. You can hit up to 7 or 8 of the strongest ones together.",
+    "attacks": {
+     "stab": 7986
+    }
    },
    "tasks": [
     "bandit"
@@ -32142,7 +32583,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "earth",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "slash": 2496
+    }
    },
    "tasks": [
     "basilisk"
@@ -32199,7 +32643,10 @@
     "size": 1,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "stab": 5056
+    }
    },
    "tasks": [
     "brine rat"
@@ -32263,7 +32710,10 @@
     "choices": {},
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire."
+    "note": "You need dragonfire protection: a shield, or an antifire.",
+    "attacks": {
+     "slash": 8896
+    }
    },
    "tasks": [
     "metal dragon"
@@ -32332,7 +32782,10 @@
     "choices": {},
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire."
+    "note": "You need dragonfire protection: a shield, or an antifire.",
+    "attacks": {
+     "slash": 11136
+    }
    },
    "tasks": [
     "metal dragon"
@@ -32396,7 +32849,10 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "Bring an antipoison."
+    "note": "Bring an antipoison.",
+    "attacks": {
+     "stab": 1984
+    }
    },
    "tasks": [
     "cave crawler"
@@ -32458,7 +32914,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "stab": 1408
+    }
    },
    "tasks": [
     "cave slime"
@@ -32514,7 +32973,10 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "You need a mirror shield."
+    "note": "You need a mirror shield.",
+    "attacks": {
+     "stab": 1984
+    }
    },
    "tasks": [
     "cockatrice"
@@ -32571,7 +33033,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "earth",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "slash": 3968
+    }
    },
    "tasks": [
     "crocodile"
@@ -32623,7 +33088,10 @@
     "size": 1,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "crush": 3264
+    }
    },
    "tasks": [
     "earth warrior"
@@ -32675,7 +33143,10 @@
     "size": 1,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "crush": 2496
+    }
    },
    "tasks": [
     "ghoul"
@@ -32736,7 +33207,10 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire."
+    "note": "You need dragonfire protection: a shield, or an antifire.",
+    "attacks": {
+     "slash": 4928
+    }
    },
    "tasks": [
     "green dragon"
@@ -32801,7 +33275,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "earth",
-    "severity": 25
+    "severity": 25,
+    "attacks": {
+     "crush": 2214
+    }
    },
    "tasks": [
     "hill giant"
@@ -32855,7 +33332,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "fire",
-    "severity": 100
+    "severity": 100,
+    "attacks": {
+     "slash": 4557
+    }
    },
    "tasks": [
     "ice giant"
@@ -32909,7 +33389,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "fire",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "crush": 3783
+    }
    },
    "tasks": [
     "moss giant"
@@ -32961,7 +33444,10 @@
     "size": 1,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "magic": 5376
+    }
    },
    "tasks": [
     "infernal mage"
@@ -33023,7 +33509,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "slash": 5696
+    }
    },
    "tasks": [
     "lesser demon"
@@ -33079,7 +33568,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "air",
-    "severity": 15
+    "severity": 15,
+    "attacks": {
+     "slash": 15246
+    }
    },
    "tasks": [
     "nagua"
@@ -33139,7 +33631,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "earth",
-    "severity": 20
+    "severity": 20,
+    "attacks": {
+     "crush": 5762
+    }
    },
    "tasks": [
     "mogre"
@@ -33204,7 +33699,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "earth",
-    "severity": 20
+    "severity": 20,
+    "attacks": {
+     "crush": 4536
+    }
    },
    "tasks": [
     "ogre"
@@ -33319,7 +33817,10 @@
     "choices": {},
     "element": "earth",
     "severity": 25,
-    "note": "Bring salt to finish them."
+    "note": "Bring salt to finish them.",
+    "attacks": {
+     "crush": 1984
+    }
    },
    "tasks": [
     "rockslug"
@@ -33384,7 +33885,10 @@
     "choices": {},
     "element": "earth",
     "severity": 35,
-    "barrage": "Works where many come together. The salve amulet only counts for the first one."
+    "barrage": "Works where many come together. The salve amulet only counts for the first one.",
+    "attacks": {
+     "crush": 1664
+    }
    },
    "tasks": [
     "skeleton"
@@ -33503,7 +34007,10 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "fire",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "crush": 1088
+    }
    },
    "tasks": [
     "zombie"
@@ -33558,7 +34065,10 @@
     "choices": {},
     "element": "fire",
     "severity": 30,
-    "note": "This is for the mature ones, from 67 Slayer. The juvenile ones start at 54 and the elder ones at 76."
+    "note": "This is for the mature ones, from 67 Slayer. The juvenile ones start at 54 and the elder ones at 76.",
+    "attacks": {
+     "crush": 7296
+    }
    },
    "tasks": [
     "custodian"
@@ -33661,7 +34171,10 @@
     "size": 2,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "magic": 15496
+    }
    },
    "death": "UNSAFE"
   },
@@ -33693,7 +34206,10 @@
     "size": 3,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "attacks": {
+     "ranged": 16680
+    }
    },
    "death": "UNSAFE"
   },
@@ -33862,7 +34378,11 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "fire",
-    "severity": 15
+    "severity": 15,
+    "attacks": {
+     "magic": 16356,
+     "stab": 16576
+    }
    },
    "death": "UNSAFE"
   },
@@ -34027,7 +34547,11 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "water",
-    "severity": 40
+    "severity": 40,
+    "attacks": {
+     "magic": 30876,
+     "stab": 21056
+    }
    },
    "death": "UNSAFE"
   },
@@ -34072,7 +34596,10 @@
      }
     },
     "element": "fire",
-    "severity": 80
+    "severity": 80,
+    "attacks": {
+     "crush": 16576
+    }
    },
    "death": "UNSAFE"
   },
@@ -34112,7 +34639,10 @@
     },
     "element": "fire",
     "severity": 80,
-    "note": "The mushrooms poison you: bring an antipoison or a serpentine helm."
+    "note": "The mushrooms poison you: bring an antipoison or a serpentine helm.",
+    "attacks": {
+     "crush": 16576
+    }
    },
    "death": "UNSAFE"
   },
@@ -34157,7 +34687,10 @@
     },
     "element": "earth",
     "severity": 25,
-    "note": "Make his flying swords hit him, or he heals."
+    "note": "Make his flying swords hit him, or he heals.",
+    "attacks": {
+     "magic": 65626
+    }
    },
    "death": "UNSAFE"
   },
@@ -34201,7 +34734,10 @@
     },
     "element": "earth",
     "severity": 40,
-    "note": "Every hit does 8 less, and up to 14 less once the Smorks are weaker. Stun him with the big cannon: then he has no armour and melee always hits. Do not kill the Smorks before him: then his stomp can kill the whole team."
+    "note": "Every hit does 8 less, and up to 14 less once the Smorks are weaker. Stun him with the big cannon: then he has no armour and melee always hits. Do not kill the Smorks before him: then his stomp can kill the whole team.",
+    "attacks": {
+     "crush": 34276
+    }
    },
    "death": "UNSAFE"
   },
@@ -34241,7 +34777,11 @@
      }
     },
     "element": "earth",
-    "severity": 85
+    "severity": 85,
+    "attacks": {
+     "ranged": 60916,
+     "magic": 48306
+    }
    },
    "death": "UNSAFE"
   },
@@ -34281,7 +34821,11 @@
     },
     "element": "air",
     "severity": 80,
-    "note": "Kill the undead binders: each one that lives makes her explosion hit harder. A serpentine helm or Sanfew serum helps against the cough."
+    "note": "Kill the undead binders: each one that lives makes her explosion hit harder. A serpentine helm or Sanfew serum helps against the cough.",
+    "attacks": {
+     "ranged": 86526,
+     "magic": 130676
+    }
    },
    "death": "UNSAFE"
   },
@@ -34326,7 +34870,10 @@
     },
     "element": "fire",
     "severity": 85,
-    "note": "Bind him with ice spells or the special of the Scorching bow. Kill the jellies before the end, or he heals from them. Demonbane weapons do little extra here."
+    "note": "Bind him with ice spells or the special of the Scorching bow. Kill the jellies before the end, or he heals from them. Demonbane weapons do little extra here.",
+    "attacks": {
+     "ranged": 63196
+    }
    },
    "death": "UNSAFE"
   },
@@ -34361,7 +34908,11 @@
       "text": "A Venator bow is the best when two of them stand next to each other."
      }
     },
-    "note": "Stop their channeling with a spell of the same element. You need 75 magic attack bonus for that, and the standard spellbook. After three misses the team usually dies."
+    "note": "Stop their channeling with a spell of the same element. You need 75 magic attack bonus for that, and the standard spellbook. After three misses the team usually dies.",
+    "attacks": {
+     "magic": 93886,
+     "ranged": 65636
+    }
    },
    "death": "UNSAFE"
   },
@@ -34406,7 +34957,11 @@
     },
     "element": "water",
     "severity": 85,
-    "note": "Stop the corpses with ice, water or Undead Grasp spells, or they heal him. Do not use fire spells: they make more corpses."
+    "note": "Stop the corpses with ice, water or Undead Grasp spells, or they heal him. Do not use fire spells: they make more corpses.",
+    "attacks": {
+     "magic": 112726,
+     "ranged": 71906
+    }
    },
    "death": "UNSAFE"
   },
@@ -34443,7 +34998,11 @@
       "text": "Light and heavy ranged work best."
      }
     },
-    "note": "Step on the energy cracks to block his energy. He blocks melee when he moves to another part."
+    "note": "Step on the energy cracks to block his energy. He blocks melee when he moves to another part.",
+    "attacks": {
+     "magic": 76826,
+     "ranged": 55426
+    }
    },
    "death": "UNSAFE"
   },
@@ -34480,6 +35039,9 @@
      "MELEE": {
       "text": "Weakest to crush."
      }
+    },
+    "attacks": {
+     "magic": 14656
     }
    },
    "death": "UNSAFE"
@@ -34556,7 +35118,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "stab": 2176
+    }
    },
    "kit": {
     "boost": 1,
@@ -34611,7 +35176,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "stab": 4416
+    }
    },
    "kit": {
     "boost": 1,
@@ -34666,7 +35234,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "stab": 5696
+    }
    },
    "kit": {
     "boost": 1,
@@ -34721,7 +35292,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "stab": 6976
+    }
    },
    "kit": {
     "boost": 1,
@@ -34776,7 +35350,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "crush": 4214
+    }
    },
    "kit": {
     "boost": 1,
@@ -34834,7 +35411,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 2176
+    }
    },
    "kit": {
     "boost": 1,
@@ -34889,7 +35469,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 5056
+    }
    },
    "kit": {
     "boost": 1,
@@ -34944,7 +35527,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 6976
+    }
    },
    "kit": {
     "boost": 1,
@@ -34999,7 +35585,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 8896
+    }
    },
    "kit": {
     "boost": 1,
@@ -35054,7 +35643,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 10496
+    }
    },
    "kit": {
     "boost": 1,
@@ -35109,7 +35701,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 5696
+    }
    },
    "kit": {
     "boost": 1,
@@ -35164,7 +35759,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 5696
+    }
    },
    "kit": {
     "boost": 1,
@@ -35219,7 +35817,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 8256
+    }
    },
    "kit": {
     "boost": 1,
@@ -35274,7 +35875,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 10496
+    }
    },
    "kit": {
     "boost": 1,
@@ -35329,7 +35933,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 6656
+    }
    },
    "kit": {
     "boost": 1,
@@ -35384,7 +35991,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "slash": 11136
+    }
    },
    "kit": {
     "boost": 1,
@@ -35441,7 +36051,10 @@
     },
     "note": "It attacks your boat and not you, so bring repair kits instead of food.",
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "magic": 6336
+    }
    },
    "kit": {
     "boost": 1,
@@ -35498,7 +36111,10 @@
     },
     "note": "It attacks your boat and not you, so bring repair kits instead of food.",
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "magic": 9216
+    }
    },
    "kit": {
     "boost": 1,
@@ -35555,7 +36171,10 @@
     },
     "note": "It attacks your boat and not you, so bring repair kits instead of food.",
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "magic": 11776
+    }
    },
    "kit": {
     "boost": 1,
@@ -35612,7 +36231,10 @@
     },
     "note": "It attacks your boat and not you, so bring repair kits instead of food.",
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "attacks": {
+     "magic": 14336
+    }
    },
    "kit": {
     "boost": 1,
@@ -35667,7 +36289,10 @@
       "blocked": true
      }
     },
-    "note": "It attacks your boat and not you, so bring repair kits instead of food."
+    "note": "It attacks your boat and not you, so bring repair kits instead of food.",
+    "attacks": {
+     "crush": 13376
+    }
    },
    "kit": {
     "boost": 1,
@@ -35713,7 +36338,10 @@
     ],
     "doses": true,
     "usual": true,
-    "make": "Make them from torstol, super attack, super strength and super defence."
+    "make": "Make them from torstol, super attack, super strength and super defence.",
+    "making": {
+     "HERBLORE": 90
+    }
    },
    {
     "name": "Super strength(4)",
@@ -35723,7 +36351,11 @@
      159,
      161
     ],
-    "doses": true
+    "doses": true,
+    "making": {
+     "HERBLORE": 55
+    },
+    "make": "Make them from kwuarm and limpwurt roots."
    }
   ],
   "ranged": [
@@ -35755,7 +36387,10 @@
      22467,
      22470
     ],
-    "doses": true
+    "doses": true,
+    "making": {
+     "HERBLORE": 80
+    }
    },
    {
     "name": "Ranging potion(4)",
@@ -35767,7 +36402,10 @@
     ],
     "doses": true,
     "usual": true,
-    "make": "Make them from dwarf weed and wine of zamorak."
+    "make": "Make them from dwarf weed and wine of zamorak.",
+    "making": {
+     "HERBLORE": 72
+    }
    }
   ],
   "magic": [
@@ -35804,7 +36442,10 @@
      143
     ],
     "doses": true,
-    "make": "Make them from ranarr weeds and snape grass."
+    "make": "Make them from ranarr weeds and snape grass.",
+    "making": {
+     "HERBLORE": 38
+    }
    },
    {
     "name": "Super restore(4)",
@@ -35815,7 +36456,10 @@
      3030
     ],
     "doses": true,
-    "make": "Make them from snapdragons and red spiders' eggs."
+    "make": "Make them from snapdragons and red spiders' eggs.",
+    "making": {
+     "HERBLORE": 63
+    }
    },
    {
     "name": "Sanfew serum(4)",
@@ -35838,7 +36482,10 @@
      3030
     ],
     "doses": true,
-    "make": "Make them from snapdragons and red spiders' eggs."
+    "make": "Make them from snapdragons and red spiders' eggs.",
+    "making": {
+     "HERBLORE": 63
+    }
    },
    {
     "name": "Sanfew serum(4)",
@@ -35859,7 +36506,10 @@
      143
     ],
     "doses": true,
-    "make": "Make them from ranarr weeds and snape grass."
+    "make": "Make them from ranarr weeds and snape grass.",
+    "making": {
+     "HERBLORE": 38
+    }
    }
   ],
   "brew": [
@@ -35872,7 +36522,10 @@
      6691
     ],
     "doses": true,
-    "make": "Make them from toadflax and crushed nests."
+    "make": "Make them from toadflax and crushed nests.",
+    "making": {
+     "HERBLORE": 81
+    }
    }
   ],
   "antifire": [
@@ -35906,7 +36559,10 @@
     ],
     "doses": true,
     "usual": true,
-    "make": "Make them from antifire potions and lava scale shards."
+    "make": "Make them from antifire potions and lava scale shards.",
+    "making": {
+     "HERBLORE": 84
+    }
    },
    {
     "name": "Antifire potion(4)",
@@ -35940,7 +36596,10 @@
     ],
     "doses": true,
     "usual": true,
-    "make": "Make them from super energy and amylase crystals."
+    "make": "Make them from super energy and amylase crystals.",
+    "making": {
+     "HERBLORE": 77
+    }
    }
   ],
   "surge": [
@@ -35985,7 +36644,11 @@
     "ids": [
      3144
     ],
-    "make": "Catch them near Tai Bwo Wannai."
+    "make": "Catch them near Tai Bwo Wannai.",
+    "making": {
+     "FISHING": 65,
+     "COOKING": 30
+    }
    }
   ],
   "food": [
@@ -36049,7 +36712,11 @@
      385
     ],
     "usual": true,
-    "make": "Fish minnows and trade them for sharks, or catch karambwans."
+    "make": "Fish minnows and trade them for sharks, or catch karambwans.",
+    "making": {
+     "FISHING": 82,
+     "COOKING": 80
+    }
    },
    {
     "name": "Summer pie",
@@ -36067,19 +36734,75 @@
     "name": "Monkfish",
     "ids": [
      7946
-    ]
+    ],
+    "making": {
+     "FISHING": 62,
+     "COOKING": 62
+    },
+    "make": "Catch them at Piscatoris, after Swan Song."
    },
    {
     "name": "Swordfish",
     "ids": [
      373
-    ]
+    ],
+    "making": {
+     "FISHING": 50,
+     "COOKING": 45
+    },
+    "make": "Catch them with a harpoon, for example at Catherby."
    },
    {
     "name": "Lobster",
     "ids": [
      379
-    ]
+    ],
+    "making": {
+     "FISHING": 40,
+     "COOKING": 40
+    },
+    "make": "Catch them with a lobster pot, for example at Catherby."
+   },
+   {
+    "name": "Tuna",
+    "ids": [
+     361
+    ],
+    "making": {
+     "FISHING": 35,
+     "COOKING": 30
+    },
+    "make": "Catch them with a harpoon, for example at Catherby."
+   },
+   {
+    "name": "Cake",
+    "ids": [
+     1891
+    ],
+    "making": {},
+    "make": "Steal them from the baker's stall in East Ardougne."
+   },
+   {
+    "name": "Salmon",
+    "ids": [
+     329
+    ],
+    "making": {
+     "FISHING": 30,
+     "COOKING": 25
+    },
+    "make": "Catch them with a fly fishing rod and feathers at Barbarian Village."
+   },
+   {
+    "name": "Trout",
+    "ids": [
+     333
+    ],
+    "making": {
+     "FISHING": 20,
+     "COOKING": 15
+    },
+    "make": "Catch them with a fly fishing rod and feathers at Barbarian Village."
    }
   ],
   "moonfood": [
@@ -36509,7 +37232,10 @@
     ],
     "doses": true,
     "usual": true,
-    "make": "Make them from anti-venom and torstol."
+    "make": "Make them from anti-venom and torstol.",
+    "making": {
+     "HERBLORE": 94
+    }
    },
    {
     "name": "Anti-venom(4)",
@@ -36553,7 +37279,10 @@
     ],
     "doses": true,
     "usual": true,
-    "make": "Make them from irit and unicorn horn dust."
+    "make": "Make them from irit and unicorn horn dust.",
+    "making": {
+     "HERBLORE": 48
+    }
    },
    {
     "name": "Antipoison(4)",
@@ -36575,7 +37304,10 @@
     ],
     "doses": true,
     "usual": true,
-    "make": "Make them from anti-venom and torstol."
+    "make": "Make them from anti-venom and torstol.",
+    "making": {
+     "HERBLORE": 94
+    }
    }
   ],
   "restore-wild": [
@@ -36599,7 +37331,10 @@
     ],
     "doses": true,
     "usual": true,
-    "make": "Make them from snapdragons and red spiders' eggs."
+    "make": "Make them from snapdragons and red spiders' eggs.",
+    "making": {
+     "HERBLORE": 63
+    }
    },
    {
     "name": "Sanfew serum(4)",
@@ -36620,7 +37355,10 @@
      143
     ],
     "doses": true,
-    "make": "Make them from ranarr weeds and snape grass."
+    "make": "Make them from ranarr weeds and snape grass.",
+    "making": {
+     "HERBLORE": 38
+    }
    }
   ],
   "kara-wild": [
@@ -36636,7 +37374,11 @@
      3144
     ],
     "usual": true,
-    "make": "Catch them near Tai Bwo Wannai."
+    "make": "Catch them near Tai Bwo Wannai.",
+    "making": {
+     "FISHING": 65,
+     "COOKING": 30
+    }
    }
   ],
   "food-wild": [
@@ -36712,7 +37454,11 @@
      385
     ],
     "usual": true,
-    "make": "Fish minnows and trade them for sharks, or catch karambwans."
+    "make": "Fish minnows and trade them for sharks, or catch karambwans.",
+    "making": {
+     "FISHING": 82,
+     "COOKING": 80
+    }
    },
    {
     "name": "Summer pie",
@@ -36730,19 +37476,75 @@
     "name": "Monkfish",
     "ids": [
      7946
-    ]
+    ],
+    "making": {
+     "FISHING": 62,
+     "COOKING": 62
+    },
+    "make": "Catch them at Piscatoris, after Swan Song."
    },
    {
     "name": "Swordfish",
     "ids": [
      373
-    ]
+    ],
+    "making": {
+     "FISHING": 50,
+     "COOKING": 45
+    },
+    "make": "Catch them with a harpoon, for example at Catherby."
    },
    {
     "name": "Lobster",
     "ids": [
      379
-    ]
+    ],
+    "making": {
+     "FISHING": 40,
+     "COOKING": 40
+    },
+    "make": "Catch them with a lobster pot, for example at Catherby."
+   },
+   {
+    "name": "Tuna",
+    "ids": [
+     361
+    ],
+    "making": {
+     "FISHING": 35,
+     "COOKING": 30
+    },
+    "make": "Catch them with a harpoon, for example at Catherby."
+   },
+   {
+    "name": "Cake",
+    "ids": [
+     1891
+    ],
+    "making": {},
+    "make": "Steal them from the baker's stall in East Ardougne."
+   },
+   {
+    "name": "Salmon",
+    "ids": [
+     329
+    ],
+    "making": {
+     "FISHING": 30,
+     "COOKING": 25
+    },
+    "make": "Catch them with a fly fishing rod and feathers at Barbarian Village."
+   },
+   {
+    "name": "Trout",
+    "ids": [
+     333
+    ],
+    "making": {
+     "FISHING": 20,
+     "COOKING": 15
+    },
+    "make": "Catch them with a fly fishing rod and feathers at Barbarian Village."
    }
   ],
   "woodaxe": [
@@ -37022,19 +37824,34 @@
     "name": "Lobster",
     "ids": [
      379
-    ]
+    ],
+    "making": {
+     "FISHING": 40,
+     "COOKING": 40
+    },
+    "make": "Catch them with a lobster pot, for example at Catherby."
    },
    {
     "name": "Swordfish",
     "ids": [
      373
-    ]
+    ],
+    "making": {
+     "FISHING": 50,
+     "COOKING": 45
+    },
+    "make": "Catch them with a harpoon, for example at Catherby."
    },
    {
     "name": "Monkfish",
     "ids": [
      7946
-    ]
+    ],
+    "making": {
+     "FISHING": 62,
+     "COOKING": 62
+    },
+    "make": "Catch them at Piscatoris, after Swan Song."
    },
    {
     "name": "Pineapple pizza",
@@ -37052,7 +37869,11 @@
     "name": "Shark",
     "ids": [
      385
-    ]
+    ],
+    "making": {
+     "FISHING": 82,
+     "COOKING": 80
+    }
    },
    {
     "name": "Cooked sunlight antelope",
@@ -37641,256 +38462,1581 @@
  },
  "extras": [
   {
-   "item": 26770,
+   "id": "x-berserker-ring-i",
    "name": "Berserker ring (i)",
+   "icon": 26770,
+   "parts": [
+    {
+     "items": [
+      26770
+     ],
+     "rate": 0
+    }
+   ],
    "where": "Dagannoth Rex, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
-   "quick": true
+   "hours": 6,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 60,
+    "HITPOINTS": 70,
+    "PRAYER": 45,
+    "MAGIC": 75
+   },
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
   },
   {
-   "item": 26768,
+   "id": "x-archers-ring-i",
    "name": "Archers ring (i)",
+   "icon": 26768,
+   "parts": [
+    {
+     "items": [
+      26768
+     ],
+     "rate": 0
+    }
+   ],
    "where": "Dagannoth Supreme, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
-   "quick": true
+   "hours": 9,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 60,
+    "HITPOINTS": 70,
+    "PRAYER": 45,
+    "ATTACK": 70,
+    "STRENGTH": 70
+   },
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
   },
   {
-   "item": 26767,
+   "id": "x-seers-ring-i",
    "name": "Seers ring (i)",
+   "icon": 26767,
+   "parts": [
+    {
+     "items": [
+      26767
+     ],
+     "rate": 0
+    }
+   ],
    "where": "Dagannoth Prime, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
-   "quick": true
+   "hours": 9,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 60,
+    "HITPOINTS": 70,
+    "PRAYER": 45,
+    "RANGED": 70
+   },
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
   },
   {
-   "item": 26769,
+   "id": "x-warrior-ring-i",
    "name": "Warrior ring (i)",
+   "icon": 26769,
+   "parts": [
+    {
+     "items": [
+      26769
+     ],
+     "rate": 0
+    }
+   ],
    "where": "Dagannoth Rex, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
-   "quick": true
+   "hours": 6,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 60,
+    "HITPOINTS": 70,
+    "PRAYER": 45,
+    "MAGIC": 75
+   },
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
   },
   {
-   "item": 26765,
+   "id": "x-tyrannical-ring-i",
    "name": "Tyrannical ring (i)",
+   "icon": 26765,
+   "parts": [
+    {
+     "items": [
+      26765
+     ],
+     "rate": 0
+    }
+   ],
    "where": "Callisto or Artio, then imbue it for 260 Soul Wars tokens or 650,000 Nightmare Zone points",
-   "quick": true
+   "hours": 20,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
   },
   {
-   "item": 29889,
+   "id": "x-glacial-temotli",
    "name": "Glacial temotli",
+   "icon": 29889,
+   "parts": [
+    {
+     "items": [
+      29889
+     ],
+     "rate": 0
+    }
+   ],
    "where": "Amoxliatl or frost nagua",
-   "quick": true
+   "hours": 4,
+   "value": 10,
+   "skills": {
+    "SLAYER": 48
+   },
+   "adviceSkills": {
+    "ATTACK": 65,
+    "STRENGTH": 65,
+    "DEFENCE": 60,
+    "HITPOINTS": 65,
+    "PRAYER": 43
+   },
+   "quests": [
+    "THE_HEART_OF_DARKNESS"
+   ]
   },
   {
-   "item": 29084,
+   "id": "x-sulphur-blades",
    "name": "Sulphur blades",
+   "icon": 29084,
+   "parts": [
+    {
+     "items": [
+      29084
+     ],
+     "rate": 0
+    }
+   ],
    "where": "sulphur nagua in Neypotzli",
-   "quick": true
+   "hours": 5,
+   "value": 10,
+   "skills": {
+    "SLAYER": 48
+   },
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "DEFENCE": 55,
+    "HITPOINTS": 60,
+    "PRAYER": 43
+   },
+   "quests": [
+    "PERILOUS_MOONS"
+   ]
   },
   {
-   "item": 19675,
+   "id": "x-arclight",
    "name": "Arclight",
+   "icon": 19675,
+   "parts": [
+    {
+     "items": [
+      19675
+     ],
+     "rate": 0
+    }
+   ],
    "where": "ancient shards from the Catacombs of Kourend, used on Darklight",
-   "quick": true
+   "hours": 3,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "DEFENCE": 55,
+    "HITPOINTS": 60,
+    "PRAYER": 43
+   },
+   "quests": [
+    "SHADOW_OF_THE_STORM"
+   ]
   },
   {
-   "item": 20714,
-   "name": "Tome of fire",
-   "where": "the Wintertodt",
-   "quick": true
-  },
-  {
-   "item": 25574,
-   "name": "Tome of water",
-   "where": "Tempoross",
-   "quick": true
-  },
-  {
-   "item": 30064,
+   "id": "x-tome-of-earth",
    "name": "Tome of earth",
+   "icon": 30064,
+   "parts": [
+    {
+     "items": [
+      30064
+     ],
+     "rate": 0
+    }
+   ],
    "where": "The Hueycoatl",
-   "quick": true
+   "hours": 15,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "RANGED": 70,
+    "PRAYER": 70
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ]
   },
   {
-   "item": 6889,
-   "name": "Mage's book",
-   "where": "the Mage Training Arena",
-   "quick": true
-  },
-  {
-   "item": 25979,
+   "id": "x-keris-partisan",
    "name": "Keris partisan",
+   "icon": 25979,
+   "parts": [
+    {
+     "items": [
+      25979
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the quest Beneath Cursed Sands",
-   "quick": true
+   "hours": 2,
+   "value": 10,
+   "quests": [
+    "BENEATH_CURSED_SANDS"
+   ]
   },
   {
-   "item": 23528,
+   "id": "x-sarachnis-cudgel",
    "name": "Sarachnis cudgel",
+   "icon": 23528,
+   "parts": [
+    {
+     "items": [
+      23528
+     ],
+     "rate": 0
+    }
+   ],
    "where": "Sarachnis",
-   "quick": true
+   "hours": 13,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 65,
+    "HITPOINTS": 70,
+    "PRAYER": 43
+   }
   },
   {
-   "item": 11804,
+   "id": "x-bandos-godsword",
    "name": "Bandos godsword",
+   "icon": 11804,
+   "parts": [
+    {
+     "items": [
+      11804
+     ],
+     "rate": 0
+    }
+   ],
    "where": "General Graardor",
-   "quick": false
+   "hours": 25,
+   "value": 10,
+   "skills": {
+    "STRENGTH": 70
+   },
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 80,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "PRAYER": 70
+   },
+   "quests": [
+    "TROLL_STRONGHOLD"
+   ]
   },
   {
-   "item": 11806,
+   "id": "x-saradomin-godsword",
    "name": "Saradomin godsword",
+   "icon": 11806,
+   "parts": [
+    {
+     "items": [
+      11806
+     ],
+     "rate": 0
+    }
+   ],
    "where": "Commander Zilyana and the shards of any God Wars boss",
-   "quick": false
+   "hours": 25,
+   "value": 10,
+   "skills": {
+    "AGILITY": 70
+   },
+   "adviceSkills": {
+    "DEFENCE": 80,
+    "HITPOINTS": 85,
+    "RANGED": 90,
+    "PRAYER": 74
+   },
+   "quests": [
+    "TROLL_STRONGHOLD"
+   ]
   },
   {
-   "item": 28338,
+   "id": "x-soulreaper-axe",
    "name": "Soulreaper axe",
+   "icon": 28338,
+   "parts": [
+    {
+     "items": [
+      28338
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the four Desert Treasure II bosses",
-   "quick": false
+   "hours": 150,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 80,
+    "HITPOINTS": 90,
+    "PRAYER": 77,
+    "RANGED": 90,
+    "MAGIC": 90
+   },
+   "quests": [
+    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+   ]
   },
   {
-   "item": 24417,
+   "id": "x-inquisitor-s-mace",
    "name": "Inquisitor's mace",
+   "icon": 24417,
+   "parts": [
+    {
+     "items": [
+      24417
+     ],
+     "rate": 0
+    }
+   ],
    "where": "The Nightmare or Phosani's Nightmare",
-   "quick": false
+   "hours": 200,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 85,
+    "HITPOINTS": 90,
+    "PRAYER": 77
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
-   "item": 24419,
+   "id": "x-inquisitor-s-great-helm",
    "name": "Inquisitor's great helm",
+   "icon": 24419,
+   "parts": [
+    {
+     "items": [
+      24419
+     ],
+     "rate": 0
+    }
+   ],
    "where": "The Nightmare or Phosani's Nightmare",
-   "quick": false
+   "hours": 120,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 85,
+    "HITPOINTS": 90,
+    "PRAYER": 77
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
-   "item": 24420,
+   "id": "x-inquisitor-s-hauberk",
    "name": "Inquisitor's hauberk",
+   "icon": 24420,
+   "parts": [
+    {
+     "items": [
+      24420
+     ],
+     "rate": 0
+    }
+   ],
    "where": "The Nightmare or Phosani's Nightmare",
-   "quick": false
+   "hours": 120,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 85,
+    "HITPOINTS": 90,
+    "PRAYER": 77
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
-   "item": 24421,
+   "id": "x-inquisitor-s-plateskirt",
    "name": "Inquisitor's plateskirt",
+   "icon": 24421,
+   "parts": [
+    {
+     "items": [
+      24421
+     ],
+     "rate": 0
+    }
+   ],
    "where": "The Nightmare or Phosani's Nightmare",
-   "quick": false
+   "hours": 120,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 85,
+    "HITPOINTS": 90,
+    "PRAYER": 77
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
-   "item": 24423,
+   "id": "x-harmonised-nightmare-staff",
    "name": "Harmonised Nightmare staff",
+   "icon": 24423,
+   "parts": [
+    {
+     "items": [
+      24423
+     ],
+     "rate": 0
+    }
+   ],
    "where": "The Nightmare or Phosani's Nightmare",
-   "quick": false
+   "hours": 300,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 85,
+    "HITPOINTS": 90,
+    "PRAYER": 77,
+    "MAGIC": 90
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
-   "item": 22324,
+   "id": "x-ghrazi-rapier",
    "name": "Ghrazi rapier",
+   "icon": 22324,
+   "parts": [
+    {
+     "items": [
+      22324
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Theatre of Blood",
-   "quick": false
+   "hours": 150,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 80,
+    "HITPOINTS": 95,
+    "RANGED": 90,
+    "MAGIC": 94,
+    "PRAYER": 77
+   },
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ]
   },
   {
-   "item": 23995,
+   "id": "x-blade-of-saeldor",
    "name": "Blade of Saeldor",
+   "icon": 23995,
+   "parts": [
+    {
+     "items": [
+      23995
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Gauntlet",
-   "quick": false
+   "hours": 67,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 85,
+    "DEFENCE": 80,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "MAGIC": 80,
+    "PRAYER": 77
+   },
+   "quests": [
+    "SONG_OF_THE_ELVES"
+   ]
   },
   {
-   "item": 21006,
+   "id": "x-kodai-wand",
    "name": "Kodai wand",
+   "icon": 21006,
+   "parts": [
+    {
+     "items": [
+      21006
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Chambers of Xeric",
-   "quick": false
+   "hours": 300,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 75,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "MAGIC": 85,
+    "PRAYER": 70
+   }
   },
   {
-   "item": 21012,
+   "id": "x-dragon-hunter-crossbow",
    "name": "Dragon hunter crossbow",
+   "icon": 21012,
+   "parts": [
+    {
+     "items": [
+      21012
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Chambers of Xeric",
-   "quick": false
+   "hours": 100,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 75,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "MAGIC": 85,
+    "PRAYER": 70
+   }
   },
   {
-   "item": 29594,
+   "id": "x-purging-staff",
    "name": "Purging staff",
+   "icon": 29594,
+   "parts": [
+    {
+     "items": [
+      29594
+     ],
+     "rate": 0
+    }
+   ],
    "where": "a tormented synapse from tormented demons",
-   "quick": false
+   "hours": 15,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 75,
+    "HITPOINTS": 85,
+    "RANGED": 80,
+    "PRAYER": 70
+   },
+   "quests": [
+    "WHILE_GUTHIX_SLEEPS"
+   ]
   },
   {
-   "item": 13263,
+   "id": "x-abyssal-bludgeon",
    "name": "Abyssal bludgeon",
+   "icon": 13263,
+   "parts": [
+    {
+     "items": [
+      13263
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Abyssal Sire",
-   "quick": false
+   "hours": 60,
+   "value": 10,
+   "skills": {
+    "SLAYER": 85
+   },
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 75,
+    "HITPOINTS": 80,
+    "PRAYER": 70
+   }
   },
   {
-   "item": 13267,
+   "id": "x-abyssal-dagger",
    "name": "Abyssal dagger",
+   "icon": 13267,
+   "parts": [
+    {
+     "items": [
+      13267
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Abyssal Sire",
-   "quick": false
+   "hours": 40,
+   "value": 10,
+   "skills": {
+    "SLAYER": 85
+   },
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 75,
+    "HITPOINTS": 80,
+    "PRAYER": 70
+   }
   },
   {
-   "item": 33631,
+   "id": "x-crimson-kisten",
    "name": "Crimson kisten",
+   "icon": 33631,
+   "parts": [
+    {
+     "items": [
+      33631
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Maggot King",
-   "quick": false
+   "hours": 25,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 75,
+    "HITPOINTS": 80,
+    "PRAYER": 70
+   },
+   "quests": [
+    "THE_BLOOD_MOON_RISES"
+   ]
   },
   {
-   "item": 31248,
+   "id": "x-belle-s-folly",
    "name": "Belle's folly",
+   "icon": 31248,
+   "parts": [
+    {
+     "items": [
+      31248
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Shellbane gryphon",
-   "quick": false
+   "hours": 15,
+   "value": 10,
+   "skills": {
+    "SLAYER": 51,
+    "SAILING": 45,
+    "SMITHING": 70
+   },
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 65,
+    "HITPOINTS": 70,
+    "PRAYER": 43
+   },
+   "quests": [
+    "TROUBLED_TORTUGANS"
+   ]
   },
   {
-   "item": 27655,
+   "id": "x-webweaver-bow",
    "name": "Webweaver bow",
+   "icon": 27655,
+   "parts": [
+    {
+     "items": [
+      27655
+     ],
+     "rate": 0
+    }
+   ],
    "where": "revenants and Venenatis",
-   "quick": false
+   "hours": 60,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
   },
   {
-   "item": 27660,
+   "id": "x-ursine-chainmace",
    "name": "Ursine chainmace",
+   "icon": 27660,
+   "parts": [
+    {
+     "items": [
+      27660
+     ],
+     "rate": 0
+    }
+   ],
    "where": "revenants and Callisto",
-   "quick": false
+   "hours": 60,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
   },
   {
-   "item": 27665,
+   "id": "x-accursed-sceptre",
    "name": "Accursed sceptre",
+   "icon": 27665,
+   "parts": [
+    {
+     "items": [
+      27665
+     ],
+     "rate": 0
+    }
+   ],
    "where": "revenants and Vet'ion",
-   "quick": false
+   "hours": 60,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
   },
   {
-   "item": 26241,
+   "id": "x-virtus-mask",
    "name": "Virtus mask",
+   "icon": 26241,
+   "parts": [
+    {
+     "items": [
+      26241
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the four Desert Treasure II bosses",
-   "quick": false
+   "hours": 100,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 80,
+    "HITPOINTS": 90,
+    "PRAYER": 77,
+    "RANGED": 90,
+    "MAGIC": 90
+   },
+   "quests": [
+    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+   ]
   },
   {
-   "item": 26243,
+   "id": "x-virtus-robe-top",
    "name": "Virtus robe top",
+   "icon": 26243,
+   "parts": [
+    {
+     "items": [
+      26243
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the four Desert Treasure II bosses",
-   "quick": false
+   "hours": 100,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 80,
+    "HITPOINTS": 90,
+    "PRAYER": 77,
+    "RANGED": 90,
+    "MAGIC": 90
+   },
+   "quests": [
+    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+   ]
   },
   {
-   "item": 26245,
+   "id": "x-virtus-robe-bottom",
    "name": "Virtus robe bottom",
+   "icon": 26245,
+   "parts": [
+    {
+     "items": [
+      26245
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the four Desert Treasure II bosses",
-   "quick": false
+   "hours": 100,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 80,
+    "HITPOINTS": 90,
+    "PRAYER": 77,
+    "RANGED": 90,
+    "MAGIC": 90
+   },
+   "quests": [
+    "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+   ]
   },
   {
-   "item": 25981,
+   "id": "x-keris-partisan-of-breaching",
    "name": "Keris partisan of breaching",
+   "icon": 25981,
+   "parts": [
+    {
+     "items": [
+      25981
+     ],
+     "rate": 0
+    }
+   ],
    "where": "a jewel from the Tombs of Amascut, on a Keris partisan",
-   "quick": false
+   "hours": 15,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 85,
+    "STRENGTH": 85,
+    "DEFENCE": 80,
+    "HITPOINTS": 90,
+    "RANGED": 90,
+    "MAGIC": 90,
+    "PRAYER": 77
+   },
+   "quests": [
+    "BENEATH_CURSED_SANDS"
+   ]
   },
   {
-   "item": 26233,
+   "id": "x-ancient-godsword",
    "name": "Ancient godsword",
+   "icon": 26233,
+   "parts": [
+    {
+     "items": [
+      26233
+     ],
+     "rate": 0
+    }
+   ],
    "where": "a hilt from Nex and the shards of any God Wars boss",
-   "quick": false
+   "hours": 80,
+   "value": 10,
+   "skills": {
+    "STRENGTH": 70,
+    "AGILITY": 70,
+    "HITPOINTS": 70,
+    "RANGED": 70
+   },
+   "adviceSkills": {
+    "DEFENCE": 80,
+    "HITPOINTS": 90,
+    "RANGED": 90,
+    "PRAYER": 74
+   },
+   "quests": [
+    "THE_FROZEN_DOOR"
+   ]
   },
   {
-   "item": 11802,
+   "id": "x-armadyl-godsword",
    "name": "Armadyl godsword",
+   "icon": 11802,
+   "parts": [
+    {
+     "items": [
+      11802
+     ],
+     "rate": 0
+    }
+   ],
    "where": "a hilt from Kree'arra and the shards of any God Wars boss",
-   "quick": false
+   "hours": 40,
+   "value": 10,
+   "skills": {
+    "RANGED": 70
+   },
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 75,
+    "HITPOINTS": 80,
+    "PRAYER": 74,
+    "RANGED": 90
+   },
+   "quests": [
+    "TROLL_STRONGHOLD"
+   ]
   },
   {
-   "item": 28922,
+   "id": "x-tonalztics-of-ralos",
    "name": "Tonalztics of Ralos",
+   "icon": 28922,
+   "parts": [
+    {
+     "items": [
+      28922
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Fortis Colosseum, from wave 7 on",
-   "quick": false
+   "hours": 60,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 95,
+    "STRENGTH": 95,
+    "DEFENCE": 90,
+    "HITPOINTS": 95,
+    "RANGED": 90,
+    "MAGIC": 94,
+    "PRAYER": 77
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ]
   },
   {
-   "item": 31088,
+   "id": "x-avernic-treads",
    "name": "Avernic treads",
+   "icon": 31088,
+   "parts": [
+    {
+     "items": [
+      31088
+     ],
+     "rate": 0
+    }
+   ],
    "where": "the Doom of Mokhaiotl",
-   "quick": false
+   "hours": 80,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 85,
+    "HITPOINTS": 90,
+    "RANGED": 90,
+    "MAGIC": 90,
+    "PRAYER": 77
+   },
+   "quests": [
+    "THE_FINAL_DAWN"
+   ]
+  },
+  {
+   "id": "x-mithril-longsword",
+   "name": "Mithril longsword",
+   "icon": 1299,
+   "parts": [
+    {
+     "items": [
+      1299
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the sword shop in Varrock",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 1300
+  },
+  {
+   "id": "x-adamant-longsword",
+   "name": "Adamant longsword",
+   "icon": 1301,
+   "parts": [
+    {
+     "items": [
+      1301
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the sword shop in Varrock",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 3200
+  },
+  {
+   "id": "x-adamant-scimitar",
+   "name": "Adamant scimitar",
+   "icon": 1331,
+   "parts": [
+    {
+     "items": [
+      1331
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Fortis Blacksmith in Civitas illa Fortis",
+   "hours": 0.25,
+   "value": 10,
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "coins": 2560
+  },
+  {
+   "id": "x-rune-shortsword",
+   "name": "Rune shortsword",
+   "icon": 1289,
+   "parts": [
+    {
+     "items": [
+      1289
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 20800,
+   "questPoints": 32
+  },
+  {
+   "id": "x-rune-mace",
+   "name": "Rune mace",
+   "icon": 1432,
+   "parts": [
+    {
+     "items": [
+      1432
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 14400,
+   "questPoints": 32
+  },
+  {
+   "id": "x-rune-longsword",
+   "name": "Rune longsword",
+   "icon": 1303,
+   "parts": [
+    {
+     "items": [
+      1303
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 32000,
+   "questPoints": 32
+  },
+  {
+   "id": "x-rune-scimitar",
+   "name": "Rune scimitar",
+   "icon": 1333,
+   "parts": [
+    {
+     "items": [
+      1333
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Zamorak warriors or fire giants, from a safe spot with Magic or Ranged",
+   "hours": 1.5,
+   "value": 10,
+   "adviceCombat": 45
+  },
+  {
+   "id": "x-barronite-mace",
+   "name": "Barronite mace",
+   "icon": 25641,
+   "parts": [
+    {
+     "items": [
+      25641
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Ramarno in the Ruins of Camdozaal, for three parts and 1,500 barronite shards",
+   "hours": 5,
+   "value": 10,
+   "skills": {
+    "MINING": 14
+   },
+   "quests": [
+    "BELOW_ICE_MOUNTAIN"
+   ]
+  },
+  {
+   "id": "x-dragon-longsword",
+   "name": "Dragon longsword",
+   "icon": 1305,
+   "parts": [
+    {
+     "items": [
+      1305
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Jukat in Zanaris",
+   "hours": 0.25,
+   "value": 10,
+   "quests": [
+    "LOST_CITY"
+   ],
+   "coins": 100000
+  },
+  {
+   "id": "x-mithril-full-helm",
+   "name": "Mithril full helm",
+   "icon": 1159,
+   "parts": [
+    {
+     "items": [
+      1159
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the helmet shop in Barbarian Village",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 1430
+  },
+  {
+   "id": "x-adamant-full-helm",
+   "name": "Adamant full helm",
+   "icon": 1161,
+   "parts": [
+    {
+     "items": [
+      1161
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the helmet shop in Barbarian Village",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 3520
+  },
+  {
+   "id": "x-adamant-platelegs",
+   "name": "Adamant platelegs",
+   "icon": 1073,
+   "parts": [
+    {
+     "items": [
+      1073
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Louie's shop in Al Kharid",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 6400
+  },
+  {
+   "id": "x-adamant-platebody",
+   "name": "Adamant platebody",
+   "icon": 1123,
+   "parts": [
+    {
+     "items": [
+      1123
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Fortis Blacksmith in Civitas illa Fortis",
+   "hours": 0.25,
+   "value": 10,
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "coins": 16640
+  },
+  {
+   "id": "x-rune-chainbody",
+   "name": "Rune chainbody",
+   "icon": 1113,
+   "parts": [
+    {
+     "items": [
+      1113
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 50000,
+   "questPoints": 32
+  },
+  {
+   "id": "x-rune-platelegs",
+   "name": "Rune platelegs",
+   "icon": 1079,
+   "parts": [
+    {
+     "items": [
+      1079
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 64000,
+   "questPoints": 32
+  },
+  {
+   "id": "x-rune-platebody",
+   "name": "Rune platebody",
+   "icon": 1127,
+   "parts": [
+    {
+     "items": [
+      1127
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Oziach in Edgeville",
+   "hours": 0.25,
+   "value": 10,
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "coins": 84500
+  },
+  {
+   "id": "x-climbing-boots",
+   "name": "Climbing boots",
+   "icon": 3105,
+   "parts": [
+    {
+     "items": [
+      3105
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Tenzing near Death Plateau",
+   "hours": 0.25,
+   "value": 10,
+   "quests": [
+    "DEATH_PLATEAU"
+   ],
+   "coins": 12
+  },
+  {
+   "id": "x-fancy-boots",
+   "name": "Fancy boots",
+   "icon": 9005,
+   "parts": [
+    {
+     "items": [
+      9005
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the fourth level of the Stronghold of Security",
+   "hours": 0.5,
+   "value": 10
+  },
+  {
+   "id": "x-coif",
+   "name": "Coif",
+   "icon": 1169,
+   "parts": [
+    {
+     "items": [
+      1169
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 200,
+   "questPoints": 32
+  },
+  {
+   "id": "x-green-d-hide-vambraces",
+   "name": "Green d'hide vambraces",
+   "icon": 1065,
+   "parts": [
+    {
+     "items": [
+      1065
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 2500,
+   "questPoints": 32
+  },
+  {
+   "id": "x-green-d-hide-chaps",
+   "name": "Green d'hide chaps",
+   "icon": 1099,
+   "parts": [
+    {
+     "items": [
+      1099
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 3900,
+   "questPoints": 32
+  },
+  {
+   "id": "x-green-d-hide-body",
+   "name": "Green d'hide body",
+   "icon": 1135,
+   "parts": [
+    {
+     "items": [
+      1135
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Oziach in Edgeville",
+   "hours": 0.25,
+   "value": 10,
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "coins": 7800
+  },
+  {
+   "id": "x-amulet-of-strength",
+   "name": "Amulet of strength",
+   "icon": 1725,
+   "parts": [
+    {
+     "items": [
+      1725
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a ruby amulet, that you make and enchant yourself",
+   "hours": 0.5,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 50,
+    "MAGIC": 49
+   }
+  },
+  {
+   "id": "x-adamant-platebody-guild",
+   "name": "Adamant platebody",
+   "icon": 1123,
+   "parts": [
+    {
+     "items": [
+      1123
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Champions' Guild",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 21632,
+   "questPoints": 32
+  },
+  {
+   "id": "x-mystic-hat",
+   "name": "Mystic hat",
+   "icon": 4089,
+   "parts": [
+    {
+     "items": [
+      4089
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Wizards' Guild in Yanille",
+   "hours": 0.25,
+   "value": 10,
+   "skills": {
+    "MAGIC": 66
+   },
+   "coins": 15000
+  },
+  {
+   "id": "x-mystic-robe-top",
+   "name": "Mystic robe top",
+   "icon": 4091,
+   "parts": [
+    {
+     "items": [
+      4091
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Wizards' Guild in Yanille",
+   "hours": 0.25,
+   "value": 10,
+   "skills": {
+    "MAGIC": 66
+   },
+   "coins": 120000
+  },
+  {
+   "id": "x-mystic-robe-bottom",
+   "name": "Mystic robe bottom",
+   "icon": 4093,
+   "parts": [
+    {
+     "items": [
+      4093
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Wizards' Guild in Yanille",
+   "hours": 0.25,
+   "value": 10,
+   "skills": {
+    "MAGIC": 66
+   },
+   "coins": 80000
+  },
+  {
+   "id": "x-mystic-gloves",
+   "name": "Mystic gloves",
+   "icon": 4095,
+   "parts": [
+    {
+     "items": [
+      4095
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Wizards' Guild in Yanille",
+   "hours": 0.25,
+   "value": 10,
+   "skills": {
+    "MAGIC": 66
+   },
+   "coins": 10000
+  },
+  {
+   "id": "x-mystic-boots",
+   "name": "Mystic boots",
+   "icon": 4097,
+   "parts": [
+    {
+     "items": [
+      4097
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Wizards' Guild in Yanille",
+   "hours": 0.25,
+   "value": 10,
+   "skills": {
+    "MAGIC": 66
+   },
+   "coins": 10000
   }
  ],
  "consumables": {

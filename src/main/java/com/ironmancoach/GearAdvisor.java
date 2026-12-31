@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 
 /**
  * Picks the setup with the highest damage per second from the items the player owns. It assumes the best prayer the
- * player has and a combat potion for melee and ranged, and knows the set and weapon effects that change which item is best.
+ * player has and the best combat potion he has or can make, and knows the set and weapon effects that change which item is best.
  */
 class GearAdvisor
 {
@@ -24,6 +24,13 @@ class GearAdvisor
 	private static final int ZEAL_UNLOCKED = 16578;
 	private static final int DEADEYE_UNLOCKED = 16097;
 	private static final int VIGOUR_UNLOCKED = 16098;
+	/** Herblore to make a potion, and every potion that does the same or more. */
+	private static final int STRENGTH_POTION = 12;
+	private static final int SUPER_STRENGTH = 55;
+	private static final int RANGING_POTION = 72;
+	private static final List<Integer> STRENGTH_POTIONS = Arrays.asList(113, 115, 117, 119);
+	private static final List<Integer> SUPER_POTIONS = Arrays.asList(23685, 23688, 23691, 23694, 12695, 12697, 12699, 12701, 2440, 157, 159, 161);
+	private static final List<Integer> RANGING_POTIONS = Arrays.asList(23733, 23736, 23739, 23742, 24635, 24638, 24641, 24644, 22461, 22464, 22467, 22470, 2444, 169, 171, 173);
 	private static final List<Integer> SATURATED_HEART = Collections.singletonList(27641);
 	private static final List<Integer> IMBUED_HEART = Collections.singletonList(20724);
 	private static final List<Integer> FORGOTTEN_BREW = Arrays.asList(27629, 27632, 27635, 27638);
@@ -125,6 +132,7 @@ class GearAdvisor
 	{
 		String name;
 		int icon;
+		int slot;
 		double percent;
 		/** Levels the player still needs to use it, or an empty text. */
 		String needs;
@@ -134,6 +142,9 @@ class GearAdvisor
 		boolean owned;
 		/** True when it is worth it for its special attack. */
 		boolean special;
+		/** How much less damage the player takes with it, in percent, and how much less he does. */
+		double safer;
+		double weaker;
 	}
 
 	static class Attack
@@ -239,6 +250,14 @@ class GearAdvisor
 		this.target = target;
 		this.onTask = other.onTask;
 		this.spells = other.spells;
+	}
+
+	/** Attack or Strength with the best potion that the player has or can make. */
+	private int meleeLevel(String skill)
+	{
+		final int level = state.level(skill);
+		return state.level("HERBLORE") >= SUPER_STRENGTH || state.owns(SUPER_POTIONS) ? level + 5 + level * 15 / 100
+			: state.level("HERBLORE") >= STRENGTH_POTION || state.owns(STRENGTH_POTIONS) ? level + 3 + level / 10 : level;
 	}
 
 	/** Magic with the boost of a heart or a forgotten brew. Hardly anyone drinks a magic potion for 4 levels, so that does not count. */
@@ -489,11 +508,16 @@ class GearAdvisor
 			final Setup setup = pick(with, item.slot == Equip.WEAPON ? Collections.singleton(item) : close);
 			final double normal = setup == null ? 0 : (setup.dps / now.dps - 1) * 100;
 			final double extra = item.slot != Equip.WEAPON ? 0 : (gain(specials.plan(with)) - special) / target.hp * 100 * energyPerKill();
-			if (Math.max(normal, extra) > 0.5)
+			final Setup armour = item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded ? null : with(now, item);
+			final double safer = armour == null || target.attacks == null ? 0 : (1 - taken(armour) / taken(now)) * 100;
+			if (Math.max(normal, extra) > 0.5 || safer > 0.5)
 			{
 				final Upgrade upgrade = new Upgrade();
+				upgrade.safer = safer;
+				upgrade.weaker = armour == null ? 0 : Math.max(0, (1 - dps(armour) / now.dps) * 100);
 				upgrade.name = item.name;
 				upgrade.icon = item.id;
+				upgrade.slot = item.slot;
 				upgrade.percent = Math.min(MOST, Math.max(normal, extra));
 				upgrade.special = extra > normal;
 				upgrade.needs = item.missing(state);
@@ -504,6 +528,29 @@ class GearAdvisor
 		}
 		upgrades.sort(Comparator.comparingDouble((Upgrade u) -> u.percent).reversed());
 		return upgrades;
+	}
+
+	private static Setup with(Setup now, Equip item)
+	{
+		final Setup setup = new Setup();
+		System.arraycopy(now.worn, 0, setup.worn, 0, now.worn.length);
+		setup.style = now.style;
+		setup.spell = now.spell;
+		setup.worn[item.slot] = item;
+		return setup;
+	}
+
+	/** The share of its attacks that hits this armour without a protection prayer, for the styles it uses taken together. */
+	private double taken(Setup setup)
+	{
+		final int defence = state.level("DEFENCE");
+		return target.attacks.entrySet().stream().mapToDouble(attack ->
+		{
+			final int level = attack.getKey().equals("magic") ? state.level("MAGIC") * 7 / 10 + defence * 3 / 10 : defence;
+			final double roll = (level + 8) * (64.0 + worn(setup).stream().mapToInt(item -> item.defences.getOrDefault(attack.getKey(), 0)).sum());
+			final double hit = attack.getValue();
+			return hit > roll ? 1 - (roll + 2) / (2 * (hit + 1)) : hit / (2 * (Math.max(0, roll) + 1));
+		}).average().orElse(1);
 	}
 
 	/** The weapons of the last search, each with its best setup, strongest first. */
@@ -999,8 +1046,8 @@ class GearAdvisor
 		}
 		else if (style == Style.RANGED)
 		{
-			final int level = state.level("RANGED") + 4 + state.level("RANGED") / 10;
-			final int power = atlatl ? state.level("STRENGTH") + 5 + state.level("STRENGTH") * 15 / 100 : level;
+			final int level = state.level("RANGED") + (state.level("HERBLORE") >= RANGING_POTION || state.owns(RANGING_POTIONS) ? 4 + state.level("RANGED") / 10 : 0);
+			final int power = atlatl ? meleeLevel("STRENGTH") : level;
 			final boolean rigour = state.varbits.contains(target.rigourVarbit) && state.level("PRAYER") >= 74;
 			final double lower = state.varbits.contains(DEADEYE_UNLOCKED) && state.level("PRAYER") >= 62 ? 1.18 : 1.15;
 			if (weapon.key.contains("blowpipe"))
@@ -1018,8 +1065,8 @@ class GearAdvisor
 		}
 		else
 		{
-			final int attackLevel = state.level("ATTACK") + 5 + state.level("ATTACK") * 15 / 100;
-			final int strengthLevel = state.level("STRENGTH") + 5 + state.level("STRENGTH") * 15 / 100;
+			final int attackLevel = meleeLevel("ATTACK");
+			final int strengthLevel = meleeLevel("STRENGTH");
 			final boolean piety = state.level("PRAYER") >= 70 && state.level("DEFENCE") >= 70;
 			final boolean zeal = piety && state.varbits.contains(ZEAL_UNLOCKED) && state.level("PRAYER") >= 84
 				&& state.level("ATTACK") >= 75 && state.level("STRENGTH") >= 75;

@@ -38,7 +38,7 @@ class CoachData
 	/** Every quest in the order that suits a growing account, from quests.json. */
 	Map<String, QuestInfo> quests = new LinkedHashMap<>();
 	/** Strong items that are not a goal of their own. */
-	List<Extra> extras;
+	List<Goal> extras;
 
 	/** What dying means for a hardcore. */
 	enum Death
@@ -304,6 +304,8 @@ class CoachData
 		boolean doses;
 		boolean stacks;
 		boolean usual;
+		/** Levels to make or catch it, or null when that says nothing. */
+		Map<String, Integer> making;
 		/** Levels to use it, or null. */
 		Map<String, Integer> needs;
 		/** How to get more, or null. */
@@ -324,15 +326,6 @@ class CoachData
 			return (quest == null || state.finishedQuests.contains(quest))
 				&& (skills == null || skills.entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue()));
 		}
-	}
-
-	static class Extra
-	{
-		int item;
-		String name;
-		String where;
-		/** True when it is a lot quicker to get than the best items. */
-		boolean quick;
 	}
 
 	/** Defence of a boss, for choosing gear. */
@@ -375,6 +368,8 @@ class CoachData
 		int slash;
 		int crush;
 		int magicBonus;
+		/** Its attack roll in each style it uses, or null when that is not known. */
+		Map<String, Integer> attacks;
 		int light;
 		int standard;
 		int heavy;

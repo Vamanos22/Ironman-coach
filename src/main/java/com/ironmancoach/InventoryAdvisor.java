@@ -1,6 +1,7 @@
 package com.ironmancoach;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -16,6 +17,8 @@ class InventoryAdvisor
 	static final int SIZE = 28;
 	/** Another piece for a switch has to add at least this share of damage. */
 	private static final double WORTH_A_SLOT = 1.015;
+	/** Potions that a player goes without when he has none and cannot make them yet. */
+	private static final List<String> GOOD_TO_HAVE = Arrays.asList("melee", "ranged", "prayer", "restore", "restore-wild", "brew", "stamina");
 
 	static class Slot
 	{
@@ -121,7 +124,7 @@ class InventoryAdvisor
 		}
 		if (thralls || casts)
 		{
-			supply("pouch", 1, false, thralls ? "Runes for thralls" : "Runes for " + plan.spells.get(0));
+			supply("pouch", 1, true, thralls ? "Runes for thralls" : "Runes for " + plan.spells.get(0));
 		}
 		if (kit.boost > 0)
 		{
@@ -321,7 +324,7 @@ class InventoryAdvisor
 			return;
 		}
 		final CoachData.Supply found = choose(kinds, count);
-		if (found == null && optional)
+		if (found == null && (optional || GOOD_TO_HAVE.contains(key) && !canMake(usual(kinds))))
 		{
 			return;
 		}
@@ -364,10 +367,17 @@ class InventoryAdvisor
 		}
 	}
 
-	/** What most players bring, to show when the player has none of them. */
-	private static CoachData.Supply usual(List<CoachData.Supply> kinds)
+	/** True when the player has the levels to make or catch it. */
+	private boolean canMake(CoachData.Supply item)
 	{
-		return kinds.stream().filter(item -> item.usual).findFirst().orElse(kinds.get(0));
+		return Advisor.orEmpty(item.making).entrySet().stream().allMatch(need -> state.level(need.getKey()) >= need.getValue());
+	}
+
+	/** What most players bring, or the best that this one can make himself, to show when he has none of them. */
+	private CoachData.Supply usual(List<CoachData.Supply> kinds)
+	{
+		final CoachData.Supply usual = kinds.stream().filter(item -> item.usual).findFirst().orElse(kinds.get(0));
+		return canMake(usual) ? usual : kinds.stream().filter(item -> item.making != null && canMake(item)).findFirst().orElse(usual);
 	}
 
 	private void add(CoachData.Supply item, int slots, int have, int quantity, String why)

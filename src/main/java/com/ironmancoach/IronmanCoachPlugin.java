@@ -945,7 +945,8 @@ public class IronmanCoachPlugin extends Plugin
 		equip.magicDamage = bonuses.getMdmg();
 		equip.prayer = bonuses.getPrayer();
 		equip.speed = bonuses.getAspeed();
-		equip.defence = bonuses.getDstab() + bonuses.getDslash() + bonuses.getDcrush() + bonuses.getDmagic() + bonuses.getDrange();
+		equip.defences = Map.of("stab", bonuses.getDstab(), "slash", bonuses.getDslash(), "crush", bonuses.getDcrush(), "magic", bonuses.getDmagic(), "ranged", bonuses.getDrange());
+		equip.defence = equip.defences.values().stream().mapToInt(bonus -> bonus).sum();
 		return Optional.of(equip);
 	}
 
@@ -971,7 +972,7 @@ public class IronmanCoachPlugin extends Plugin
 				equip(goal.icon).ifPresent(item -> state.goalGear.put(goal.id, item));
 			}
 		}
-		data.extras.forEach(extra -> equip(extra.item).ifPresent(item -> state.extraGear.put(extra.name, item)));
+		data.extras.forEach(extra -> equip(extra.icon).ifPresent(item -> state.extraGear.put(extra.id, item)));
 	}
 
 	/** Keeps the account as it was on Monday, so the panel can show what changed since. */
