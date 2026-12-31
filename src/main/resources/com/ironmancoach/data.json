@@ -38413,18 +38413,8 @@
     "ids": [
      1891
     ],
-    "making": {
-     "THIEVING": 5
-    },
-    "make": "Steal them from the baker's stall in East Ardougne."
-   },
-   {
-    "name": "Jug of wine",
-    "ids": [
-     1993
-    ],
     "making": {},
-    "make": "Buy them from Fortunato in Draynor Village for a few coins. Each one lowers your Attack by 2."
+    "make": "Steal them from the baker's stall in East Ardougne, from 5 Thieving."
    },
    {
     "name": "Salmon",
@@ -39165,18 +39155,8 @@
     "ids": [
      1891
     ],
-    "making": {
-     "THIEVING": 5
-    },
-    "make": "Steal them from the baker's stall in East Ardougne."
-   },
-   {
-    "name": "Jug of wine",
-    "ids": [
-     1993
-    ],
     "making": {},
-    "make": "Buy them from Fortunato in Draynor Village for a few coins. Each one lowers your Attack by 2."
+    "make": "Steal them from the baker's stall in East Ardougne, from 5 Thieving."
    },
    {
     "name": "Salmon",
