@@ -12808,8 +12808,8 @@
    "id": "ibans-staff",
    "name": "Iban's staff",
    "icon": 1409,
-   "value": 40,
-   "why": "Strong magic early on, with its own spell.",
+   "value": 50,
+   "why": "The strongest magic early on, against everything without a weakness for an element: Iban Blast hits up to 25.",
    "hours": 0.3,
    "inOrder": false,
    "parts": [
@@ -12863,7 +12863,8 @@
     "ATTACK": 50
    },
    "exact": true,
-   "phase": 2
+   "phase": 2,
+   "tip": "It has 120 charges. The Dark Mage in West Ardougne makes that 2,500 for 200,000 coins. The well in the Underground Pass fills it again."
   },
   {
    "id": "avas",
@@ -16728,16 +16729,6 @@
      "until": 54
     },
     {
-     "level": 35,
-     "name": "Fire Bolt on the Gemstone Crab",
-     "xph": 35000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 54,
-     "quest": "CHILDREN_OF_THE_SUN",
-     "wiki": "Pay-to-play Magic training"
-    },
-    {
      "level": 20,
      "name": "Finding books in the Arceuus Library",
      "xph": 30000,
@@ -16764,6 +16755,16 @@
      "wiki": "Pay-to-play Magic training"
     },
     {
+     "level": 35,
+     "name": "Fire Bolt on the Gemstone Crab",
+     "xph": 35000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 54,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Pay-to-play Magic training"
+    },
+    {
      "level": 40,
      "name": "Finding books in the Arceuus Library",
      "xph": 60000,
@@ -16786,6 +16787,38 @@
      "map": [
       1633,
       3807
+     ],
+     "wiki": "Pay-to-play Magic training"
+    },
+    {
+     "level": 50,
+     "until": 69,
+     "name": "Iban Blast on Slayer tasks or crabs",
+     "xph": 37000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "UNDERGROUND_PASS",
+     "skills": {
+      "ATTACK": 50
+     }
+    },
+    {
+     "level": 55,
+     "name": "High Alchemy",
+     "xph": 78000,
+     "mode": "AFK",
+     "xp": 65,
+     "unit": "casts",
+     "materials": [
+      {
+       "name": "nature runes",
+       "amount": 1,
+       "items": [
+        561
+       ],
+       "where": "Guardians of the Rift, or Slayer drops",
+       "perHour": 0
+      }
      ],
      "wiki": "Pay-to-play Magic training"
     },
@@ -16816,6 +16849,14 @@
      "wiki": "Pay-to-play Magic training"
     },
     {
+     "level": 70,
+     "name": "Ice Burst or Ice Barrage on Slayer tasks",
+     "xph": 150000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "DESERT_TREASURE_I"
+    },
+    {
      "level": 80,
      "name": "Finding books in the Arceuus Library",
      "xph": 120000,
@@ -16839,34 +16880,6 @@
       3807
      ],
      "wiki": "Pay-to-play Magic training"
-    },
-    {
-     "level": 55,
-     "name": "High Alchemy",
-     "xph": 78000,
-     "mode": "AFK",
-     "xp": 65,
-     "unit": "casts",
-     "materials": [
-      {
-       "name": "nature runes",
-       "amount": 1,
-       "items": [
-        561
-       ],
-       "where": "Guardians of the Rift, or Slayer drops",
-       "perHour": 0
-      }
-     ],
-     "wiki": "Pay-to-play Magic training"
-    },
-    {
-     "level": 70,
-     "name": "Ice Burst or Ice Barrage on Slayer tasks",
-     "xph": 150000,
-     "mode": "ACTIVE",
-     "xp": 0,
-     "quest": "DESERT_TREASURE_I"
     }
    ],
    "milestones": []
@@ -41900,6 +41913,29 @@
     "THE_LOST_TRIBE"
    ],
    "coins": 1500
+  },
+  {
+   "id": "x-warped-sceptre",
+   "name": "Warped sceptre",
+   "icon": 28585,
+   "parts": [
+    {
+     "items": [
+      28585,
+      28583
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "warped tortoises and terrorbirds in the Poison Waste Dungeon",
+   "hours": 2.7,
+   "value": 10,
+   "quests": [
+    "THE_PATH_OF_GLOUPHRIE"
+   ],
+   "skills": {
+    "SLAYER": 56
+   }
   }
  ],
  "consumables": {
