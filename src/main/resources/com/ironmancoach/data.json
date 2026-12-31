@@ -13005,7 +13005,7 @@
     }
    ],
    "mode": "ACTIVE",
-   "where": "Put an emerald and a gold bar in a furnace with a ring mould, and cast Lvl-2 Enchant on the ring with a cosmic rune and 3 air runes.",
+   "where": "Make an emerald ring with 27 Crafting: an emerald, a gold bar and a ring mould at a furnace. Then cast Lvl-2 Enchant on it with 27 Magic, 1 cosmic rune and 3 air runes.",
    "skills": {
     "CRAFTING": 27,
     "MAGIC": 27
@@ -13040,7 +13040,7 @@
     }
    ],
    "mode": "ACTIVE",
-   "where": "Put a sapphire and a gold bar in a furnace with a necklace mould, and cast Lvl-1 Enchant on the necklace with a cosmic rune and a water rune.",
+   "where": "Make a sapphire necklace with 22 Crafting: a sapphire, a gold bar and a necklace mould at a furnace. Then cast Lvl-1 Enchant on it with 7 Magic, 1 cosmic rune and 1 water rune.",
    "skills": {
     "CRAFTING": 22,
     "MAGIC": 7
