@@ -13407,7 +13407,7 @@
    "wear": {
     "RANGED": 61
    },
-   "tip": "Or make one yourself with 69 Fletching, from a yew stock, runite limbs and a crossbow string.",
+   "tip": "Safer, without the Wilderness: make one with 69 Fletching from a yew stock, a crossbow string and runite limbs. Iron and steel dragons and the Deranged Archaeologist drop the limbs.",
    "phase": 2
   },
   {
@@ -16506,6 +16506,17 @@
      }
     },
     {
+     "level": 61,
+     "name": "Slayer with the rune crossbow and broad bolts, at monsters with a low ranged defence",
+     "xph": 45000,
+     "mode": "AFK",
+     "xp": 0,
+     "unlock": "rune-crossbow",
+     "skills": {
+      "SLAYER": 55
+     }
+    },
+    {
      "level": 65,
      "name": "Red chinchompas on the maniacal monkeys of Ape Atoll; catching them gives a lot of Hunter XP",
      "xph": 540000,
@@ -16628,6 +16639,14 @@
       }
      ],
      "until": 84
+    },
+    {
+     "level": 75,
+     "name": "Slayer with the Eclipse atlatl or better and an imbued Slayer helmet, at monsters with a low ranged defence",
+     "xph": 55000,
+     "mode": "AFK",
+     "xp": 0,
+     "unlock": "eclipse"
     },
     {
      "level": 85,
