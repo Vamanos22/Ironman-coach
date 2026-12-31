@@ -1515,6 +1515,7 @@ class Advisor
 		s.why = (pathValue > 0 ? "A good next step for your account. " : "") + (demand == null ? "" : "Needed for: " + demand.text() + ". ")
 			+ work.log.rewards(quest);
 		s.tip = work.log.tip(quest);
+		s.bring.addAll(work.log.bring(quest));
 		s.reason = demand == null ? "Next in the quest order for ironmen." : "For: " + demand.start() + ".";
 		addRisk(work.log.info(quest).death, work.state, s);
 		s.wiki = name;

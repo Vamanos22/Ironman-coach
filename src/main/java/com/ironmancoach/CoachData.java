@@ -76,15 +76,20 @@ class CoachData
 		String tip;
 		/** For what takes the player into the Wilderness, otherwise null. */
 		Death death;
-		/** What others buy for it, but an ironman has to make. */
+		/** What others buy for it, but an ironman has to make, gather or get from an NPC. */
 		List<Make> make;
 	}
 
-	/** An item for a quest, with the levels to make it. The game itself does not ask for those. */
+	/** An item for a quest and how an ironman gets it. */
 	static class Make
 	{
 		List<Integer> items;
+		/** How many of it, 0 for one. */
+		int count;
+		/** The levels to make it, which the game itself does not ask for. Null when there is an easy way without them. */
 		Map<String, Integer> skills;
+		/** The quest that gives it, so that the levels only count for who did not keep it. */
+		String given;
 		String text;
 	}
 

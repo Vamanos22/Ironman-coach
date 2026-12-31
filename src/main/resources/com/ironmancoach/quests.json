@@ -61,14 +61,16 @@
   "hours": 0.25,
   "xp": {
    "COOKING": 1525
-  }
+  },
+  "tip": "Keep the chocolate cake for A Tail of Two Cats and the stew for The Queen of Thieves."
  },
  "DADDYS_HOME": {
   "name": "Daddy's Home",
   "hours": 0.75,
   "xp": {
    "CONSTRUCTION": 400
-  }
+  },
+  "tip": "Keep the planks and steel bars that you get, because other quests ask for them."
  },
  "DEMON_SLAYER": {
   "name": "Demon Slayer",
@@ -115,7 +117,21 @@
   "hours": 0.25,
   "xp": {
    "MINING": 2425
-  }
+  },
+  "make": [
+   {
+    "items": [
+     231
+    ],
+    "text": "Pick up snape grass on the peninsula with hobgoblins, north of Rimmington."
+   },
+   {
+    "items": [
+     2126
+    ],
+    "text": "Buy dwellberries and chocolate dust in the Grand Tree."
+   }
+  ]
  },
  "BIOHAZARD": {
   "name": "Biohazard",
@@ -271,7 +287,21 @@
  "BLACK_KNIGHTS_FORTRESS": {
   "name": "Black Knights' Fortress",
   "hours": 0.25,
-  "points": 12
+  "points": 12,
+  "make": [
+   {
+    "items": [
+     1101
+    ],
+    "text": "Buy an iron chainbody from Horvik in Varrock."
+   },
+   {
+    "items": [
+     1139
+    ],
+    "text": "Buy a bronze med helm in Barbarian Village."
+   }
+  ]
  },
  "PIRATES_TREASURE": {
   "name": "Pirate's Treasure",
@@ -285,7 +315,15 @@
   "hours": 0.75,
   "xp": {
    "CRAFTING": 2250
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1775
+    ],
+    "text": "Make a molten glass from sand and soda ash. Trader Stan in Port Sarim sells both."
+   }
+  ]
  },
  "ROMEO__JULIET": {
   "name": "Romeo & Juliet",
@@ -297,7 +335,17 @@
   "xp": {
    "PRAYER": 1406
   },
-  "combat": 20
+  "combat": 20,
+  "make": [
+   {
+    "items": [
+     1436,
+     7936
+    ],
+    "text": "Mine 50 rune essence.",
+    "count": 50
+   }
+  ]
  },
  "NATURE_SPIRIT": {
   "name": "Nature Spirit",
@@ -320,10 +368,10 @@
      22435,
      24693
     ],
+    "text": "Make a silver sickle, with a sickle mould and a silver bar at a furnace. The Silver merchant in Ardougne sells the bar.",
     "skills": {
      "CRAFTING": 18
-    },
-    "text": "Make a silver sickle first, with a sickle mould and a silver bar at a furnace. The Silver merchant in Ardougne sells the bar."
+    }
    }
   ]
  },
@@ -390,7 +438,33 @@
   "hours": 0.75,
   "xp": {
    "ATTACK": 3000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     333
+    ],
+    "text": "Cook 10 trout. Rufus in Canifis sells them raw, or catch them with 20 Fishing.",
+    "count": 10,
+    "skills": {
+     "COOKING": 15
+    }
+   },
+   {
+    "items": [
+     2351
+    ],
+    "text": "Get an iron bar: smelt it with 15 Smithing, or take the one that spawns at Thurid's shop on the Sunset Coast, after Children of the Sun."
+   },
+   {
+    "items": [
+     2028,
+     2064,
+     9520
+    ],
+    "text": "Buy a premade blurb' sp. at the Blurberry Bar in the Grand Tree."
+   }
+  ]
  },
  "THE_QUEEN_OF_THIEVES": {
   "name": "The Queen of Thieves",
@@ -404,7 +478,15 @@
   ],
   "xp": {
    "THIEVING": 2000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     2003
+    ],
+    "text": "Bring the stew from Gertrude's Cat, or buy one at The Cloak and Stagger in Shayzien."
+   }
+  ]
  },
  "THE_FORSAKEN_TOWER": {
   "name": "The Forsaken Tower",
@@ -500,7 +582,8 @@
  },
  "SHIELD_OF_ARRAV": {
   "name": "Shield of Arrav",
-  "hours": 0.75
+  "hours": 0.75,
+  "tip": "You need the help of a player in the other gang."
  },
  "THE_DIG_SITE": {
   "name": "The Dig Site",
@@ -588,7 +671,8 @@
   ],
   "xp": {
    "MINING": 3000
-  }
+  },
+  "tip": "Keep the ring of life for The Curse of Arrav."
  },
  "DEATH_TO_THE_DORGESHUUN": {
   "name": "Death to the Dorgeshuun",
@@ -603,7 +687,16 @@
   "xp": {
    "THIEVING": 2000,
    "RANGED": 2000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     4298
+    ],
+    "text": "Pickpocket H.A.M. members until you have two full sets of robes.",
+    "count": 2
+   }
+  ]
  },
  "THE_KNIGHTS_SWORD": {
   "name": "The Knight's Sword",
@@ -619,10 +712,17 @@
     "items": [
      2325
     ],
+    "text": "Bake a redberry pie.",
     "skills": {
      "COOKING": 10
-    },
-    "text": "Bake a redberry pie first, and bring 2 iron bars."
+    }
+   },
+   {
+    "items": [
+     2351
+    ],
+    "text": "Get 2 iron bars: smelt them with 15 Smithing, or take those that spawn at Thurid's shop on the Sunset Coast, after Children of the Sun.",
+    "count": 2
    }
   ]
  },
@@ -665,7 +765,32 @@
    "THIEVING": 4500,
    "AGILITY": 4000,
    "WOODCUTTING": 4000
-  }
+  },
+  "tip": "If you get an agility potion at the end, keep it for Tai Bwo Wannai Trio.",
+  "make": [
+   {
+    "items": [
+     1519
+    ],
+    "text": "Cut a willow log.",
+    "skills": {
+     "WOODCUTTING": 30
+    }
+   },
+   {
+    "items": [
+     4161,
+     4689
+    ],
+    "text": "Buy a bag of salt from a Slayer master."
+   },
+   {
+    "items": [
+     4687
+    ],
+    "text": "Use a knife on an evergreen tree for a bucket of sap."
+   }
+  ]
  },
  "SHADOW_OF_THE_STORM": {
   "name": "Shadow of the Storm",
@@ -676,6 +801,20 @@
   "quests": [
    "THE_GOLEM",
    "DEMON_SLAYER"
+  ],
+  "make": [
+   {
+    "items": [
+     2355
+    ],
+    "text": "Buy a silver bar at the silver stall in Ardougne."
+   },
+   {
+    "items": [
+     426
+    ],
+    "text": "Get 3 black pieces of clothing, such as both priest gowns from Varrock and the black wizard hat in the clothes shop of Shayzien."
+   }
   ]
  },
  "SEA_SLUG": {
@@ -686,7 +825,15 @@
   },
   "xp": {
    "FISHING": 7175
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1941
+    ],
+    "text": "Buy swamp paste in the general store of Port Khazard."
+   }
+  ]
  },
  "FISHING_CONTEST": {
   "name": "Fishing Contest",
@@ -721,7 +868,8 @@
   "xp": {
    "WOODCUTTING": 1500,
    "CRAFTING": 1500
-  }
+  },
+  "tip": "Cut a second dramen branch and keep it for Recipe for Disaster."
  },
  "FAIRYTALE_I__GROWING_PAINS": {
   "name": "Fairytale I - Growing Pains",
@@ -734,7 +882,8 @@
    "FARMING": 3500,
    "ATTACK": 2000,
    "MAGIC": 1000
-  }
+  },
+  "tip": "You have to find 3 items that differ per player. With bad luck, one of them is a fish for 28 or 38 Fishing."
  },
  "RATCATCHERS": {
   "name": "Ratcatchers",
@@ -744,7 +893,16 @@
   ],
   "xp": {
    "THIEVING": 4500
-  }
+  },
+  "tip": "Start The Giant Dwarf first, because you have to be in Keldagrim.",
+  "make": [
+   {
+    "items": [
+     24
+    ],
+    "text": "Take rat poison from the basement of the Clock Tower. You do not have to make it."
+   }
+  ]
  },
  "GHOSTS_AHOY": {
   "name": "Ghosts Ahoy",
@@ -759,7 +917,22 @@
   ],
   "xp": {
    "PRAYER": 2400
-  }
+  },
+  "make": [
+   {
+    "items": [
+     4278
+    ],
+    "text": "Get 31 ecto-tokens at the Ectofuntus.",
+    "count": 31
+   },
+   {
+    "items": [
+     845
+    ],
+    "text": "Buy an oak longbow from Lowe in Varrock."
+   }
+  ]
  },
  "CREATURE_OF_FENKENSTRAIN": {
   "name": "Creature of Fenkenstrain",
@@ -774,7 +947,25 @@
   ],
   "xp": {
    "THIEVING": 1000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1794
+    ],
+    "text": "Smith 3 bronze wires at an anvil.",
+    "count": 3,
+    "skills": {
+     "SMITHING": 4
+    }
+   },
+   {
+    "items": [
+     2355
+    ],
+    "text": "Buy a silver bar at the silver stall in Ardougne."
+   }
+  ]
  },
  "SHADES_OF_MORTTON": {
   "name": "Shades of Mort'ton",
@@ -808,10 +999,10 @@
     "items": [
      1694
     ],
+    "text": "Make a sapphire amulet and string it with a ball of wool.",
     "skills": {
      "CRAFTING": 24
-    },
-    "text": "Make a sapphire amulet first, and string it with a ball of wool."
+    }
    }
   ]
  },
@@ -825,7 +1016,16 @@
   "xp": {
    "RANGED": 10500,
    "FLETCHING": 8000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     225
+    ],
+    "text": "Collect 20 limpwurt roots from hobgoblins or hill giants.",
+    "count": 20
+   }
+  ]
  },
  "THE_BIRDS_AND_THE_WASPS": {
   "name": "The Birds and the Wasps",
@@ -840,6 +1040,25 @@
   "hours": 0.75,
   "quests": [
    "THE_DIG_SITE"
+  ],
+  "tip": "You need 100 kudos of the Varrock Museum first.",
+  "make": [
+   {
+    "items": [
+     93
+    ],
+    "text": "Mix a marrentill potion (unf).",
+    "skills": {
+     "HERBLORE": 5
+    }
+   },
+   {
+    "items": [
+     2015
+    ],
+    "text": "Buy 2 vodka in the Grand Tree.",
+    "count": 2
+   }
   ]
  },
  "THE_TOURIST_TRAP": {
@@ -887,7 +1106,38 @@
    "CRAFTING": 1000,
    "FLETCHING": 1000,
    "SLAYER": 1000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     2351
+    ],
+    "text": "Smelt 5 iron bars.",
+    "count": 5,
+    "skills": {
+     "SMITHING": 15
+    }
+   },
+   {
+    "items": [
+     1355
+    ],
+    "text": "Buy a mithril axe in Lunami's Axe Shop in Auburnvale."
+   },
+   {
+    "items": [
+     4278
+    ],
+    "text": "Get 20 ecto-tokens at the Ectofuntus.",
+    "count": 20
+   },
+   {
+    "items": [
+     1718
+    ],
+    "text": "Make a holy symbol and have it blessed by the monk in the Edgeville Monastery."
+   }
+  ]
  },
  "IMP_CATCHER": {
   "name": "Imp Catcher",
@@ -908,7 +1158,21 @@
   },
   "xp": {
    "MAGIC": 15250
-  }
+  },
+  "make": [
+   {
+    "items": [
+     536
+    ],
+    "text": "Kill a dragon for its bones."
+   },
+   {
+    "items": [
+     530
+    ],
+    "text": "Kill a bat for its bones."
+   }
+  ]
  },
  "THE_GIANT_DWARF": {
   "name": "The Giant Dwarf",
@@ -926,7 +1190,25 @@
    "MAGIC": 1500,
    "THIEVING": 1500,
    "FIREMAKING": 1500
-  }
+  },
+  "make": [
+   {
+    "items": [
+     2325
+    ],
+    "text": "Bake a redberry pie.",
+    "skills": {
+     "COOKING": 10
+    }
+   },
+   {
+    "items": [
+     1607
+    ],
+    "text": "Buy 3 cut sapphires at the gem shop in Keldagrim.",
+    "count": 3
+   }
+  ]
  },
  "FORGETTABLE_TALE": {
   "name": "Forgettable Tale...",
@@ -1022,10 +1304,23 @@
     "items": [
      1791
     ],
+    "text": "Make an unfired bowl from soft clay on a potter's wheel.",
     "skills": {
      "CRAFTING": 8
-    },
-    "text": "Make an unfired bowl first, from soft clay on a potter's wheel."
+    }
+   },
+   {
+    "items": [
+     1539
+    ],
+    "text": "Buy 90 steel nails from the sawmill operator near Varrock.",
+    "count": 90
+   },
+   {
+    "items": [
+     1907
+    ],
+    "text": "Buy a wizard's mind bomb in the Rising Sun in Falador."
    }
   ]
  },
@@ -1042,7 +1337,22 @@
    "MAGIC": 4662,
    "STRENGTH": 4662,
    "RANGED": 4662
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1539
+    ],
+    "text": "Buy 60 steel nails from the sawmill operator near Varrock.",
+    "count": 60
+   },
+   {
+    "items": [
+     1775
+    ],
+    "text": "Make a molten glass from sand and soda ash. Trader Stan in Port Sarim sells both."
+   }
+  ]
  },
  "THE_GARDEN_OF_DEATH": {
   "name": "The Garden of Death",
@@ -1069,7 +1379,16 @@
    "FARMING": 3000,
    "CRAFTING": 2000,
    "WOODCUTTING": 1500
-  }
+  },
+  "make": [
+   {
+    "items": [
+     5933
+    ],
+    "text": "Plant a willow tree in time: you need 12 branches of it.",
+    "count": 12
+   }
+  ]
  },
  "GARDEN_OF_TRANQUILLITY": {
   "name": "Garden of Tranquillity",
@@ -1101,7 +1420,22 @@
    "STRENGTH": 600,
    "HITPOINTS": 600,
    "CRAFTING": 600
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1539
+    ],
+    "text": "Buy 225 steel nails from the sawmill operator near Varrock.",
+    "count": 225
+   },
+   {
+    "items": [
+     1339
+    ],
+    "text": "Buy a steel warhammer from Vigr in Keldagrim. The other steel weapons are for sale in Varrock and Falador."
+   }
+  ]
  },
  "IN_AID_OF_THE_MYREQUE": {
   "name": "In Aid of the Myreque",
@@ -1122,7 +1456,21 @@
    "CRAFTING": 2000,
    "DEFENCE": 2000
   },
-  "tip": "You need 2 steel bars and a mithril bar. If you cannot smelt them: black knights drop the first, and chaos dwarves the second."
+  "make": [
+   {
+    "items": [
+     2353
+    ],
+    "text": "Get 2 steel bars. Daddy's Home gives 5, and black knights drop them.",
+    "count": 2
+   },
+   {
+    "items": [
+     2359
+    ],
+    "text": "Get a mithril bar: chaos dwarves in Taverley Dungeon drop it."
+   }
+  ]
  },
  "DARKNESS_OF_HALLOWVALE": {
   "name": "Darkness of Hallowvale",
@@ -1152,7 +1500,19 @@
   "quests": [
    "ICTHLARINS_LITTLE_HELPER"
   ],
-  "combat": 30
+  "combat": 30,
+  "make": [
+   {
+    "items": [
+     1897
+    ],
+    "text": "Bring the chocolate cake from Gertrude's Cat, or bake one with 50 Cooking.",
+    "given": "GERTRUDES_CAT",
+    "skills": {
+     "COOKING": 50
+    }
+   }
+  ]
  },
  "TOWER_OF_LIFE": {
   "name": "Tower of Life",
@@ -1184,7 +1544,31 @@
    "FISHING": 5000,
    "ATTACK": 2500,
    "STRENGTH": 2500
-  }
+  },
+  "tip": "Take care not to burn the raw karambwan: catching another one takes 65 Fishing.",
+  "make": [
+   {
+    "items": [
+     3032
+    ],
+    "text": "Bring an agility potion(4): make it with 34 Herblore, or keep the one from the end of Icthlarin's Little Helper.",
+    "given": "ICTHLARINS_LITTLE_HELPER",
+    "skills": {
+     "HERBLORE": 34
+    }
+   },
+   {
+    "items": [
+     1239,
+     1241,
+     4580,
+     1243,
+     1245,
+     1247
+    ],
+    "text": "Buy an iron spear at the Fortis Blacksmith in Varlamore. You lose it."
+   }
+  ]
  },
  "TROLL_STRONGHOLD": {
   "name": "Troll Stronghold",
@@ -1231,7 +1615,24 @@
   "xp": {
    "HERBLORE": 10000,
    "FARMING": 5000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     6034
+    ],
+    "text": "Make 8 supercompost in a compost bin in time.",
+    "count": 8
+   },
+   {
+    "items": [
+     4601,
+     4602
+    ],
+    "text": "Collect 3 buckets of ugthanki dung in Pollnivneach.",
+    "count": 3
+   }
+  ]
  },
  "THE_FREMENNIK_TRIALS": {
   "name": "The Fremennik Trials",
@@ -1253,7 +1654,17 @@
    "STRENGTH": 2812,
    "THIEVING": 2812,
    "WOODCUTTING": 2812
-  }
+  },
+  "make": [
+   {
+    "items": [
+     383,
+     389,
+     395
+    ],
+    "text": "Buy a raw shark from Frankie in Port Piscarilius."
+   }
+  ]
  },
  "SHILO_VILLAGE": {
   "name": "Shilo Village",
@@ -1268,7 +1679,18 @@
   "combat": 30,
   "xp": {
    "CRAFTING": 3875
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1794
+    ],
+    "text": "Smith a bronze wire at an anvil.",
+    "skills": {
+     "SMITHING": 4
+    }
+   }
+  ]
  },
  "TROLL_ROMANCE": {
   "name": "Troll Romance",
@@ -1283,7 +1705,25 @@
   "xp": {
    "AGILITY": 8000,
    "STRENGTH": 4000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1517,
+     1515
+    ],
+    "text": "Cut a maple log.",
+    "skills": {
+     "WOODCUTTING": 45
+    }
+   },
+   {
+    "items": [
+     2351
+    ],
+    "text": "Get an iron bar: smelt it with 15 Smithing, or take the one that spawns at Thurid's shop on the Sunset Coast, after Children of the Sun."
+   }
+  ]
  },
  "THE_EYES_OF_GLOUPHRIE": {
   "name": "The Eyes of Glouphrie",
@@ -1301,7 +1741,30 @@
    "RUNECRAFT": 6000,
    "WOODCUTTING": 2500,
    "CONSTRUCTION": 250
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1517
+    ],
+    "text": "Cut a maple log and an oak log.",
+    "skills": {
+     "WOODCUTTING": 45
+    }
+   },
+   {
+    "items": [
+     4698
+    ],
+    "text": "Make a mud rune with 13 Runecraft, or get one at the Mage Training Arena."
+   },
+   {
+    "items": [
+     4687
+    ],
+    "text": "Use a knife on an evergreen tree for a bucket of sap."
+   }
+  ]
  },
  "ELEMENTAL_WORKSHOP_I": {
   "name": "Elemental Workshop I",
@@ -1347,7 +1810,18 @@
   "xp": {
    "SMITHING": 1000,
    "SAILING": 800
-  }
+  },
+  "make": [
+   {
+    "items": [
+     2325
+    ],
+    "text": "Bake a redberry pie.",
+    "skills": {
+     "COOKING": 10
+    }
+   }
+  ]
  },
  "SLEEPING_GIANTS": {
   "name": "Sleeping Giants",
@@ -1358,7 +1832,19 @@
   "combat": 30,
   "xp": {
    "SMITHING": 6000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1521
+    ],
+    "text": "Cut 3 oak logs.",
+    "count": 3,
+    "skills": {
+     "WOODCUTTING": 15
+    }
+   }
+  ]
  },
  "A_SHELL_OF_A_FRIEND": {
   "name": "A Shell of a Friend",
@@ -1381,10 +1867,7 @@
   "name": "The Fremennik Isles",
   "hours": 1.5,
   "skills": {
-   "AGILITY": 40,
-   "CONSTRUCTION": 20,
-   "WOODCUTTING": 56,
-   "CRAFTING": 46
+   "CONSTRUCTION": 20
   },
   "quests": [
    "THE_FREMENNIK_TRIALS"
@@ -1394,7 +1877,27 @@
    "WOODCUTTING": 10000,
    "CONSTRUCTION": 5000,
    "CRAFTING": 5000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     10826
+    ],
+    "text": "Make a Neitiznot shield there, from arctic pine logs.",
+    "skills": {
+     "WOODCUTTING": 56
+    }
+   },
+   {
+    "items": [
+     10822
+    ],
+    "text": "Make yak-hide armour there, with a needle and thread.",
+    "skills": {
+     "CRAFTING": 46
+    }
+   }
+  ]
  },
  "GETTING_AHEAD": {
   "name": "Getting Ahead",
@@ -1454,7 +1957,14 @@
    "TREE_GNOME_VILLAGE"
   ],
   "combat": 50,
-  "tip": "You need a gold bar. Below 40 Smithing you can steal one from the crafting stall in Keldagrim, with 5 Thieving."
+  "make": [
+   {
+    "items": [
+     2357
+    ],
+    "text": "Get a gold bar. Below 40 Smithing you can steal one from the crafting stall in Keldagrim, with 5 Thieving."
+   }
+  ]
  },
  "OLAFS_QUEST": {
   "name": "Olaf's Quest",
@@ -1483,7 +1993,17 @@
   "combat": 30,
   "xp": {
    "CRAFTING": 1000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     4700,
+     4701,
+     4702
+    ],
+    "text": "Put a sapphire in a bullseye lantern. Miltog in Dorgesh-Kaan sells it, after Death to the Dorgeshuun."
+   }
+  ]
  },
  "ONE_SMALL_FAVOUR": {
   "name": "One Small Favour",
@@ -1499,7 +2019,22 @@
    "DRUIDIC_RITUAL",
    "SHILO_VILLAGE"
   ],
-  "combat": 50
+  "combat": 50,
+  "make": [
+   {
+    "items": [
+     255
+    ],
+    "text": "Get a clean harralander. That takes 20 Herblore, or Zahur in Nardah cleans it for 200 coins."
+   },
+   {
+    "items": [
+     2353
+    ],
+    "text": "Smelt 4 steel bars. Daddy's Home gives 5.",
+    "count": 4
+   }
+  ]
  },
  "THE_SLUG_MENACE": {
   "name": "The Slug Menace",
@@ -1519,7 +2054,15 @@
    "RUNECRAFT": 3500,
    "CRAFTING": 3500,
    "THIEVING": 3500
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1941
+    ],
+    "text": "Buy swamp paste in the general store of Port Khazard."
+   }
+  ]
  },
  "BETWEEN_A_ROCK": {
   "name": "Between a Rock...",
@@ -1556,7 +2099,25 @@
    "CRAFTING": 2000,
    "CONSTRUCTION": 1500,
    "ATTACK": 40
-  }
+  },
+  "make": [
+   {
+    "items": [
+     8782
+    ],
+    "text": "Get a mahogany plank at a sawmill, from mahogany logs that you cut.",
+    "skills": {
+     "WOODCUTTING": 50
+    }
+   },
+   {
+    "items": [
+     8778
+    ],
+    "text": "Bring 10 oak planks. You get them for Daddy's Home, or at a sawmill.",
+    "count": 10
+   }
+  ]
  },
  "UNDERGROUND_PASS": {
   "name": "Underground Pass",
@@ -1578,7 +2139,15 @@
   "hours": 0.25,
   "skills": {
    "COOKING": 20
-  }
+  },
+  "make": [
+   {
+    "items": [
+     231
+    ],
+    "text": "Pick up snape grass on the peninsula with hobgoblins, north of Rimmington."
+   }
+  ]
  },
  "RAG_AND_BONE_MAN_II": {
   "name": "Rag and Bone Man II",
@@ -1739,7 +2308,15 @@
   "xp": {
    "CRAFTING": 9000,
    "THIEVING": 1000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     239
+    ],
+    "text": "Get white berries: chaos druid warriors drop them, in the Yanille Agility Dungeon."
+   }
+  ]
  },
  "ENAKHRAS_LAMENT": {
   "name": "Enakhra's Lament",
@@ -1756,7 +2333,28 @@
    "MINING": 7000,
    "FIREMAKING": 7000,
    "MAGIC": 7000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     6983
+    ],
+    "text": "Mine two 5 kg pieces of granite and 52 kg of sandstone at the quarry in the desert.",
+    "count": 2,
+    "skills": {
+     "MINING": 45
+    }
+   },
+   {
+    "items": [
+     1517
+    ],
+    "text": "Bring one normal, one oak, one willow and one maple log.",
+    "skills": {
+     "WOODCUTTING": 45
+    }
+   }
+  ]
  },
  "HEROES_QUEST": {
   "name": "Heroes' Quest",
@@ -1788,7 +2386,8 @@
    "WOODCUTTING": 1575,
    "FIREMAKING": 1575,
    "HERBLORE": 1325
-  }
+  },
+  "tip": "You need the help of a player in the other gang."
  },
  "THRONE_OF_MISCELLANIA": {
   "name": "Throne of Miscellania",
@@ -1848,7 +2447,33 @@
   "combat": 70,
   "xp": {
    "MAGIC": 20000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1513
+    ],
+    "text": "Get 12 magic logs: cut them with 75 Woodcutting, or get them from Wintertodt or Hunters' Rumours.",
+    "count": 12,
+    "skills": {
+     "WOODCUTTING": 50
+    }
+   },
+   {
+    "items": [
+     2353
+    ],
+    "text": "Get 6 steel bars: smelt them with 30 Smithing. Daddy's Home gives 5.",
+    "count": 6
+   },
+   {
+    "items": [
+     1775
+    ],
+    "text": "Make 6 molten glass from sand and soda ash. Trader Stan in Port Sarim sells both.",
+    "count": 6
+   }
+  ]
  },
  "A_TASTE_OF_HOPE": {
   "name": "A Taste of Hope",
@@ -1879,7 +2504,31 @@
    "MINING": 2000,
    "SMITHING": 2000,
    "CRAFTING": 2000
-  }
+  },
+  "death": "WILD",
+  "make": [
+   {
+    "items": [
+     365
+    ],
+    "text": "Cook a bass, a tuna and shrimps. Frankie in Port Piscarilius sells them raw.",
+    "skills": {
+     "COOKING": 43
+    }
+   },
+   {
+    "items": [
+     373
+    ],
+    "text": "Buy a cooked swordfish at The Shrimp and Parrot in Brimhaven."
+   },
+   {
+    "items": [
+     329
+    ],
+    "text": "Buy a cooked salmon in the general store of West Ardougne."
+   }
+  ]
  },
  "LEGENDS_QUEST": {
   "name": "Legends' Quest",
@@ -1904,7 +2553,24 @@
    "WATERFALL_QUEST"
   ],
   "points": 107,
-  "combat": 70
+  "combat": 70,
+  "make": [
+   {
+    "items": [
+     1359,
+     6739,
+     13241,
+     23673
+    ],
+    "text": "Get a rune axe. Perry in the Woodcutting Guild sells it, for who has 60 Woodcutting."
+   },
+   {
+    "items": [
+     1601
+    ],
+    "text": "Collect one of each gem, from opal to diamond. The gem rocks of Shilo Village have them all."
+   }
+  ]
  },
  "CURSE_OF_THE_EMPTY_LORD": {
   "name": "Curse of the Empty Lord",
@@ -2096,7 +2762,26 @@
   "xp": {
    "THIEVING": 40000,
    "HITPOINTS": 25000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1513
+    ],
+    "text": "Get a magic log: cut it with 75 Woodcutting, or get it from Wintertodt or Hunters' Rumours.",
+    "skills": {
+     "WOODCUTTING": 50
+    }
+   },
+   {
+    "items": [
+     2217,
+     9538,
+     2243
+    ],
+    "text": "Buy a premade t'd crunch in the Grand Tree."
+   }
+  ]
  },
  "MOURNINGS_END_PART_II": {
   "name": "Mourning's End Part II",
@@ -2131,7 +2816,21 @@
   "xp": {
    "MAGIC": 5000,
    "RUNECRAFT": 5000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     4548,
+     4550,
+     9064,
+     9065,
+     4700,
+     4701,
+     4702
+    ],
+    "text": "Buy a bullseye lantern from Miltog in Dorgesh-Kaan, after Death to the Dorgeshuun."
+   }
+  ]
  },
  "WHAT_LIES_BELOW": {
   "name": "What Lies Below",
@@ -2165,7 +2864,32 @@
   "xp": {
    "DEFENCE": 33000,
    "MAGIC": 5000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     6979,
+     6981,
+     6983
+    ],
+    "text": "Mine a piece of granite at the quarry in the desert.",
+    "skills": {
+     "MINING": 45
+    }
+   },
+   {
+    "items": [
+     1125
+    ],
+    "text": "Buy a black platebody from Horvik in Varrock."
+   },
+   {
+    "items": [
+     1165
+    ],
+    "text": "Buy a black full helm and platelegs in the Champions' Guild."
+   }
+  ]
  },
  "SWAN_SONG": {
   "name": "Swan Song",
@@ -2188,7 +2912,30 @@
    "FISHING": 50000,
    "MAGIC": 15000,
    "PRAYER": 10000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     4699
+    ],
+    "text": "Get 10 lava runes: make them with 23 Runecraft, or get them at the Mage Training Arena.",
+    "count": 10
+   },
+   {
+    "items": [
+     4695
+    ],
+    "text": "Get 10 mist runes in the same way, with 6 Runecraft.",
+    "count": 10
+   },
+   {
+    "items": [
+     4440,
+     4436
+    ],
+    "text": "Make a pot lid on a potter's wheel."
+   }
+  ]
  },
  "GRIM_TALES": {
   "name": "Grim Tales",
@@ -2224,7 +2971,16 @@
   "xp": {
    "HITPOINTS": 15000,
    "MAGIC": 10000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     3261,
+     4182
+    ],
+    "text": "Steal goutweed from the storeroom of the Troll Stronghold."
+   }
+  ]
  },
  "EAGLES_PEAK": {
   "name": "Eagles' Peak",
@@ -2296,7 +3052,23 @@
    "SMITHING": 6500,
    "FLETCHING": 5000,
    "RUNECRAFT": 5000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1315
+    ],
+    "text": "Buy a mithril 2h sword from Gaius in Taverley."
+   },
+   {
+    "items": [
+     5512,
+     6819,
+     26784
+    ],
+    "text": "Get a large pouch from the monsters in the Abyss."
+   }
+  ]
  },
  "THE_FINAL_DAWN": {
   "name": "The Final Dawn",
@@ -2388,7 +3160,26 @@
    "HUNTER": 4000,
    "FISHING": 3000,
    "CONSTRUCTION": 3000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     1517
+    ],
+    "text": "Cut 4 maple logs.",
+    "count": 4,
+    "skills": {
+     "WOODCUTTING": 45
+    }
+   },
+   {
+    "items": [
+     847
+    ],
+    "text": "Buy 4 willow longbows from Lowe in Varrock or Arcuani in Tal Teklan.",
+    "count": 4
+   }
+  ]
  },
  "THE_PATH_OF_GLOUPHRIE": {
   "name": "The Path of Glouphrie",
@@ -2411,7 +3202,16 @@
    "SLAYER": 20000,
    "THIEVING": 5000,
    "MAGIC": 5000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     9418,
+     9419
+    ],
+    "text": "Get a mith grapple: make it with 59 Smithing and 59 Fletching, or as a drop in the Ancient Cavern, which needs Barbarian Training."
+   }
+  ]
  },
  "RAG_AND_BONE_MAN_III": {
   "name": "Rag and Bone Man III",
@@ -2533,7 +3333,35 @@
    "MINING": 40000,
    "THIEVING": 40000,
    "AGILITY": 40000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     9418,
+     9419
+    ],
+    "text": "Get a mith grapple: make it with 59 Smithing and 59 Fletching, or as a drop in the Ancient Cavern, which needs Barbarian Training."
+   },
+   {
+    "items": [
+     2570
+    ],
+    "text": "Bring the ring of life from The Lost Tribe, or enchant a diamond ring with 57 Magic."
+   },
+   {
+    "items": [
+     7159
+    ],
+    "text": "Buy insulated boots from a Slayer master."
+   },
+   {
+    "items": [
+     2126
+    ],
+    "text": "Buy 3 dwellberries in the Grand Tree.",
+    "count": 3
+   }
+  ]
  },
  "MAKING_FRIENDS_WITH_MY_ARM": {
   "name": "Making Friends with My Arm",
@@ -2556,7 +3384,19 @@
    "AGILITY": 50000,
    "FIREMAKING": 40000,
    "CONSTRUCTION": 10000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     8782
+    ],
+    "text": "Get 5 mahogany planks at a sawmill, from mahogany logs that you cut.",
+    "count": 5,
+    "skills": {
+     "WOODCUTTING": 50
+    }
+   }
+  ]
  },
  "MONKEY_MADNESS_II": {
   "name": "Monkey Madness II",
@@ -2621,7 +3461,23 @@
    "MINING": 60000,
    "AGILITY": 50000,
    "THIEVING": 50000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     3261,
+     4182
+    ],
+    "text": "Steal goutweed from the storeroom of the Troll Stronghold."
+   },
+   {
+    "items": [
+     1615,
+     1631
+    ],
+    "text": "Get an uncut dragonstone from the crystal chest in Taverley."
+   }
+  ]
  },
  "SECRETS_OF_THE_NORTH": {
   "name": "Secrets of the North",
@@ -2751,7 +3607,28 @@
    "MINING": 40000,
    "SMITHING": 40000,
    "WOODCUTTING": 40000
-  }
+  },
+  "make": [
+   {
+    "items": [
+     2363
+    ],
+    "text": "Get a runite bar: rune dragons drop it, and the nest in the windmill of Aldarin trades one for rune platelegs."
+   },
+   {
+    "items": [
+     1111
+    ],
+    "text": "Buy an adamant chainbody from Wayne in Falador."
+   },
+   {
+    "items": [
+     3420
+    ],
+    "text": "Buy 8 limestone bricks from the stonemason in Keldagrim.",
+    "count": 8
+   }
+  ]
  },
  "DESERT_TREASURE_II__THE_FALLEN_EMPIRE": {
   "name": "Desert Treasure II - The Fallen Empire",
@@ -2811,6 +3688,17 @@
   },
   "quests": [
    "CHILDREN_OF_THE_SUN"
+  ],
+  "make": [
+   {
+    "items": [
+     1521
+    ],
+    "text": "Cut some oak logs.",
+    "skills": {
+     "WOODCUTTING": 15
+    }
+   }
   ]
  },
  "BARBARIAN_TRAINING": {

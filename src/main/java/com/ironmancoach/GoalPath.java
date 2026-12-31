@@ -22,6 +22,8 @@ class GoalPath
 	private static final String SAME = "The same way as before.";
 	/** Levels after which a step ends at a round number, and those that are too few for one more step. */
 	private static final int LONG = 8;
+	/** For this many quests, the things to get are shown. Further ahead is too early to collect them. */
+	private static final int BRING_FOR = 3;
 	private static final int SHORT = 5;
 	/** How many levels the other skills are behind when the account grows along. */
 	private static final int BEHIND = 10;
@@ -43,6 +45,8 @@ class GoalPath
 		/** What else is in the way. */
 		final List<String> missing = new ArrayList<>();
 		final List<String> notes = new ArrayList<>();
+		/** What to get for a quest, and how. */
+		final List<String> bring = new ArrayList<>();
 		/** What needs a level that is reached in this step, by that level, and how much more there is. */
 		final TreeMap<Integer, List<String>> onTheWay = new TreeMap<>();
 		int more;
@@ -126,6 +130,7 @@ class GoalPath
 				end.notes.addAll(last.notes);
 				end.notes.remove(why);
 				end.note(steps.isEmpty() ? null : log.tip(id));
+				end.bring.addAll(log.bring(id));
 			}
 		}
 		else
@@ -327,6 +332,10 @@ class GoalPath
 					step.note(log.tip(quest));
 					step.note(log.rewards(quest));
 				}
+				if (steps.size() < BRING_FOR)
+				{
+					step.bring.addAll(log.bring(quest));
+				}
 				steps.add(step);
 			});
 	}
@@ -456,7 +465,7 @@ class GoalPath
 		}
 		else
 		{
-			count(1, "Ready", "You can do it now");
+			count(1, "Ready", end.bring.isEmpty() ? "You can do it now" : "Only the items are left");
 		}
 	}
 

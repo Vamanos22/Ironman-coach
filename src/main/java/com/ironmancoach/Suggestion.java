@@ -21,6 +21,8 @@ class Suggestion
 	/** What a diary takes besides levels and quests, in a few words. Null when its tasks are done, and for anything else. */
 	String rest;
 	String tip;
+	/** What an ironman still has to get for a quest, and how. */
+	final List<String> bring = new ArrayList<>();
 	String wiki;
 	/** Item id for items, otherwise -1. */
 	int icon = -1;

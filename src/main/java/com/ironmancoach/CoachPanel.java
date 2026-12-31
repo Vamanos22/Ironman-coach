@@ -71,6 +71,7 @@ class CoachPanel extends PluginPanel
 	private static final int MOST_UPGRADES = 6;
 	private static final int MOST_IN_A_SLOT = 2;
 	private static final int MOST_LATER = 4;
+	private static final int MOST_TO_BRING = 3;
 	private static final int MOST_IN_THE_WAY = 2;
 	/** Upgrades that add less than this are left out, in percent. In a run they only count for a part of the fights. */
 	private static final double SMALL = 2.5;
@@ -882,6 +883,7 @@ class CoachPanel extends PluginPanel
 		step.missing.forEach(line -> lines.add(signed(Look.CROSS, capital(line), BAD, STEP_TEXT)));
 		step.levels.forEach((skill, level) -> lines.add(amount(Advisor.skillName(skill), state.level(skill), level)));
 		step.notes.forEach(note -> lines.add(text(brief(note), SOFT, STEP_TEXT)));
+		addBringing(lines, step.bring, Integer.MAX_VALUE, STEP_TEXT);
 		step.onTheWay.forEach((level, names) ->
 		{
 			final JLabel number = Look.small(Integer.toString(level), Look.ORANGE);
@@ -1265,9 +1267,25 @@ class CoachPanel extends PluginPanel
 		{
 			lines.add(text(brief(tip), SOFT, BODY_TEXT));
 		}
+		addBringing(lines, s.bring, MOST_TO_BRING, BODY_TEXT);
 		if (s.gearPace && !clock(s).isEmpty())
 		{
 			lines.add(text("The time is with the gear you have now.", SOFT, BODY_TEXT));
+		}
+	}
+
+	/** What an ironman still has to get for a quest. Things that he has are left out already. */
+	private static void addBringing(JPanel lines, List<String> bring, int most, int width)
+	{
+		if (bring.isEmpty())
+		{
+			return;
+		}
+		lines.add(text("Get these for the quest:", Color.WHITE, width));
+		bring.stream().limit(most).forEach(item -> lines.add(signed(Look.DOT, item, SOFT, width)));
+		if (bring.size() > most)
+		{
+			lines.add(text("and " + (bring.size() - most) + " more. Click on the name to see them.", SOFT, width));
 		}
 	}
 

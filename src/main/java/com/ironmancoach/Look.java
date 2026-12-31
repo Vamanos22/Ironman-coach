@@ -45,6 +45,7 @@ final class Look
 	static final Icon UP = new Pixels(SOFT, "    #    ", "   ###   ", "  #####  ", " ####### ", "#########");
 	static final Icon BACK = new Pixels(SOFT, "    #", "   ##", "  ###", " ####", "#####", " ####", "  ###", "   ##", "    #");
 	static final Icon CHECK = new Pixels(GOOD, "        ##", "        ##", "       ## ", "      ##  ", "##   ##   ", " #####    ", "  ###     ", "   #      ");
+	static final Icon DOT = new Pixels(ORANGE, "        ", "        ", "        ", "   ##   ", "   ##   ");
 	static final Icon CROSS = new Pixels(BAD, "##    ##", " ##  ## ", "  ####  ", "   ##   ", "   ##   ", "  ####  ", " ##  ## ", "##    ##");
 	static final Icon FLAG = new Pixels(ORANGE, "..#######", "..###### ", "..#####  ", "..###### ", "..#######", "..", "..", "..", "..", "..", "..");
 	static final Icon GLASS = new Pixels(SOFT, "   ###      ", " ##   ##    ", " #     #    ", "#       #   ", "#       #   ", "#       #   ", " #     #    ", " ##   ###   ", "   ### ##   ",
