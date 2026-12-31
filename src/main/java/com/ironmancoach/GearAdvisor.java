@@ -627,6 +627,11 @@ class GearAdvisor
 			}
 			final List<Equip> with = new ArrayList<>(usable);
 			with.add(item);
+			if (item.slot == Equip.WEAPON && needsAmmo(item, Style.RANGED) && ammo(item, Style.RANGED, with) == null)
+			{
+				// The shop with this weapon sells something to shoot as well.
+				candidates.values().stream().filter(other -> other.slot == Equip.AMMO && fits(item, other, Style.RANGED)).forEach(with::add);
+			}
 			// Another weapon only competes with itself, and armour only with the weapons that were close.
 			final Setup setup = atRisk(pick(with, item.slot == Equip.WEAPON ? Collections.singleton(item) : close), with);
 			final double normal = setup == null ? 0 : (setup.dps / now.dps - 1) * 100;

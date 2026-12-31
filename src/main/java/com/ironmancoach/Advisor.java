@@ -726,7 +726,9 @@ class Advisor
 				ways.stream().filter(way -> opened(way.method, state)).mapToDouble(way -> way.hours).min().ifPresent(now ->
 				{
 					final Map<String, Double> best = new LinkedHashMap<>();
-					ways.stream().filter(way -> !opened(way.method, state)).forEach(way -> best.merge(way.method.quest, way.hours, Math::min));
+					// One quest that opens it on its own; with more of them in the way, a single one saves nothing yet.
+					ways.stream().filter(way -> way.method.missing(state.finishedQuests).size() == 1)
+						.forEach(way -> best.merge(way.method.missing(state.finishedQuests).get(0), way.hours, Math::min));
 					best.forEach((quest, hours) -> saved.merge(quest, Math.max(0, now - hours), Double::sum));
 				});
 			}
@@ -1847,7 +1849,7 @@ class Advisor
 	private static boolean works(CoachData.Method method, int level, PlayerState state)
 	{
 		return level >= method.level && (method.until == 0 || level <= method.until)
-			&& (method.quest == null || state.finishedQuests.contains(method.quest)) && hasSkills(method, state);
+			&& method.missing(state.finishedQuests).isEmpty() && hasSkills(method, state);
 	}
 
 	/** Everything the player still has to do or reach before he can train like this, or an empty text. */
@@ -1915,7 +1917,7 @@ class Advisor
 
 	private boolean opened(CoachData.Method method, PlayerState state)
 	{
-		return (method.quest == null || state.finishedQuests.contains(method.quest)) && lock(method, state) == null;
+		return method.missing(state.finishedQuests).isEmpty() && lock(method, state) == null;
 	}
 
 	private boolean unlocked(CoachData.Method method, int level, PlayerState state)
@@ -1932,11 +1934,7 @@ class Advisor
 	/** What still has to be done before this method can be used. */
 	private String needed(CoachData.Method method, PlayerState state)
 	{
-		final List<String> parts = new ArrayList<>();
-		if (method.quest != null && !state.finishedQuests.contains(method.quest))
-		{
-			parts.add(questTitle(method.quest));
-		}
+		final List<String> parts = method.missing(state.finishedQuests).stream().map(this::questTitle).collect(Collectors.toList());
 		final CoachData.Goal lock = lock(method, state);
 		if (lock != null)
 		{

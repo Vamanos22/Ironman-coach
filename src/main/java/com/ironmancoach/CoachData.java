@@ -1,11 +1,13 @@
 package com.ironmancoach;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
@@ -796,6 +798,9 @@ class CoachData
 		String wiki;
 		String mode;
 		String quest;
+		/** More quests it takes, and how many of them are enough; 0 for all of them. */
+		List<String> quests;
+		int enough;
 		/** Id of the goal that has to be reached first, or null. */
 		String unlock;
 		Map<String, Integer> skills;
@@ -813,6 +818,22 @@ class CoachData
 		boolean main;
 		List<Material> materials;
 		List<Integer> map;
+
+		/** The quests that are still in the way. */
+		List<String> missing(Set<String> finished)
+		{
+			final List<String> missing = new ArrayList<>();
+			if (quest != null && !finished.contains(quest))
+			{
+				missing.add(quest);
+			}
+			if (quests != null)
+			{
+				final int done = (int) quests.stream().filter(finished::contains).count();
+				quests.stream().filter(other -> !finished.contains(other)).limit(Math.max(0, (enough == 0 ? quests.size() : enough) - done)).forEach(missing::add);
+			}
+			return missing;
+		}
 	}
 
 	static class Material

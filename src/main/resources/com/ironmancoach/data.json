@@ -15820,12 +15820,26 @@
      "xph": 75000,
      "mode": "AFK",
      "xp": 0,
-     "until": 75,
+     "until": 69,
      "quest": "PERILOUS_MOONS",
      "skills": {
-      "SLAYER": 48
+      "SLAYER": 48,
+      "PRAYER": 43
      },
      "wiki": "Pay-to-play melee training"
+    },
+    {
+     "level": 70,
+     "name": "Sulphur Naguas on an accurate style, next to your Slayer tasks",
+     "xph": 110000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "PERILOUS_MOONS",
+     "skills": {
+      "SLAYER": 48,
+      "PRAYER": 43
+     },
+     "wiki": "Ironman Guide/Melee"
     },
     {
      "level": 50,
@@ -15841,6 +15855,37 @@
      "xph": 50000,
      "mode": "AFK",
      "xp": 0
+    },
+    {
+     "level": 70,
+     "name": "Nightmare Zone on an accurate style, with absorption potions",
+     "xph": 70000,
+     "mode": "AFK",
+     "xp": 0,
+     "wiki": "Ironman Guide/Melee",
+     "quests": [
+      "VAMPYRE_SLAYER",
+      "LOST_CITY",
+      "TREE_GNOME_VILLAGE",
+      "THE_DEPTHS_OF_DESPAIR",
+      "WHAT_LIES_BELOW",
+      "GETTING_AHEAD",
+      "THE_ASCENT_OF_ARCEUUS",
+      "MOUNTAIN_DAUGHTER",
+      "LUNAR_DIPLOMACY"
+     ],
+     "enough": 5,
+     "skills": {
+      "STRENGTH": 70,
+      "DEFENCE": 70
+     },
+     "fee": {
+      "99": 7000
+     },
+     "map": [
+      2608,
+      3115
+     ]
     }
    ],
    "milestones": []
@@ -15963,12 +16008,28 @@
      "xph": 75000,
      "mode": "AFK",
      "xp": 0,
-     "until": 75,
+     "until": 69,
      "quest": "PERILOUS_MOONS",
      "skills": {
-      "SLAYER": 48
+      "SLAYER": 48,
+      "PRAYER": 43,
+      "ATTACK": 55
      },
      "wiki": "Pay-to-play melee training"
+    },
+    {
+     "level": 70,
+     "name": "Sulphur Naguas on an aggressive style, next to your Slayer tasks",
+     "xph": 110000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "PERILOUS_MOONS",
+     "skills": {
+      "SLAYER": 48,
+      "PRAYER": 43,
+      "ATTACK": 55
+     },
+     "wiki": "Ironman Guide/Melee"
     },
     {
      "level": 50,
@@ -15984,6 +16045,37 @@
      "xph": 50000,
      "mode": "AFK",
      "xp": 0
+    },
+    {
+     "level": 70,
+     "name": "Nightmare Zone on an aggressive style, with absorption potions",
+     "xph": 70000,
+     "mode": "AFK",
+     "xp": 0,
+     "wiki": "Ironman Guide/Melee",
+     "quests": [
+      "VAMPYRE_SLAYER",
+      "LOST_CITY",
+      "TREE_GNOME_VILLAGE",
+      "THE_DEPTHS_OF_DESPAIR",
+      "WHAT_LIES_BELOW",
+      "GETTING_AHEAD",
+      "THE_ASCENT_OF_ARCEUUS",
+      "MOUNTAIN_DAUGHTER",
+      "LUNAR_DIPLOMACY"
+     ],
+     "enough": 5,
+     "skills": {
+      "ATTACK": 70,
+      "DEFENCE": 70
+     },
+     "fee": {
+      "99": 7000
+     },
+     "map": [
+      2608,
+      3115
+     ]
     }
    ],
    "milestones": []
@@ -16106,12 +16198,28 @@
      "xph": 75000,
      "mode": "AFK",
      "xp": 0,
-     "until": 75,
+     "until": 69,
      "quest": "PERILOUS_MOONS",
      "skills": {
-      "SLAYER": 48
+      "SLAYER": 48,
+      "PRAYER": 43,
+      "ATTACK": 55
      },
      "wiki": "Pay-to-play melee training"
+    },
+    {
+     "level": 70,
+     "name": "Sulphur Naguas on a defensive style, next to your Slayer tasks",
+     "xph": 110000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "PERILOUS_MOONS",
+     "skills": {
+      "SLAYER": 48,
+      "PRAYER": 43,
+      "ATTACK": 55
+     },
+     "wiki": "Ironman Guide/Melee"
     },
     {
      "level": 50,
@@ -16127,6 +16235,37 @@
      "xph": 50000,
      "mode": "AFK",
      "xp": 0
+    },
+    {
+     "level": 70,
+     "name": "Nightmare Zone on a defensive style, with absorption potions",
+     "xph": 70000,
+     "mode": "AFK",
+     "xp": 0,
+     "wiki": "Ironman Guide/Melee",
+     "quests": [
+      "VAMPYRE_SLAYER",
+      "LOST_CITY",
+      "TREE_GNOME_VILLAGE",
+      "THE_DEPTHS_OF_DESPAIR",
+      "WHAT_LIES_BELOW",
+      "GETTING_AHEAD",
+      "THE_ASCENT_OF_ARCEUUS",
+      "MOUNTAIN_DAUGHTER",
+      "LUNAR_DIPLOMACY"
+     ],
+     "enough": 5,
+     "skills": {
+      "ATTACK": 70,
+      "STRENGTH": 70
+     },
+     "fee": {
+      "99": 7000
+     },
+     "map": [
+      2608,
+      3115
+     ]
     }
    ],
    "milestones": []
@@ -16172,6 +16311,25 @@
      ]
     },
     {
+     "level": 20,
+     "name": "Gemstone Crab with knives, darts or a shortbow",
+     "xph": 13500,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 27,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 28,
+     "name": "Gemstone Crab with a shortbow, or the Dorgeshuun crossbow and its cheap bolts after The Lost Tribe",
+     "xph": 14500,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 39,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Ironman Guide/Ranged"
+    },
+    {
      "level": 40,
      "name": "Sand Crabs with your best bow",
      "xph": 18000,
@@ -16184,43 +16342,14 @@
      ]
     },
     {
-     "level": 50,
-     "name": "Sand Crabs with your best bow",
-     "xph": 24000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 69,
-     "map": [
-      1740,
-      3470
-     ]
-    },
-    {
-     "level": 28,
-     "name": "Gemstone Crab with your best bow",
-     "xph": 14500,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 39,
-     "quest": "CHILDREN_OF_THE_SUN"
-    },
-    {
      "level": 40,
-     "name": "Gemstone Crab with your best bow",
+     "name": "Gemstone Crab with a shortbow, or the Dorgeshuun crossbow and its cheap bolts after The Lost Tribe",
      "xph": 20000,
      "mode": "AFK",
      "xp": 0,
      "until": 49,
-     "quest": "CHILDREN_OF_THE_SUN"
-    },
-    {
-     "level": 50,
-     "name": "Gemstone Crab with your best bow",
-     "xph": 27000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 69,
-     "quest": "CHILDREN_OF_THE_SUN"
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Ironman Guide/Ranged"
     },
     {
      "level": 40,
@@ -16237,6 +16366,28 @@
     },
     {
      "level": 50,
+     "name": "Sand Crabs with your best bow",
+     "xph": 24000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Gemstone Crab with your best bow or crossbow",
+     "xph": 27000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "quest": "CHILDREN_OF_THE_SUN",
+     "wiki": "Ironman Guide/Ranged"
+    },
+    {
+     "level": 50,
      "name": "Scurrius in the Varrock Sewers, with the bone shortbow once you have it",
      "xph": 35000,
      "mode": "ACTIVE",
@@ -16245,6 +16396,33 @@
      "skills": {
       "PRAYER": 43
      }
+    },
+    {
+     "level": 55,
+     "name": "Red chinchompas on the maniacal monkeys of Ape Atoll; catching them gives a lot of Hunter XP",
+     "xph": 430000,
+     "mode": "ACTIVE",
+     "xp": 218.3,
+     "unit": "chinchompas",
+     "wiki": "Pay-to-play Ranged training",
+     "quests": [
+      "MONKEY_MADNESS_II",
+      "EAGLES_PEAK"
+     ],
+     "materials": [
+      {
+       "name": "red chinchompas",
+       "amount": 1,
+       "items": [
+        10034
+       ],
+       "where": "catch them with box traps, for example on the Feldip Hills",
+       "perHour": 300,
+       "skill": "HUNTER",
+       "level": 63
+      }
+     ],
+     "until": 64
     },
     {
      "level": 60,
@@ -16258,6 +16436,33 @@
      }
     },
     {
+     "level": 65,
+     "name": "Red chinchompas on the maniacal monkeys of Ape Atoll; catching them gives a lot of Hunter XP",
+     "xph": 540000,
+     "mode": "ACTIVE",
+     "xp": 274.1,
+     "unit": "chinchompas",
+     "wiki": "Pay-to-play Ranged training",
+     "quests": [
+      "MONKEY_MADNESS_II",
+      "EAGLES_PEAK"
+     ],
+     "materials": [
+      {
+       "name": "red chinchompas",
+       "amount": 1,
+       "items": [
+        10034
+       ],
+       "where": "catch them with box traps, for example on the Feldip Hills",
+       "perHour": 300,
+       "skill": "HUNTER",
+       "level": 63
+      }
+     ],
+     "until": 74
+    },
+    {
      "level": 70,
      "name": "Scurrius in the Varrock Sewers, with the bone shortbow once you have it",
      "xph": 65000,
@@ -16269,19 +16474,143 @@
      }
     },
     {
-     "level": 50,
-     "name": "Slayer with ranged",
-     "xph": 45000,
+     "level": 70,
+     "name": "Sand Crabs with your best bow",
+     "xph": 26000,
      "mode": "AFK",
      "xp": 0,
-     "until": 69
+     "map": [
+      1740,
+      3470
+     ]
     },
     {
      "level": 70,
-     "name": "Slayer with ranged",
+     "name": "Gemstone Crab with your best bow or crossbow",
+     "xph": 30000,
+     "mode": "AFK",
+     "xp": 0,
+     "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 70,
+     "name": "Nightmare Zone with broad bolts and absorption potions, or quicker with a blowpipe",
      "xph": 60000,
      "mode": "AFK",
-     "xp": 0
+     "xp": 0,
+     "tool": [
+      12926,
+      28688
+     ],
+     "toolXph": 90000,
+     "wiki": "Nightmare Zone/Strategies",
+     "quests": [
+      "VAMPYRE_SLAYER",
+      "LOST_CITY",
+      "TREE_GNOME_VILLAGE",
+      "THE_DEPTHS_OF_DESPAIR",
+      "WHAT_LIES_BELOW",
+      "GETTING_AHEAD",
+      "THE_ASCENT_OF_ARCEUUS",
+      "MOUNTAIN_DAUGHTER",
+      "LUNAR_DIPLOMACY"
+     ],
+     "enough": 5,
+     "fee": {
+      "99": 7000
+     },
+     "map": [
+      2608,
+      3115
+     ]
+    },
+    {
+     "level": 75,
+     "name": "Slayer with the toxic blowpipe, at monsters with a low ranged defence",
+     "xph": 60000,
+     "mode": "AFK",
+     "xp": 0,
+     "unlock": "blowpipe"
+    },
+    {
+     "level": 75,
+     "name": "Red chinchompas on the maniacal monkeys of Ape Atoll; catching them gives a lot of Hunter XP",
+     "xph": 670000,
+     "mode": "ACTIVE",
+     "xp": 340.1,
+     "unit": "chinchompas",
+     "wiki": "Pay-to-play Ranged training",
+     "quests": [
+      "MONKEY_MADNESS_II",
+      "EAGLES_PEAK"
+     ],
+     "materials": [
+      {
+       "name": "red chinchompas",
+       "amount": 1,
+       "items": [
+        10034
+       ],
+       "where": "catch them with box traps, for example on the Feldip Hills",
+       "perHour": 300,
+       "skill": "HUNTER",
+       "level": 63
+      }
+     ],
+     "until": 84
+    },
+    {
+     "level": 85,
+     "name": "Red chinchompas on the maniacal monkeys of Ape Atoll; catching them gives a lot of Hunter XP",
+     "xph": 740000,
+     "mode": "ACTIVE",
+     "xp": 375.6,
+     "unit": "chinchompas",
+     "wiki": "Pay-to-play Ranged training",
+     "quests": [
+      "MONKEY_MADNESS_II",
+      "EAGLES_PEAK"
+     ],
+     "materials": [
+      {
+       "name": "red chinchompas",
+       "amount": 1,
+       "items": [
+        10034
+       ],
+       "where": "catch them with box traps, for example on the Feldip Hills",
+       "perHour": 300,
+       "skill": "HUNTER",
+       "level": 63
+      }
+     ],
+     "until": 94
+    },
+    {
+     "level": 95,
+     "name": "Red chinchompas on the maniacal monkeys of Ape Atoll; catching them gives a lot of Hunter XP",
+     "xph": 810000,
+     "mode": "ACTIVE",
+     "xp": 411.2,
+     "unit": "chinchompas",
+     "wiki": "Pay-to-play Ranged training",
+     "quests": [
+      "MONKEY_MADNESS_II",
+      "EAGLES_PEAK"
+     ],
+     "materials": [
+      {
+       "name": "red chinchompas",
+       "amount": 1,
+       "items": [
+        10034
+       ],
+       "where": "catch them with box traps, for example on the Feldip Hills",
+       "perHour": 300,
+       "skill": "HUNTER",
+       "level": 63
+      }
+     ]
     }
    ],
    "milestones": []
@@ -38084,8 +38413,18 @@
     "ids": [
      1891
     ],
-    "making": {},
+    "making": {
+     "THIEVING": 5
+    },
     "make": "Steal them from the baker's stall in East Ardougne."
+   },
+   {
+    "name": "Jug of wine",
+    "ids": [
+     1993
+    ],
+    "making": {},
+    "make": "Buy them from Fortunato in Draynor Village for a few coins. Each one lowers your Attack by 2."
    },
    {
     "name": "Salmon",
@@ -38826,8 +39165,18 @@
     "ids": [
      1891
     ],
-    "making": {},
+    "making": {
+     "THIEVING": 5
+    },
     "make": "Steal them from the baker's stall in East Ardougne."
+   },
+   {
+    "name": "Jug of wine",
+    "ids": [
+     1993
+    ],
+    "making": {},
+    "make": "Buy them from Fortunato in Draynor Village for a few coins. Each one lowers your Attack by 2."
    },
    {
     "name": "Salmon",
@@ -41430,6 +41779,46 @@
     "MAGIC": 66
    },
    "coins": 10000
+  },
+  {
+   "id": "x-dorgeshuun-crossbow",
+   "name": "Dorgeshuun crossbow",
+   "icon": 8880,
+   "parts": [
+    {
+     "items": [
+      8880
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Nardok in the mine of Dorgesh-Kaan",
+   "hours": 0.25,
+   "value": 10,
+   "quests": [
+    "THE_LOST_TRIBE"
+   ],
+   "coins": 2000
+  },
+  {
+   "id": "x-bone-bolts",
+   "name": "Bone bolts",
+   "icon": 8882,
+   "parts": [
+    {
+     "items": [
+      8882
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Nardok in the mine of Dorgesh-Kaan",
+   "hours": 0.25,
+   "value": 10,
+   "quests": [
+    "THE_LOST_TRIBE"
+   ],
+   "coins": 1500
   }
  ],
  "consumables": {
