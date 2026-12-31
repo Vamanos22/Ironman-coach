@@ -17,6 +17,8 @@ class Readiness
 {
 	/** Up to this many times the usual time a kill still goes well; the usual time is that of players with strong gear. */
 	private static final double GOES_WELL = 1.5;
+	/** Advised levels that are an estimate only say "not yet" to who has less than this part of them. */
+	private static final double FAR_BELOW = 0.6;
 	/** From this many kills on the player has shown that he can do it. */
 	private static final int KNOWS_IT = 5;
 	private static final List<String> SURVIVAL = Arrays.asList("DEFENCE", "HITPOINTS", "PRAYER");
@@ -58,7 +60,12 @@ class Readiness
 			.filter(advised -> !state.canUse(advised.items)).map(advised -> advised.name).collect(Collectors.toList());
 		final int kills = state.killCounts.getOrDefault(source.id, 0);
 
-		if (own != null)
+		if (source.key != null)
+		{
+			reasons.add((pace < usual ? "A kill takes about " + number(60 / pace) + " minutes. Usual is " : "You kill as fast as usual: ") + "~" + number(60 / usual) + " minutes.");
+			reasons.add("Every kill costs " + source.key + ".");
+		}
+		else if (own != null)
 		{
 			reasons.add("You do about " + number(own) + " " + kills(source) + " per hour yourself. Usual is " + usual(source) + ".");
 		}
@@ -69,7 +76,8 @@ class Readiness
 		}
 		if (!low.isEmpty())
 		{
-			reasons.add("Advised: " + low.entrySet().stream().map(e -> e.getValue() + " " + Advisor.skillName(e.getKey()) + " (you have " + state.level(e.getKey()) + ")")
+			reasons.add((source.guessed ? "Advised, as an estimate: " : "Advised: ")
+				+ low.entrySet().stream().map(e -> e.getValue() + " " + Advisor.skillName(e.getKey()) + " (you have " + state.level(e.getKey()) + ")")
 				.collect(Collectors.joining(", ")) + ".");
 		}
 		if (!gear.isEmpty())
@@ -80,7 +88,8 @@ class Readiness
 		{
 			reasons.add("Your levels are high enough.");
 		}
-		final boolean weak = Advisor.tooWeak(low, source.death, state);
+		final boolean weak = source.guessed ? low.entrySet().stream().anyMatch(advised -> state.level(advised.getKey()) < FAR_BELOW * advised.getValue())
+			: Advisor.tooWeak(low, source.death, state);
 		if ((weak || tooSlow) && kills < KNOWS_IT)
 		{
 			verdict = Verdict.NOT_YET;

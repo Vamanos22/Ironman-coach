@@ -407,7 +407,9 @@ class InventoryAdvisor
 			countTrips(key, data.supplies.get(key), count);
 		}
 		int left = count;
-		final List<CoachData.Supply> kinds = data.supplies.get(key);
+		// The sort keeps the order of the others, so the food that the player chose comes before the best one.
+		final List<CoachData.Supply> kinds = data.supplies.get(key).stream()
+			.sorted(Comparator.comparing((CoachData.Supply item) -> !item.name.equals(state.food.toString()))).collect(Collectors.toList());
 		while (left > 0)
 		{
 			final int needed = left;

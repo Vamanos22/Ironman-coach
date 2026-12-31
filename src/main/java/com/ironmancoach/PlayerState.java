@@ -72,6 +72,8 @@ class PlayerState
 	final List<Equip> gear = new ArrayList<>();
 	/** Damage per second with the best gear of the player, by source id. Empty until that is worked out. */
 	final Map<String, Double> damage = new HashMap<>();
+	/** What to eat first. */
+	Food food = Food.BEST;
 	/** The item behind every open goal that can be worn, by goal id. */
 	final Map<String, Equip> goalGear = new HashMap<>();
 	/** Strong items that are not a goal, by item id. */

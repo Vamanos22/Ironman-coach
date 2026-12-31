@@ -35,6 +35,8 @@ class GearAdvisor
 	private static final List<Integer> IMBUED_HEART = Collections.singletonList(20724);
 	private static final List<Integer> FORGOTTEN_BREW = Arrays.asList(27629, 27632, 27635, 27638);
 	private static final int ROUNDS = 2;
+	/** Two ways to fight that differ less than this are as good. */
+	private static final double AS_GOOD = 0.98;
 	private static final int WEAPONS_TRIED = 14;
 	private static final int CLOSE_WEAPONS = 3;
 	private static final double TICK = 0.6;
@@ -411,7 +413,23 @@ class GearAdvisor
 				}
 			}
 		}
-		return best;
+		return best == null ? null : slashWithOathplate(best);
+	}
+
+	/**
+	 * The guides use slash with oathplate, although stab can be a fraction better on paper: its bonus is for slash, and that
+	 * counts for more as soon as a special attack has lowered the defence.
+	 */
+	private Setup slashWithOathplate(Setup best)
+	{
+		if (best.style != Style.STAB || !works(best.worn[Equip.WEAPON], Style.SLASH) || worn(best).stream().filter(item -> item.key.startsWith("oathplate")).count() < 2)
+		{
+			return best;
+		}
+		final Setup slash = with(best, best.worn[Equip.WEAPON]);
+		slash.style = Style.SLASH;
+		slash.dps = dps(slash);
+		return slash.dps >= best.dps * AS_GOOD ? slash : best;
 	}
 
 	/** Leaves out armour that is not better in anything than something else for its slot, because a big bank takes long to go through. */
@@ -530,7 +548,7 @@ class GearAdvisor
 		return upgrades;
 	}
 
-	private static Setup with(Setup now, Equip item)
+	static Setup with(Setup now, Equip item)
 	{
 		final Setup setup = new Setup();
 		System.arraycopy(now.worn, 0, setup.worn, 0, now.worn.length);

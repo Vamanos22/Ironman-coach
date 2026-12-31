@@ -130,6 +130,10 @@ class CoachData
 		Death death;
 		/** Sensible stats and items; not needed to get in. */
 		Map<String, Integer> adviceSkills;
+		/** True when nobody else says so, and those levels are an estimate. */
+		boolean guessed;
+		/** What every kill costs, such as a giant key. Then a number of kills per hour says nothing. */
+		String key;
 		List<Gear> adviceGear;
 		/** What the player fights here, or null when gear cannot be chosen. */
 		Target target;
@@ -466,6 +470,8 @@ class CoachData
 	{
 		String id;
 		String name;
+		/** What drops, when that is only a part of the item. */
+		String drop;
 		int icon;
 		String source;
 		List<Part> parts;

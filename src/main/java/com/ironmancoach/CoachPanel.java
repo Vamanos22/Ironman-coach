@@ -1566,11 +1566,11 @@ class CoachPanel extends PluginPanel
 	/** The places to choose from: those of the group, or everything with what the player typed in its name. */
 	private void addPlaces()
 	{
-		final String words = placeField.getText().trim().toLowerCase();
+		final String words = letters(placeField.getText().trim());
 		final boolean typed = !placeField.getText().equals(place.toString());
 		final List<Place> all = places.stream()
-			.filter(other -> typed ? other.toString().toLowerCase().contains(words) || other.source.name.toLowerCase().contains(words) : other.source.group.equals(place.source.group))
-			.sorted(Comparator.comparing((Place other) -> typed && !other.toString().toLowerCase().startsWith(words))).collect(Collectors.toList());
+			.filter(other -> typed ? letters(other.toString()).contains(words) || letters(other.source.name).contains(words) : other.source.group.equals(place.source.group))
+			.sorted(Comparator.comparing((Place other) -> typed && !letters(other.toString()).startsWith(words))).collect(Collectors.toList());
 		content.add(Look.section(typed ? "Found" : place.source.group, ""));
 		if (all.isEmpty())
 		{
@@ -1584,6 +1584,12 @@ class CoachPanel extends PluginPanel
 			list.add(Look.sides(link, typed ? Look.small(other.source.group, SOFT) : null));
 		}
 		content.add(list);
+	}
+
+	/** Without apostrophes and such, so that "phosanis" and "kril" are found too. */
+	private static String letters(String name)
+	{
+		return name.toLowerCase().replaceAll("[^a-z0-9 ]", "");
 	}
 
 	private void pick(Place other)

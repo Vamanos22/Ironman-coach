@@ -6135,7 +6135,17 @@
    "skills": {
     "FARMING": 65
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "DEFENCE": 50,
+    "HITPOINTS": 50,
+    "RANGED": 60,
+    "MAGIC": 60,
+    "PRAYER": 43
+   },
+   "guessed": true
   },
   {
    "id": "homes",
@@ -8375,7 +8385,8 @@
    "wear": {
     "ATTACK": 75
    },
-   "phase": 3
+   "phase": 3,
+   "drop": "Kraken tentacle"
   },
   {
    "id": "occult",
@@ -8689,7 +8700,8 @@
    "wear": {
     "HITPOINTS": 75
    },
-   "phase": 4
+   "phase": 4,
+   "drop": "Zenyte shard"
   },
   {
    "id": "torture",
@@ -8747,7 +8759,8 @@
    "wear": {
     "HITPOINTS": 75
    },
-   "phase": 4
+   "phase": 4,
+   "drop": "Zenyte shard"
   },
   {
    "id": "tormented",
@@ -8804,7 +8817,8 @@
    "wear": {
     "HITPOINTS": 75
    },
-   "phase": 4
+   "phase": 4,
+   "drop": "Zenyte shard"
   },
   {
    "id": "suffering",
@@ -8868,7 +8882,8 @@
    "wear": {
     "HITPOINTS": 75
    },
-   "phase": 4
+   "phase": 4,
+   "drop": "Zenyte shard"
   },
   {
    "id": "ferocious",
@@ -8896,7 +8911,8 @@
     "DEFENCE": 80
    },
    "guaranteed": false,
-   "phase": 4
+   "phase": 4,
+   "drop": "Hydra leather"
   },
   {
    "id": "dhl",
@@ -8979,7 +8995,8 @@
    "phase": 4,
    "needs": [
     "dragon-boots"
-   ]
+   ],
+   "drop": "Primordial crystal"
   },
   {
    "id": "pegasians",
@@ -9016,7 +9033,8 @@
    "phase": 4,
    "needs": [
     "ranger-boots"
-   ]
+   ],
+   "drop": "Pegasian crystal"
   },
   {
    "id": "eternals",
@@ -9054,7 +9072,8 @@
    "phase": 4,
    "needs": [
     "infinity-boots"
-   ]
+   ],
+   "drop": "Eternal crystal"
   },
   {
    "id": "ranger-boots",
@@ -9159,7 +9178,8 @@
     "CRAFTING": 86
    },
    "tip": "Also needs an amulet of torture.",
-   "phase": 4
+   "phase": 4,
+   "drop": "Araxyte fang"
   },
   {
    "id": "emberlight",
@@ -9200,7 +9220,8 @@
      "hours": 10,
      "where": "Bring your Darklight and 3 ancient shards to the altar in the Catacombs of Kourend. Every 3 shards more give 1,000 charges, so you need 30 in all: every monster down there can drop them."
     }
-   ]
+   ],
+   "drop": "Tormented synapse"
   },
   {
    "id": "scorching",
@@ -9226,7 +9247,8 @@
    "skills": {
     "FLETCHING": 74
    },
-   "phase": 3
+   "phase": 3,
+   "drop": "Tormented synapse"
   },
   {
    "id": "burning-claws",
@@ -10257,7 +10279,8 @@
     "DEFENCE": 70
    },
    "tip": "This chance is on a Slayer task. You first unlock basilisk tasks with Slayer points.",
-   "phase": 4
+   "phase": 4,
+   "drop": "Basilisk jaw"
   },
   {
    "id": "venator-bow",
@@ -23794,13 +23817,19 @@
    "death": "UNSAFE",
    "skills": {
     "RANGED": 70
+   },
+   "adviceSkills": {
+    "DEFENCE": 80,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 44
    }
   },
   {
    "id": "prime",
    "name": "Dagannoth Prime",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 20,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -23885,13 +23914,20 @@
    "death": "UNSAFE",
    "quests": [
     "THE_FREMENNIK_TRIALS"
-   ]
+   ],
+   "adviceSkills": {
+    "DEFENCE": 60,
+    "HITPOINTS": 70,
+    "RANGED": 70,
+    "PRAYER": 45
+   },
+   "fights": 1
   },
   {
    "id": "supreme",
    "name": "Dagannoth Supreme",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 28,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -23976,7 +24012,15 @@
    "death": "UNSAFE",
    "quests": [
     "THE_FREMENNIK_TRIALS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 60,
+    "HITPOINTS": 70,
+    "PRAYER": 45
+   },
+   "fights": 1
   },
   {
    "id": "kq1",
@@ -24063,7 +24107,15 @@
     3226,
     3109
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 75,
+    "STRENGTH": 75,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 75,
+    "PRAYER": 70
+   }
   },
   {
    "id": "kq2",
@@ -24145,7 +24197,15 @@
     3226,
     3109
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 75,
+    "STRENGTH": 75,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 75,
+    "PRAYER": 70
+   }
   },
   {
    "id": "corp",
@@ -24215,7 +24275,14 @@
     3206,
     3681
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 94,
+    "STRENGTH": 94,
+    "DEFENCE": 94,
+    "HITPOINTS": 85,
+    "PRAYER": 70
+   }
   },
   {
    "id": "kbd",
@@ -24295,13 +24362,21 @@
     3016,
     3849
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "HITPOINTS": 70,
+    "RANGED": 80,
+    "PRAYER": 70
+   },
+   "fights": 1
   },
   {
    "id": "mole",
    "name": "Giant Mole",
    "group": "Bosses",
-   "perHour": 40,
+   "perHour": 19,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -24376,13 +24451,23 @@
     2989,
     3378
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "DEFENCE": 60,
+    "HITPOINTS": 60,
+    "RANGED": 60,
+    "MAGIC": 60,
+    "PRAYER": 43
+   },
+   "fights": 1
   },
   {
    "id": "sarachnis",
    "name": "Sarachnis",
    "group": "Bosses",
-   "perHour": 30,
+   "perHour": 25,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -24446,13 +24531,21 @@
     1702,
     3575
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 65,
+    "STRENGTH": 65,
+    "DEFENCE": 65,
+    "HITPOINTS": 65,
+    "PRAYER": 43
+   },
+   "fights": 1
   },
   {
    "id": "skotizo",
    "name": "Skotizo",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 17,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -24530,7 +24623,17 @@
     1662,
     10047
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 75,
+    "STRENGTH": 75,
+    "DEFENCE": 75,
+    "HITPOINTS": 75,
+    "RANGED": 75,
+    "PRAYER": 43
+   },
+   "fights": 1,
+   "key": "a dark totem"
   },
   {
    "id": "nightmare",
@@ -24606,13 +24709,21 @@
    "death": "UNSAFE",
    "quests": [
     "PRIEST_IN_PERIL"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 85,
+    "STRENGTH": 85,
+    "DEFENCE": 85,
+    "HITPOINTS": 85,
+    "MAGIC": 85,
+    "PRAYER": 70
+   }
   },
   {
    "id": "phosani",
    "name": "Phosani's Nightmare",
    "group": "Bosses",
-   "perHour": 6,
+   "perHour": 5,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -24688,13 +24799,22 @@
    "death": "UNSAFE",
    "quests": [
     "PRIEST_IN_PERIL"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 95,
+    "STRENGTH": 95,
+    "DEFENCE": 85,
+    "HITPOINTS": 95,
+    "MAGIC": 95,
+    "PRAYER": 70
+   },
+   "fights": 1
   },
   {
    "id": "amoxliatl",
    "name": "Amoxliatl",
    "group": "Bosses",
-   "perHour": 30,
+   "perHour": 17,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -24768,13 +24888,21 @@
    },
    "quests": [
     "THE_HEART_OF_DARKNESS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "DEFENCE": 60,
+    "HITPOINTS": 60,
+    "PRAYER": 37
+   },
+   "fights": 1
   },
   {
    "id": "shellbane",
    "name": "Shellbane gryphon",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 50,
    "mode": "ACTIVE",
    "taskOnly": true,
    "target": {
@@ -24850,7 +24978,14 @@
    },
    "quests": [
     "TROUBLED_TORTUGANS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 65,
+    "STRENGTH": 65,
+    "PRAYER": 43
+   },
+   "fights": 1,
+   "wiki": "Shellbane gryphon/Strategies"
   },
   {
    "id": "dawn",
@@ -24964,13 +25099,16 @@
     "hours": 1.25,
     "where": "Gargoyles drop a brittle key, 1 in 150, and only on a Slayer task. You need it once.",
     "use": "You have the brittle key: use it on the gate on the top floor."
+   },
+   "adviceSkills": {
+    "PRAYER": 43
    }
   },
   {
    "id": "artio",
    "name": "Artio",
    "group": "Bosses",
-   "perHour": 35,
+   "perHour": 52,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -25051,7 +25189,16 @@
     3114,
     3676
    ],
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   },
+   "fights": 1
   },
   {
    "id": "callisto",
@@ -25140,13 +25287,21 @@
     3291,
     3849
    ],
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
   },
   {
    "id": "spindel",
    "name": "Spindel",
    "group": "Bosses",
-   "perHour": 35,
+   "perHour": 52,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -25229,7 +25384,16 @@
     3182,
     3745
    ],
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   },
+   "fights": 1
   },
   {
    "id": "venenatis",
@@ -25318,13 +25482,21 @@
     3319,
     3798
    ],
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
   },
   {
    "id": "calvarion",
    "name": "Calvar'ion",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 52,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -25402,7 +25574,16 @@
     3179,
     3684
    ],
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   },
+   "fights": 1
   },
   {
    "id": "vetion",
@@ -25486,13 +25667,21 @@
     3220,
     3788
    ],
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "HITPOINTS": 80,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
   },
   {
    "id": "chaosele",
    "name": "Chaos Elemental",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 25,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -25565,13 +25754,21 @@
     3263,
     3918
    ],
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 70,
+    "RANGED": 75,
+    "PRAYER": 70
+   },
+   "fights": 1
   },
   {
    "id": "scorpia",
    "name": "Scorpia",
    "group": "Bosses",
-   "perHour": 15,
+   "perHour": 50,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -25645,7 +25842,18 @@
     3231,
     3938
    ],
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "DEFENCE": 50,
+    "HITPOINTS": 60,
+    "RANGED": 60,
+    "MAGIC": 70,
+    "PRAYER": 40
+   },
+   "guessed": true,
+   "fights": 1
   },
   {
    "id": "fanatic",
@@ -25706,13 +25914,21 @@
     "solo": false
    },
    "achievements": "chaos fanatic",
-   "death": "WILD"
+   "death": "WILD",
+   "adviceSkills": {
+    "DEFENCE": 40,
+    "HITPOINTS": 60,
+    "RANGED": 70,
+    "PRAYER": 37
+   },
+   "guessed": true,
+   "fights": 1
   },
   {
    "id": "deranged",
    "name": "Deranged archaeologist",
    "group": "Bosses",
-   "perHour": 30,
+   "perHour": 25,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -25772,7 +25988,15 @@
    "death": "UNSAFE",
    "quests": [
     "BONE_VOYAGE"
-   ]
+   ],
+   "adviceSkills": {
+    "DEFENCE": 50,
+    "HITPOINTS": 60,
+    "RANGED": 60,
+    "PRAYER": 40
+   },
+   "guessed": true,
+   "fights": 1
   },
   {
    "id": "barrows-dharok",
@@ -25870,7 +26094,14 @@
    ],
    "started": [
     "HIS_FAITHFUL_SERVANTS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
   },
   {
    "id": "barrows-guthan",
@@ -25968,7 +26199,14 @@
    ],
    "started": [
     "HIS_FAITHFUL_SERVANTS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
   },
   {
    "id": "barrows-torag",
@@ -26066,7 +26304,14 @@
    ],
    "started": [
     "HIS_FAITHFUL_SERVANTS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
   },
   {
    "id": "barrows-verac",
@@ -26164,7 +26409,14 @@
    ],
    "started": [
     "HIS_FAITHFUL_SERVANTS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
   },
   {
    "id": "barrows-karil",
@@ -26265,7 +26517,14 @@
    ],
    "started": [
     "HIS_FAITHFUL_SERVANTS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
   },
   {
    "id": "barrows-ahrim",
@@ -26363,7 +26622,14 @@
    ],
    "started": [
     "HIS_FAITHFUL_SERVANTS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
   },
   {
    "id": "blue-moon",
@@ -26475,7 +26741,14 @@
    "death": "UNSAFE",
    "quests": [
     "PERILOUS_MOONS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "PRAYER": 34,
+    "HITPOINTS": 75
+   }
   },
   {
    "id": "eclipse-moon",
@@ -26588,7 +26861,14 @@
    "death": "UNSAFE",
    "quests": [
     "PERILOUS_MOONS"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "PRAYER": 34,
+    "HITPOINTS": 75
+   }
   },
   {
    "id": "muspah-melee",
@@ -26674,7 +26954,14 @@
    "death": "UNSAFE",
    "quests": [
     "SECRETS_OF_THE_NORTH"
-   ]
+   ],
+   "adviceSkills": {
+    "DEFENCE": 75,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "MAGIC": 80,
+    "PRAYER": 74
+   }
   },
   {
    "id": "zebak",
@@ -31928,13 +32215,21 @@
    "death": "UNSAFE",
    "skills": {
     "SLAYER": 85
-   }
+   },
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 90,
+    "HITPOINTS": 90,
+    "PRAYER": 70
+   },
+   "fights": 1
   },
   {
    "id": "maggot",
    "name": "Maggot King",
    "group": "Bosses",
-   "perHour": 18,
+   "perHour": 7,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -32004,7 +32299,16 @@
    "death": "UNSAFE",
    "quests": [
     "THE_BLOOD_MOON_RISES"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 85,
+    "DEFENCE": 70,
+    "RANGED": 85,
+    "MAGIC": 75,
+    "PRAYER": 74
+   },
+   "fights": 1
   },
   {
    "id": "eldric",
@@ -32088,13 +32392,20 @@
     2952,
     9574
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "RANGED": 70,
+    "PRAYER": 70,
+    "MAGIC": 75
+   }
   },
   {
    "id": "mimic",
    "name": "The Mimic",
    "group": "Bosses",
-   "perHour": 20,
+   "perHour": 30,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -32147,13 +32458,25 @@
     "solo": false
    },
    "achievements": "mimic",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "HITPOINTS": 75,
+    "RANGED": 70,
+    "MAGIC": 70,
+    "PRAYER": 43
+   },
+   "guessed": true,
+   "fights": 1,
+   "key": "a mimic casket"
   },
   {
    "id": "brutus",
    "name": "Brutus",
    "group": "Bosses",
-   "perHour": 30,
+   "perHour": 60,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -32214,13 +32537,21 @@
    ],
    "started": [
     "THE_IDES_OF_MILK"
-   ]
+   ],
+   "adviceSkills": {
+    "ATTACK": 20,
+    "STRENGTH": 20,
+    "DEFENCE": 20,
+    "HITPOINTS": 25
+   },
+   "guessed": true,
+   "fights": 1
   },
   {
    "id": "obor",
    "name": "Obor",
    "group": "Bosses",
-   "perHour": 20,
+   "perHour": 45,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -32279,13 +32610,25 @@
     3096,
     9833
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 50,
+    "STRENGTH": 50,
+    "DEFENCE": 45,
+    "HITPOINTS": 50,
+    "RANGED": 40,
+    "MAGIC": 40,
+    "PRAYER": 43
+   },
+   "guessed": true,
+   "fights": 1,
+   "key": "a giant key"
   },
   {
    "id": "bryophyta",
    "name": "Bryophyta",
    "group": "Bosses",
-   "perHour": 20,
+   "perHour": 45,
    "mode": "ACTIVE",
    "taskOnly": false,
    "target": {
@@ -32345,7 +32688,19 @@
     3174,
     9898
    ],
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "adviceSkills": {
+    "ATTACK": 55,
+    "STRENGTH": 55,
+    "DEFENCE": 50,
+    "HITPOINTS": 55,
+    "RANGED": 45,
+    "MAGIC": 45,
+    "PRAYER": 43
+   },
+   "guessed": true,
+   "fights": 1,
+   "key": "a mossy key"
   },
   {
    "id": "ice-demon",
@@ -36653,15 +37008,15 @@
   ],
   "food": [
    {
-    "name": "Anglerfish",
-    "ids": [
-     13441
-    ]
-   },
-   {
     "name": "Marlin",
     "ids": [
      32352
+    ]
+   },
+   {
+    "name": "Anglerfish",
+    "ids": [
+     13441
     ]
    },
    {
@@ -37383,6 +37738,12 @@
   ],
   "food-wild": [
    {
+    "name": "Marlin",
+    "ids": [
+     32352
+    ]
+   },
+   {
     "name": "Blighted anglerfish",
     "ids": [
      24592
@@ -37398,12 +37759,6 @@
     "name": "Anglerfish",
     "ids": [
      13441
-    ]
-   },
-   {
-    "name": "Marlin",
-    "ids": [
-     32352
     ]
    },
    {
@@ -38605,11 +38960,11 @@
     "SLAYER": 48
    },
    "adviceSkills": {
-    "ATTACK": 65,
-    "STRENGTH": 65,
+    "ATTACK": 60,
+    "STRENGTH": 60,
     "DEFENCE": 60,
-    "HITPOINTS": 65,
-    "PRAYER": 43
+    "HITPOINTS": 60,
+    "PRAYER": 37
    },
    "quests": [
     "THE_HEART_OF_DARKNESS"
@@ -38731,10 +39086,10 @@
    "hours": 13,
    "value": 10,
    "adviceSkills": {
-    "ATTACK": 70,
-    "STRENGTH": 70,
+    "ATTACK": 65,
+    "STRENGTH": 65,
     "DEFENCE": 65,
-    "HITPOINTS": 70,
+    "HITPOINTS": 65,
     "PRAYER": 43
    }
   },
@@ -38840,11 +39195,12 @@
    "hours": 200,
    "value": 10,
    "adviceSkills": {
-    "ATTACK": 90,
-    "STRENGTH": 90,
+    "ATTACK": 85,
+    "STRENGTH": 85,
     "DEFENCE": 85,
-    "HITPOINTS": 90,
-    "PRAYER": 77
+    "HITPOINTS": 85,
+    "MAGIC": 85,
+    "PRAYER": 70
    },
    "quests": [
     "PRIEST_IN_PERIL"
@@ -38866,11 +39222,12 @@
    "hours": 120,
    "value": 10,
    "adviceSkills": {
-    "ATTACK": 90,
-    "STRENGTH": 90,
+    "ATTACK": 85,
+    "STRENGTH": 85,
     "DEFENCE": 85,
-    "HITPOINTS": 90,
-    "PRAYER": 77
+    "HITPOINTS": 85,
+    "MAGIC": 85,
+    "PRAYER": 70
    },
    "quests": [
     "PRIEST_IN_PERIL"
@@ -38892,11 +39249,12 @@
    "hours": 120,
    "value": 10,
    "adviceSkills": {
-    "ATTACK": 90,
-    "STRENGTH": 90,
+    "ATTACK": 85,
+    "STRENGTH": 85,
     "DEFENCE": 85,
-    "HITPOINTS": 90,
-    "PRAYER": 77
+    "HITPOINTS": 85,
+    "MAGIC": 85,
+    "PRAYER": 70
    },
    "quests": [
     "PRIEST_IN_PERIL"
@@ -38918,11 +39276,12 @@
    "hours": 120,
    "value": 10,
    "adviceSkills": {
-    "ATTACK": 90,
-    "STRENGTH": 90,
+    "ATTACK": 85,
+    "STRENGTH": 85,
     "DEFENCE": 85,
-    "HITPOINTS": 90,
-    "PRAYER": 77
+    "HITPOINTS": 85,
+    "MAGIC": 85,
+    "PRAYER": 70
    },
    "quests": [
     "PRIEST_IN_PERIL"
@@ -38944,12 +39303,12 @@
    "hours": 300,
    "value": 10,
    "adviceSkills": {
-    "ATTACK": 90,
-    "STRENGTH": 90,
+    "ATTACK": 85,
+    "STRENGTH": 85,
     "DEFENCE": 85,
-    "HITPOINTS": 90,
-    "PRAYER": 77,
-    "MAGIC": 90
+    "HITPOINTS": 85,
+    "MAGIC": 90,
+    "PRAYER": 70
    },
    "quests": [
     "PRIEST_IN_PERIL"
@@ -39107,10 +39466,10 @@
     "SLAYER": 85
    },
    "adviceSkills": {
-    "ATTACK": 80,
-    "STRENGTH": 80,
-    "DEFENCE": 75,
-    "HITPOINTS": 80,
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 90,
+    "HITPOINTS": 90,
     "PRAYER": 70
    }
   },
@@ -39133,10 +39492,10 @@
     "SLAYER": 85
    },
    "adviceSkills": {
-    "ATTACK": 80,
-    "STRENGTH": 80,
-    "DEFENCE": 75,
-    "HITPOINTS": 80,
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 90,
+    "HITPOINTS": 90,
     "PRAYER": 70
    }
   },
@@ -39157,10 +39516,11 @@
    "value": 10,
    "adviceSkills": {
     "ATTACK": 80,
-    "STRENGTH": 80,
-    "DEFENCE": 75,
-    "HITPOINTS": 80,
-    "PRAYER": 70
+    "STRENGTH": 85,
+    "DEFENCE": 70,
+    "RANGED": 85,
+    "MAGIC": 75,
+    "PRAYER": 74
    },
    "quests": [
     "THE_BLOOD_MOON_RISES"
@@ -39187,10 +39547,8 @@
     "SMITHING": 70
    },
    "adviceSkills": {
-    "ATTACK": 70,
-    "STRENGTH": 70,
-    "DEFENCE": 65,
-    "HITPOINTS": 70,
+    "ATTACK": 65,
+    "STRENGTH": 65,
     "PRAYER": 43
    },
    "quests": [
@@ -39431,12 +39789,10 @@
     "RANGED": 70
    },
    "adviceSkills": {
-    "ATTACK": 80,
-    "STRENGTH": 80,
-    "DEFENCE": 75,
+    "DEFENCE": 80,
     "HITPOINTS": 80,
-    "PRAYER": 74,
-    "RANGED": 90
+    "RANGED": 80,
+    "PRAYER": 44
    },
    "quests": [
     "TROLL_STRONGHOLD"

@@ -172,6 +172,7 @@ class RunAdvisor
 		prune();
 		for (int round = 0; round < 2; round++)
 		{
+			wearOnlyOne();
 			keepOn();
 			prune();
 			if (round == 0)
@@ -320,6 +321,43 @@ class RunAdvisor
 			}
 		});
 		return setup;
+	}
+
+	/**
+	 * Drops armour when a piece that comes along anyway is as good in all of its fights. Bandos and oathplate are the same
+	 * with a stab weapon, but only oathplate helps with slash, so there is no reason to bring both.
+	 */
+	private void wearOnlyOne()
+	{
+		for (Equip item : new ArrayList<>(bag))
+		{
+			if (item.slot == Equip.WEAPON || item.slot == Equip.AMMO)
+			{
+				continue;
+			}
+			final Map<Part, GearAdvisor.Setup> others = new HashMap<>();
+			for (Part part : parts)
+			{
+				final Equip worn = part.now == null ? null : part.now.worn[item.slot];
+				if (worn != item || part.now.worn[Equip.WEAPON].twoHanded && item.slot == Equip.SHIELD)
+				{
+					continue;
+				}
+				bag.stream().filter(other -> other != item && other.slot == item.slot).map(other -> GearAdvisor.with(part.now, other))
+					.filter(setup -> part.gear.dps(setup) >= part.gear.dps(part.now) * (1 - WORTH_A_CHANGE))
+					.max(Comparator.comparingDouble(setup -> part.gear.dps(setup))).ifPresent(setup -> others.put(part, setup));
+			}
+			final long used = parts.stream().filter(part -> part.now != null && part.now.worn[item.slot] == item).count();
+			if (used > 0 && others.size() == used)
+			{
+				others.forEach((part, setup) ->
+				{
+					setup.dps = part.gear.dps(setup);
+					part.now = setup;
+				});
+				bag.remove(item);
+			}
+		}
 	}
 
 	/**

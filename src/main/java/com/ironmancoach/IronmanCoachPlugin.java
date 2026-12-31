@@ -768,6 +768,11 @@ public class IronmanCoachPlugin extends Plugin
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event)
 	{
+		if (IronmanCoachConfig.GROUP.equals(event.getGroup()) && "food".equals(event.getKey()))
+		{
+			dirty = true;
+			urgent = true;
+		}
 		// Chat Commands writes the new kill count here after every kill.
 		if (KILL_COUNT.equals(event.getGroup()) && event.getNewValue() != null)
 		{
@@ -1059,6 +1064,7 @@ public class IronmanCoachPlugin extends Plugin
 
 		final PlayerState state = new PlayerState();
 		state.account = account();
+		state.food = config.food();
 		for (Skill skill : Skill.values())
 		{
 			state.levels.put(skill.name(), client.getRealSkillLevel(skill));

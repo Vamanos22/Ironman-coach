@@ -42,4 +42,15 @@ public interface IronmanCoachConfig extends Config
 	{
 		return Notification.ON;
 	}
+
+	@ConfigItem(
+		keyName = "food",
+		name = "Food to bring",
+		description = "What the Gear tab puts in your inventory first. The next best food fills the rest when you do not have enough of it",
+		position = 4
+	)
+	default Food food()
+	{
+		return Food.BEST;
+	}
 }
