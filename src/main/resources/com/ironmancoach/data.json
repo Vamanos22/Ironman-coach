@@ -11830,6 +11830,22 @@
    }
   },
   {
+   "id": "auto-weed",
+   "name": "Auto-weed",
+   "icon": 5341,
+   "value": 30,
+   "why": "Weeds never grow back in your patches, so every farm run is quicker.",
+   "hours": 0.45,
+   "inOrder": true,
+   "source": "tithe",
+   "training": "FARMING",
+   "tip": "Costs 50 points.",
+   "varbits": [
+    5557
+   ],
+   "wiki": "Tithe Farm"
+  },
+  {
    "id": "seed-box",
    "name": "Seed box",
    "icon": 13639,
@@ -18903,7 +18919,7 @@
         2351
        ],
        "where": "your own iron ore",
-       "perHour": 800,
+       "perHour": 500,
        "skill": "MINING",
        "level": 15,
        "from": [
@@ -19056,6 +19072,194 @@
       }
      ],
      "wiki": "Fletching training"
+    },
+    {
+     "level": 1,
+     "until": 14,
+     "name": "Bronze arrows, with arrowtips from a shop",
+     "xph": 58500,
+     "mode": "AFK",
+     "xp": 1.3,
+     "unit": "arrows",
+     "wiki": "Ironman Guide/Fletching",
+     "materials": [
+      {
+       "name": "bronze arrowtips",
+       "amount": 1,
+       "items": [
+        39
+       ],
+       "perHour": 0,
+       "price": 1,
+       "shop": "Hickton in Catherby, or Dargaud in the Ranging Guild"
+      },
+      {
+       "name": "headless arrows",
+       "amount": 1,
+       "items": [
+        53
+       ],
+       "perHour": 4500,
+       "from": [
+        {
+         "items": [
+          52
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          314
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "put feathers on your arrow shafts",
+       "makePerHour": 40000,
+       "where": "cut arrow shafts from logs, and add feathers from a fishing shop"
+      }
+     ]
+    },
+    {
+     "level": 15,
+     "until": 29,
+     "name": "Iron arrows, with arrowtips from a shop",
+     "xph": 112500,
+     "mode": "AFK",
+     "xp": 2.5,
+     "unit": "arrows",
+     "wiki": "Ironman Guide/Fletching",
+     "materials": [
+      {
+       "name": "iron arrowtips",
+       "amount": 1,
+       "items": [
+        40
+       ],
+       "perHour": 0,
+       "price": 2,
+       "shop": "Hickton in Catherby, or Dargaud in the Ranging Guild"
+      },
+      {
+       "name": "headless arrows",
+       "amount": 1,
+       "items": [
+        53
+       ],
+       "perHour": 8800,
+       "from": [
+        {
+         "items": [
+          52
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          314
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "put feathers on your arrow shafts",
+       "makePerHour": 40000,
+       "where": "cut arrow shafts from logs, and add feathers from a fishing shop"
+      }
+     ]
+    },
+    {
+     "level": 30,
+     "until": 44,
+     "name": "Steel arrows, with arrowtips from a shop",
+     "xph": 225000,
+     "mode": "AFK",
+     "xp": 5,
+     "unit": "arrows",
+     "wiki": "Ironman Guide/Fletching",
+     "materials": [
+      {
+       "name": "steel arrowtips",
+       "amount": 1,
+       "items": [
+        41
+       ],
+       "perHour": 0,
+       "price": 6,
+       "shop": "Hickton in Catherby, or Dargaud in the Ranging Guild"
+      },
+      {
+       "name": "headless arrows",
+       "amount": 1,
+       "items": [
+        53
+       ],
+       "perHour": 12800,
+       "from": [
+        {
+         "items": [
+          52
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          314
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "put feathers on your arrow shafts",
+       "makePerHour": 40000,
+       "where": "cut arrow shafts from logs, and add feathers from a fishing shop"
+      }
+     ]
+    },
+    {
+     "level": 45,
+     "until": 51,
+     "name": "Mithril arrows, with arrowtips from a shop",
+     "xph": 337500,
+     "mode": "AFK",
+     "xp": 7.5,
+     "unit": "arrows",
+     "wiki": "Ironman Guide/Fletching",
+     "materials": [
+      {
+       "name": "mithril arrowtips",
+       "amount": 1,
+       "items": [
+        42
+       ],
+       "perHour": 0,
+       "price": 16,
+       "shop": "Hickton in Catherby, or Dargaud in the Ranging Guild"
+      },
+      {
+       "name": "headless arrows",
+       "amount": 1,
+       "items": [
+        53
+       ],
+       "perHour": 12800,
+       "from": [
+        {
+         "items": [
+          52
+         ],
+         "amount": 1
+        },
+        {
+         "items": [
+          314
+         ],
+         "amount": 1
+        }
+       ],
+       "how": "put feathers on your arrow shafts",
+       "makePerHour": 40000,
+       "where": "cut arrow shafts from logs, and add feathers from a fishing shop"
+      }
+     ]
     }
    ],
    "milestones": [
@@ -19818,7 +20022,7 @@
    "methods": [
     {
      "level": 1,
-     "name": "The Natural History Quiz in the Varrock Museum gives level 9",
+     "name": "The Natural History Quiz in the Varrock Museum gives level 9, and level 9 Slayer as well",
      "xph": 10000,
      "mode": "AFK",
      "xp": 0,
@@ -20761,7 +20965,7 @@
         2351
        ],
        "where": "mine the ore and smelt it yourself",
-       "perHour": 800,
+       "perHour": 500,
        "price": 25,
        "shop": "Ordan at the Blast Furnace, as ore to smelt",
        "skill": "MINING",
@@ -20802,7 +21006,7 @@
         2351
        ],
        "where": "mine the ore and smelt it yourself",
-       "perHour": 800,
+       "perHour": 500,
        "price": 25,
        "shop": "Ordan at the Blast Furnace, as ore to smelt",
        "skill": "MINING",
@@ -21902,13 +22106,14 @@
     {
      "level": 65,
      "name": "Pineapple pizzas in the Mess of Great Kourend, no supplies needed",
-     "xph": 90000,
+     "xph": 150000,
      "mode": "ACTIVE",
      "xp": 0,
      "map": [
       1640,
       3626
-     ]
+     ],
+     "wiki": "Ironman Guide/Cooking"
     },
     {
      "level": 68,
@@ -22703,8 +22908,8 @@
    "name": "Metal dragons",
    "match": "metal dragon",
    "level": 1,
-   "verdict": "FINE",
-   "why": "Good drops with a dragon hunter weapon, but slow XP. Block it when you only want XP.",
+   "verdict": "BLOCK",
+   "why": "Slow. Only worth it with a dragon hunter lance.",
    "combat": 85,
    "quest": "DRAGON_SLAYER_I",
    "started": true
@@ -22723,7 +22928,7 @@
    "match": "blue dragon",
    "level": 1,
    "verdict": "DO",
-   "why": "Vorkath counts for this task. Without Vorkath, skip it.",
+   "why": "Bones for Prayer, and Vorkath counts for this task.",
    "combat": 65,
    "quest": "DRAGON_SLAYER_I",
    "started": true
@@ -22797,7 +23002,7 @@
    "match": "nechryael",
    "level": 80,
    "verdict": "DO",
-   "why": "Fast XP with barrage, and good drops.",
+   "why": "Fast XP with barrage, and good drops. The normal ones in the Slayer Tower give more herb seeds.",
    "barrage": true,
    "combat": 85,
    "quest": "PRIEST_IN_PERIL"
@@ -22858,8 +23063,8 @@
    "name": "Kalphites",
    "match": "kalphite",
    "level": 1,
-   "verdict": "DO",
-   "why": "Fast XP with a cannon on the workers. Poor drops.",
+   "verdict": "BLOCK",
+   "why": "Poor drops, and slow XP without a cannon. Only keep it for the Kalphite Queen.",
    "combat": 15
   },
   {
@@ -22875,8 +23080,8 @@
    "name": "Aquanites",
    "match": "aquanite",
    "level": 78,
-   "verdict": "SKIP",
-   "why": "Only for the aquanite tendon and seeds.",
+   "verdict": "FINE",
+   "why": "For the aquanite tendon and seeds.",
    "combat": 70,
    "skills": {
     "SAILING": 73
@@ -22920,8 +23125,8 @@
    "name": "TzHaar",
    "match": "tzhaar",
    "level": 1,
-   "verdict": "FINE",
-   "why": "Good with Ice or Blood Barrage in inner Mor Ul Rek, or as a Fight Caves run.",
+   "verdict": "SKIP",
+   "why": "Not worth the points for the unlock.",
    "barrage": true,
    "combat": 70
   },
@@ -22954,8 +23159,8 @@
    "name": "Trolls",
    "match": "troll",
    "level": 1,
-   "verdict": "FINE",
-   "why": "Decent XP with a cannon on ice trolls or mountain trolls. Poor drops.",
+   "verdict": "SKIP",
+   "why": "Poor drops. Only worth it when you have too few points to skip.",
    "combat": 60
   },
   {
@@ -22971,8 +23176,8 @@
    "name": "Suqahs",
    "match": "suqah",
    "level": 1,
-   "verdict": "FINE",
-   "why": "Decent XP with a cannon, and quickly done. Poor drops. You need good defence.",
+   "verdict": "SKIP",
+   "why": "No useful drops, and slow XP without a cannon.",
    "combat": 85,
    "quest": "LUNAR_DIPLOMACY",
    "started": true
@@ -23055,8 +23260,8 @@
    "name": "Warped creatures",
    "match": "warped creature",
    "level": 56,
-   "verdict": "FINE",
-   "why": "Decent XP with a cannon, slow without one.",
+   "verdict": "DO",
+   "why": "Good money and supplies. Slow without a cannon.",
    "combat": 70,
    "quest": "THE_PATH_OF_GLOUPHRIE"
   }

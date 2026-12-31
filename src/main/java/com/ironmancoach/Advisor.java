@@ -1627,7 +1627,7 @@ class Advisor
 		final int xpLeft = Math.max(1, xpFor(target) - state.xp.getOrDefault(plan.skill, 0));
 		// Fastest from where the player stands: gathering what is missing counts as well.
 		final List<Training> ways = locked ? Collections.singletonList(new Training(methods.get(0), null, xpLeft, state))
-			: ways(plan, methods, level, xpLeft, state, mode);
+			: ways(plan.methods, methods, level, xpLeft, state, mode);
 		final double quickest = ways.stream().mapToDouble(way -> way.hours).min().orElse(0);
 		final double quick = score(value, quickest);
 		// Nothing slows down what the player's own goals ask for.
@@ -1779,7 +1779,7 @@ class Advisor
 			// Up to the level where something better opens.
 			final int next = here.stream().mapToInt(method -> method.level).filter(other -> other > level).min().orElse(100);
 			final int step = next > 99 ? xpFor(99) : xpFor(next) - xp;
-			final Training way = ways(plan, open, level, step, state, Mode.ALL).stream().filter(other -> isIn(source, other.method))
+			final Training way = ways(here, open, level, step, state, Mode.ALL).stream()
 				.max(Comparator.comparingDouble(other -> brings(other.method) / other.hours)).orElse(null);
 			if (way == null)
 			{
@@ -1857,8 +1857,8 @@ class Advisor
 		return Stream.of(needed(method, state), gather).filter(text -> !text.isEmpty()).collect(Collectors.joining(", "));
 	}
 
-	/** Ways to train, without those with materials the player cannot gather yet and does not have; a lower kind then takes their place. */
-	private List<Training> ways(CoachData.SkillPlan plan, List<CoachData.Method> methods, int level, int xpLeft, PlayerState state, Mode mode)
+	/** Ways to train, without those with materials the player cannot gather yet and does not have; a lower kind from the known ways then takes their place. */
+	private List<Training> ways(List<CoachData.Method> known, List<CoachData.Method> methods, int level, int xpLeft, PlayerState state, Mode mode)
 	{
 		final List<Training> all = methods.stream().map(method -> new Training(method, null, xpLeft, state)).collect(Collectors.toList());
 		final List<Training> possible = all.stream().filter(way -> way.missingLevels().isEmpty()).collect(Collectors.toList());
@@ -1866,7 +1866,7 @@ class Advisor
 		{
 			return all;
 		}
-		final List<Training> lower = plan.methods.stream()
+		final List<Training> lower = known.stream()
 			.filter(method -> method.materials != null && method.until > 0 && method.until < level && mode.accepts(method.mode)
 				&& opened(method, state) && hasSkills(method, state))
 			.map(method -> new Training(method, null, xpLeft, state))
