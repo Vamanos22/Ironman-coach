@@ -8655,7 +8655,7 @@
      "rate": 400
     }
    ],
-   "tip": "You bring nothing inside. Usual plan: a perfected bow and staff, with basic armour.",
+   "tip": "You bring nothing inside. Usual plan: a perfected bow and staff, with basic armour. Making it takes 100 crystal shards with 82 Smithing and Crafting, or 150 without.",
    "wear": {
     "RANGED": 80,
     "AGILITY": 70
@@ -40463,11 +40463,12 @@
      "rate": 0
     }
    ],
-   "where": "General Graardor",
-   "hours": 25,
+   "where": "General Graardor, with the shards of any God Wars boss",
+   "hours": 28.2,
    "value": 10,
    "skills": {
-    "STRENGTH": 70
+    "STRENGTH": 70,
+    "SMITHING": 80
    },
    "adviceSkills": {
     "ATTACK": 80,
@@ -40494,10 +40495,11 @@
     }
    ],
    "where": "Commander Zilyana and the shards of any God Wars boss",
-   "hours": 25,
+   "hours": 28.2,
    "value": 10,
    "skills": {
-    "AGILITY": 70
+    "AGILITY": 70,
+    "SMITHING": 80
    },
    "adviceSkills": {
     "DEFENCE": 80,
@@ -40521,7 +40523,7 @@
      "rate": 0
     }
    ],
-   "where": "the four Desert Treasure II bosses",
+   "where": "one piece from each of the four Desert Treasure II bosses, and 2,000 blood runes",
    "hours": 112.8,
    "value": 10,
    "adviceSkills": {
@@ -40535,7 +40537,10 @@
    },
    "quests": [
     "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
-   ]
+   ],
+   "skills": {
+    "MAGIC": 75
+   }
   },
   {
    "id": "x-inquisitor-s-mace",
@@ -40712,7 +40717,7 @@
      "rate": 0
     }
    ],
-   "where": "the Gauntlet",
+   "where": "an enhanced crystal weapon seed from the Gauntlet, and 100 crystal shards, or 150 without 82 Smithing and Crafting",
    "hours": 67,
    "value": 10,
    "adviceSkills": {
@@ -40790,7 +40795,7 @@
      "rate": 0
     }
    ],
-   "where": "a tormented synapse from tormented demons",
+   "where": "a tormented synapse from tormented demons, with a battlestaff and an iron bar at an anvil",
    "hours": 15,
    "value": 10,
    "adviceSkills": {
@@ -40803,7 +40808,11 @@
    },
    "quests": [
     "WHILE_GUTHIX_SLEEPS"
-   ]
+   ],
+   "skills": {
+    "CRAFTING": 74,
+    "SMITHING": 55
+   }
   },
   {
    "id": "x-abyssal-bludgeon",
@@ -40870,7 +40879,7 @@
     }
    ],
    "where": "the Maggot King",
-   "hours": 25,
+   "hours": 74.3,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 80,
@@ -40926,8 +40935,8 @@
      "rate": 0
     }
    ],
-   "where": "revenants and Venenatis",
-   "hours": 60,
+   "where": "Craw's bow from revenants and the fangs of Venenatis or Spindel, put together with 85 Fletching or for 500,000 coins",
+   "hours": 93,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 80,
@@ -40950,8 +40959,8 @@
      "rate": 0
     }
    ],
-   "where": "revenants and Callisto",
-   "hours": 60,
+   "where": "Viggora's chainmace from revenants and the claws of Callisto or Artio, put together with 85 Smithing or for 500,000 coins",
+   "hours": 93,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 80,
@@ -40974,8 +40983,8 @@
      "rate": 0
     }
    ],
-   "where": "revenants and Vet'ion",
-   "hours": 60,
+   "where": "Thammaron's sceptre from revenants and the skull of Vet'ion or Calvar'ion, put together with 85 Crafting or for 500,000 coins",
+   "hours": 93,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 80,
@@ -41111,13 +41120,14 @@
     }
    ],
    "where": "a hilt from Nex and the shards of any God Wars boss",
-   "hours": 80,
+   "hours": 100.1,
    "value": 10,
    "skills": {
     "STRENGTH": 70,
     "AGILITY": 70,
     "HITPOINTS": 70,
-    "RANGED": 70
+    "RANGED": 70,
+    "SMITHING": 80
    },
    "adviceSkills": {
     "DEFENCE": 80,
@@ -41142,10 +41152,11 @@
     }
    ],
    "where": "a hilt from Kree'arra and the shards of any God Wars boss",
-   "hours": 40,
+   "hours": 42.4,
    "value": 10,
    "skills": {
-    "RANGED": 70
+    "RANGED": 70,
+    "SMITHING": 80
    },
    "adviceSkills": {
     "DEFENCE": 80,
@@ -41170,7 +41181,7 @@
     }
    ],
    "where": "the Fortis Colosseum, from wave 7 on",
-   "hours": 60,
+   "hours": 167.2,
    "value": 10,
    "adviceSkills": {
     "ATTACK": 95,
@@ -41198,7 +41209,7 @@
     }
    ],
    "where": "the Doom of Mokhaiotl",
-   "hours": 80,
+   "hours": 25.5,
    "value": 10,
    "adviceSkills": {
     "DEFENCE": 85,
@@ -41613,7 +41624,7 @@
    "quests": [
     "DRAGON_SLAYER_I"
    ],
-   "coins": 7800
+   "coins": 10140
   },
   {
    "id": "x-amulet-of-strength",
