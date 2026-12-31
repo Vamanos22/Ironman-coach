@@ -38,6 +38,8 @@ class GearAdvisor
 	private static final int ROUNDS = 2;
 	/** A burn does its 10 damage in this time. */
 	private static final double BURN_SECONDS = 24;
+	/** With this share of the best damage the slayer helmet is the better choice on a task. */
+	private static final double HELMET = 0.95;
 	/** From this price on an ironman does not want to lose an item. */
 	private static final int EXPENSIVE = 500000;
 	/** So many items stay with a player who dies. */
@@ -247,8 +249,7 @@ class GearAdvisor
 		this.state = state;
 		this.source = source;
 		this.target = source.target;
-		this.onTask = source.tasks != null && (source.taskOnly || source.assumeTask || state.slayerTask != null
-			&& source.tasks.stream().anyMatch(state.slayerTask.toLowerCase()::contains));
+		this.onTask = source.taskOnly || source.assumeTask || source.isFor(state.slayerTask);
 		this.spells = spells();
 	}
 
@@ -374,7 +375,24 @@ class GearAdvisor
 	Setup best(Collection<Equip> owned)
 	{
 		final List<Equip> items = wearable(owned);
-		return atRisk(pick(items, null), items);
+		return atRisk(helmet(pick(items, null), items), items);
+	}
+
+	/** On a Slayer task the slayer helmet stays on, unless something else is really better, such as a salve amulet with another helmet. */
+	private Setup helmet(Setup best, List<Equip> items)
+	{
+		if (best == null || !onTask || isTaskHelmet(best.worn[Equip.HEAD]) || items.stream().noneMatch(GearAdvisor::isTaskHelmet))
+		{
+			return best;
+		}
+		final Setup helmet = pick(items.stream().filter(item -> item.slot != Equip.HEAD || isTaskHelmet(item)).collect(Collectors.toList()), null);
+		// A black mask is no nose peg, so then there is no helmet left to wear.
+		return helmet != null && isTaskHelmet(helmet.worn[Equip.HEAD]) && helmet.dps >= best.dps * HELMET ? helmet : best;
+	}
+
+	static boolean isTaskHelmet(Equip item)
+	{
+		return item != null && item.matches(".*(slayer helmet|black mask).*");
 	}
 
 	/**
@@ -1074,7 +1092,7 @@ class GearAdvisor
 		double lost = damageFactor == 1 || weapon.matches("(dark bow|tonalztics of ralos).*") ? 0 : ROUNDING;
 		final Equip head = setup.worn[Equip.HEAD];
 		final Equip neck = setup.worn[Equip.NECK];
-		final boolean helm = onTask && head != null && head.matches(".*(slayer helmet|black mask).*");
+		final boolean helm = onTask && isTaskHelmet(head);
 		final boolean imbued = helm && head.key.contains("(i)");
 		if (target.is("undead") && neck != null && neck.key.startsWith("salve amulet") && (style.melee() || neck.key.contains("i)")))
 		{

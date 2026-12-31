@@ -103,6 +103,9 @@ class CoachData
 	/** A place goals come from: a boss, raid or minigame. */
 	static class Source
 	{
+		/** At the start of a task that has to match as a whole: "=rats" is not for brine rats. */
+		private static final String WHOLE = "=";
+
 		String id;
 		String name;
 		/** Name in the gear list, when that is more precise. */
@@ -181,6 +184,20 @@ class CoachData
 		String label()
 		{
 			return gearName == null || run != null ? name : gearName;
+		}
+
+		/** The Slayer task that is the most usual for it, such as "blue dragon". */
+		String task()
+		{
+			final String first = tasks.get(0);
+			return first.startsWith(WHOLE) ? first.substring(1).replaceFirst("s$", "") : first;
+		}
+
+		/** True when it counts for this Slayer task, which may be null. */
+		boolean isFor(String task)
+		{
+			final String name = task == null ? null : task.toLowerCase();
+			return name != null && tasks != null && tasks.stream().anyMatch(part -> part.startsWith(WHOLE) ? name.equals(part.substring(1)) : name.contains(part));
 		}
 
 		/** True when there is still something to open first. */

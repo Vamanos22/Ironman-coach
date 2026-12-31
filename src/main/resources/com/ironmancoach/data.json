@@ -750,7 +750,7 @@
     }
    },
    "tasks": [
-    "smoke devil"
+    "=smoke devils"
    ],
    "skills": {
     "SLAYER": 93
@@ -800,7 +800,7 @@
    ],
    "tasks": [
     "araxyte",
-    "spider",
+    "=spiders",
     "araxxor"
    ],
    "adviceSkills": {
@@ -983,7 +983,8 @@
    ],
    "tasks": [
     "black demon",
-    "demonic gorilla"
+    "demonic gorilla",
+    "monkey"
    ],
    "adviceSkills": {
     "ATTACK": 80,
@@ -1069,7 +1070,8 @@
    "achievements": "demonic gorilla",
    "wiki": "Money making guide/Killing demonic gorillas",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "assumeTask": true
   },
   {
    "id": "tds",
@@ -1163,7 +1165,8 @@
    },
    "achievements": "tormented demon",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "assumeTask": true
   },
   {
    "id": "shamans",
@@ -1270,7 +1273,8 @@
    },
    "achievements": "lizardman shaman",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "assumeTask": true
   },
   {
    "id": "spiritual",
@@ -1313,7 +1317,10 @@
     "STRENGTH": 60,
     "DEFENCE": 60
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "zombie"
+   ]
   },
   {
    "id": "cg",
@@ -1517,7 +1524,10 @@
    "achievements": "zulrah",
    "wiki": "Money making guide/Killing Zulrah",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "zulrah"
+   ]
   },
   {
    "id": "vorkath",
@@ -1642,7 +1652,12 @@
    "achievements": "vorkath",
    "wiki": "Money making guide/Killing Vorkath (Dragon hunter lance)",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "blue dragon",
+    "vorkath",
+    "zombie"
+   ]
   },
   {
    "id": "wildy3",
@@ -1806,7 +1821,10 @@
    "achievements": "phantom muspah",
    "wiki": "Money making guide/Killing Phantom Muspah (Twisted bow)",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "phantom muspah"
+   ]
   },
   {
    "id": "graardor",
@@ -1925,7 +1943,10 @@
     "TROLL_STRONGHOLD"
    ],
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "general graardor"
+   ]
   },
   {
    "id": "zilyana",
@@ -2016,7 +2037,10 @@
     "TROLL_STRONGHOLD"
    ],
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "commander zilyana"
+   ]
   },
   {
    "id": "kril",
@@ -2067,7 +2091,8 @@
     }
    },
    "tasks": [
-    "greater demon"
+    "greater demon",
+    "k'ril tsutsaroth"
    ],
    "kit": {
     "boost": 3,
@@ -2383,6 +2408,9 @@
    "death": "UNSAFE",
    "started": [
     "HIS_FAITHFUL_SERVANTS"
+   ],
+   "tasks": [
+    "barrows brothers"
    ]
   },
   {
@@ -2539,7 +2567,10 @@
     "PRAYER": 43
    },
    "death": "WILD",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "crazy archaeologist"
+   ]
   },
   {
    "id": "scurrius",
@@ -2607,7 +2638,10 @@
     "PRAYER": 43
    },
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "=rats"
+   ]
   },
   {
    "id": "sl-basilisk",
@@ -2788,7 +2822,10 @@
     "MAGIC": 75
    },
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "fire giant"
+   ]
   },
   {
    "id": "mad-angel",
@@ -4126,7 +4163,10 @@
    "achievements": "vardorvis",
    "wiki": "Money making guide/Killing Vardorvis",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "vardorvis"
+   ]
   },
   {
    "id": "duke",
@@ -4226,7 +4266,10 @@
    "achievements": "duke sucellus",
    "wiki": "Money making guide/Killing Duke Sucellus",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "duke sucellus"
+   ]
   },
   {
    "id": "leviathan",
@@ -4314,7 +4357,10 @@
    "achievements": "leviathan",
    "wiki": "Money making guide/Killing The Leviathan",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "leviathan"
+   ]
   },
   {
    "id": "whisperer",
@@ -4435,7 +4481,10 @@
    "achievements": "whisperer",
    "wiki": "Money making guide/Killing The Whisperer",
    "death": "UNSAFE",
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "whisperer"
+   ]
   },
   {
    "id": "yama",
@@ -4763,7 +4812,10 @@
      "noSpecial": true
     }
    ],
-   "death": "SAFE"
+   "death": "SAFE",
+   "tasks": [
+    "tztok-jad"
+   ]
   },
   {
    "id": "inferno",
@@ -4964,7 +5016,10 @@
      "noSpecial": true
     }
    ],
-   "death": "SAFE"
+   "death": "SAFE",
+   "tasks": [
+    "tzkal-zuk"
+   ]
   },
   {
    "id": "colosseum",
@@ -23934,7 +23989,8 @@
     }
    },
    "tasks": [
-    "aviansie"
+    "aviansie",
+    "kree'arra"
    ],
    "kit": {
     "boost": 2,
@@ -24615,7 +24671,10 @@
     "MAGIC": 60,
     "PRAYER": 43
    },
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "giant mole"
+   ]
   },
   {
    "id": "sarachnis",
@@ -24659,7 +24718,8 @@
     }
    },
    "tasks": [
-    "spider"
+    "=spiders",
+    "sarachnis"
    ],
    "kit": {
     "boost": 1,
@@ -24787,7 +24847,11 @@
     "PRAYER": 43
    },
    "fights": 1,
-   "key": "a dark totem"
+   "key": "a dark totem",
+   "tasks": [
+    "black demon",
+    "greater demon"
+   ]
   },
   {
    "id": "nightmare",
@@ -25050,7 +25114,10 @@
     "HITPOINTS": 60,
     "PRAYER": 37
    },
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "lesser nagua"
+   ]
   },
   {
    "id": "shellbane",
@@ -25360,7 +25427,11 @@
     "RANGED": 80,
     "PRAYER": 70
    },
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "bear",
+    "callisto"
+   ]
   },
   {
    "id": "callisto",
@@ -25458,7 +25529,11 @@
     "HITPOINTS": 80,
     "RANGED": 80,
     "PRAYER": 70
-   }
+   },
+   "tasks": [
+    "bear",
+    "callisto"
+   ]
   },
   {
    "id": "spindel",
@@ -25556,7 +25631,11 @@
     "RANGED": 80,
     "PRAYER": 70
    },
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "=spiders",
+    "venenatis"
+   ]
   },
   {
    "id": "venenatis",
@@ -25653,7 +25732,11 @@
     "HITPOINTS": 80,
     "RANGED": 80,
     "PRAYER": 70
-   }
+   },
+   "tasks": [
+    "=spiders",
+    "venenatis"
+   ]
   },
   {
    "id": "calvarion",
@@ -25746,7 +25829,11 @@
     "RANGED": 80,
     "PRAYER": 70
    },
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "skeleton",
+    "vet'ion"
+   ]
   },
   {
    "id": "vetion",
@@ -25838,7 +25925,11 @@
     "HITPOINTS": 80,
     "RANGED": 80,
     "PRAYER": 70
-   }
+   },
+   "tasks": [
+    "skeleton",
+    "vet'ion"
+   ]
   },
   {
    "id": "chaosele",
@@ -25926,7 +26017,10 @@
     "RANGED": 75,
     "PRAYER": 70
    },
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "chaos elemental"
+   ]
   },
   {
    "id": "scorpia",
@@ -26017,7 +26111,11 @@
     "PRAYER": 40
    },
    "guessed": true,
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "scorpion",
+    "scorpia"
+   ]
   },
   {
    "id": "fanatic",
@@ -26086,7 +26184,10 @@
     "PRAYER": 37
    },
    "guessed": true,
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "chaos fanatic"
+   ]
   },
   {
    "id": "deranged",
@@ -26160,7 +26261,10 @@
     "PRAYER": 40
    },
    "guessed": true,
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "deranged archaeologist"
+   ]
   },
   {
    "id": "barrows-dharok",
@@ -26265,7 +26369,10 @@
     "DEFENCE": 70,
     "MAGIC": 50,
     "PRAYER": 43
-   }
+   },
+   "tasks": [
+    "barrows brothers"
+   ]
   },
   {
    "id": "barrows-guthan",
@@ -26370,7 +26477,10 @@
     "DEFENCE": 70,
     "MAGIC": 50,
     "PRAYER": 43
-   }
+   },
+   "tasks": [
+    "barrows brothers"
+   ]
   },
   {
    "id": "barrows-torag",
@@ -26475,7 +26585,10 @@
     "DEFENCE": 70,
     "MAGIC": 50,
     "PRAYER": 43
-   }
+   },
+   "tasks": [
+    "barrows brothers"
+   ]
   },
   {
    "id": "barrows-verac",
@@ -26580,7 +26693,10 @@
     "DEFENCE": 70,
     "MAGIC": 50,
     "PRAYER": 43
-   }
+   },
+   "tasks": [
+    "barrows brothers"
+   ]
   },
   {
    "id": "barrows-karil",
@@ -26688,7 +26804,10 @@
     "DEFENCE": 70,
     "MAGIC": 50,
     "PRAYER": 43
-   }
+   },
+   "tasks": [
+    "barrows brothers"
+   ]
   },
   {
    "id": "barrows-ahrim",
@@ -26793,7 +26912,10 @@
     "DEFENCE": 70,
     "MAGIC": 50,
     "PRAYER": 43
-   }
+   },
+   "tasks": [
+    "barrows brothers"
+   ]
   },
   {
    "id": "blue-moon",
@@ -27125,7 +27247,10 @@
     "RANGED": 85,
     "MAGIC": 80,
     "PRAYER": 74
-   }
+   },
+   "tasks": [
+    "phantom muspah"
+   ]
   },
   {
    "id": "zebak",
@@ -28647,7 +28772,7 @@
     }
    },
    "tasks": [
-    "dagannoth"
+    "=dagannoth"
    ],
    "kit": {
     "boost": 1,
@@ -29404,7 +29529,7 @@
     }
    },
    "tasks": [
-    "kraken"
+    "=cave kraken"
    ],
    "skills": {
     "SLAYER": 87
@@ -29483,7 +29608,7 @@
     }
    },
    "tasks": [
-    "hydra"
+    "=hydras"
    ],
    "skills": {
     "SLAYER": 95
@@ -29706,7 +29831,7 @@
     }
    },
    "tasks": [
-    "kalphite"
+    "=kalphites"
    ],
    "kit": {
     "boost": 1,
@@ -29900,7 +30025,7 @@
     }
    },
    "tasks": [
-    "black dragon"
+    "=black dragons"
    ],
    "kit": {
     "boost": 1,
@@ -31175,7 +31300,7 @@
     }
    },
    "tasks": [
-    "gryphon"
+    "=gryphons"
    ],
    "kit": {
     "boost": 1,
@@ -31858,7 +31983,10 @@
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
    "achievements": "tzkal-zuk",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tzkal-zuk"
+   ]
   },
   {
    "id": "jal-xil",
@@ -31933,7 +32061,10 @@
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
    "achievements": "tzkal-zuk",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tzkal-zuk"
+   ]
   },
   {
    "id": "jal-imkot",
@@ -32009,7 +32140,10 @@
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
    "achievements": "tzkal-zuk",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tzkal-zuk"
+   ]
   },
   {
    "id": "jal-ak",
@@ -32085,7 +32219,10 @@
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
    "achievements": "tzkal-zuk",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tzkal-zuk"
+   ]
   },
   {
    "id": "jaltok",
@@ -32161,7 +32298,10 @@
     "note": "Bring a staff and runes for Ice or Blood Barrage, if you can cast them."
    },
    "achievements": "tzkal-zuk",
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tzkal-zuk"
+   ]
   },
   {
    "id": "col-serpent-shaman",
@@ -32705,7 +32845,10 @@
     "MAGIC": 75,
     "PRAYER": 74
    },
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "maggot king"
+   ]
   },
   {
    "id": "eldric",
@@ -32796,7 +32939,10 @@
     "RANGED": 70,
     "PRAYER": 70,
     "MAGIC": 75
-   }
+   },
+   "tasks": [
+    "ice giant"
+   ]
   },
   {
    "id": "mimic",
@@ -32942,7 +33088,10 @@
     "HITPOINTS": 25
    },
    "guessed": true,
-   "fights": 1
+   "fights": 1,
+   "tasks": [
+    "cow"
+   ]
   },
   {
    "id": "obor",
@@ -33019,7 +33168,10 @@
    },
    "guessed": true,
    "fights": 1,
-   "key": "a giant key"
+   "key": "a giant key",
+   "tasks": [
+    "hill giant"
+   ]
   },
   {
    "id": "bryophyta",
@@ -33097,7 +33249,10 @@
    },
    "guessed": true,
    "fights": 1,
-   "key": "a mossy key"
+   "key": "a mossy key",
+   "tasks": [
+    "moss giant"
+   ]
   },
   {
    "id": "ice-demon",
@@ -34549,7 +34704,7 @@
     }
    },
    "tasks": [
-    "ogre"
+    "=ogres"
    ],
    "kit": {
     "boost": 1,
@@ -35292,7 +35447,10 @@
     "severity": 40,
     "fireproof": true
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tzkal-zuk"
+   ]
   },
   {
    "id": "jal-mejjak",
@@ -35329,7 +35487,10 @@
     "element": "water",
     "severity": 40
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tzkal-zuk"
+   ]
   },
   {
    "id": "tok-xil",
@@ -35361,7 +35522,10 @@
     "element": "water",
     "severity": 40
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tztok-jad"
+   ]
   },
   {
    "id": "ket-zek",
@@ -35397,7 +35561,10 @@
      "stab": 21056
     }
    },
-   "death": "UNSAFE"
+   "death": "UNSAFE",
+   "tasks": [
+    "tztok-jad"
+   ]
   },
   {
    "id": "tfa-guardian-air",

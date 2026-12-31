@@ -509,9 +509,8 @@ class CoachPanel extends PluginPanel
 	/** Places that count for a Slayer task, the task monster itself first. */
 	private List<Place> placesFor(String task)
 	{
-		final String name = task.toLowerCase();
 		return places.stream()
-			.filter(place -> place.source.tasks != null && place.source.tasks.stream().anyMatch(name::contains))
+			.filter(place -> place.source.isFor(task))
 			.sorted(Comparator.comparing((Place place) -> !"Slayer".equals(place.source.group)))
 			.collect(Collectors.toList());
 	}
@@ -1564,6 +1563,15 @@ class CoachPanel extends PluginPanel
 		if (must != null && must.text != null && !state.owns(must.items) && !state.varbits.contains(must.unlessVarbit))
 		{
 			tips.add(tip(must.text, WARN));
+		}
+		final boolean helmet = GearAdvisor.isTaskHelmet(setup.worn[Equip.HEAD]);
+		if ((source.assumeTask || "Slayer".equals(source.group)) && !source.isFor(state.slayerTask) && helmet)
+		{
+			tips.add(tip("This is for on a Slayer task. Without one, the helmet does no extra damage.", Look.PLAIN));
+		}
+		else if (source.tasks != null && !source.taskOnly && !source.assumeTask && !source.isFor(state.slayerTask) && state.gear.stream().anyMatch(GearAdvisor::isTaskHelmet))
+		{
+			tips.add(tip("When this counts for your Slayer task, wear your slayer helmet here for more damage.", Look.PLAIN));
 		}
 		if (setup.careful)
 		{

@@ -125,7 +125,7 @@ class SlayerAdvisor
 			.filter(goal ->
 			{
 				final CoachData.Source source = source(goal);
-				return source.tasks != null && source.tasks.stream().anyMatch(task::contains)
+				return source.isFor(task)
 					&& (source.skills == null || source.skills.entrySet().stream().allMatch(e -> state.level(e.getKey()) >= e.getValue()))
 					&& (source.quests == null || state.finishedQuests.containsAll(source.quests)) && !Advisor.tooSoon(goal, source, state);
 			})

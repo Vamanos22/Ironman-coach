@@ -1278,14 +1278,14 @@ class Advisor
 		{
 			return 1;
 		}
-		if (state.slayerTask != null && source.tasks.stream().anyMatch(state.slayerTask.toLowerCase()::contains))
+		if (source.isFor(state.slayerTask))
 		{
 			s.why = "You are on this Slayer task! " + s.why;
 			return ON_TASK;
 		}
 		if (source.taskOnly)
 		{
-			s.waiting = "waiting for a " + source.tasks.get(0) + " task";
+			s.waiting = "waiting for a " + source.task() + " task";
 			return OFF_TASK;
 		}
 		return 1;
