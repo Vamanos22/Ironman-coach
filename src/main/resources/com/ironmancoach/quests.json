@@ -2865,7 +2865,12 @@
  "CURSE_OF_THE_EMPTY_LORD": {
   "name": "Curse of the Empty Lord",
   "hours": 1.5,
-  "death": "WILD"
+  "death": "WILD",
+  "quests": [
+   "DESERT_TREASURE_I",
+   "THE_RESTLESS_GHOST"
+  ],
+  "tip": "Wear the ring of visibility from Desert Treasure I, and bring your ghostspeak amulet."
  },
  "THE_GENERALS_SHADOW": {
   "name": "The General's Shadow",
@@ -3900,7 +3905,8 @@
   "quests": [
    "DESERT_TREASURE_I",
    "FAIRYTALE_II__CURE_A_QUEEN",
-   "LAND_OF_THE_GOBLINS"
+   "LAND_OF_THE_GOBLINS",
+   "THE_RESTLESS_GHOST"
   ],
   "xp": {
    "PRAYER": 38750

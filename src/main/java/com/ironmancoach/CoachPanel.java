@@ -1569,9 +1569,11 @@ class CoachPanel extends PluginPanel
 		{
 			tips.add(tip("This is for on a Slayer task. Without one, the helmet does no extra damage.", Look.PLAIN));
 		}
-		else if (source.tasks != null && !source.taskOnly && !source.assumeTask && !source.isFor(state.slayerTask) && state.gear.stream().anyMatch(GearAdvisor::isTaskHelmet))
+		else if (source.tasks != null && !source.taskOnly && !source.assumeTask && !source.isFor(state.slayerTask)
+			&& gear.wearable(state.gear).stream().anyMatch(item -> GearAdvisor.helpsOnTask(item, setup)))
 		{
-			tips.add(tip("When this counts for your Slayer task, wear your slayer helmet here for more damage.", Look.PLAIN));
+			tips.add(tip("When this counts for your Slayer task, " + (GearAdvisor.helpsOnTask(setup.worn[Equip.HEAD], setup) ? "your helmet here does more damage."
+				: "wear your slayer helmet or black mask here for more damage."), Look.PLAIN));
 		}
 		if (setup.careful)
 		{

@@ -42123,6 +42123,318 @@
    "skills": {
     "SLAYER": 56
    }
+  },
+  {
+   "id": "x-blue-wizard-hat",
+   "name": "Blue wizard hat",
+   "icon": 579,
+   "parts": [
+    {
+     "items": [
+      579
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Betty in Port Sarim",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 2
+  },
+  {
+   "id": "x-blue-wizard-robe",
+   "name": "Blue wizard robe",
+   "icon": 577,
+   "parts": [
+    {
+     "items": [
+      577
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the wizards in the Wizards' Tower, 1 in 18",
+   "hours": 0.3,
+   "value": 10
+  },
+  {
+   "id": "x-zamorak-monk-bottom",
+   "name": "Zamorak monk bottom",
+   "icon": 1033,
+   "parts": [
+    {
+     "items": [
+      1033
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "monks of Zamorak, 1 in 20",
+   "hours": 0.4,
+   "value": 10
+  },
+  {
+   "id": "x-amulet-of-magic",
+   "name": "Amulet of magic",
+   "icon": 1727,
+   "parts": [
+    {
+     "items": [
+      1727
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a sapphire amulet, that you make and enchant yourself",
+   "hours": 0.5,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 24,
+    "MAGIC": 7
+   }
+  },
+  {
+   "id": "x-amulet-of-glory",
+   "name": "Amulet of glory",
+   "icon": 1704,
+   "parts": [
+    {
+     "items": [
+      1704
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a dragonstone amulet, that you make and enchant yourself. The crystal chest in Taverley always gives a dragonstone",
+   "hours": 3,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 80,
+    "MAGIC": 68
+   }
+  },
+  {
+   "id": "x-xerician-hat",
+   "name": "Xerician hat",
+   "icon": 13385,
+   "parts": [
+    {
+     "items": [
+      13385
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "3 pieces of Xerician fabric from lizardmen near Shayzien, that you sew yourself",
+   "hours": 0.6,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 14
+   },
+   "adviceSkills": {
+    "HITPOINTS": 40,
+    "DEFENCE": 30
+   }
+  },
+  {
+   "id": "x-xerician-robe",
+   "name": "Xerician robe",
+   "icon": 13389,
+   "parts": [
+    {
+     "items": [
+      13389
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "4 pieces of Xerician fabric from lizardmen near Shayzien, that you sew yourself",
+   "hours": 0.7,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 17
+   },
+   "adviceSkills": {
+    "HITPOINTS": 40,
+    "DEFENCE": 30
+   }
+  },
+  {
+   "id": "x-xerician-top",
+   "name": "Xerician top",
+   "icon": 13387,
+   "parts": [
+    {
+     "items": [
+      13387
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "5 pieces of Xerician fabric from lizardmen near Shayzien, that you sew yourself",
+   "hours": 0.9,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 22
+   },
+   "adviceSkills": {
+    "HITPOINTS": 40,
+    "DEFENCE": 30
+   }
+  },
+  {
+   "id": "x-splitbark-helm",
+   "name": "Splitbark helm",
+   "icon": 3385,
+   "parts": [
+    {
+     "items": [
+      3385
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Wizard Jalarast in the Wizards' Tower, with 2 bark from hollow trees and 2 fine cloth from the shade chests in Mort'ton",
+   "hours": 1.1,
+   "value": 10,
+   "coins": 6000,
+   "skills": {
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 40
+   }
+  },
+  {
+   "id": "x-splitbark-body",
+   "name": "Splitbark body",
+   "icon": 3387,
+   "parts": [
+    {
+     "items": [
+      3387
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Wizard Jalarast in the Wizards' Tower, with 4 bark from hollow trees and 4 fine cloth from the shade chests in Mort'ton",
+   "hours": 2.2,
+   "value": 10,
+   "coins": 37000,
+   "skills": {
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 40
+   }
+  },
+  {
+   "id": "x-splitbark-legs",
+   "name": "Splitbark legs",
+   "icon": 3389,
+   "parts": [
+    {
+     "items": [
+      3389
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Wizard Jalarast in the Wizards' Tower, with 3 bark from hollow trees and 3 fine cloth from the shade chests in Mort'ton",
+   "hours": 1.7,
+   "value": 10,
+   "coins": 32000,
+   "skills": {
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 40
+   }
+  },
+  {
+   "id": "x-splitbark-gauntlets",
+   "name": "Splitbark gauntlets",
+   "icon": 3391,
+   "parts": [
+    {
+     "items": [
+      3391
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Wizard Jalarast in the Wizards' Tower, with 1 bark from hollow trees and 1 fine cloth from the shade chests in Mort'ton",
+   "hours": 0.6,
+   "value": 10,
+   "coins": 1000,
+   "skills": {
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 40
+   }
+  },
+  {
+   "id": "x-splitbark-boots",
+   "name": "Splitbark boots",
+   "icon": 3393,
+   "parts": [
+    {
+     "items": [
+      3393
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Wizard Jalarast in the Wizards' Tower, with 1 bark from hollow trees and 1 fine cloth from the shade chests in Mort'ton",
+   "hours": 0.6,
+   "value": 10,
+   "coins": 1000,
+   "skills": {
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 40
+   }
+  },
+  {
+   "id": "x-book-of-the-dead",
+   "name": "Book of the Dead",
+   "icon": 25818,
+   "parts": [
+    {
+     "items": [
+      25818
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the quest A Kingdom Divided",
+   "hours": 3,
+   "value": 10,
+   "quests": [
+    "A_KINGDOM_DIVIDED"
+   ]
   }
  ],
  "consumables": {

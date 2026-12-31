@@ -963,10 +963,12 @@ public class IronmanCoachPlugin extends Plugin
 
 	private void readGear(PlayerState state)
 	{
-		final Set<Integer> ids = new LinkedHashSet<>(bankGear);
+		// What is on comes first, because of two items that are just as good the first one is kept.
+		state.worn.addAll(wearableIn(client.getItemContainer(InventoryID.WORN)));
+		final Set<Integer> ids = new LinkedHashSet<>(state.worn);
+		ids.addAll(bankGear);
 		ids.addAll(groupGear);
 		ids.addAll(wearableIn(client.getItemContainer(InventoryID.INV)));
-		ids.addAll(wearableIn(client.getItemContainer(InventoryID.WORN)));
 		if (quiverAmount() > 0)
 		{
 			ids.add(client.getVarpValue(VarPlayerID.DIZANAS_QUIVER_TEMP_AMMO));

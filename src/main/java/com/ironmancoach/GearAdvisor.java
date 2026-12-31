@@ -423,6 +423,12 @@ class GearAdvisor
 		return helmet != null && isTaskHelmet(helmet.worn[Equip.HEAD]) && helmet.dps >= best.dps * HELMET ? helmet : best;
 	}
 
+	/** A normal slayer helmet or black mask only helps with melee, and an imbued one with every style. */
+	static boolean helpsOnTask(Equip item, Setup setup)
+	{
+		return isTaskHelmet(item) && (setup.style.melee() || item.key.contains("(i)") || setup.worn[Equip.WEAPON].key.startsWith("eclipse atlatl"));
+	}
+
 	static boolean isTaskHelmet(Equip item)
 	{
 		return item != null && item.matches(".*(slayer helmet|black mask).*");
@@ -586,7 +592,7 @@ class GearAdvisor
 		// The same weapon in another colour is only looked at once.
 		final Set<String> seen = new HashSet<>();
 		final List<Equip> sorted = weapons.stream()
-			.sorted(Comparator.comparingDouble((Equip weapon) -> bare.get(weapon)).reversed().thenComparingInt(weapon -> weapon.id))
+			.sorted(Comparator.comparingDouble((Equip weapon) -> bare.get(weapon)).reversed().thenComparing(weapon -> !state.worn.contains(weapon.id)).thenComparingInt(weapon -> weapon.id))
 			.filter(weapon -> seen.add(weapon.key.split(" ")[0] + bare.get(weapon)))
 			.collect(Collectors.toList());
 		if (sorted.size() <= WEAPONS_TRIED)
@@ -637,7 +643,7 @@ class GearAdvisor
 			final double normal = setup == null ? 0 : (setup.dps / now.dps - 1) * 100;
 			final double extra = item.slot != Equip.WEAPON ? 0 : (gain(specials.plan(with)) - special) / target.hp * 100 * energyPerKill();
 			final Setup armour = item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded
-				|| !fitsRule(item) || target.wilderness && item.price >= EXPENSIVE ? null : with(now, item);
+				|| !fitsRule(item) || !suits(item, now.style) || target.wilderness && item.price >= EXPENSIVE ? null : with(now, item);
 			final double safer = armour == null || target.attacks == null ? 0 : (1 - taken(armour) / taken(now)) * 100;
 			if (Math.max(normal, extra) > 0.5 || safer > 0.5)
 			{
@@ -872,7 +878,8 @@ class GearAdvisor
 		{
 			if (item != null)
 			{
-				extra += item.defence * 0.00001 + item.prayer * 0.0004;
+				// With the same damage, a robe goes before a platebody for magic.
+				extra += (item.defence * 0.00001 + item.prayer * 0.0004) * (suits(item, setup.style) ? 1 : 0.01);
 			}
 		}
 		return dps(setup) * (1 + extra) + extra * 0.001;
@@ -1022,6 +1029,12 @@ class GearAdvisor
 			: bow.key.startsWith("willow") ? 5
 			: bow.key.startsWith("maple") ? 6
 			: bow.key.startsWith("yew") ? 7 : 8;
+	}
+
+	/** False for armour that gets in the way of this style, such as a platebody for magic. */
+	private static boolean suits(Equip item, Style style)
+	{
+		return style.melee() || item.slot == Equip.WEAPON || bonus(item, style) >= 0;
 	}
 
 	private static int bonus(Equip item, Style style)

@@ -70,6 +70,8 @@ class PlayerState
 	int mortimerTasks;
 	/** Everything the player can wear. */
 	final List<Equip> gear = new ArrayList<>();
+	/** Ids of what the player has on now. */
+	final Set<Integer> worn = new HashSet<>();
 	/** Damage per second with the best gear of the player, by source id. Empty until that is worked out. */
 	final Map<String, Double> damage = new HashMap<>();
 	/** What to eat first. */
@@ -121,6 +123,7 @@ class PlayerState
 		later.killCounts.putAll(killCounts);
 		later.points.putAll(points);
 		later.gear.addAll(gear);
+		later.worn.addAll(worn);
 		later.earner = earner;
 		later.slayerPoints = slayerPoints;
 		later.slayerStreak = slayerStreak;
