@@ -12799,7 +12799,7 @@
    "wear": {
     "ATTACK": 60
    },
-   "where": "Buy it from Jukat in Zanaris.",
+   "where": "Buy it from Jukat in the market of Zanaris. A diamond gets you in.",
    "phase": 2,
    "mode": "ACTIVE",
    "coins": 30000
@@ -41381,7 +41381,7 @@
      "rate": 0
     }
    ],
-   "where": "Jukat in Zanaris",
+   "where": "Jukat in the market of Zanaris, where a diamond gets you in",
    "hours": 0.25,
    "value": 10,
    "quests": [
@@ -41676,7 +41676,7 @@
      "rate": 0
     }
    ],
-   "where": "the Culinaromancer's Chest, after 5 parts of Recipe for Disaster",
+   "where": "the Culinaromancer's Chest, after freeing 4 of the 8 council members in Recipe for Disaster",
    "hours": 0.1,
    "value": 10,
    "coins": 1300,
@@ -41694,7 +41694,7 @@
      "rate": 0
     }
    ],
-   "where": "the Culinaromancer's Chest, after 6 parts of Recipe for Disaster",
+   "where": "the Culinaromancer's Chest, after freeing 5 of the 8 council members in Recipe for Disaster",
    "hours": 0.1,
    "value": 10,
    "coins": 1950,
@@ -41712,7 +41712,7 @@
      "rate": 0
     }
    ],
-   "where": "the Culinaromancer's Chest, after 7 parts of Recipe for Disaster",
+   "where": "the Culinaromancer's Chest, after freeing 6 of the 8 council members in Recipe for Disaster",
    "hours": 0.1,
    "value": 10,
    "coins": 3250,
@@ -41733,13 +41733,13 @@
      "rate": 0
     }
    ],
-   "where": "the Culinaromancer's Chest, after 8 parts of Recipe for Disaster",
+   "where": "the Culinaromancer's Chest, after freeing 7 of the 8 council members in Recipe for Disaster",
    "hours": 0.1,
    "value": 10,
    "coins": 6500,
    "dishes": 8,
    "wear": {
-    "DEFENCE": 40
+    "DEFENCE": 34
    }
   },
   {
