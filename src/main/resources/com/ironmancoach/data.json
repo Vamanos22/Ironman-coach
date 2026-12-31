@@ -2573,6 +2573,85 @@
    ]
   },
   {
+   "id": "brutus",
+   "name": "Brutus",
+   "group": "Bosses",
+   "perHour": 60,
+   "mode": "ACTIVE",
+   "taskOnly": false,
+   "target": {
+    "traits": [],
+    "defence": 10,
+    "magic": 8,
+    "magicAttack": 0,
+    "hp": 58,
+    "flat": 0,
+    "floor": 0,
+    "demonbane": 100,
+    "stab": -7,
+    "slash": -7,
+    "crush": -7,
+    "magicBonus": -3,
+    "light": -7,
+    "standard": -7,
+    "heavy": -7,
+    "size": 3,
+    "rigourVarbit": 5451,
+    "auguryVarbit": 5452,
+    "choices": {
+     "MAGIC": {
+      "text": "The best style at low levels. Weak to earth spells."
+     },
+     "MELEE": {
+      "text": "The strongest style once your levels are higher."
+     }
+    },
+    "element": "earth",
+    "severity": 25,
+    "note": "You can fight him from the quest The Ides of Milk on, so also on a new account. His special attacks hit up to 19.",
+    "attacks": {
+     "crush": 1344
+    }
+   },
+   "kit": {
+    "boost": 0,
+    "prayer": 0,
+    "brew": 0,
+    "karambwan": 0,
+    "food": 20,
+    "items": [],
+    "swaps": [],
+    "restore": false,
+    "wild": false,
+    "thralls": false,
+    "solo": false
+   },
+   "achievements": "brutus",
+   "map": [
+    3262,
+    3294
+   ],
+   "death": "UNSAFE",
+   "quests": [
+    "THE_IDES_OF_MILK"
+   ],
+   "started": [
+    "THE_IDES_OF_MILK"
+   ],
+   "adviceSkills": {
+    "ATTACK": 20,
+    "STRENGTH": 20,
+    "DEFENCE": 20,
+    "HITPOINTS": 25
+   },
+   "guessed": true,
+   "fights": 1,
+   "tasks": [
+    "cow"
+   ],
+   "kc": "brutus"
+  },
+  {
    "id": "scurrius",
    "name": "Scurrius",
    "group": "Bosses",
@@ -7322,6 +7401,62 @@
    ],
    "phase": 2,
    "coins": 130000
+  },
+  {
+   "id": "mooleta",
+   "name": "Mooleta",
+   "icon": 33101,
+   "value": 35,
+   "why": "An off-hand as good as a steel defender, for every level.",
+   "hours": 0,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      33101,
+      8846,
+      20453,
+      24138,
+      8847,
+      20455,
+      24139,
+      8848,
+      20457,
+      24140,
+      8849,
+      20459,
+      24141,
+      8850,
+      20461,
+      23230,
+      24142,
+      27009,
+      27185,
+      12954,
+      19722,
+      20463,
+      22322,
+      22441,
+      23597,
+      24143,
+      24186,
+      27008,
+      27550,
+      27551,
+      27552,
+      27553
+     ],
+     "rate": 30
+    }
+   ],
+   "source": "brutus",
+   "training": "STRENGTH",
+   "tip": "You fight Brutus after The Ides of Milk. He gives double XP, so it is good training as well.",
+   "phase": 1,
+   "outgrown": {
+    "ATTACK": 70,
+    "STRENGTH": 70
+   }
   },
   {
    "id": "defender",
@@ -15789,36 +15924,25 @@
      ]
     },
     {
+     "level": 10,
+     "until": 19,
+     "name": "Brutus on an accurate style, who gives double XP",
+     "xph": 14000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
      "level": 20,
      "name": "Sand Crabs on an accurate style",
      "xph": 16000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
-     "map": [
-      1740,
-      3470
-     ]
-    },
-    {
-     "level": 40,
-     "name": "Sand Crabs on an accurate style",
-     "xph": 27000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 49,
-     "map": [
-      1740,
-      3470
-     ]
-    },
-    {
-     "level": 50,
-     "name": "Sand Crabs on an accurate style",
-     "xph": 32000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 69,
      "map": [
       1740,
       3470
@@ -15834,6 +15958,31 @@
      "quest": "CHILDREN_OF_THE_SUN"
     },
     {
+     "level": 20,
+     "until": 39,
+     "name": "Brutus on an accurate style, who gives double XP",
+     "xph": 24000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Sand Crabs on an accurate style",
+     "xph": 27000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
      "level": 40,
      "name": "Gemstone Crab on an accurate style",
      "xph": 31000,
@@ -15841,6 +15990,31 @@
      "xp": 0,
      "until": 49,
      "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "until": 49,
+     "name": "Brutus on an accurate style, who gives double XP",
+     "xph": 31000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Sand Crabs on an accurate style",
+     "xph": 32000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1740,
+      3470
+     ]
     },
     {
      "level": 50,
@@ -15863,6 +16037,14 @@
      }
     },
     {
+     "level": 50,
+     "name": "Slayer on an accurate style",
+     "xph": 40000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69
+    },
+    {
      "level": 60,
      "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
      "xph": 75000,
@@ -15872,18 +16054,6 @@
      "skills": {
       "PRAYER": 43
      }
-    },
-    {
-     "level": 70,
-     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
-     "xph": 100000,
-     "mode": "ACTIVE",
-     "xp": 0,
-     "until": 75,
-     "skills": {
-      "PRAYER": 43
-     },
-     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 60,
@@ -15901,6 +16071,18 @@
     },
     {
      "level": 70,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 75,
+     "skills": {
+      "PRAYER": 43
+     },
+     "wiki": "Pay-to-play melee training"
+    },
+    {
+     "level": 70,
      "name": "Sulphur Naguas on an accurate style, next to your Slayer tasks",
      "xph": 110000,
      "mode": "AFK",
@@ -15911,14 +16093,6 @@
       "PRAYER": 43
      },
      "wiki": "Ironman Guide/Melee"
-    },
-    {
-     "level": 50,
-     "name": "Slayer on an accurate style",
-     "xph": 40000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 69
     },
     {
      "level": 70,
@@ -15977,36 +16151,25 @@
      ]
     },
     {
+     "level": 10,
+     "until": 19,
+     "name": "Brutus on an aggressive style, who gives double XP",
+     "xph": 14000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
      "level": 20,
      "name": "Sand Crabs on an aggressive style",
      "xph": 16000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
-     "map": [
-      1740,
-      3470
-     ]
-    },
-    {
-     "level": 40,
-     "name": "Sand Crabs on an aggressive style",
-     "xph": 27000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 49,
-     "map": [
-      1740,
-      3470
-     ]
-    },
-    {
-     "level": 50,
-     "name": "Sand Crabs on an aggressive style",
-     "xph": 32000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 69,
      "map": [
       1740,
       3470
@@ -16022,6 +16185,31 @@
      "quest": "CHILDREN_OF_THE_SUN"
     },
     {
+     "level": 20,
+     "until": 39,
+     "name": "Brutus on an aggressive style, who gives double XP",
+     "xph": 24000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Sand Crabs on an aggressive style",
+     "xph": 27000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
      "level": 40,
      "name": "Gemstone Crab on an aggressive style",
      "xph": 31000,
@@ -16029,6 +16217,31 @@
      "xp": 0,
      "until": 49,
      "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "until": 49,
+     "name": "Brutus on an aggressive style, who gives double XP",
+     "xph": 31000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Sand Crabs on an aggressive style",
+     "xph": 32000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1740,
+      3470
+     ]
     },
     {
      "level": 50,
@@ -16051,6 +16264,14 @@
      }
     },
     {
+     "level": 50,
+     "name": "Slayer on an aggressive style",
+     "xph": 40000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69
+    },
+    {
      "level": 60,
      "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
      "xph": 75000,
@@ -16060,18 +16281,6 @@
      "skills": {
       "PRAYER": 43
      }
-    },
-    {
-     "level": 70,
-     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
-     "xph": 100000,
-     "mode": "ACTIVE",
-     "xp": 0,
-     "until": 75,
-     "skills": {
-      "PRAYER": 43
-     },
-     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 60,
@@ -16090,6 +16299,18 @@
     },
     {
      "level": 70,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 75,
+     "skills": {
+      "PRAYER": 43
+     },
+     "wiki": "Pay-to-play melee training"
+    },
+    {
+     "level": 70,
      "name": "Sulphur Naguas on an aggressive style, next to your Slayer tasks",
      "xph": 110000,
      "mode": "AFK",
@@ -16101,14 +16322,6 @@
       "ATTACK": 55
      },
      "wiki": "Ironman Guide/Melee"
-    },
-    {
-     "level": 50,
-     "name": "Slayer on an aggressive style",
-     "xph": 40000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 69
     },
     {
      "level": 70,
@@ -16167,36 +16380,25 @@
      ]
     },
     {
+     "level": 10,
+     "until": 19,
+     "name": "Brutus on a defensive style, who gives double XP",
+     "xph": 14000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
      "level": 20,
      "name": "Sand Crabs on a defensive style",
      "xph": 16000,
      "mode": "AFK",
      "xp": 0,
      "until": 39,
-     "map": [
-      1740,
-      3470
-     ]
-    },
-    {
-     "level": 40,
-     "name": "Sand Crabs on a defensive style",
-     "xph": 27000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 49,
-     "map": [
-      1740,
-      3470
-     ]
-    },
-    {
-     "level": 50,
-     "name": "Sand Crabs on a defensive style",
-     "xph": 32000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 69,
      "map": [
       1740,
       3470
@@ -16212,6 +16414,31 @@
      "quest": "CHILDREN_OF_THE_SUN"
     },
     {
+     "level": 20,
+     "until": 39,
+     "name": "Brutus on a defensive style, who gives double XP",
+     "xph": 24000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
+     "level": 40,
+     "name": "Sand Crabs on a defensive style",
+     "xph": 27000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 49,
+     "map": [
+      1740,
+      3470
+     ]
+    },
+    {
      "level": 40,
      "name": "Gemstone Crab on a defensive style",
      "xph": 31000,
@@ -16219,6 +16446,31 @@
      "xp": 0,
      "until": 49,
      "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 40,
+     "until": 49,
+     "name": "Brutus on a defensive style, who gives double XP",
+     "xph": 31000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
+    },
+    {
+     "level": 50,
+     "name": "Sand Crabs on a defensive style",
+     "xph": 32000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69,
+     "map": [
+      1740,
+      3470
+     ]
     },
     {
      "level": 50,
@@ -16241,6 +16493,14 @@
      }
     },
     {
+     "level": 50,
+     "name": "Slayer on a defensive style",
+     "xph": 40000,
+     "mode": "AFK",
+     "xp": 0,
+     "until": 69
+    },
+    {
      "level": 60,
      "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
      "xph": 75000,
@@ -16250,18 +16510,6 @@
      "skills": {
       "PRAYER": 43
      }
-    },
-    {
-     "level": 70,
-     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
-     "xph": 100000,
-     "mode": "ACTIVE",
-     "xp": 0,
-     "until": 75,
-     "skills": {
-      "PRAYER": 43
-     },
-     "wiki": "Pay-to-play melee training"
     },
     {
      "level": 60,
@@ -16280,6 +16528,18 @@
     },
     {
      "level": 70,
+     "name": "Scurrius in the Varrock Sewers, with the bone mace once you have it",
+     "xph": 100000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "until": 75,
+     "skills": {
+      "PRAYER": 43
+     },
+     "wiki": "Pay-to-play melee training"
+    },
+    {
+     "level": 70,
      "name": "Sulphur Naguas on a defensive style, next to your Slayer tasks",
      "xph": 110000,
      "mode": "AFK",
@@ -16291,14 +16551,6 @@
       "ATTACK": 55
      },
      "wiki": "Ironman Guide/Melee"
-    },
-    {
-     "level": 50,
-     "name": "Slayer on a defensive style",
-     "xph": 40000,
-     "mode": "AFK",
-     "xp": 0,
-     "until": 69
     },
     {
      "level": 70,
@@ -16389,6 +16641,19 @@
      "xp": 0,
      "until": 27,
      "quest": "CHILDREN_OF_THE_SUN"
+    },
+    {
+     "level": 20,
+     "until": 39,
+     "name": "Brutus with your best bow, who gives double XP",
+     "xph": 16000,
+     "mode": "ACTIVE",
+     "xp": 0,
+     "quest": "THE_IDES_OF_MILK",
+     "map": [
+      3262,
+      3294
+     ]
     },
     {
      "level": 28,
@@ -33722,84 +33987,6 @@
    "guessed": true,
    "fights": 1,
    "key": "a mimic casket"
-  },
-  {
-   "id": "brutus",
-   "name": "Brutus",
-   "group": "Bosses",
-   "perHour": 60,
-   "mode": "ACTIVE",
-   "taskOnly": false,
-   "target": {
-    "traits": [],
-    "defence": 10,
-    "magic": 8,
-    "magicAttack": 0,
-    "hp": 58,
-    "flat": 0,
-    "floor": 0,
-    "demonbane": 100,
-    "stab": -7,
-    "slash": -7,
-    "crush": -7,
-    "magicBonus": -3,
-    "light": -7,
-    "standard": -7,
-    "heavy": -7,
-    "size": 3,
-    "rigourVarbit": 5451,
-    "auguryVarbit": 5452,
-    "choices": {
-     "MAGIC": {
-      "text": "The best style at low levels. Weak to earth spells."
-     },
-     "MELEE": {
-      "text": "The strongest style once your levels are higher."
-     }
-    },
-    "element": "earth",
-    "severity": 25,
-    "note": "You can fight him from the quest The Ides of Milk on, so also on a new account.",
-    "attacks": {
-     "crush": 1344
-    }
-   },
-   "kit": {
-    "boost": 0,
-    "prayer": 0,
-    "brew": 0,
-    "karambwan": 0,
-    "food": 20,
-    "items": [],
-    "swaps": [],
-    "restore": false,
-    "wild": false,
-    "thralls": false,
-    "solo": false
-   },
-   "achievements": "brutus",
-   "map": [
-    3262,
-    3294
-   ],
-   "death": "UNSAFE",
-   "quests": [
-    "THE_IDES_OF_MILK"
-   ],
-   "started": [
-    "THE_IDES_OF_MILK"
-   ],
-   "adviceSkills": {
-    "ATTACK": 20,
-    "STRENGTH": 20,
-    "DEFENCE": 20,
-    "HITPOINTS": 25
-   },
-   "guessed": true,
-   "fights": 1,
-   "tasks": [
-    "cow"
-   ]
   },
   {
    "id": "obor",
