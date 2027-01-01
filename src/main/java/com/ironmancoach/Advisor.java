@@ -1178,9 +1178,10 @@ class Advisor
 			if (!state.owns(step.items))
 			{
 				s.where = "Now: " + step.name + ". " + step.where;
+				s.map = step.map == null ? s.map : step.map;
 				break;
 			}
-			s.hours = Math.max(1, s.hours - step.hours);
+			s.hours = Math.max(Math.min(1, goal.hours / 2), s.hours - step.hours);
 			s.kills = costsPoints(goal, state) ? s.kills : null;
 		}
 

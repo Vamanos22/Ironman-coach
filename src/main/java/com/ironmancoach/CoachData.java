@@ -684,6 +684,8 @@ class CoachData
 		List<Integer> items;
 		String where;
 		double hours;
+		/** Place on the map, or null when that is the same as for the goal. */
+		List<Integer> map;
 	}
 
 	/** What an item does besides its bonuses. */

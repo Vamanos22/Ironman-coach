@@ -157,9 +157,9 @@ public class IronmanCoachPlugin extends Plugin
 	private static final int QUESTS_PER_TICK = 20;
 	/** Ticks to look at every quest after the quest points changed, because the quest itself can follow a little later. */
 	private static final int AFTER_QUEST_TICKS = 3;
-	/** Varbits that do not mean done yet when they are 1: the Knight Waves, and three diaries where that means started. */
+	/** Varbits that do not mean done yet when they are 1: the Knight Waves, three diaries where that means started, and Fairytale II, where the fairy rings work from 40. */
 	private static final Map<Integer, Integer> DONE_FROM = Map.of(VarbitID.KR_KNIGHTWAVES_STATE, 8, VarbitID.ATJUN_EASY_DONE, 2,
-		VarbitID.ATJUN_MED_DONE, 2, VarbitID.ATJUN_HARD_DONE, 2);
+		VarbitID.ATJUN_MED_DONE, 2, VarbitID.ATJUN_HARD_DONE, 2, VarbitID.FAIRY2_QUEENCURE_QUEST, 40);
 	/** For every boat the player can have: whether he has it, and what kind it is. */
 	private static final int[][] BOATS = {{VarbitID.SAILING_BOAT_1_OWNED, VarbitID.SAILING_BOAT_1_TYPE}, {VarbitID.SAILING_BOAT_2_OWNED, VarbitID.SAILING_BOAT_2_TYPE},
 		{VarbitID.SAILING_BOAT_3_OWNED, VarbitID.SAILING_BOAT_3_TYPE}, {VarbitID.SAILING_BOAT_4_OWNED, VarbitID.SAILING_BOAT_4_TYPE},

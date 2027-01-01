@@ -975,7 +975,8 @@
    "WOODCUTTING": 1500,
    "CRAFTING": 1500
   },
-  "tip": "Cut a second dramen branch and keep it for Recipe for Disaster."
+  "tip": "Cut a second dramen branch and keep it for Recipe for Disaster.",
+  "combat": 45
  },
  "FAIRYTALE_I__GROWING_PAINS": {
   "name": "Fairytale I - Growing Pains",
@@ -989,7 +990,8 @@
    "ATTACK": 2000,
    "MAGIC": 1000
   },
-  "tip": "You have to find 3 items that differ per player. With bad luck, one of them is a fish for 28 or 38 Fishing."
+  "tip": "You have to find 3 items that differ per player. With bad luck, one of them is a fish for 28 or 38 Fishing.",
+  "combat": 50
  },
  "RATCATCHERS": {
   "name": "Ratcatchers",

@@ -9340,6 +9340,86 @@
    "tip": "Making it takes 50 crystal shards per seed and 70 to 74 Smithing and Crafting. Conwenna and Reese do it for you for 60 shards more per piece. Zalcano gives 1 to 3 shards for every kill."
   },
   {
+   "id": "rosewood-blowpipe",
+   "name": "Rosewood blowpipe",
+   "icon": 31583,
+   "value": 30,
+   "why": "Throws your darts very fast, up to rune ones, and needs no scales. Best against a low ranged defence.",
+   "hours": 3,
+   "inOrder": false,
+   "parts": [
+    {
+     "items": [
+      31583,
+      31585,
+      12922,
+      12924,
+      12926,
+      28687,
+      28688,
+      20997,
+      25862,
+      25865,
+      25867,
+      25869,
+      25884,
+      25886,
+      25888,
+      25890,
+      25892,
+      25894,
+      25896,
+      27187,
+      33021
+     ],
+     "rate": 0
+    }
+   ],
+   "exact": true,
+   "mode": "ACTIVE",
+   "where": "Use a knife on 2 rosewood logs, with the squid beak in your inventory.",
+   "quests": [
+    "PANDEMONIUM"
+   ],
+   "skills": {
+    "FLETCHING": 84,
+    "WOODCUTTING": 92,
+    "FISHING": 52,
+    "SAILING": 79
+   },
+   "wear": {
+    "RANGED": 65
+   },
+   "phase": 4,
+   "tip": "From 69 Fishing you catch jumbo squid as well, and those have twice the chance of a beak. You can also grow the tree, with 92 Farming.",
+   "steps": [
+    {
+     "name": "squid beak",
+     "items": [
+      31572
+     ],
+     "hours": 2.5,
+     "where": "Catch squid with a harpoon and a lit lantern at The Onyx Crest, and cut them with a knife. About 2.5 hours on average with 78 Fishing, and longer with less.",
+     "map": [
+      2998,
+      2287
+     ]
+    },
+    {
+     "name": "rosewood logs",
+     "items": [
+      32910
+     ],
+     "hours": 0.4,
+     "where": "Cut 2 rosewood logs on Drumstick Isle. You need at least an adamant keel to get there.",
+     "map": [
+      2151,
+      3532
+     ]
+    }
+   ]
+  },
+  {
    "id": "blowpipe",
    "name": "Toxic blowpipe",
    "icon": 12926,
@@ -10018,7 +10098,11 @@
       29589
      ],
      "hours": 10,
-     "where": "Bring your Darklight and 3 ancient shards to the altar in the Catacombs of Kourend. Every 3 shards more give 1,000 charges, so you need 30 in all: every monster down there can drop them."
+     "where": "Bring your Darklight and 3 ancient shards to the altar in the Catacombs of Kourend. Every 3 shards more give 1,000 charges, so you need 30 in all: every monster down there can drop them.",
+     "map": [
+      1639,
+      3673
+     ]
     }
    ],
    "drop": "Tormented synapse"
@@ -13543,31 +13627,43 @@
   },
   {
    "id": "fairy-rings",
-   "name": "Dramen staff, for the fairy rings",
+   "name": "Fairy rings",
    "icon": 772,
-   "value": 50,
-   "why": "Fairy rings take you all over the map for free.",
+   "value": 75,
+   "why": "They take you all over the map for free, as often as you like.",
    "hours": 0.5,
    "inOrder": false,
-   "parts": [
-    {
-     "items": [
-      772,
-      9084
-     ],
-     "rate": 0
-    }
-   ],
    "mode": "ACTIVE",
-   "where": "Cut a dramen branch under Entrana, then start Fairytale II.",
+   "where": "Start Fairytale II: talk to Martin in Draynor, wait a few minutes and talk to him again. Then ask the Fairy Godfather in Zanaris where the Fairy Queen can be, and say that you will look for her.",
    "quests": [
     "LOST_CITY",
     "FAIRYTALE_I__GROWING_PAINS"
    ],
-   "skills": {
-    "CRAFTING": 31
-   },
-   "phase": 1
+   "phase": 1,
+   "varbits": [
+    2326
+   ],
+   "wiki": "Fairy ring",
+   "map": [
+    3077,
+    3263
+   ],
+   "tip": "You do not have to finish the quest for it. Hold a dramen staff to use them, until the Lumbridge & Draynor Elite Diary.",
+   "steps": [
+    {
+     "name": "Dramen staff",
+     "items": [
+      772,
+      9084
+     ],
+     "hours": 0.2,
+     "where": "Cut a dramen branch under Entrana and use a knife on it. You leave your axe at home: the zombies down there drop one.",
+     "map": [
+      3047,
+      3236
+     ]
+    }
+   ]
   },
   {
    "id": "ring-of-dueling",
@@ -25269,11 +25365,10 @@
   },
   {
    "match": "rosewood blowpipe.*",
-   "special": "Rapid Burst (25%): two darts at once, a bit less accurate.",
+   "special": "Rapid Burst (25%): two darts at once.",
    "use": {
     "energy": 25,
-    "hits": 2,
-    "accuracy": 0.8
+    "hits": 2
    }
   },
   {

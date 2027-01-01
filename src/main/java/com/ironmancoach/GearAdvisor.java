@@ -78,6 +78,9 @@ class GearAdvisor
 		Equip.HANDS, Equip.FEET, Equip.RING, Equip.AMMO};
 	/** Base damage strength given to a blowpipe, since the darts inside cannot be read. Rune darts. */
 	private static final int DART_STRENGTH = 26;
+	/** The same for the two that take nothing better than adamant darts. */
+	private static final String SIMPLE_BLOWPIPES = "(camphor|ironwood) blowpipe.*";
+	private static final int SIMPLE_DART_STRENGTH = 17;
 
 	enum Style
 	{
@@ -1533,7 +1536,7 @@ class GearAdvisor
 			final double lower = state.varbits.contains(DEADEYE_UNLOCKED) && state.level("PRAYER") >= 62 ? 1.18 : 1 + prayer(8, 26, 44) / 100.0;
 			if (weapon.key.contains("blowpipe"))
 			{
-				strength += DART_STRENGTH;
+				strength += weapon.matches(SIMPLE_BLOWPIPES) ? SIMPLE_DART_STRENGTH : DART_STRENGTH;
 			}
 			roll = (Math.floor(level * (rigour ? 1.2 : lower)) + 8) * (empty > 0 ? 1.1 : 1) * (attack + 64);
 			max = (Math.floor(power * (rigour ? 1.23 : lower)) + 8) * (empty > 1 ? 1.125 : empty > 0 ? 1.1 : 1) * (strength + 64) / 640;
