@@ -88,6 +88,17 @@ class Readiness
 		{
 			reasons.add("Your levels are high enough.");
 		}
+		// Who has a pace of his own here already knows how to do it.
+		final CoachData.MustWear missing = own != null ? null : new GearAdvisor(state, source, option.choice).missing(option.setup);
+		if (missing != null)
+		{
+			reasons.add(0, missing.text);
+			if (kills < KNOWS_IT)
+			{
+				verdict = Verdict.NOT_YET;
+				return;
+			}
+		}
 		final boolean weak = source.guessed ? low.entrySet().stream().anyMatch(advised -> state.level(advised.getKey()) < FAR_BELOW * advised.getValue())
 			: Advisor.tooWeak(low, source.death, state);
 		if ((weak || tooSlow) && kills < KNOWS_IT)
@@ -99,7 +110,7 @@ class Readiness
 			}
 			return;
 		}
-		if (weak || tooSlow)
+		if (weak || tooSlow || missing != null)
 		{
 			reasons.add("But you have killed it " + Advisor.number(kills) + " times already.");
 		}

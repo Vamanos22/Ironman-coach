@@ -946,6 +946,7 @@ public class IronmanCoachPlugin extends Plugin
 		});
 		equip.price = itemManager.getItemPrice(id);
 		equip.twoHanded = bonuses.isTwoHanded();
+		equip.weight = stats.getWeight();
 		equip.stab = bonuses.getAstab();
 		equip.slash = bonuses.getAslash();
 		equip.crush = bonuses.getAcrush();

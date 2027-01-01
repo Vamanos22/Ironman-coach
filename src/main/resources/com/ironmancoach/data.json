@@ -134,7 +134,8 @@
       21643
      ],
      "unlessVarbit": 7928,
-     "text": "You still need boots of stone for the hot floor. Slayer masters sell them."
+     "text": "You still need boots of stone for the hot floor. Slayer masters sell them.",
+     "icon": 23037
     },
     "hp": 1100,
     "floor": 0,
@@ -457,7 +458,6 @@
     "size": 4,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Wear a slayer helmet or face mask.",
     "hp": 240,
     "floor": 0,
     "demonbane": 100,
@@ -542,7 +542,8 @@
       33449,
       4164
      ],
-     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet."
+     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet.",
+     "icon": 4164
     }
    },
    "group": "Bosses",
@@ -618,7 +619,8 @@
       21643
      ],
      "unlessVarbit": 7928,
-     "text": "You still need boots of stone for the hot floor. Slayer masters sell them."
+     "text": "You still need boots of stone for the hot floor. Slayer masters sell them.",
+     "icon": 23037
     }
    },
    "tasks": [
@@ -679,7 +681,6 @@
     "choices": {},
     "element": "air",
     "severity": 30,
-    "note": "Wear a slayer helmet or facemask.",
     "barrage": "In the Smoke Devil Dungeon. A cannon in the middle helps to lure them.",
     "mustWear": {
      "slot": 0,
@@ -746,7 +747,8 @@
       33449,
       4164
      ],
-     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet."
+     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet.",
+     "icon": 4164
     }
    },
    "tasks": [
@@ -1592,7 +1594,6 @@
     "size": 7,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "You need dragonfire protection: a super antifire, or a shield with an antifire.",
     "hp": 750,
     "floor": 0,
     "demonbane": 100,
@@ -1616,6 +1617,30 @@
      "slash": 45520,
      "magic": 34026,
      "ranged": 45014
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987
+     ],
+     "text": "You still need protection here: a super antifire, or a normal one together with an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "group": "Bosses",
@@ -1891,7 +1916,6 @@
     "size": 4,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Wear a Bandos item to stay safe from the minions.",
     "hp": 255,
     "floor": 0,
     "demonbane": 100,
@@ -1915,6 +1939,44 @@
     "attacks": {
      "crush": 53176,
      "ranged": 58876
+    },
+    "god": {
+     "name": "Bandos",
+     "items": [
+      11061,
+      11804,
+      11832,
+      11834,
+      11836,
+      12265,
+      12267,
+      12269,
+      12271,
+      12273,
+      12275,
+      12480,
+      12482,
+      12484,
+      12486,
+      12488,
+      12498,
+      12500,
+      12502,
+      12504,
+      12608,
+      19924,
+      20232,
+      20370,
+      21733,
+      23203,
+      24149,
+      24195,
+      24197,
+      26494,
+      26719,
+      26720,
+      34611
+     ]
     }
    },
    "group": "Bosses",
@@ -1987,10 +2049,84 @@
       "only": "tumeken's shadow.*"
      }
     },
-    "note": "Wear a Saradomin item to stay safe from the minions.",
     "attacks": {
      "crush": 74851,
      "magic": 81576
+    },
+    "god": {
+     "name": "Saradomin",
+     "items": [
+      542,
+      544,
+      1718,
+      2412,
+      2415,
+      2661,
+      2663,
+      2665,
+      2667,
+      3479,
+      3840,
+      4041,
+      6762,
+      8488,
+      8738,
+      10384,
+      10386,
+      10388,
+      10390,
+      10440,
+      10446,
+      10452,
+      10458,
+      10464,
+      10470,
+      11806,
+      11838,
+      12598,
+      12637,
+      12808,
+      12809,
+      13331,
+      13332,
+      19933,
+      19997,
+      20199,
+      20202,
+      20220,
+      20372,
+      20537,
+      21776,
+      21778,
+      21791,
+      22296,
+      22326,
+      22327,
+      22328,
+      22954,
+      23191,
+      23303,
+      23306,
+      24169,
+      24232,
+      24236,
+      24238,
+      24248,
+      24721,
+      24723,
+      24725,
+      24727,
+      24731,
+      24736,
+      24844,
+      25731,
+      25733,
+      25734,
+      25736,
+      25738,
+      26496,
+      29617
+     ]
     }
    },
    "kit": {
@@ -2084,10 +2220,91 @@
     },
     "element": "water",
     "severity": 30,
-    "note": "Wear a Zamorak item to stay safe from the minions.",
     "attacks": {
      "slash": 78176,
      "magic": 13376
+    },
+    "god": {
+     "name": "Zamorak",
+     "items": [
+      1033,
+      1035,
+      1724,
+      2414,
+      2417,
+      2653,
+      2655,
+      2657,
+      2659,
+      3478,
+      3842,
+      4042,
+      6764,
+      8494,
+      8744,
+      10368,
+      10370,
+      10372,
+      10374,
+      10444,
+      10450,
+      10456,
+      10460,
+      10468,
+      10474,
+      11791,
+      11808,
+      11824,
+      11889,
+      12638,
+      12902,
+      12904,
+      13333,
+      13334,
+      19936,
+      20223,
+      20374,
+      20517,
+      20520,
+      20539,
+      20595,
+      21780,
+      21782,
+      21795,
+      22296,
+      22542,
+      22545,
+      22552,
+      22555,
+      22978,
+      23194,
+      24144,
+      24170,
+      24233,
+      24244,
+      24246,
+      24250,
+      24288,
+      24291,
+      24294,
+      24417,
+      24419,
+      24420,
+      24421,
+      26498,
+      27115,
+      27117,
+      27119,
+      27657,
+      27660,
+      27662,
+      27665,
+      27676,
+      27679,
+      27785,
+      27788,
+      29613
+     ]
     }
    },
    "tasks": [
@@ -2209,7 +2426,6 @@
     "size": 3,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Wear a Zaros item.",
     "hp": 3400,
     "floor": 250,
     "demonbane": 100,
@@ -2232,6 +2448,55 @@
      "magic": 39196,
      "ranged": 76826,
      "crush": 85536
+    },
+    "god": {
+     "name": "Zaros",
+     "items": [
+      4675,
+      12193,
+      12195,
+      12197,
+      12199,
+      12201,
+      12203,
+      12460,
+      12462,
+      12464,
+      12466,
+      12468,
+      12490,
+      12492,
+      12494,
+      12496,
+      12612,
+      19921,
+      20128,
+      20131,
+      20134,
+      20137,
+      20140,
+      20235,
+      23197,
+      24153,
+      24201,
+      24203,
+      26221,
+      26223,
+      26225,
+      26227,
+      26229,
+      26233,
+      26235,
+      26374,
+      26382,
+      26384,
+      26386,
+      26490,
+      30302,
+      30303,
+      30304,
+      34617
+     ]
     }
    },
    "group": "Bosses",
@@ -2751,7 +3016,6 @@
     "choices": {},
     "element": "earth",
     "severity": 40,
-    "note": "You need a mirror shield or V shield.",
     "mustWear": {
      "slot": 5,
      "items": [
@@ -2759,7 +3023,8 @@
       24266,
       24265
      ],
-     "text": "You still need a mirror shield here. Slayer masters sell it."
+     "text": "You still need a mirror shield here. Slayer masters sell it.",
+     "icon": 4156
     },
     "attacks": {
      "slash": 12480,
@@ -24939,9 +25204,47 @@
     },
     "element": "air",
     "severity": 30,
-    "note": "Wear an Armadyl item to stay safe from the minions.",
     "attacks": {
      "ranged": 71576
+    },
+    "god": {
+     "name": "Armadyl",
+     "items": [
+      87,
+      11785,
+      11802,
+      11826,
+      11828,
+      11830,
+      12253,
+      12255,
+      12257,
+      12259,
+      12261,
+      12263,
+      12470,
+      12472,
+      12474,
+      12476,
+      12478,
+      12506,
+      12508,
+      12510,
+      12512,
+      12610,
+      19930,
+      20368,
+      22547,
+      22550,
+      23200,
+      24147,
+      24192,
+      24194,
+      26492,
+      27652,
+      27655,
+      29605
+     ]
     }
    },
    "tasks": [
@@ -25486,9 +25789,40 @@
     },
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire.",
     "attacks": {
      "stab": 15936
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -26116,7 +26450,7 @@
     },
     "element": "air",
     "severity": 50,
-    "note": "Wear 40 kg or more against the knockback, and a Tortugan shield.",
+    "note": "Your inventory does not count for the weight, although the game adds it in the equipment screen.",
     "attacks": {
      "ranged": 13356
     },
@@ -26125,8 +26459,10 @@
      "items": [
       31398
      ],
-     "text": "You still need a Tortugan shield here. Elder Blunn of the Tortugans sells it."
-    }
+     "text": "You still need a Tortugan shield here. Elder Blunn of the Tortugans sells it.",
+     "icon": 31398
+    },
+    "minWeight": 40
    },
    "tasks": [
     "gryphon"
@@ -29391,7 +29727,6 @@
     },
     "element": "air",
     "severity": 35,
-    "note": "Wear a slayer helmet or facemask.",
     "barrage": "In the Catacombs of Kourend, or the quieter Smoke Dungeon on task. Lure them together first.",
     "mustWear": {
      "slot": 0,
@@ -29458,7 +29793,8 @@
       33449,
       4164
      ],
-     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet."
+     "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet.",
+     "icon": 4164
     }
    },
    "tasks": [
@@ -29997,7 +30333,6 @@
     "choices": {},
     "element": "air",
     "severity": 50,
-    "note": "Wear a slayer helmet or nose peg.",
     "attacks": {
      "magic": 7296
     },
@@ -30066,7 +30401,8 @@
       33449,
       4168
      ],
-     "text": "You still need a nose peg here. Slayer masters sell it, and it is part of a slayer helmet."
+     "text": "You still need a nose peg here. Slayer masters sell it, and it is part of a slayer helmet.",
+     "icon": 4168
     }
    },
    "tasks": [
@@ -30132,7 +30468,6 @@
     "choices": {},
     "element": "air",
     "severity": 30,
-    "note": "Wear a slayer helmet or nose peg.",
     "attacks": {
      "magic": 13696
     },
@@ -30201,7 +30536,8 @@
       33449,
       4168
      ],
-     "text": "You still need a nose peg here. Slayer masters sell it, and it is part of a slayer helmet."
+     "text": "You still need a nose peg here. Slayer masters sell it, and it is part of a slayer helmet.",
+     "icon": 4168
     }
    },
    "tasks": [
@@ -30572,7 +30908,8 @@
       21643
      ],
      "unlessVarbit": 7928,
-     "text": "You still need boots of stone for the hot floor. Slayer masters sell them."
+     "text": "You still need boots of stone for the hot floor. Slayer masters sell them.",
+     "icon": 23037
     }
    },
    "tasks": [
@@ -30652,7 +30989,8 @@
       21643
      ],
      "unlessVarbit": 7928,
-     "text": "You still need boots of stone for the hot floor. Slayer masters sell them."
+     "text": "You still need boots of stone for the hot floor. Slayer masters sell them.",
+     "icon": 23037
     }
    },
    "tasks": [
@@ -30987,9 +31325,40 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire.",
     "attacks": {
      "slash": 13376
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31060,9 +31429,41 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, use a cannon on the baby dragons in Taverley Dungeon.",
+    "note": "For a quick task, use a cannon on the baby dragons in Taverley Dungeon.",
     "attacks": {
      "slash": 6656
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31132,9 +31533,40 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire.",
     "attacks": {
      "slash": 8896
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31211,9 +31643,41 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead.",
+    "note": "For a quick task, kill bronze dragons in Brimhaven instead.",
     "attacks": {
      "slash": 14336
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31290,10 +31754,42 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "The Ancient Cavern opens with the first Firemaking part of Barbarian Training. You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead.",
+    "note": "The Ancient Cavern opens with the first Firemaking part of Barbarian Training. For a quick task, kill bronze dragons in Brimhaven instead.",
     "attacks": {
      "stab": 17728,
      "magic": 11328
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31370,11 +31866,43 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead.",
+    "note": "For a quick task, kill bronze dragons in Brimhaven instead.",
     "attacks": {
      "slash": 18496,
      "ranged": 12480,
      "magic": 12480
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31448,11 +31976,43 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire. For a quick task, kill bronze dragons in Brimhaven instead.",
+    "note": "For a quick task, kill bronze dragons in Brimhaven instead.",
     "attacks": {
      "slash": 18752,
      "ranged": 16320,
      "magic": 13120
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31519,7 +32079,31 @@
     "choices": {},
     "element": "fire",
     "severity": 100,
-    "note": "Their icy breath needs a super antifire, or a normal antifire together with an anti-dragon shield."
+    "note": "Their icy breath needs a super antifire, or a normal antifire together with an anti-dragon shield.",
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987
+     ],
+     "text": "You still need protection here: a super antifire, or a normal one together with an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+    }
    },
    "tasks": [
     "frost dragon"
@@ -31590,7 +32174,6 @@
     "choices": {},
     "element": "fire",
     "severity": 25,
-    "note": "You need an elemental, mind, dragonfire or ancient wyvern shield.",
     "mustWear": {
      "slot": 5,
      "items": [
@@ -31603,7 +32186,8 @@
       2890,
       9731
      ],
-     "text": "You still need a shield against their icy breath. The elemental shield of Elemental Workshop I is the easiest."
+     "text": "You still need a shield against their icy breath. The elemental shield of Elemental Workshop I is the easiest.",
+     "icon": 2890
     },
     "attacks": {
      "ranged": 8256,
@@ -31672,7 +32256,6 @@
     "choices": {},
     "element": "air",
     "severity": 25,
-    "note": "You need an elemental, mind, dragonfire or ancient wyvern shield.",
     "mustWear": {
      "slot": 5,
      "items": [
@@ -31685,7 +32268,8 @@
       2890,
       9731
      ],
-     "text": "You still need a shield against their icy breath. The elemental shield of Elemental Workshop I is the easiest."
+     "text": "You still need a shield against their icy breath. The elemental shield of Elemental Workshop I is the easiest.",
+     "icon": 2890
     }
    },
    "tasks": [
@@ -32061,13 +32645,14 @@
     },
     "element": "fire",
     "severity": 30,
-    "note": "Wear a witchwood icon and bring a light.",
+    "note": "Bring a light: it is dark there.",
     "mustWear": {
      "slot": 2,
      "items": [
       8923
      ],
-     "text": "You still need a witchwood icon here. Slayer masters sell it."
+     "text": "You still need a witchwood icon here. Slayer masters sell it.",
+     "icon": 8923
     }
    },
    "tasks": [
@@ -32262,10 +32847,11 @@
     },
     "element": "air",
     "severity": 50,
-    "note": "Wear 30 kg or more, or their special attack hurts. Quickest with a cannon and Venator bow. Bring a Tortugan shield for the superior.",
+    "note": "Quickest with a cannon and Venator bow. Bring a Tortugan shield for the superior.",
     "attacks": {
      "crush": 4736
-    }
+    },
+    "minWeight": 30
    },
    "tasks": [
     "=gryphons"
@@ -32391,9 +32977,47 @@
     },
     "element": "air",
     "severity": 45,
-    "note": "Wear an Armadyl item in the God Wars Dungeon.",
     "attacks": {
      "ranged": 5120
+    },
+    "god": {
+     "name": "Armadyl",
+     "items": [
+      87,
+      11785,
+      11802,
+      11826,
+      11828,
+      11830,
+      12253,
+      12255,
+      12257,
+      12259,
+      12261,
+      12263,
+      12470,
+      12472,
+      12474,
+      12476,
+      12478,
+      12506,
+      12508,
+      12510,
+      12512,
+      12610,
+      19930,
+      20368,
+      22547,
+      22550,
+      23200,
+      24147,
+      24192,
+      24194,
+      26492,
+      27652,
+      27655,
+      29605
+     ]
     }
    },
    "tasks": [
@@ -34325,7 +34949,6 @@
     "choices": {},
     "element": "air",
     "severity": 30,
-    "note": "Wear earmuffs or a slayer helmet.",
     "mustWear": {
      "slot": 0,
      "items": [
@@ -34391,7 +35014,8 @@
       33449,
       4166
      ],
-     "text": "You still need earmuffs here. Slayer masters sell them, and they are part of a slayer helmet."
+     "text": "You still need earmuffs here. Slayer masters sell them, and they are part of a slayer helmet.",
+     "icon": 4166
     }
    },
    "tasks": [
@@ -34463,9 +35087,9 @@
       24266,
       24265
      ],
-     "text": "You still need a mirror shield here. Slayer masters sell it."
-    },
-    "note": "You need a mirror shield or V shield."
+     "text": "You still need a mirror shield here. Slayer masters sell it.",
+     "icon": 4156
+    }
    },
    "tasks": [
     "basilisk"
@@ -34589,9 +35213,40 @@
     "choices": {},
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire.",
     "attacks": {
      "slash": 8896
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -34661,9 +35316,40 @@
     "choices": {},
     "element": "earth",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire.",
     "attacks": {
      "slash": 11136
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -34858,7 +35544,6 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "You need a mirror shield.",
     "attacks": {
      "stab": 1984
     },
@@ -34869,7 +35554,8 @@
       24266,
       24265
      ],
-     "text": "You still need a mirror shield here. Slayer masters sell it."
+     "text": "You still need a mirror shield here. Slayer masters sell it.",
+     "icon": 4156
     }
    },
    "tasks": [
@@ -35101,9 +35787,40 @@
     "choices": {},
     "element": "water",
     "severity": 50,
-    "note": "You need dragonfire protection: a shield, or an antifire.",
     "attacks": {
      "slash": 4928
+    },
+    "mustWear": {
+     "slot": 5,
+     "items": [
+      1540,
+      11283,
+      11284,
+      22002,
+      22003,
+      21633,
+      21634
+     ],
+     "icon": 1540,
+     "unlessItems": [
+      22209,
+      22212,
+      22215,
+      22218,
+      21978,
+      21981,
+      21984,
+      21987,
+      11951,
+      11953,
+      11955,
+      11957,
+      2452,
+      2454,
+      2456,
+      2458
+     ],
+     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -42435,6 +43152,1541 @@
    "quests": [
     "A_KINGDOM_DIVIDED"
    ]
+  },
+  {
+   "id": "x-steel-full-helm",
+   "name": "Steel full helm",
+   "icon": 1157,
+   "parts": [
+    {
+     "items": [
+      1157
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the helmet shop in Barbarian Village",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 550
+  },
+  {
+   "id": "x-steel-platebody",
+   "name": "Steel platebody",
+   "icon": 1119,
+   "parts": [
+    {
+     "items": [
+      1119
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Horvik's shop in Varrock",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 2000
+  },
+  {
+   "id": "x-steel-platelegs",
+   "name": "Steel platelegs",
+   "icon": 1069,
+   "parts": [
+    {
+     "items": [
+      1069
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Louie's shop in Al Kharid",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 1000
+  },
+  {
+   "id": "x-mithril-platebody",
+   "name": "Mithril platebody",
+   "icon": 1121,
+   "parts": [
+    {
+     "items": [
+      1121
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Horvik's shop in Varrock",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 5200
+  },
+  {
+   "id": "x-mithril-platelegs",
+   "name": "Mithril platelegs",
+   "icon": 1071,
+   "parts": [
+    {
+     "items": [
+      1071
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Louie's shop in Al Kharid",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 2600
+  },
+  {
+   "id": "x-studded-body",
+   "name": "Studded body",
+   "icon": 1133,
+   "parts": [
+    {
+     "items": [
+      1133
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Horvik's shop in Varrock",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 850
+  },
+  {
+   "id": "x-studded-chaps",
+   "name": "Studded chaps",
+   "icon": 1097,
+   "parts": [
+    {
+     "items": [
+      1097
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Horvik's shop in Varrock",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 750
+  },
+  {
+   "id": "x-berserker-helm",
+   "name": "Berserker helm",
+   "icon": 3751,
+   "parts": [
+    {
+     "items": [
+      3751
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Skulgrimen's shop in Rellekka",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 78000,
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
+  },
+  {
+   "id": "x-warrior-helm",
+   "name": "Warrior helm",
+   "icon": 3753,
+   "parts": [
+    {
+     "items": [
+      3753
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Skulgrimen's shop in Rellekka",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 78000,
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
+  },
+  {
+   "id": "x-archer-helm",
+   "name": "Archer helm",
+   "icon": 3749,
+   "parts": [
+    {
+     "items": [
+      3749
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Skulgrimen's shop in Rellekka",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 78000,
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
+  },
+  {
+   "id": "x-farseer-helm",
+   "name": "Farseer helm",
+   "icon": 3755,
+   "parts": [
+    {
+     "items": [
+      3755
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Skulgrimen's shop in Rellekka",
+   "hours": 0.25,
+   "value": 10,
+   "coins": 78000,
+   "quests": [
+    "THE_FREMENNIK_TRIALS"
+   ]
+  },
+  {
+   "id": "x-leather-vambraces",
+   "name": "Leather vambraces",
+   "icon": 1063,
+   "parts": [
+    {
+     "items": [
+      1063
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "leather from cows, that you sew yourself",
+   "hours": 0.1,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 11
+   }
+  },
+  {
+   "id": "x-leather-chaps",
+   "name": "Leather chaps",
+   "icon": 1095,
+   "parts": [
+    {
+     "items": [
+      1095
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "leather from cows, that you sew yourself",
+   "hours": 0.1,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 18
+   }
+  },
+  {
+   "id": "x-hardleather-body",
+   "name": "Hardleather body",
+   "icon": 1131,
+   "parts": [
+    {
+     "items": [
+      1131
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "hard leather from cows, that you sew yourself",
+   "hours": 0.1,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 28
+   }
+  },
+  {
+   "id": "x-blue-d-hide-body",
+   "name": "Blue d'hide body",
+   "icon": 2499,
+   "parts": [
+    {
+     "items": [
+      2499
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "3 blue dragon leather, that you sew yourself. Kill blue dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 71
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-blue-d-hide-chaps",
+   "name": "Blue d'hide chaps",
+   "icon": 2493,
+   "parts": [
+    {
+     "items": [
+      2493
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "2 blue dragon leather, that you sew yourself. Kill blue dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 68
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-blue-d-hide-vambraces",
+   "name": "Blue d'hide vambraces",
+   "icon": 2487,
+   "parts": [
+    {
+     "items": [
+      2487
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "1 blue dragon leather, that you sew yourself. Kill blue dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 66
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-red-d-hide-body",
+   "name": "Red d'hide body",
+   "icon": 2501,
+   "parts": [
+    {
+     "items": [
+      2501
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "3 red dragon leather, that you sew yourself. Kill red dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 77
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-red-d-hide-chaps",
+   "name": "Red d'hide chaps",
+   "icon": 2495,
+   "parts": [
+    {
+     "items": [
+      2495
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "2 red dragon leather, that you sew yourself. Kill red dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 75
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-red-d-hide-vambraces",
+   "name": "Red d'hide vambraces",
+   "icon": 2489,
+   "parts": [
+    {
+     "items": [
+      2489
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "1 red dragon leather, that you sew yourself. Kill red dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 73
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-black-d-hide-body",
+   "name": "Black d'hide body",
+   "icon": 2503,
+   "parts": [
+    {
+     "items": [
+      2503
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "3 black dragon leather, that you sew yourself. Kill black dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 84
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-black-d-hide-chaps",
+   "name": "Black d'hide chaps",
+   "icon": 2497,
+   "parts": [
+    {
+     "items": [
+      2497
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "2 black dragon leather, that you sew yourself. Kill black dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 82
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-black-d-hide-vambraces",
+   "name": "Black d'hide vambraces",
+   "icon": 2491,
+   "parts": [
+    {
+     "items": [
+      2491
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "1 black dragon leather, that you sew yourself. Kill black dragons and let a tanner tan the hides",
+   "hours": 0.4,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 79
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-green-d-hide-shield",
+   "name": "Green d'hide shield",
+   "icon": 22275,
+   "parts": [
+    {
+     "items": [
+      22275
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a maple shield with 2 green dragon leather and 15 steel nails, that you make yourself",
+   "hours": 0.7,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 62,
+    "FLETCHING": 57
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-blue-d-hide-shield",
+   "name": "Blue d'hide shield",
+   "icon": 22278,
+   "parts": [
+    {
+     "items": [
+      22278
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a yew shield with 2 blue dragon leather and 15 mithril nails, that you make yourself",
+   "hours": 0.7,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 69,
+    "FLETCHING": 72
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-red-d-hide-shield",
+   "name": "Red d'hide shield",
+   "icon": 22281,
+   "parts": [
+    {
+     "items": [
+      22281
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a magic shield with 2 red dragon leather and 15 adamantite nails, that you make yourself",
+   "hours": 0.7,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 76,
+    "FLETCHING": 87
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-black-d-hide-shield",
+   "name": "Black d'hide shield",
+   "icon": 22284,
+   "parts": [
+    {
+     "items": [
+      22284
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a redwood shield with 2 black dragon leather and 15 rune nails, that you make yourself",
+   "hours": 0.7,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 83,
+    "FLETCHING": 92
+   },
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-mixed-hide-top",
+   "name": "Mixed hide top",
+   "icon": 29280,
+   "parts": [
+    {
+     "items": [
+      29280
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Pellem in the Hunter Guild, with 2 sunlight antelope furs",
+   "hours": 0.5,
+   "value": 10,
+   "coins": 20000,
+   "skills": {
+    "HUNTER": 72
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ]
+  },
+  {
+   "id": "x-mixed-hide-legs",
+   "name": "Mixed hide legs",
+   "icon": 29283,
+   "parts": [
+    {
+     "items": [
+      29283
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Pellem in the Hunter Guild, with 3 fox furs from pyre foxes",
+   "hours": 0.5,
+   "value": 10,
+   "coins": 20000,
+   "skills": {
+    "HUNTER": 57
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ]
+  },
+  {
+   "id": "x-mixed-hide-boots",
+   "name": "Mixed hide boots",
+   "icon": 29286,
+   "parts": [
+    {
+     "items": [
+      29286
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Pellem in the Hunter Guild, with a sunlight antelope fur",
+   "hours": 0.5,
+   "value": 10,
+   "coins": 17500,
+   "skills": {
+    "HUNTER": 72
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ]
+  },
+  {
+   "id": "x-mixed-hide-cape",
+   "name": "Mixed hide cape",
+   "icon": 29289,
+   "parts": [
+    {
+     "items": [
+      29289
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Pellem in the Hunter Guild, with a jaguar fur",
+   "hours": 0.5,
+   "value": 10,
+   "coins": 20000,
+   "skills": {
+    "HUNTER": 46
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ]
+  },
+  {
+   "id": "x-hueycoatl-hide-body",
+   "name": "Hueycoatl hide body",
+   "icon": 30076,
+   "parts": [
+    {
+     "items": [
+      30076
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "3 hides from the Hueycoatl, that you sew yourself",
+   "hours": 4.8,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 78
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "RANGED": 70,
+    "PRAYER": 70
+   }
+  },
+  {
+   "id": "x-hueycoatl-hide-chaps",
+   "name": "Hueycoatl hide chaps",
+   "icon": 30079,
+   "parts": [
+    {
+     "items": [
+      30079
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "2 hides from the Hueycoatl, that you sew yourself",
+   "hours": 4.8,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 78
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "RANGED": 70,
+    "PRAYER": 70
+   }
+  },
+  {
+   "id": "x-hueycoatl-hide-coif",
+   "name": "Hueycoatl hide coif",
+   "icon": 30073,
+   "parts": [
+    {
+     "items": [
+      30073
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "2 hides from the Hueycoatl, that you sew yourself",
+   "hours": 4.8,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 78
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "RANGED": 70,
+    "PRAYER": 70
+   }
+  },
+  {
+   "id": "x-hueycoatl-hide-vambraces",
+   "name": "Hueycoatl hide vambraces",
+   "icon": 30082,
+   "parts": [
+    {
+     "items": [
+      30082
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "1 hides from the Hueycoatl, that you sew yourself",
+   "hours": 4.8,
+   "value": 10,
+   "skills": {
+    "CRAFTING": 78
+   },
+   "quests": [
+    "CHILDREN_OF_THE_SUN"
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "RANGED": 70,
+    "PRAYER": 70
+   }
+  },
+  {
+   "id": "x-infinity-hat",
+   "name": "Infinity hat",
+   "icon": 6918,
+   "parts": [
+    {
+     "items": [
+      6918
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Mage Training Arena, for 350 Telekinetic, 350 Graveyard, 3,000 Enchantment and 400 Alchemist points",
+   "hours": 4.6,
+   "value": 10
+  },
+  {
+   "id": "x-infinity-top",
+   "name": "Infinity top",
+   "icon": 6916,
+   "parts": [
+    {
+     "items": [
+      6916
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Mage Training Arena, for 400 Telekinetic, 400 Graveyard, 4,000 Enchantment and 450 Alchemist points",
+   "hours": 5.4,
+   "value": 10
+  },
+  {
+   "id": "x-infinity-bottoms",
+   "name": "Infinity bottoms",
+   "icon": 6924,
+   "parts": [
+    {
+     "items": [
+      6924
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Mage Training Arena, for 450 Telekinetic, 450 Graveyard, 5,000 Enchantment and 500 Alchemist points",
+   "hours": 6.2,
+   "value": 10
+  },
+  {
+   "id": "x-infinity-gloves",
+   "name": "Infinity gloves",
+   "icon": 6922,
+   "parts": [
+    {
+     "items": [
+      6922
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Mage Training Arena, for 175 Telekinetic, 175 Graveyard, 1,500 Enchantment and 225 Alchemist points",
+   "hours": 2.4,
+   "value": 10
+  },
+  {
+   "id": "x-swampbark-helm",
+   "name": "Swampbark helm",
+   "icon": 25398,
+   "parts": [
+    {
+     "items": [
+      25398
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a splitbark helm and 250 nature runes at the Nature Altar, after you read the runescroll of swampbark from the shade chests in Mort'ton",
+   "hours": 10.5,
+   "value": 10,
+   "skills": {
+    "RUNECRAFT": 46,
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-swampbark-body",
+   "name": "Swampbark body",
+   "icon": 25389,
+   "parts": [
+    {
+     "items": [
+      25389
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a splitbark body and 500 nature runes at the Nature Altar, after you read the runescroll of swampbark from the shade chests in Mort'ton",
+   "hours": 11.6,
+   "value": 10,
+   "skills": {
+    "RUNECRAFT": 48,
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-swampbark-legs",
+   "name": "Swampbark legs",
+   "icon": 25401,
+   "parts": [
+    {
+     "items": [
+      25401
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "splitbark legs and 500 nature runes at the Nature Altar, after you read the runescroll of swampbark from the shade chests in Mort'ton",
+   "hours": 11.0,
+   "value": 10,
+   "skills": {
+    "RUNECRAFT": 48,
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-bloodbark-helm",
+   "name": "Bloodbark helm",
+   "icon": 25413,
+   "parts": [
+    {
+     "items": [
+      25413
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a splitbark helm and 250 blood runes at a Blood Altar, after you read the runescroll of bloodbark from the shade chests in Mort'ton",
+   "hours": 10.5,
+   "value": 10,
+   "skills": {
+    "RUNECRAFT": 79,
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-bloodbark-body",
+   "name": "Bloodbark body",
+   "icon": 25404,
+   "parts": [
+    {
+     "items": [
+      25404
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a splitbark body and 500 blood runes at a Blood Altar, after you read the runescroll of bloodbark from the shade chests in Mort'ton",
+   "hours": 11.6,
+   "value": 10,
+   "skills": {
+    "RUNECRAFT": 81,
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-bloodbark-legs",
+   "name": "Bloodbark legs",
+   "icon": 25416,
+   "parts": [
+    {
+     "items": [
+      25416
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "splitbark legs and 500 blood runes at a Blood Altar, after you read the runescroll of bloodbark from the shade chests in Mort'ton",
+   "hours": 11.0,
+   "value": 10,
+   "skills": {
+    "RUNECRAFT": 81,
+    "WOODCUTTING": 45
+   },
+   "quests": [
+    "SHADES_OF_MORTTON"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-saradomin-cape",
+   "name": "Saradomin cape",
+   "icon": 2412,
+   "parts": [
+    {
+     "items": [
+      2412
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the miniquest Mage Arena I, in the Wilderness. Those of Zamorak and Guthix are just as good",
+   "hours": 0.75,
+   "value": 10,
+   "quests": [
+    "MAGE_ARENA_I"
+   ],
+   "death": "WILD"
+  },
+  {
+   "id": "x-unholy-book",
+   "name": "Unholy book",
+   "icon": 3842,
+   "parts": [
+    {
+     "items": [
+      3842
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Jossik in the lighthouse, with four torn pages from Treasure Trails",
+   "hours": 25,
+   "value": 10,
+   "quests": [
+    "HORROR_FROM_THE_DEEP"
+   ]
+  },
+  {
+   "id": "x-holy-book",
+   "name": "Holy book",
+   "icon": 3840,
+   "parts": [
+    {
+     "items": [
+      3840
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Jossik in the lighthouse, with four torn pages from Treasure Trails",
+   "hours": 25,
+   "value": 10,
+   "quests": [
+    "HORROR_FROM_THE_DEEP"
+   ]
+  },
+  {
+   "id": "x-book-of-law",
+   "name": "Book of Law",
+   "icon": 12610,
+   "parts": [
+    {
+     "items": [
+      12610
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Jossik in the lighthouse, with four torn pages from Treasure Trails",
+   "hours": 25,
+   "value": 10,
+   "quests": [
+    "HORROR_FROM_THE_DEEP"
+   ]
+  },
+  {
+   "id": "x-book-of-darkness",
+   "name": "Book of Darkness",
+   "icon": 12612,
+   "parts": [
+    {
+     "items": [
+      12612
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Jossik in the lighthouse, with four torn pages from Treasure Trails",
+   "hours": 25,
+   "value": 10,
+   "quests": [
+    "HORROR_FROM_THE_DEEP"
+   ]
+  },
+  {
+   "id": "x-odium-ward",
+   "name": "Odium ward",
+   "icon": 11926,
+   "parts": [
+    {
+     "items": [
+      11926
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a shard each from the Chaos Fanatic, the Crazy archaeologist and Scorpia, that you put together at the Volcanic Forge in the Wilderness",
+   "hours": 27.3,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 50,
+    "HITPOINTS": 60,
+    "RANGED": 70,
+    "PRAYER": 43,
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "MAGIC": 70
+   },
+   "death": "WILD"
+  },
+  {
+   "id": "x-malediction-ward",
+   "name": "Malediction ward",
+   "icon": 11924,
+   "parts": [
+    {
+     "items": [
+      11924
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a shard each from the Chaos Fanatic, the Crazy archaeologist and Scorpia, that you put together at the Volcanic Forge in the Wilderness",
+   "hours": 27.3,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 50,
+    "HITPOINTS": 60,
+    "RANGED": 70,
+    "PRAYER": 43,
+    "ATTACK": 60,
+    "STRENGTH": 60,
+    "MAGIC": 70
+   },
+   "death": "WILD"
+  },
+  {
+   "id": "x-twisted-buckler",
+   "name": "Twisted buckler",
+   "icon": 21000,
+   "parts": [
+    {
+     "items": [
+      21000
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Chambers of Xeric",
+   "hours": 217.0,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "DEFENCE": 75,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "MAGIC": 85,
+    "PRAYER": 70
+   }
+  },
+  {
+   "id": "x-dragonfire-shield",
+   "name": "Dragonfire shield",
+   "icon": 11283,
+   "parts": [
+    {
+     "items": [
+      11283
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a draconic visage from the King Black Dragon or Vorkath, that you put on an anti-dragon shield at an anvil",
+   "hours": 167.0,
+   "value": 10,
+   "skills": {
+    "SMITHING": 90
+   },
+   "adviceSkills": {
+    "ATTACK": 80,
+    "STRENGTH": 80,
+    "HITPOINTS": 70,
+    "RANGED": 80,
+    "PRAYER": 70
+   }
+  },
+  {
+   "id": "x-dragonfire-ward",
+   "name": "Dragonfire ward",
+   "icon": 22002,
+   "parts": [
+    {
+     "items": [
+      22002
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "a skeletal visage from Vorkath, that you put on an anti-dragon shield at an anvil",
+   "hours": 167.0,
+   "value": 10,
+   "skills": {
+    "SMITHING": 90
+   },
+   "quests": [
+    "DRAGON_SLAYER_II"
+   ],
+   "adviceSkills": {
+    "DEFENCE": 75,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "PRAYER": 70
+   }
+  },
+  {
+   "id": "x-obsidian-helmet",
+   "name": "Obsidian helmet",
+   "icon": 21298,
+   "parts": [
+    {
+     "items": [
+      21298
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the equipment store in the inner part of Mor Ul Rek, for 84,480 Tokkul, or 73,216 with Karamja gloves on. You need a fire cape to get in",
+   "hours": 2.0,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 70,
+    "HITPOINTS": 75,
+    "RANGED": 75,
+    "PRAYER": 43
+   }
+  },
+  {
+   "id": "x-obsidian-platebody",
+   "name": "Obsidian platebody",
+   "icon": 21301,
+   "parts": [
+    {
+     "items": [
+      21301
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the equipment store in the inner part of Mor Ul Rek, for 126,000 Tokkul, or 109,200 with Karamja gloves on. You need a fire cape to get in",
+   "hours": 2.9,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 70,
+    "HITPOINTS": 75,
+    "RANGED": 75,
+    "PRAYER": 43
+   }
+  },
+  {
+   "id": "x-obsidian-platelegs",
+   "name": "Obsidian platelegs",
+   "icon": 21304,
+   "parts": [
+    {
+     "items": [
+      21304
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the equipment store in the inner part of Mor Ul Rek, for 100,500 Tokkul, or 87,100 with Karamja gloves on. You need a fire cape to get in",
+   "hours": 2.3,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 70,
+    "HITPOINTS": 75,
+    "RANGED": 75,
+    "PRAYER": 43
+   }
+  },
+  {
+   "id": "x-toktz-ket-xil",
+   "name": "Toktz-ket-xil",
+   "icon": 6524,
+   "parts": [
+    {
+     "items": [
+      6524
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the equipment store in the inner part of Mor Ul Rek, for 67,500 Tokkul, or 58,500 with Karamja gloves on. You need a fire cape to get in",
+   "hours": 1.6,
+   "value": 10,
+   "adviceSkills": {
+    "DEFENCE": 70,
+    "HITPOINTS": 75,
+    "RANGED": 75,
+    "PRAYER": 43
+   }
+  },
+  {
+   "id": "x-granite-body",
+   "name": "Granite body",
+   "icon": 10564,
+   "parts": [
+    {
+     "items": [
+      10564
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Commander Connad at Barbarian Assault, after you have killed the Penance Queen",
+   "hours": 2,
+   "value": 10,
+   "coins": 95000
+  },
+  {
+   "id": "x-dragon-platelegs",
+   "name": "Dragon platelegs",
+   "icon": 4087,
+   "parts": [
+    {
+     "items": [
+      4087
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Phantom Muspah, 1 in 28",
+   "hours": 1.1,
+   "value": 10,
+   "quests": [
+    "SECRETS_OF_THE_NORTH"
+   ],
+   "adviceSkills": {
+    "DEFENCE": 75,
+    "HITPOINTS": 85,
+    "RANGED": 85,
+    "MAGIC": 80,
+    "PRAYER": 74
+   }
+  },
+  {
+   "id": "x-rune-sq-shield",
+   "name": "Rune sq shield",
+   "icon": 1185,
+   "parts": [
+    {
+     "items": [
+      1185
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Scurrius, 1 in 17",
+   "hours": 0.4,
+   "value": 10,
+   "adviceSkills": {
+    "ATTACK": 50,
+    "STRENGTH": 50,
+    "DEFENCE": 50,
+    "PRAYER": 43
+   }
+  },
+  {
+   "id": "x-rune-kiteshield",
+   "name": "Rune kiteshield",
+   "icon": 1201,
+   "parts": [
+    {
+     "items": [
+      1201
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "ice troll grunts and females north of Neitiznot, 1 in 64",
+   "hours": 0.8,
+   "value": 10,
+   "quests": [
+    "THE_FREMENNIK_ISLES"
+   ],
+   "adviceSkills": {
+    "HITPOINTS": 60,
+    "DEFENCE": 50
+   }
+  },
+  {
+   "id": "x-justiciar-faceguard",
+   "name": "Justiciar faceguard",
+   "icon": 22326,
+   "parts": [
+    {
+     "items": [
+      22326
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Theatre of Blood",
+   "hours": 173.0,
+   "value": 10,
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ],
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 80,
+    "HITPOINTS": 95,
+    "RANGED": 90,
+    "MAGIC": 94,
+    "PRAYER": 77,
+    "AGILITY": 70
+   }
+  },
+  {
+   "id": "x-justiciar-chestguard",
+   "name": "Justiciar chestguard",
+   "icon": 22327,
+   "parts": [
+    {
+     "items": [
+      22327
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Theatre of Blood",
+   "hours": 173.0,
+   "value": 10,
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ],
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 80,
+    "HITPOINTS": 95,
+    "RANGED": 90,
+    "MAGIC": 94,
+    "PRAYER": 77,
+    "AGILITY": 70
+   }
+  },
+  {
+   "id": "x-justiciar-legguards",
+   "name": "Justiciar legguards",
+   "icon": 22328,
+   "parts": [
+    {
+     "items": [
+      22328
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "the Theatre of Blood",
+   "hours": 173.0,
+   "value": 10,
+   "quests": [
+    "PRIEST_IN_PERIL"
+   ],
+   "adviceSkills": {
+    "ATTACK": 90,
+    "STRENGTH": 90,
+    "DEFENCE": 80,
+    "HITPOINTS": 95,
+    "RANGED": 90,
+    "MAGIC": 94,
+    "PRAYER": 77,
+    "AGILITY": 70
+   }
+  },
+  {
+   "id": "x-torag-s-platebody",
+   "name": "Torag's platebody",
+   "icon": 4749,
+   "parts": [
+    {
+     "items": [
+      4749
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Barrows. Those of Dharok and Guthan are just as good",
+   "hours": 9.7,
+   "value": 10,
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
+  },
+  {
+   "id": "x-torag-s-helm",
+   "name": "Torag's helm",
+   "icon": 4745,
+   "parts": [
+    {
+     "items": [
+      4745
+     ],
+     "rate": 0
+    }
+   ],
+   "where": "Barrows. Those of Dharok, Guthan and Verac are about as good",
+   "hours": 7.3,
+   "value": 10,
+   "quests": [
+    "HIS_FAITHFUL_SERVANTS"
+   ],
+   "adviceSkills": {
+    "ATTACK": 70,
+    "STRENGTH": 70,
+    "DEFENCE": 70,
+    "MAGIC": 50,
+    "PRAYER": 43
+   }
   }
  ],
  "consumables": {

@@ -76,6 +76,8 @@ class CoachPanel extends PluginPanel
 	/** Upgrades that add less than this are left out, in percent. In a run they only count for a part of the fights. */
 	private static final double SMALL = 2.5;
 	private static final double SMALL_IN_A_RUN = 1;
+	/** Skills whose goals are about fighting. */
+	private static final Set<String> COMBAT = Set.of("ATTACK", "STRENGTH", "DEFENCE", "RANGED", "MAGIC", "PRAYER", "HITPOINTS", "SLAYER");
 	/** Text widths in html pixels, which Swing draws about 1.3 times as wide. */
 	private static final int FULL_TEXT = 155;
 	private static final int WIDE_TEXT = 112;
@@ -1423,7 +1425,7 @@ class CoachPanel extends PluginPanel
 		if (!GearAdvisor.worn(outfit.setup).isEmpty())
 		{
 			content.add(Look.section(OWNED, "click on an item"));
-			card.add(wearing(outfit.setup, Collections.emptyList(), null, item -> new ArrayList<>()));
+			card.add(wearing(outfit.setup, null, Collections.emptyList(), null, item -> new ArrayList<>()));
 		}
 		else
 		{
@@ -1526,8 +1528,9 @@ class CoachPanel extends PluginPanel
 			side.add(gain);
 		}
 		addOwned(false);
+		final CoachData.MustWear missing = gear.missing(setup);
 		final JPanel card = Look.card();
-		card.add(wearing(setup, others, side, item ->
+		card.add(wearing(setup, missing, others, side, item ->
 		{
 			final List<JLabel> lines = new ArrayList<>();
 			if (others.contains(item))
@@ -1559,11 +1562,12 @@ class CoachPanel extends PluginPanel
 			tips.add(tip("Check that you have the runes for " + setup.spell + "."
 				+ (shown.choice == GearAdvisor.Choice.BARRAGE ? " Counted for " + gear.barrageTargets() + " targets at once." : ""), WARN));
 		}
-		final CoachData.MustWear must = source.target.mustWear;
-		if (must != null && must.text != null && !state.owns(must.items) && !state.varbits.contains(must.unlessVarbit))
+		if (missing != null && missing.text != null)
 		{
-			tips.add(tip(must.text, WARN));
+			tips.add(0, tip(missing.text, BAD));
 		}
+		addWeight(source.target, setup, tips);
+		addGod(source.target.god, setup, gear, tips);
 		final boolean helmet = GearAdvisor.isTaskHelmet(setup.worn[Equip.HEAD]);
 		if ((source.assumeTask || "Slayer".equals(source.group)) && !source.isFor(state.slayerTask) && helmet)
 		{
@@ -1681,8 +1685,34 @@ class CoachPanel extends PluginPanel
 		return slot;
 	}
 
-	/** What to wear, laid out like in the game, with something next to it. A click on an item tells more about it. */
-	private JPanel wearing(GearAdvisor.Setup setup, List<Equip> others, JPanel side, Function<Equip, List<JLabel>> about)
+	/** Tells whether everything worn is heavy enough, at monsters where that matters. */
+	private void addWeight(CoachData.Target target, GearAdvisor.Setup setup, List<JLabel> tips)
+	{
+		if (target.minWeight > 0)
+		{
+			final int weight = (int) GearAdvisor.weight(setup);
+			final boolean enough = GearAdvisor.weight(setup) >= target.minWeight;
+			tips.add(tip(enough ? "This gear weighs " + weight + " kg together. It has to be " + target.minWeight + " kg or more here, so that counts before damage."
+				: "This gear weighs only " + weight + " kg together, and you own nothing heavier. You need " + target.minWeight + " kg here.", enough ? GOOD : BAD));
+		}
+	}
+
+	private void addGod(CoachData.God god, GearAdvisor.Setup setup, GearAdvisor gear, List<JLabel> tips)
+	{
+		if (god == null)
+		{
+			return;
+		}
+		final Equip worn = GearAdvisor.worn(setup).stream().filter(item -> god.items.contains(item.id)).findFirst().orElse(null);
+		final Equip own = worn != null ? worn : gear.wearable(state.gear).stream().filter(item -> god.items.contains(item.id)).findFirst().orElse(null);
+		final String followers = "the followers of " + god.name + " in the dungeon leave you alone.";
+		tips.add(worn != null ? tip("With your " + worn.name + " on, " + followers, GOOD)
+			: own != null ? tip("Take your " + own.name + " along for the way there: with it on, " + followers, Look.PLAIN)
+			: tip("You own nothing of " + god.name + " to wear. With one item of " + god.name + " on, " + followers, WARN));
+	}
+
+	/** What to wear, laid out like in the game, with something next to it. A click on an item tells more about it. An item that is still missing has a red border. */
+	private JPanel wearing(GearAdvisor.Setup setup, CoachData.MustWear missing, List<Equip> others, JPanel side, Function<Equip, List<JLabel>> about)
 	{
 		final List<Equip> all = new ArrayList<>(GearAdvisor.worn(setup));
 		all.addAll(others);
@@ -1695,7 +1725,14 @@ class CoachPanel extends PluginPanel
 		for (int number : WORN)
 		{
 			final Equip item = number < 0 ? null : setup.worn[number];
-			grid.add(number < 0 ? new JLabel() : slot(item, item == open, item != null && !lines.get(item).isEmpty()));
+			final JLabel slot = number < 0 ? new JLabel() : slot(item, item == open, item != null && !lines.get(item).isEmpty());
+			if (missing != null && missing.slot == number)
+			{
+				itemManager.getImage(missing.icon).addTo(slot);
+				slot.setBorder(BorderFactory.createLineBorder(BAD));
+				slot.setToolTipText("You need this here, and you do not have it yet");
+			}
+			grid.add(slot);
 		}
 		final JPanel both = new JPanel(new BorderLayout(9, 0));
 		both.setOpaque(false);
@@ -1912,7 +1949,7 @@ class CoachPanel extends PluginPanel
 		side.add(strong(String.format(Locale.ENGLISH, "%.0f%%", run.quality() * 100)));
 		side.add(text("of the damage all your gear could do with unlimited space.", SOFT, SIDE_TEXT));
 		final JPanel card = Look.card();
-		card.add(wearing(run.start, Collections.emptyList(), side, item -> new ArrayList<>()));
+		card.add(wearing(run.start, null, Collections.emptyList(), side, item -> new ArrayList<>()));
 		card.add(placeButtons(source, run.start, plan));
 		content.add(card);
 
@@ -2315,6 +2352,9 @@ class CoachPanel extends PluginPanel
 		final Map<String, Equip> candidates = new HashMap<>(state.extraGear);
 		candidates.values().removeIf(item -> state.goalGear.values().stream().anyMatch(goal -> goal.id == item.id));
 		candidates.putAll(state.goalGear);
+		// A prospector jacket or another skilling outfit is no armour to fight in.
+		data.goals.stream().filter(goal -> goal.training != null && !COMBAT.contains(goal.training) && candidates.containsKey(goal.id) && candidates.get(goal.id).slot != Equip.WEAPON)
+			.forEach(goal -> candidates.remove(goal.id));
 		return candidates;
 	}
 

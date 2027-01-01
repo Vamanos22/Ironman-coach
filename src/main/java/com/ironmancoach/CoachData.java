@@ -418,6 +418,10 @@ class CoachData
 		int rigourVarbit;
 		int auguryVarbit;
 		MustWear mustWear;
+		/** What everything worn has to weigh at least, in kilograms, or 0. */
+		int minWeight;
+		/** The god whose followers live here, or null. */
+		God god;
 		String note;
 
 		boolean is(String trait)
@@ -467,10 +471,21 @@ class CoachData
 	{
 		int slot;
 		List<Integer> items;
+		/** The one that is easiest to get, to show while it is missing. */
+		int icon;
 		/** Unlock that lifts the rule, or 0. */
 		int unlessVarbit;
+		/** Items that make it unnecessary, such as an antifire, or null. */
+		List<Integer> unlessItems;
 		/** What to say to who does not have it, or null. */
 		String text;
+	}
+
+	/** Followers of a god leave everyone alone who wears something of that god. */
+	static class God
+	{
+		String name;
+		List<Integer> items;
 	}
 
 	static class Task

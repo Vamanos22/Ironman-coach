@@ -40,6 +40,8 @@ class Equip
 	int strength;
 	int rangedStrength;
 	double magicDamage;
+	/** In kilograms. */
+	double weight;
 	int prayer;
 	int speed;
 	/** What it costs on the Grand Exchange, 0 when it is not sold there. */

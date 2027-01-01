@@ -402,13 +402,91 @@ class GearAdvisor
 		if (target.avoid != null)
 		{
 			final List<Equip> good = items.stream().filter(item -> !item.matches(target.avoid)).collect(Collectors.toList());
-			final Setup setup = atRisk(helmet(pick(good, null), good), good);
+			final Setup setup = heaviest(atRisk(helmet(pick(good, null), good), good), good);
 			if (setup != null)
 			{
 				return setup;
 			}
 		}
-		return atRisk(helmet(pick(items, null), items), items);
+		return heaviest(atRisk(helmet(pick(items, null), items), items), items);
+	}
+
+	static double weight(Setup setup)
+	{
+		return worn(setup).stream().mapToDouble(item -> item.weight).sum();
+	}
+
+	/** The best setup of all weapons that is heavy enough here, or this one when the player owns nothing heavy enough. */
+	private Setup heaviest(Setup best, List<Equip> items)
+	{
+		if (best == null || target.minWeight == 0)
+		{
+			return best;
+		}
+		strongest.replaceAll((weapon, setup) -> heavy(setup, items));
+		return Stream.concat(Stream.of(heavy(best, items)), strongest.values().stream()).filter(setup -> weight(setup) >= target.minWeight)
+			.max(Comparator.comparingDouble(setup -> setup.dps)).orElse(best);
+	}
+
+	/** Swaps in heavier pieces where they cost the least damage, until the weight is enough. The same setup when that cannot be done. */
+	private Setup heavy(Setup best, List<Equip> items)
+	{
+		if (best == null || weight(best) >= target.minWeight)
+		{
+			return best;
+		}
+		Setup setup = best;
+		while (weight(setup) < target.minWeight)
+		{
+			final double still = target.minWeight - weight(setup);
+			Setup next = null;
+			double least = Double.MAX_VALUE;
+			for (Equip item : items)
+			{
+				final Equip old = setup.worn[item.slot];
+				final double more = item.weight - (old == null ? 0 : old.weight);
+				if (more <= 0 || !fitsHere(item, setup))
+				{
+					continue;
+				}
+				final Setup other = with(setup, item);
+				other.dps = dps(other);
+				final double price = (Math.max(0, setup.dps - other.dps) + 0.001) / Math.min(more, still);
+				if (price < least)
+				{
+					least = price;
+					next = other;
+				}
+			}
+			if (next == null)
+			{
+				return best;
+			}
+			setup = next;
+		}
+		// Some of the first swaps may not be needed any more.
+		for (int slot : ARMOUR_SLOTS)
+		{
+			if (setup.worn[slot] != best.worn[slot])
+			{
+				final Setup back = with(setup, setup.worn[slot]);
+				back.worn[slot] = best.worn[slot];
+				back.dps = dps(back);
+				setup = back.dps > setup.dps && weight(back) >= target.minWeight ? back : setup;
+			}
+		}
+		return setup;
+	}
+
+	private boolean fitsHere(Equip item, Setup setup)
+	{
+		return item.slot != Equip.WEAPON && item.slot != Equip.AMMO && item.usable() && fitsRule(item) && (item.slot != Equip.SHIELD || !setup.worn[Equip.WEAPON].twoHanded);
+	}
+
+	/** What this monster asks for while there is nothing on for it, or null. */
+	CoachData.MustWear missing(Setup setup)
+	{
+		return target.mustWear != null && isRule(target.mustWear.slot) && setup.worn[target.mustWear.slot] == null ? target.mustWear : null;
 	}
 
 	/** On a Slayer task the slayer helmet stays on, unless something else is really better, such as a salve amulet with another helmet. */
@@ -490,7 +568,7 @@ class GearAdvisor
 		owned.stream().filter(e -> e.slot >= 0 && e.slot < Equip.SLOTS && e.usable()).forEach(e -> bySlot.get(e.slot).add(e));
 
 		// Some monsters are only safe with a certain shield, so there has to be a hand for it.
-		final boolean needsShield = target.mustWear != null && target.mustWear.slot == Equip.SHIELD;
+		final boolean needsShield = isRule(Equip.SHIELD);
 		final boolean ownsShield = needsShield && bySlot.get(Equip.SHIELD).stream().anyMatch(item -> target.mustWear.items.contains(item.id));
 		Setup best = null;
 		for (Style style : styles())
@@ -639,12 +717,12 @@ class GearAdvisor
 				candidates.values().stream().filter(other -> other.slot == Equip.AMMO && fits(item, other, Style.RANGED)).forEach(with::add);
 			}
 			// Another weapon only competes with itself, and armour only with the weapons that were close.
-			final Setup setup = atRisk(pick(with, item.slot == Equip.WEAPON ? Collections.singleton(item) : close), with);
+			final Setup setup = heavy(atRisk(pick(with, item.slot == Equip.WEAPON ? Collections.singleton(item) : close), with), with);
 			final double normal = setup == null ? 0 : (setup.dps / now.dps - 1) * 100;
 			final double extra = item.slot != Equip.WEAPON ? 0 : (gain(specials.plan(with)) - special) / target.hp * 100 * energyPerKill();
 			final Setup armour = item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded
 				|| !fitsRule(item) || !suits(item, now.style) || target.wilderness && item.price >= EXPENSIVE ? null : with(now, item);
-			final double safer = armour == null || target.attacks == null ? 0 : (1 - taken(armour) / taken(now)) * 100;
+			final double safer = armour == null || target.attacks == null || weight(armour) < Math.min(target.minWeight, weight(now)) ? 0 : (1 - taken(armour) / taken(now)) * 100;
 			if (Math.max(normal, extra) > 0.5 || safer > 0.5)
 			{
 				final Upgrade upgrade = new Upgrade();
@@ -845,7 +923,7 @@ class GearAdvisor
 	private boolean isRule(int slot)
 	{
 		final CoachData.MustWear must = target.mustWear;
-		return must != null && must.slot == slot && (must.unlessVarbit == 0 || !state.varbits.contains(must.unlessVarbit));
+		return must != null && must.slot == slot && (must.unlessVarbit == 0 || !state.varbits.contains(must.unlessVarbit)) && (must.unlessItems == null || !state.owns(must.unlessItems));
 	}
 
 	/** False for an item in the slot where this monster asks for something else. */
@@ -1031,10 +1109,26 @@ class GearAdvisor
 			: bow.key.startsWith("yew") ? 7 : 8;
 	}
 
-	/** False for armour that gets in the way of this style, such as a platebody for magic. */
+	/**
+	 * False for armour that belongs to another style, such as a platebody for magic or a mage's book for melee. Armour that does nothing
+	 * for any style, such as void or a shield, suits them all.
+	 */
 	private static boolean suits(Equip item, Style style)
 	{
-		return style.melee() || item.slot == Equip.WEAPON || bonus(item, style) >= 0;
+		if (item.slot == Equip.WEAPON)
+		{
+			return true;
+		}
+		final int melee = Math.max(Math.max(item.stab, item.slash), Math.max(item.crush, item.strength));
+		final int ranged = Math.max(item.ranged, item.rangedStrength);
+		if (style.melee())
+		{
+			// Leather is what melee players wear against magic.
+			return melee > 0 || item.magic <= 0 && (ranged <= 0 || item.slot == Equip.BODY || item.slot == Equip.LEGS);
+		}
+		final int own = bonus(item, style);
+		// A helm of Neitiznot is worn with every style, for its prayer bonus.
+		return own > 0 || own == 0 && (style == Style.RANGED ? item.magic : ranged) <= 0 && (melee <= 0 || item.prayer > 0);
 	}
 
 	private static int bonus(Equip item, Style style)
