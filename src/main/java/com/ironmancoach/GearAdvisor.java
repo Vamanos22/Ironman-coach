@@ -254,7 +254,7 @@ class GearAdvisor
 	private final CoachData.Target target;
 	private final boolean onTask;
 	/** Weapons tried for the best setup, with the best setup for each. */
-	private final Map<Equip, Setup> strongest = new HashMap<>();
+	private final Map<Equip, Setup> strongest = new LinkedHashMap<>();
 	/** The style the player wants to use, or null for the best one. */
 	private final Choice choice;
 	private boolean bare;
