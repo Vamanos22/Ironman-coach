@@ -1640,7 +1640,7 @@
       21984,
       21987
      ],
-     "text": "You still need protection here: a super antifire, or a normal one together with an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, together with an antifire, or a super antifire. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "group": "Bosses",
@@ -6643,7 +6643,7 @@
     },
     "element": "fire",
     "severity": 100,
-    "note": "Bring something fast, such as darts, for the flowers.",
+    "note": "Throw your knives or darts at the flowers: one hit kills each of them, and you keep your distance.",
     "attacks": {
      "ranged": 34026,
      "magic": 28890
@@ -6674,6 +6674,11 @@
      {
       "supply": "hesporiseed",
       "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "flowers",
+      "count": 20,
       "optional": false
      }
     ],
@@ -25812,18 +25817,12 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
-    }
+     "text": "You still need an anti-dragon shield here, together with an antifire, or a super antifire. Duke Horacio in Lumbridge gives you that shield."
+    },
+    "throughWilderness": true,
+    "note": "The way there goes through level 42 Wilderness, where other players can attack you. In his lair they cannot. His special breaths hit up to 50 with only a potion, and up to 10 with an anti-dragon shield on."
    },
    "tasks": [
     "black dragon"
@@ -31348,17 +31347,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31453,17 +31444,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31556,17 +31539,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31667,17 +31642,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31779,17 +31746,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -31892,17 +31851,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -32002,17 +31953,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -32102,7 +32045,7 @@
       21984,
       21987
      ],
-     "text": "You still need protection here: a super antifire, or a normal one together with an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -35236,17 +35179,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -35339,17 +35274,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -35810,17 +35737,9 @@
       21978,
       21981,
       21984,
-      21987,
-      11951,
-      11953,
-      11955,
-      11957,
-      2452,
-      2454,
-      2456,
-      2458
+      21987
      ],
-     "text": "You still need protection here: an antifire potion, or an anti-dragon shield. Duke Horacio in Lumbridge gives you that shield."
+     "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
     }
    },
    "tasks": [
@@ -41107,6 +41026,132 @@
      30434
     ]
    }
+  ],
+  "flowers": [
+   {
+    "name": "Blisterwood stake",
+    "ids": [
+     33716
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Bronze knife",
+    "ids": [
+     864
+    ],
+    "stacks": true,
+    "usual": true,
+    "make": "Smith bronze knives. Any throwing knife or dart kills a flower in one hit.",
+    "making": {
+     "SMITHING": 7
+    }
+   },
+   {
+    "name": "Iron knife",
+    "ids": [
+     863
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Bronze dart",
+    "ids": [
+     806
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Iron dart",
+    "ids": [
+     807
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Steel knife",
+    "ids": [
+     865
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Steel dart",
+    "ids": [
+     808
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Black knife",
+    "ids": [
+     869
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Black dart",
+    "ids": [
+     3093
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Mithril knife",
+    "ids": [
+     866
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Mithril dart",
+    "ids": [
+     809
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Adamant knife",
+    "ids": [
+     867
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Adamant dart",
+    "ids": [
+     810
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Rune knife",
+    "ids": [
+     868
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Rune dart",
+    "ids": [
+     811
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Amethyst dart",
+    "ids": [
+     25849
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Dragon dart",
+    "ids": [
+     11230
+    ],
+    "stacks": true
+   }
   ]
  },
  "extras": [
@@ -44343,7 +44388,8 @@
     "HITPOINTS": 70,
     "RANGED": 80,
     "PRAYER": 70
-   }
+   },
+   "tip": "The way to the King Black Dragon goes through level 42 Wilderness: only bring what you can afford to lose."
   },
   {
    "id": "x-dragonfire-ward",

@@ -369,6 +369,8 @@ class CoachData
 		/** Targets for one cast, 0 for the usual number. */
 		int barrageTargets;
 		boolean wilderness;
+		/** The way there goes through the Wilderness, although the fight itself does not. */
+		boolean throughWilderness;
 		/** True inside the Tombs of Amascut, where Osmumten's fang is more accurate. */
 		boolean tombs;
 		/** True for the Corporeal Beast, that halves the damage of most weapons. */

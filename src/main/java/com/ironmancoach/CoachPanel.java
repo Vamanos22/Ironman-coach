@@ -1562,9 +1562,9 @@ class CoachPanel extends PluginPanel
 			tips.add(tip("Check that you have the runes for " + setup.spell + "."
 				+ (shown.choice == GearAdvisor.Choice.BARRAGE ? " Counted for " + gear.barrageTargets() + " targets at once." : ""), WARN));
 		}
-		if (missing != null && missing.text != null)
+		if (missing != null)
 		{
-			tips.add(0, tip(missing.text, BAD));
+			tips.add(0, tip(gear.lacks(setup), BAD));
 		}
 		addWeight(source.target, setup, tips);
 		addGod(source.target.god, setup, gear, tips);
@@ -1730,7 +1730,7 @@ class CoachPanel extends PluginPanel
 			{
 				itemManager.getImage(missing.icon).addTo(slot);
 				slot.setBorder(BorderFactory.createLineBorder(BAD));
-				slot.setToolTipText("You need this here, and you do not have it yet");
+				slot.setToolTipText("You need this here");
 			}
 			grid.add(slot);
 		}
@@ -2149,8 +2149,9 @@ class CoachPanel extends PluginPanel
 		if (source.target != null && source.target.note != null)
 		{
 			// That it is in the Wilderness stands out, and the rest of the note is a tip like the others.
-			final String[] note = source.target.note.startsWith("In the Wilderness") ? source.target.note.split("(?<=\\.) ", 2) : new String[]{source.target.note};
-			all.add(tip(note[0], note.length > 1 || note[0].startsWith("In the Wilderness") ? WARN : Look.PLAIN));
+			final boolean wild = source.target.throughWilderness || source.target.note.startsWith("In the Wilderness");
+			final String[] note = wild ? source.target.note.split("(?<=\\.) ", 2) : new String[]{source.target.note};
+			all.add(tip(note[0], wild ? WARN : Look.PLAIN));
 			if (note.length > 1)
 			{
 				all.add(tip(note[1], Look.PLAIN));

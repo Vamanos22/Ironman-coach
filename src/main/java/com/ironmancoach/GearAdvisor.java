@@ -483,6 +483,14 @@ class GearAdvisor
 		return item.slot != Equip.WEAPON && item.slot != Equip.AMMO && item.usable() && fitsRule(item) && (item.slot != Equip.SHIELD || !setup.worn[Equip.WEAPON].twoHanded);
 	}
 
+	/** What to say about the item that this monster asks for and that is not on, or null. */
+	String lacks(Setup setup)
+	{
+		final CoachData.MustWear must = missing(setup);
+		return must == null ? null : must.slot == Equip.SHIELD && wearable(state.gear).stream().anyMatch(item -> must.items.contains(item.id))
+			? "You need your shield here, but your only weapons for this style take both hands." : must.text;
+	}
+
 	/** What this monster asks for while there is nothing on for it, or null. */
 	CoachData.MustWear missing(Setup setup)
 	{
@@ -518,7 +526,7 @@ class GearAdvisor
 	 */
 	private Setup atRisk(Setup best, List<Equip> items)
 	{
-		if (best == null || !target.wilderness)
+		if (best == null || !target.wilderness && !target.throughWilderness)
 		{
 			return best;
 		}
@@ -569,7 +577,8 @@ class GearAdvisor
 
 		// Some monsters are only safe with a certain shield, so there has to be a hand for it.
 		final boolean needsShield = isRule(Equip.SHIELD);
-		final boolean ownsShield = needsShield && bySlot.get(Equip.SHIELD).stream().anyMatch(item -> target.mustWear.items.contains(item.id));
+		final boolean oneHanded = needsShield && styles().stream().anyMatch(style -> bySlot.get(Equip.WEAPON).stream()
+			.anyMatch(weapon -> !weapon.twoHanded && weapon.usable() && works(weapon, style) && isLoaded(weapon, style, bySlot.get(Equip.AMMO))));
 		Setup best = null;
 		for (Style style : styles())
 		{
@@ -577,7 +586,7 @@ class GearAdvisor
 			final List<Equip> weapons = (only == null || needsShield ? bySlot.get(Equip.WEAPON) : only).stream()
 				.filter(weapon -> weapon.usable() && works(weapon, style) && isLoaded(weapon, style, bySlot.get(Equip.AMMO)))
 				.distinct().collect(Collectors.toList());
-			if (ownsShield || needsShield && weapons.stream().anyMatch(weapon -> !weapon.twoHanded))
+			if (oneHanded)
 			{
 				weapons.removeIf(weapon -> weapon.twoHanded);
 			}
@@ -721,7 +730,7 @@ class GearAdvisor
 			final double normal = setup == null ? 0 : (setup.dps / now.dps - 1) * 100;
 			final double extra = item.slot != Equip.WEAPON ? 0 : (gain(specials.plan(with)) - special) / target.hp * 100 * energyPerKill();
 			final Setup armour = item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded
-				|| !fitsRule(item) || !suits(item, now.style) || target.wilderness && item.price >= EXPENSIVE ? null : with(now, item);
+				|| !fitsRule(item) || !suits(item, now.style) || (target.wilderness || target.throughWilderness) && item.price >= EXPENSIVE ? null : with(now, item);
 			final double safer = armour == null || target.attacks == null || weight(armour) < Math.min(target.minWeight, weight(now)) ? 0 : (1 - taken(armour) / taken(now)) * 100;
 			if (Math.max(normal, extra) > 0.5 || safer > 0.5)
 			{

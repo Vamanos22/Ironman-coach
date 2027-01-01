@@ -89,10 +89,10 @@ class Readiness
 			reasons.add("Your levels are high enough.");
 		}
 		// Who has a pace of his own here already knows how to do it.
-		final CoachData.MustWear missing = own != null ? null : new GearAdvisor(state, source, option.choice).missing(option.setup);
+		final String missing = own != null ? null : new GearAdvisor(state, source, option.choice).lacks(option.setup);
 		if (missing != null)
 		{
-			reasons.add(0, missing.text);
+			reasons.add(0, missing);
 			if (kills < KNOWS_IT)
 			{
 				verdict = Verdict.NOT_YET;
