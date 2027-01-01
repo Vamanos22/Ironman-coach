@@ -15,6 +15,10 @@ import java.util.stream.Collectors;
 class InventoryAdvisor
 {
 	static final int SIZE = 28;
+	/** The player chooses how much food he brings, and not which: that is a setting. */
+	static final String FOOD = "Food";
+	/** The most of a pile that is added by hand. */
+	private static final int PILE = 1000;
 	/** Weapons that can fire enchanted sapphire bolts. */
 	private static final String FIRES_SAPPHIRE = ".*(mithril|adamant|rune|dragon|hunter|armadyl|zaryte) crossbow.*";
 	/** Another piece for a switch has to add at least this share of damage. */
@@ -37,6 +41,12 @@ class InventoryAdvisor
 		int bankId;
 		boolean doses;
 		boolean food;
+		/** True for gear, which comes from the setup and not from the list of supplies. */
+		boolean gear;
+		/** True for one slot with a pile, such as runes. */
+		boolean pile;
+		/** True when the player has more of it. */
+		boolean more;
 	}
 
 	static class Plan
@@ -68,6 +78,8 @@ class InventoryAdvisor
 	/** Number of slots per supply item that is already used. */
 	private final Map<String, Integer> used = new LinkedHashMap<>();
 	private boolean casts;
+	/** What the player changed here himself: how many of an item to bring, by name. */
+	private final Map<String, Integer> own;
 	/** The whole run, or null for one boss. */
 	private RunAdvisor run;
 
@@ -78,6 +90,7 @@ class InventoryAdvisor
 		this.source = source;
 		this.choice = choice;
 		this.main = main;
+		this.own = state.pins.bring(source.id);
 	}
 
 	/** The inventory for a whole raid or all waves. */
@@ -139,13 +152,39 @@ class InventoryAdvisor
 		final String wild = kit.wild ? "-wild" : "";
 		supply(kit.restore || kit.wild ? "restore" + wild : "prayer", kit.prayer, false, "Prayer points");
 		supply("brew", kit.brew, false, "Heals above your maximum");
+		addOwn();
 		if (kit.karambwan > 0 && has("kara" + wild))
 		{
 			// There has to be other food to eat it with.
 			supply("kara" + wild, Math.min(kit.karambwan, (SIZE - plan.slots.size()) / 2), true, "Eat it right after other food: then both heal you at once");
 		}
-		fillWithFood("food" + wild, Math.min(kit.food, SIZE - plan.slots.size()));
+		fillWithFood("food" + wild, Math.min(own.getOrDefault(FOOD, kit.food), SIZE - plan.slots.size()));
 		return plan;
+	}
+
+	/** What the player wants to bring here and is not in the plan yet. */
+	private void addOwn()
+	{
+		own.forEach((name, count) ->
+		{
+			if (count == 0 || name.equals(FOOD) || packed.contains(name))
+			{
+				return;
+			}
+			final CoachData.Supply item = data.supplies.values().stream().flatMap(List::stream).filter(kind -> kind.name.equals(name)).findFirst().orElse(null);
+			if (item == null)
+			{
+				state.gear.stream().filter(piece -> piece.name.equals(name)).findFirst().ifPresent(piece -> pack(piece, "You added this"));
+				return;
+			}
+			final int have = Math.min(item.stacks ? PILE : count, amount(item));
+			if (have == 0 || have < count && !item.stacks)
+			{
+				plan.missing.add(item.name + (have == 0 ? "" : ": you have " + have + " of " + count));
+			}
+			packed.add(name);
+			add(item, item.stacks ? 1 : count, item.stacks ? Math.min(1, have) : have, item.stacks ? Math.max(1, have) : 1, "You added this");
+		});
 	}
 
 	/** What to bring to a minigame where fighting is not the point. */
@@ -158,9 +197,11 @@ class InventoryAdvisor
 			data.supplies.values().forEach(kinds -> kinds.stream().filter(kind -> kind.ids.contains(item.id)).forEach(kind -> packed.add(kind.name)));
 		});
 		source.kit.items.forEach(this::bring);
-		if (source.kit.food > 0)
+		addOwn();
+		final int food = own.getOrDefault(FOOD, source.kit.food);
+		if (food > 0)
 		{
-			fillWithFood("food", Math.min(source.kit.food, SIZE - plan.slots.size()));
+			fillWithFood("food", Math.min(food, SIZE - plan.slots.size()));
 		}
 		return plan;
 	}
@@ -224,7 +265,7 @@ class InventoryAdvisor
 		}
 		final GearAdvisor gear = new GearAdvisor(state, place, other);
 		final GearAdvisor.Setup full = gear.best(state.gear);
-		if (full == null || packed.contains(full.worn[Equip.WEAPON].name))
+		if (full == null || packed.contains(full.worn[Equip.WEAPON].name) || staysHome(full.worn[Equip.WEAPON].name))
 		{
 			return;
 		}
@@ -245,7 +286,7 @@ class InventoryAdvisor
 			{
 				final Equip old = setup.worn[slot];
 				final Equip item = full.worn[slot];
-				if (item == null || item == old || slot == Equip.WEAPON || slot == Equip.AMMO
+				if (item == null || item == old || staysHome(item.name) || slot == Equip.WEAPON || slot == Equip.AMMO
 					|| slot == Equip.SHIELD && setup.worn[Equip.WEAPON].twoHanded)
 				{
 					continue;
@@ -282,7 +323,7 @@ class InventoryAdvisor
 
 	private void pack(Equip item, String why)
 	{
-		if (plan.slots.size() < SIZE && packed.add(item.name))
+		if (plan.slots.size() < SIZE && (run != null || !staysHome(item.name)) && packed.add(item.name))
 		{
 			final Slot slot = new Slot();
 			slot.icon = item.id;
@@ -290,8 +331,15 @@ class InventoryAdvisor
 			slot.why = why;
 			slot.ids = List.of(item.id);
 			slot.bankId = item.id;
+			slot.gear = true;
 			plan.slots.add(slot);
 		}
+	}
+
+	/** True when the player does not want to bring this. */
+	private boolean staysHome(String name)
+	{
+		return own.getOrDefault(name, 1) == 0;
 	}
 
 	/** True when the player has the levels for it. */
@@ -324,14 +372,17 @@ class InventoryAdvisor
 			.orElse(kinds.stream().filter(item -> amount(item) > 0).max(Comparator.comparingInt(this::amount)).orElse(null));
 	}
 
-	private void supply(String key, int count, boolean optional, String why)
+	private void supply(String key, int normal, boolean optional, String why)
 	{
 		final List<CoachData.Supply> kinds = data.supplies.get(key).stream().filter(this::usable).collect(Collectors.toList());
-		if (count <= 0 || kinds.isEmpty() || kinds.stream().anyMatch(item -> packed.contains(item.name)))
+		if (normal <= 0 || kinds.isEmpty() || kinds.stream().anyMatch(item -> packed.contains(item.name) || staysHome(item.name)))
 		{
 			return;
 		}
-		final CoachData.Supply found = choose(kinds, count);
+		// The player may want another number, of this kind or of a kind that he likes better.
+		final CoachData.Supply chosen = kinds.stream().filter(item -> own.containsKey(item.name) && !item.stacks).findFirst().orElse(null);
+		final int count = chosen == null ? normal : own.get(chosen.name);
+		final CoachData.Supply found = chosen != null && amount(chosen) > 0 ? chosen : choose(kinds, count);
 		if (found == null && (optional || GOOD_TO_HAVE.contains(key) && !canMake(usual(kinds))))
 		{
 			return;
@@ -399,12 +450,15 @@ class InventoryAdvisor
 			slot.owned = i < have;
 			slot.ids = item.ids;
 			slot.doses = item.doses;
-			slot.food = "Food".equals(why);
+			slot.food = FOOD.equals(why);
+			slot.pile = item.stacks;
 			slot.bankId = item.ids.stream().filter(state.items::containsKey).findFirst().orElse(slot.icon);
 			slot.why = why;
 			plan.slots.add(slot);
 		}
 		used.merge(item.name, Math.min(slots, have), Integer::sum);
+		final boolean more = amount(item) > 0;
+		plan.slots.stream().filter(slot -> slot.ids == item.ids).forEach(slot -> slot.more = more);
 	}
 
 	/** The best food first, and the next best for what is left. */
@@ -424,12 +478,12 @@ class InventoryAdvisor
 			if (best == null)
 			{
 				plan.missing.add("Food: " + left + " more");
-				add(usual(kinds), left, 0, 1, "Food");
+				add(usual(kinds), left, 0, 1, FOOD);
 				return;
 			}
 			final int slots = Math.min(left, amount(best));
 			plan.nothingFound = false;
-			add(best, slots, slots, 1, "Food");
+			add(best, slots, slots, 1, FOOD);
 			left -= slots;
 		}
 	}

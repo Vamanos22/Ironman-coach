@@ -74,6 +74,8 @@ class PlayerState
 	final Set<Integer> worn = new HashSet<>();
 	/** Damage per second with the best gear of the player, by source id. Empty until that is worked out. */
 	final Map<String, Double> damage = new HashMap<>();
+	/** What he wants to be different from the advice in the Gear tab. */
+	Pins pins = new Pins();
 	/** What to eat first. */
 	Food food = Food.BEST;
 	/** The item behind every open goal that can be worn, by goal id. */
@@ -124,6 +126,7 @@ class PlayerState
 		later.points.putAll(points);
 		later.gear.addAll(gear);
 		later.worn.addAll(worn);
+		later.pins = pins;
 		later.earner = earner;
 		later.slayerPoints = slayerPoints;
 		later.slayerStreak = slayerStreak;

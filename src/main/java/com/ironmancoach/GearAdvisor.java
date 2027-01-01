@@ -158,6 +158,8 @@ class GearAdvisor
 		String spell;
 		/** True when something expensive stays in the bank, because this is in the Wilderness. */
 		boolean careful;
+		/** The slots with something that the player chose himself. */
+		Set<Integer> pinned = Collections.emptySet();
 	}
 
 	static class Upgrade
@@ -259,6 +261,9 @@ class GearAdvisor
 	private final List<Spell> spells;
 	/** The Defence to choose gear for: lowered by special attacks at a boss where that is what everyone does. */
 	private final int defence;
+	/** What the player wants to wear here whatever the advice is, by slot, and for which slots he has that now. */
+	private final Map<Integer, String> pins;
+	private final Set<Integer> pinned = new HashSet<>();
 
 	GearAdvisor(PlayerState state, CoachData.Source source)
 	{
@@ -280,11 +285,19 @@ class GearAdvisor
 		this.onTask = source.taskOnly || source.assumeTask || source.isFor(state.slayerTask);
 		this.spells = spells().stream().filter(spell -> book == null || Book.of(spell.name) == book).collect(Collectors.toList());
 		this.defence = target.lowered > 0 && state.gear.stream().anyMatch(item -> item.matches(LOWERS_DEFENCE) && item.wearable(state)) ? target.lowered : target.defence;
+		this.pins = choice == null ? Collections.emptyMap() : state.pins.gear(source.id, choice.name());
 	}
 
 	/** The same for another form of the target. */
 	private GearAdvisor(GearAdvisor other, CoachData.Target target)
 	{
+		this(other, target, other.pins);
+	}
+
+	private GearAdvisor(GearAdvisor other, CoachData.Target target, Map<Integer, String> pins)
+	{
+		this.pins = pins;
+		this.bare = other.bare;
 		this.choice = other.choice;
 		this.state = other.state;
 		this.source = other.source;
@@ -292,6 +305,106 @@ class GearAdvisor
 		this.onTask = other.onTask;
 		this.spells = other.spells;
 		this.defence = other.defence;
+	}
+
+	/** The same with this item in its slot, or with null for what is best there. */
+	GearAdvisor with(int slot, Equip item)
+	{
+		final Map<Integer, String> other = new HashMap<>(pins);
+		other.remove(slot);
+		if (item != null)
+		{
+			other.put(slot, Pins.name(item));
+			// There is no hand left for the other one.
+			if (slot == Equip.WEAPON && item.twoHanded)
+			{
+				other.remove(Equip.SHIELD);
+			}
+			if (slot == Equip.SHIELD && state.gear.stream().anyMatch(weapon -> weapon.slot == Equip.WEAPON && weapon.twoHanded && isPin(weapon)))
+			{
+				other.remove(Equip.WEAPON);
+			}
+		}
+		return new GearAdvisor(this, target, other);
+	}
+
+	/** The same without anything that the player pinned. */
+	GearAdvisor free()
+	{
+		return pins.isEmpty() ? this : new GearAdvisor(this, target, Collections.emptyMap());
+	}
+
+	/** Leaves only the pinned item in a slot where the player has one that can be used here. Another item can be given to compare it with. */
+	private Collection<Equip> keepPinned(Collection<Equip> owned, Equip extra)
+	{
+		pinned.clear();
+		if (pins.isEmpty())
+		{
+			return owned;
+		}
+		final boolean oneHand = owned.stream().anyMatch(item -> item.slot == Equip.WEAPON && !item.twoHanded && isReady(item, owned));
+		// Nothing goes before what this monster asks for, such as a shield against dragonfire.
+		final List<Equip> items = owned.stream().filter(item -> item.slot >= 0 && item.slot < Equip.SLOTS && item.usable() && isPin(item) && fitsRule(item)
+			&& (item.slot != Equip.WEAPON || isReady(item, owned) && !(item.twoHanded && oneHand && isRule(Equip.SHIELD)))).collect(Collectors.toList());
+		// Of the same item with other charges one is enough.
+		items.removeIf(item -> item.slot != Equip.AMMO && !pinned.add(item.slot));
+		items.forEach(item -> pinned.add(item.slot));
+		final boolean bothHands = Stream.concat(items.stream(), Stream.ofNullable(extra)).anyMatch(item -> item.slot == Equip.WEAPON && item.twoHanded);
+		if (bothHands || !oneHand)
+		{
+			pinned.remove(Equip.SHIELD);
+		}
+		// Ammo depends on the weapon, so that is looked at later.
+		return owned.stream().filter(item -> item == extra || !pinned.contains(item.slot) || item.slot == Equip.AMMO || items.contains(item))
+			.filter(item -> item == extra || !pinned.contains(Equip.SHIELD) || item.slot != Equip.WEAPON || !item.twoHanded).collect(Collectors.toList());
+	}
+
+	/** True for a weapon that works here, with something to fire when it needs that. */
+	private boolean isReady(Equip weapon, Collection<Equip> owned)
+	{
+		return weapon.usable() && styles().stream().anyMatch(style -> works(weapon, style) && isLoaded(weapon, style, owned));
+	}
+
+	private boolean isPin(Equip item)
+	{
+		return Pins.name(item).equals(pins.get(item.slot));
+	}
+
+	/** The pinned ammo when the weapon can fire it, and otherwise all of it. */
+	private List<Equip> pinnedAmmo(Equip weapon, Style style, List<Equip> items)
+	{
+		final List<Equip> own = !pinned.contains(Equip.AMMO) ? Collections.emptyList() : items.stream().filter(item -> isPin(item) && fits(weapon, item, style)).collect(Collectors.toList());
+		return own.isEmpty() ? items : own;
+	}
+
+	/**
+	 * Everything that the player can wear in this slot, best first, each with the setup it gives. Other armour is only compared with the
+	 * best weapons, because that is a lot quicker.
+	 */
+	List<Setup> instead(int slot, Setup now, Collection<Equip> owned)
+	{
+		final List<Equip> items = wearable(owned);
+		final Set<String> seen = new HashSet<>();
+		final List<Setup> setups = new ArrayList<>();
+		final List<Equip> weapons = ranking().stream().map(setup -> setup.worn[Equip.WEAPON]).limit(slot == Equip.AMMO ? 0 : CLOSE_WEAPONS).collect(Collectors.toList());
+		weapons.add(now.worn[Equip.WEAPON]);
+		final boolean all = slot == Equip.WEAPON || slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded;
+		final List<Equip> others = all ? items : items.stream().filter(item -> item.slot != Equip.WEAPON || weapons.contains(item)).collect(Collectors.toList());
+		for (Equip item : items)
+		{
+			if (item.slot != slot || !item.usable() || !fitsRule(item) || slot == Equip.WEAPON && !uses(item)
+				|| slot == Equip.AMMO && !fits(now.worn[Equip.WEAPON], item, now.style) || !seen.add(Pins.name(item)))
+			{
+				continue;
+			}
+			final Setup setup = with(slot, item).best(others);
+			if (setup != null && setup.worn[slot] != null && Pins.name(setup.worn[slot]).equals(Pins.name(item)))
+			{
+				setups.add(setup);
+			}
+		}
+		setups.sort(Comparator.comparingDouble((Setup setup) -> setup.dps).reversed().thenComparing(setup -> -setup.worn[slot].defence).thenComparing(setup -> setup.worn[slot].name));
+		return setups;
 	}
 
 	/** Attack or Strength with the best potion that the player has or can make. */
@@ -404,8 +517,19 @@ class GearAdvisor
 	/** The best setup from what the player owns and can wear, or null when there is no weapon that works here. Weapons to avoid are only for who has nothing else. */
 	Setup best(Collection<Equip> owned)
 	{
+		final Setup setup = find(owned);
+		if (setup != null)
+		{
+			setup.pinned = pinned.stream().filter(slot -> setup.worn[slot] != null && isPin(setup.worn[slot])).collect(Collectors.toSet());
+		}
+		return setup;
+	}
+
+	private Setup find(Collection<Equip> owned)
+	{
 		final List<Equip> items = wearable(owned);
-		if (target.avoid != null)
+		keepPinned(items, null);
+		if (target.avoid != null && !pinned.contains(Equip.WEAPON))
 		{
 			final List<Equip> good = items.stream().filter(item -> !item.matches(target.avoid)).collect(Collectors.toList());
 			final Setup setup = heaviest(atRisk(helmet(pick(good, null), good), good), good);
@@ -451,7 +575,7 @@ class GearAdvisor
 			{
 				final Equip old = setup.worn[item.slot];
 				final double more = item.weight - (old == null ? 0 : old.weight);
-				if (more <= 0 || !fitsHere(item, setup))
+				if (more <= 0 || pinned.contains(item.slot) || !fitsHere(item, setup))
 				{
 					continue;
 				}
@@ -506,7 +630,7 @@ class GearAdvisor
 	/** On a Slayer task the slayer helmet stays on, unless something else is really better, such as a salve amulet with another helmet. */
 	private Setup helmet(Setup best, List<Equip> items)
 	{
-		if (best == null || !onTask || isTaskHelmet(best.worn[Equip.HEAD]) || items.stream().noneMatch(GearAdvisor::isTaskHelmet))
+		if (best == null || !onTask || pinned.contains(Equip.HEAD) || isTaskHelmet(best.worn[Equip.HEAD]) || items.stream().noneMatch(GearAdvisor::isTaskHelmet))
 		{
 			return best;
 		}
@@ -542,15 +666,15 @@ class GearAdvisor
 			return best;
 		}
 		final Map<Equip, Double> without = new HashMap<>();
-		expensive.forEach(item -> without.put(item, item.slot == Equip.WEAPON ? 0 : score(cheaper(best, item.slot, items))));
+		expensive.forEach(item -> without.put(item, item.slot == Equip.WEAPON ? 0 : pinned.contains(item.slot) ? -1 : score(cheaper(best, item.slot, items))));
 		expensive.sort(Comparator.comparingDouble(without::get));
 		Setup setup = best;
 		for (Equip item : expensive.subList(KEPT, expensive.size()))
 		{
-			setup = cheaper(setup, item.slot, items);
+			setup = pinned.contains(item.slot) ? setup : cheaper(setup, item.slot, items);
 		}
 		setup.dps = dps(setup);
-		setup.careful = true;
+		setup.careful = worn(setup).stream().filter(item -> item.price >= EXPENSIVE).count() <= KEPT;
 		return setup;
 	}
 
@@ -571,8 +695,13 @@ class GearAdvisor
 		return items.stream().filter(item -> item.wearable(state) && (target.is("undead") || !item.key.startsWith("salve amulet"))).collect(Collectors.toList());
 	}
 
-	/** When weapons are given, only those are tried. */
 	private Setup pick(Collection<Equip> owned, Collection<Equip> only)
+	{
+		return search(keepPinned(owned, null), only);
+	}
+
+	/** When weapons are given, only those are tried. */
+	private Setup search(Collection<Equip> owned, Collection<Equip> only)
 	{
 		final List<List<Equip>> bySlot = new ArrayList<>();
 		for (int i = 0; i < Equip.SLOTS; i++)
@@ -781,7 +910,7 @@ class GearAdvisor
 				candidates.values().stream().filter(other -> other.slot == Equip.AMMO && fits(item, other, Style.RANGED)).forEach(with::add);
 			}
 			// Another weapon only competes with itself, and armour only with the weapons that were close.
-			final Setup setup = heavy(atRisk(pick(with, item.slot == Equip.WEAPON ? Collections.singleton(item) : close), with), with);
+			final Setup setup = heavy(atRisk(search(keepPinned(with, item), item.slot == Equip.WEAPON ? Collections.singleton(item) : close), with), with);
 			final double normal = setup == null ? 0 : (setup.dps / now.dps - 1) * 100;
 			final double extra = item.slot != Equip.WEAPON ? 0 : (gain(specials.plan(with)) - special) / target.hp * 100 * energyPerKill();
 			final Setup armour = item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded
@@ -882,7 +1011,7 @@ class GearAdvisor
 	{
 		return !needsAmmo(weapon, style) ? null : items.stream()
 			.filter(item -> item.slot == Equip.AMMO && fits(weapon, item, style))
-			.max(Comparator.comparingDouble((Equip item) -> item.rangedStrength + (item.key.startsWith("ruby") ? 5 : 0)))
+			.max(Comparator.comparing((Equip item) -> pinned.contains(Equip.AMMO) && isPin(item)).thenComparingDouble(item -> item.rangedStrength + (item.key.startsWith("ruby") ? 5 : 0)))
 			.orElse(null);
 	}
 
@@ -955,9 +1084,9 @@ class GearAdvisor
 					continue;
 				}
 				Equip pick = setup.worn[slot];
-				// A facemask or mirror shield can be worse than nothing on paper, but nothing is no option there.
-				double pickScore = pick == null && isRule(slot) ? Double.NEGATIVE_INFINITY : score(setup);
-				for (Equip candidate : bySlot.get(slot))
+				// A facemask or mirror shield can be worse than nothing on paper, but nothing is no option there. The same goes for what the player pinned.
+				double pickScore = pick == null && (isRule(slot) || pinned.contains(slot)) ? Double.NEGATIVE_INFINITY : score(setup);
+				for (Equip candidate : slot == Equip.AMMO ? pinnedAmmo(weapon, style, bySlot.get(slot)) : bySlot.get(slot))
 				{
 					if (slot == Equip.AMMO && !fits(weapon, candidate, style) || !allowed(slot, candidate, bySlot))
 					{

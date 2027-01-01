@@ -50,6 +50,10 @@ final class Look
 	static final Icon FLAG = new Pixels(ORANGE, "..#######", "..###### ", "..#####  ", "..###### ", "..#######", "..", "..", "..", "..", "..", "..");
 	static final Icon GLASS = new Pixels(SOFT, "   ###      ", " ##   ##    ", " #     #    ", "#       #   ", "#       #   ", "#       #   ", " #     #    ", " ##   ###   ", "   ### ##   ",
 		"         ## ", "          ##", "          ##");
+	/** On something that the player chose himself. */
+	static final Icon PIN = new Pixels(ORANGE, " ### ", " ### ", " ### ", "#####", "  #  ", "  #  ", "  #  ");
+	static final Icon STAR = new Pixels(ORANGE, "     #     ", "     #     ", "    ###    ", "    ###    ", "###########", " ######### ", "  #######  ", "   #####   ", "  #######  ", "  ###  ##  ", " ##     ## ");
+	static final Icon NO_STAR = new Pixels(SOFT, "     #     ", "     #     ", "    # #    ", "    # #    ", "##### #####", " #       # ", "  #     #  ", "   #   #   ", "  #  #  #  ", "  # # # #  ", " ##     ## ");
 	/** For how much better something is. */
 	static final Color GAIN = new Color(47, 158, 58);
 	private static final Color CELL = new Color(43, 43, 43);
@@ -108,7 +112,7 @@ final class Look
 	}
 
 	/** A place for an item, like in the game, with an orange edge when it is the one that is open and a dot when there is more to know. */
-	static JLabel slot(boolean open, boolean more)
+	static JLabel slot(boolean open, boolean more, boolean pinned)
 	{
 		final JLabel slot = new JLabel()
 		{
@@ -120,6 +124,10 @@ final class Look
 				{
 					g.setColor(ORANGE);
 					g.fillRect(getWidth() - 7, 3, 4, 4);
+				}
+				if (pinned)
+				{
+					PIN.paintIcon(this, g, 3, 3);
 				}
 			}
 		};

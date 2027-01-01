@@ -32,6 +32,8 @@ class RunAdvisor
 	private static final double NEEDED_ANYWAY = 1.08;
 	/** A special attack weapon has to be good for at least this share of the damage. */
 	private static final double WORTH_A_SPECIAL = 0.004;
+	/** A style where the player chose something himself always goes first. */
+	private static final double CHOSEN = 1e6;
 	/** Another style has to be at least this much better before a fight changes to it. */
 	private static final double BETTER_STYLE = 1.03;
 
@@ -103,6 +105,15 @@ class RunAdvisor
 	/** Weapons that only come along for their special attack, and where to use them. */
 	final Map<Equip, String> specials = new LinkedHashMap<>();
 
+	/** Something else for the slot of an item, with the fights where it works and what it does to the damage of the whole run, as a share. */
+	static class Change
+	{
+		Equip item;
+		/** What to wear in each of those fights. */
+		final Map<Part, GearAdvisor.Setup> setups = new LinkedHashMap<>();
+		double more;
+	}
+
 	private final Set<Equip> bag = new LinkedHashSet<>();
 	/** What is not worth it next to another piece for the same slot. */
 	private final Set<Equip> spare = new HashSet<>();
@@ -122,11 +133,11 @@ class RunAdvisor
 		{
 			// Nobody can change spellbooks on the way, so the one that is worth the most stays.
 			best = books.stream().map(book -> together(data, state, source, fights.stream().map(fight -> with(book, state, fight)).collect(Collectors.toList())))
-				.max(Comparator.comparingDouble(RunAdvisor::score)).orElse(best);
+				.max(Comparator.comparingInt(RunAdvisor::pinned).thenComparingDouble(RunAdvisor::score)).orElse(best);
 		}
 		if (!best.parts.isEmpty())
 		{
-			best.addSpecials(state, effects);
+			best.addSpecials(state, effects, state.pins.specials(source.id, Pins.RUN));
 		}
 		return best;
 	}
@@ -205,7 +216,8 @@ class RunAdvisor
 				styles.add(part);
 			}
 		}
-		final double most = styles.stream().mapToDouble(part -> part.full.dps).max().orElse(0);
+		// What the player chose himself is compared with the best he could have on.
+		final double most = styles.stream().mapToDouble(part -> part.full.pinned.isEmpty() ? part.full.dps : Math.max(part.full.dps, part.gear.free().bare().best(state.gear).dps)).max().orElse(0);
 		styles.forEach(part -> part.most = most);
 		return styles;
 	}
@@ -222,6 +234,7 @@ class RunAdvisor
 		final int room = room(data, state, source.kit) - (source.run.stream().allMatch(fight -> fight.noSpecial) ? 0 : SPECIALS);
 		final Part longest = Collections.max(parts, Comparator.comparingDouble(part -> part.fight.share));
 		bag.addAll(helpful(longest));
+		addPinned();
 		update();
 		addWeapons();
 		// What turns out not to be used makes room for something else.
@@ -300,7 +313,7 @@ class RunAdvisor
 			styles.forEach(part -> part.styles = styles);
 			if (!styles.isEmpty())
 			{
-				parts.add(Collections.max(styles, Comparator.comparingDouble(part -> part.full.dps
+				parts.add(Collections.max(styles, Comparator.comparingDouble(part -> part.full.dps * (part.full.pinned.isEmpty() ? 1 : CHOSEN)
 					* (part.choice.name().equals(prefer) ? 1000 : needed.contains(part.choice.name()) ? NEEDED_ANYWAY : 1))));
 			}
 			else if (!source.run.get(i).optional)
@@ -322,6 +335,31 @@ class RunAdvisor
 			- Math.min(FOOD, kit.food) - (kit.thralls ? 2 : 0));
 	}
 
+	/** What the player chose himself comes along, whatever it does. */
+	private void addPinned()
+	{
+		for (Part part : parts)
+		{
+			part.full.pinned.forEach(slot -> bag.add(part.full.worn[slot]));
+			if (part.full.pinned.contains(Equip.WEAPON))
+			{
+				bag.addAll(weapon(part.full));
+			}
+		}
+	}
+
+	/** How much of what the player chose himself is used. */
+	private int pinned()
+	{
+		return parts.stream().mapToInt(part -> part.full.pinned.size()).sum();
+	}
+
+	private boolean isPinned(Equip item)
+	{
+		// The arrows for a bow belong to it.
+		return parts.stream().anyMatch(part -> part.full.pinned.contains(item.slot == Equip.AMMO && !part.full.pinned.contains(item.slot) ? Equip.WEAPON : item.slot) && part.full.worn[item.slot] == item);
+	}
+
 	/** The best use of the bag in every fight. */
 	private void update()
 	{
@@ -338,6 +376,10 @@ class RunAdvisor
 		for (int i = 0; i < parts.size(); i++)
 		{
 			Part best = parts.get(i);
+			if (!best.full.pinned.isEmpty())
+			{
+				continue;
+			}
 			for (Part other : best.styles)
 			{
 				other.now = other.best(bag);
@@ -432,7 +474,7 @@ class RunAdvisor
 			double most = 0;
 			for (Equip item : bag)
 			{
-				if (!hasOther(item))
+				if (isPinned(item) || !hasOther(item))
 				{
 					continue;
 				}
@@ -477,7 +519,7 @@ class RunAdvisor
 	{
 		for (Equip item : new ArrayList<>(bag))
 		{
-			if (item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.matches(SAVES_AMMO))
+			if (item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.matches(SAVES_AMMO) || isPinned(item))
 			{
 				continue;
 			}
@@ -528,7 +570,7 @@ class RunAdvisor
 				{
 					final Equip keep = start.worn[slot];
 					final Equip old = part.now.worn[slot];
-					if (keep == null || old == null || keep == old || slot == Equip.WEAPON || slot == Equip.AMMO
+					if (keep == null || old == null || keep == old || slot == Equip.WEAPON || slot == Equip.AMMO || part.full.pinned.contains(slot)
 						|| part.fight.share >= LONG && !GearAdvisor.suits(keep, part.now.style) && GearAdvisor.helps(old, part.now.style) || slot == Equip.SHIELD && part.now.worn[Equip.WEAPON].twoHanded)
 					{
 						continue;
@@ -575,6 +617,10 @@ class RunAdvisor
 			{
 				for (Equip out : old)
 				{
+					if (isPinned(out))
+					{
+						continue;
+					}
 					final Set<Equip> with = new LinkedHashSet<>(old);
 					with.remove(out);
 					with.addAll(extra);
@@ -707,7 +753,7 @@ class RunAdvisor
 				System.arraycopy(part.now.worn, 0, setup.worn, 0, setup.worn.length);
 				for (Equip item : extra)
 				{
-					if (item.slot != Equip.WEAPON && item.slot != Equip.AMMO && (item.slot != Equip.SHIELD || !setup.worn[Equip.WEAPON].twoHanded))
+					if (item.slot != Equip.WEAPON && item.slot != Equip.AMMO && !part.full.pinned.contains(item.slot) && (item.slot != Equip.SHIELD || !setup.worn[Equip.WEAPON].twoHanded))
 					{
 						setup.worn[item.slot] = item;
 					}
@@ -753,8 +799,23 @@ class RunAdvisor
 		return String.join(", ", text);
 	}
 
-	private void addSpecials(PlayerState state, ItemEffects effects)
+	private void addSpecials(PlayerState state, ItemEffects effects, List<String> chosen)
 	{
+		if (chosen != null)
+		{
+			for (Equip weapon : ofNames(chosen, parts.get(0).gear.wearable(state.gear)))
+			{
+				final List<String> where = specialFights(weapon, state, effects).keySet().stream().map(part -> part.fight.name).distinct().collect(Collectors.toList());
+				if (!where.isEmpty())
+				{
+					specials.put(weapon, String.join(", ", where));
+				}
+			}
+			if (!specials.isEmpty())
+			{
+				return;
+			}
+		}
 		final Map<Equip, Double> worth = new HashMap<>();
 		final Map<Equip, List<String>> where = new HashMap<>();
 		for (Part part : parts)
@@ -789,6 +850,100 @@ class RunAdvisor
 				extra += carried ? 0 : 1;
 			}
 		}
+	}
+
+	private static List<Equip> ofNames(List<String> names, List<Equip> items)
+	{
+		return names.stream().map(name -> items.stream().filter(item -> item.slot == Equip.WEAPON && item.usable() && Pins.name(item).equals(name)).findFirst().orElse(null))
+			.filter(Objects::nonNull).collect(Collectors.toList());
+	}
+
+	/** The fights where the special attack of this weapon is worth it, with the share of the run that it saves there. */
+	private Map<Part, Double> specialFights(Equip weapon, PlayerState state, ItemEffects effects)
+	{
+		final Map<Part, Double> fights = new LinkedHashMap<>();
+		for (Part part : parts)
+		{
+			if (part.now == null || part.fight.noSpecial || part.choice == GearAdvisor.Choice.BARRAGE)
+			{
+				continue;
+			}
+			final List<Equip> items = part.gear.wearable(state.gear).stream().filter(item -> item == weapon || item.slot != Equip.WEAPON).collect(Collectors.toList());
+			final SpecialAdvisor.Plan plan = new SpecialAdvisor(part.gear, effects, part.place.target, part.now).plan(items);
+			if (plan != null)
+			{
+				fights.put(part, plan.gain / part.place.target.hp * part.fight.share / total);
+			}
+		}
+		return fights;
+	}
+
+	/** Weapons for special attacks that the player can have instead, with what they save in the whole run, best first. */
+	List<Change> insteadSpecials(PlayerState state, ItemEffects effects)
+	{
+		final Set<String> seen = new HashSet<>();
+		final List<Change> all = new ArrayList<>();
+		for (Equip weapon : parts.get(0).gear.wearable(state.gear))
+		{
+			if (weapon.slot == Equip.WEAPON && weapon.usable() && effects.of(weapon.key) != null && effects.of(weapon.key).use != null && seen.add(Pins.name(weapon)))
+			{
+				final Map<Part, Double> fights = specialFights(weapon, state, effects);
+				final Change change = new Change();
+				change.item = weapon;
+				change.more = fights.values().stream().mapToDouble(value -> value).sum();
+				all.add(change);
+			}
+		}
+		all.removeIf(change -> change.more <= 0);
+		all.sort(Comparator.comparingDouble((Change change) -> change.more).reversed());
+		return all;
+	}
+
+	/** The fights where this is worn, or where it would be with everything at hand when it only fills a slot at the start. */
+	List<Part> fightsWith(Equip item)
+	{
+		final List<Part> worn = parts.stream().filter(part -> part.now != null && part.now.worn[item.slot] == item).collect(Collectors.toList());
+		return !worn.isEmpty() ? worn : parts.stream().filter(part -> part.now != null && part.full.worn[item.slot] == item).collect(Collectors.toList());
+	}
+
+	/** What the player can have in place of an item in all fights where he wears that, best first. */
+	List<Change> instead(Equip item, Collection<Equip> owned)
+	{
+		final List<Part> fights = fightsWith(item);
+		final Set<String> seen = new HashSet<>();
+		seen.add(Pins.name(item));
+		final List<Change> all = new ArrayList<>();
+		for (Equip other : owned)
+		{
+			if (other.slot != item.slot || !other.usable() || !seen.add(Pins.name(other)))
+			{
+				continue;
+			}
+			final Change change = new Change();
+			change.item = other;
+			for (Part part : fights)
+			{
+				final List<Equip> items = new ArrayList<>(item.slot == Equip.WEAPON ? bag : GearAdvisor.worn(part.now));
+				items.remove(item);
+				items.add(other);
+				if (item.slot == Equip.WEAPON)
+				{
+					owned.stream().filter(ammo -> ammo.slot == Equip.AMMO).forEach(items::add);
+				}
+				final GearAdvisor.Setup setup = part.gear.with(item.slot, other).bare().best(part.gear.wearable(items));
+				if (setup != null && setup.worn[item.slot] == other && (!part.strict || StyleAdvisor.suits(part.place, part.choice, setup)))
+				{
+					change.setups.put(part, setup);
+					change.more += (done(part, setup) - done(part, part.now)) / total;
+				}
+			}
+			if (!change.setups.isEmpty())
+			{
+				all.add(change);
+			}
+		}
+		all.sort(Comparator.comparing((Change change) -> change.setups.size() < fights.size()).thenComparing(change -> -change.more).thenComparing(change -> -change.item.defence));
+		return all;
 	}
 
 	/** What would add the most to the run as a whole, best first. */

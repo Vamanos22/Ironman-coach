@@ -29,6 +29,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
@@ -119,6 +120,14 @@ class CoachPanel extends PluginPanel
 	private static final String BOSSES = "Bosses";
 	/** Above everything to wear. */
 	private static final String OWNED = "Best gear you own";
+	/** Lists in the gear view that open with a click. */
+	private static final String INSTEAD = "instead";
+	private static final String SPECIALS = "specials";
+	private static final String EVERYTHING = "everything";
+	private static final String ADD = "add";
+	private static final int FEW_ROWS = 8;
+	/** A smaller difference than this, in percent, is none. */
+	private static final double SAME = 0.05;
 	private static final Color SOFT = ColorScheme.LIGHT_GRAY_COLOR;
 
 	/** What the buttons do. Called on the Swing thread. */
@@ -136,6 +145,9 @@ class CoachPanel extends PluginPanel
 
 		/** Puts this goal before the others. */
 		void first(String key);
+
+		/** Changes what the player wants to be different in the Gear tab. */
+		void change(Consumer<Pins> change);
 
 		void showOnMap(Suggestion suggestion);
 
@@ -270,8 +282,18 @@ class CoachPanel extends PluginPanel
 	private boolean picking;
 	/** True while the name of the place is put in its field. */
 	private boolean filling;
-	/** The item in the gear view that the player clicked on, or 0. */
+	/** The item in the gear view that the player clicked on, or 0. An empty slot is -1 minus its number. */
 	private int piece;
+	/** What the player clicked on in the inventory, by name, or null. */
+	private String bringing;
+	private final JTextField bringField = new JTextField();
+	private final JPanel bringFound = Look.column(0);
+	/** In the gear view, to keep a place at the top of the list. */
+	private final JButton star = Look.link("", null, this::favourite);
+	/** What else can be worn in a slot, and everything that depends on. */
+	private List<GearAdvisor.Setup> lastInstead;
+	private List<RunAdvisor.Change> lastChanges;
+	private List<Object> lastInsteadFor;
 	private UpgradeTab upgradeTab = UpgradeTab.DAMAGE;
 	/** What the player opened. */
 	private final Set<String> folds = new HashSet<>();
@@ -288,8 +310,9 @@ class CoachPanel extends PluginPanel
 	private boolean adding;
 	private final JTextField search = new JTextField();
 	private final JPanel found = Look.column(0);
-	/** The place the player is going to, or null. */
+	/** The place the player is going to, or null, and what he had changed in the gear view when that was put in the bank. */
 	private String going;
+	private Pins goingWith;
 	private boolean active;
 	private boolean showHidden;
 	/** The last upgrades, and everything they depend on. */
@@ -399,6 +422,10 @@ class CoachPanel extends PluginPanel
 		placeRow.setOpaque(false);
 		placeRow.add(groupBox, BorderLayout.WEST);
 		placeRow.add(searchPlace, BorderLayout.CENTER);
+		star.setPreferredSize(new Dimension(15, 25));
+		star.setHorizontalAlignment(SwingConstants.CENTER);
+		placeRow.add(star, BorderLayout.EAST);
+		prepareField(bringField, this::findToBring);
 
 		prepareField(search, this::find);
 		choices.setOpaque(false);
@@ -463,7 +490,7 @@ class CoachPanel extends PluginPanel
 			damageFor = null;
 		}
 		// Nothing moves while the player is typing.
-		if (active && !(state != null && (adding && search.isFocusOwner() || picking && placeField.isFocusOwner())))
+		if (active && !(state != null && (adding && search.isFocusOwner() || picking && placeField.isFocusOwner() || bringField.isShowing() && bringField.isFocusOwner())))
 		{
 			rebuild();
 		}
@@ -535,6 +562,9 @@ class CoachPanel extends PluginPanel
 			}
 			controls.revalidate();
 		}
+		final boolean favourite = state != null && state.pins.favourites().contains(place.source.id);
+		star.setIcon(favourite ? Look.STAR : Look.NO_STAR);
+		star.setToolTipText(favourite ? "Take this out of your favourites" : "Keep this at the top of the list");
 		content.removeAll();
 		if (state == null)
 		{
@@ -1425,7 +1455,7 @@ class CoachPanel extends PluginPanel
 		if (!GearAdvisor.worn(outfit.setup).isEmpty())
 		{
 			content.add(Look.section(OWNED, "click on an item"));
-			card.add(wearing(outfit.setup, null, Collections.emptyList(), null, item -> new ArrayList<>()));
+			card.add(wearing(outfit.setup, null, Collections.emptyList(), null, item -> new ArrayList<>(), null));
 		}
 		else
 		{
@@ -1433,7 +1463,7 @@ class CoachPanel extends PluginPanel
 		}
 		card.add(placeButtons(source, outfit.setup, plan));
 		content.add(card);
-		addBring(plan);
+		addBring(source, plan);
 		final List<JLabel> tips = new ArrayList<>();
 		if (!outfit.missing.isEmpty())
 		{
@@ -1461,10 +1491,16 @@ class CoachPanel extends PluginPanel
 	}
 
 	/** Many players take this for the best gear in the game, so it says plainly that it is about their own. */
-	private void addOwned(boolean start)
+	private void addOwned(boolean start, Set<String> changed)
 	{
-		content.add(Look.section(OWNED, "click on an item"));
+		content.add(Look.section(OWNED, "click to change"));
 		content.add(text((start ? "Wear this at the start. It is only" : "Only") + " from what you have now. Better items to aim for are at Upgrades.", Look.PLAIN, FULL_TEXT));
+		final int count = state.pins.count(changed);
+		if (count > 0)
+		{
+			content.add(signed(Look.PIN, "You changed " + count + (count == 1 ? " thing" : " things") + " here yourself.", Look.ORANGE, FULL_TEXT));
+			content.add(Look.button("Undo all my changes here", "The plugin chooses everything again", () -> change(pins -> pins.clear(changed))));
+		}
 	}
 
 	private void fillGear()
@@ -1487,8 +1523,10 @@ class CoachPanel extends PluginPanel
 			return;
 		}
 		final List<StyleAdvisor.Option> options = StyleAdvisor.compare(state, source);
+		// A style with a weapon that the player chose himself is the one he wants to see.
+		final List<StyleAdvisor.Option> own = options.stream().filter(option -> option.setup != null && option.setup.pinned.contains(Equip.WEAPON)).collect(Collectors.toList());
 		final StyleAdvisor.Option shown = options.stream()
-			.filter(option -> option.choice == chosen && option.setup != null).findFirst().orElse(StyleAdvisor.first(options));
+			.filter(option -> option.choice == chosen && option.setup != null).findFirst().orElse(StyleAdvisor.first(own.isEmpty() ? options : own));
 		addStyles(options, shown);
 		if (source.unit == null)
 		{
@@ -1508,7 +1546,7 @@ class CoachPanel extends PluginPanel
 		}
 		final GearAdvisor gear = new GearAdvisor(state, source, shown.choice);
 		final GearAdvisor.Setup setup = gear.best(state.gear);
-		final SpecialAdvisor.Plan specials = new SpecialAdvisor(gear, effects, source.target, setup).plan(gear.wearable(state.gear));
+		final SpecialAdvisor.Plan specials = specials(gear, source, shown.choice, setup);
 		final InventoryAdvisor.Plan plan = source.kit == null ? null : inventory(gear, source, shown.choice, setup);
 
 		final JPanel side = Look.column(5);
@@ -1527,7 +1565,7 @@ class CoachPanel extends PluginPanel
 			gain.setToolTipText("What this is worth with full energy, in this order");
 			side.add(gain);
 		}
-		addOwned(false);
+		addOwned(false, Collections.singleton(source.id));
 		final CoachData.MustWear missing = gear.missing(setup);
 		final JPanel card = Look.card();
 		card.add(wearing(setup, missing, others, side, item ->
@@ -1551,11 +1589,11 @@ class CoachPanel extends PluginPanel
 				}
 			}
 			return lines;
-		}));
+		}, (body, slot, item) -> addChanges(body, slot, source, shown.choice, gear, setup, specials)));
 		card.add(placeButtons(source, setup, plan));
 		addNextBest(card, gear, setup);
 		content.add(card);
-		addBring(plan);
+		addBring(source, plan);
 
 		if (setup.spell != null)
 		{
@@ -1612,17 +1650,32 @@ class CoachPanel extends PluginPanel
 		final List<Place> all = places.stream()
 			.filter(other -> typed ? letters(other.toString()).contains(words) || letters(other.source.name).contains(words) : other.source.group.equals(place.source.group))
 			.sorted(Comparator.comparing((Place other) -> typed && !letters(other.toString()).startsWith(words))).collect(Collectors.toList());
+		final List<Place> favourites = typed ? Collections.emptyList() : places.stream().filter(other -> state.pins.favourites().contains(other.source.id)).collect(Collectors.toList());
+		if (!favourites.isEmpty())
+		{
+			content.add(Look.section("Favourites", ""));
+			addPlaces(favourites, true);
+		}
 		content.add(Look.section(typed ? "Found" : place.source.group, ""));
 		if (all.isEmpty())
 		{
 			content.add(text("Nothing found.", SOFT, FULL_TEXT));
 		}
+		else if (!typed && favourites.isEmpty())
+		{
+			content.add(text("Click on the star of a place to keep it at the top here.", SOFT, FULL_TEXT));
+		}
+		addPlaces(all, typed);
+	}
+
+	private void addPlaces(List<Place> all, boolean groups)
+	{
 		final JPanel list = Look.column(0);
 		for (Place other : all)
 		{
 			final JButton link = Look.link(other.toString(), null, () -> pick(other));
 			link.setForeground(other == place ? Look.ORANGE : Look.PLAIN);
-			list.add(Look.sides(link, typed ? Look.small(other.source.group, SOFT) : null));
+			list.add(Look.sides(link, groups ? Look.small(other.source.group, SOFT) : null));
 		}
 		content.add(list);
 	}
@@ -1638,6 +1691,8 @@ class CoachPanel extends PluginPanel
 		place = other;
 		chosen = null;
 		piece = 0;
+		bringing = null;
+		folds.removeAll(Arrays.asList(INSTEAD, SPECIALS, EVERYTHING, ADD));
 		picking = false;
 		// The name in the field is not something the player typed, although the field can still have the focus.
 		filling = true;
@@ -1665,13 +1720,13 @@ class CoachPanel extends PluginPanel
 	private JPanel special(Equip weapon, String times)
 	{
 		final JPanel line = Look.sides(Look.small(times, Look.PLAIN), null);
-		line.add(slot(weapon, weapon.id == piece, false), BorderLayout.WEST);
+		line.add(slot(weapon, weapon.id == piece, false, false), BorderLayout.WEST);
 		return line;
 	}
 
-	private JLabel slot(Equip item, boolean open, boolean more)
+	private JLabel slot(Equip item, boolean open, boolean more, boolean pinned)
 	{
-		final JLabel slot = Look.slot(open, more);
+		final JLabel slot = Look.slot(open, more, pinned);
 		if (item != null)
 		{
 			itemManager.getImage(item.id).addTo(slot);
@@ -1712,20 +1767,31 @@ class CoachPanel extends PluginPanel
 	}
 
 	/** What to wear, laid out like in the game, with something next to it. A click on an item tells more about it. An item that is still missing has a red border. */
-	private JPanel wearing(GearAdvisor.Setup setup, CoachData.MustWear missing, List<Equip> others, JPanel side, Function<Equip, List<JLabel>> about)
+	private JPanel wearing(GearAdvisor.Setup setup, CoachData.MustWear missing, List<Equip> others, JPanel side, Function<Equip, List<JLabel>> about, Changes changes)
 	{
 		final List<Equip> all = new ArrayList<>(GearAdvisor.worn(setup));
 		all.addAll(others);
 		final Map<Equip, List<JLabel>> lines = new LinkedHashMap<>();
 		all.forEach(item -> lines.computeIfAbsent(item, about));
-		final Equip open = all.stream().filter(item -> item.id == piece).findFirst()
+		// An empty slot can be clicked on as well, to put something there.
+		final int empty = changes != null && piece < 0 && setup.worn[-1 - piece] == null ? -1 - piece : -1;
+		final Equip open = empty >= 0 ? null : all.stream().filter(item -> item.id == piece).findFirst()
 			.orElse(all.stream().filter(item -> !lines.get(item).isEmpty()).findFirst().orElse(all.get(0)));
 		final JPanel grid = new JPanel(new GridLayout(0, 3, 3, 3));
 		grid.setOpaque(false);
 		for (int number : WORN)
 		{
 			final Equip item = number < 0 ? null : setup.worn[number];
-			final JLabel slot = number < 0 ? new JLabel() : slot(item, item == open, item != null && !lines.get(item).isEmpty());
+			final JLabel slot = number < 0 ? new JLabel() : slot(item, item == null ? number == empty : item == open, item != null && !lines.get(item).isEmpty(), setup.pinned.contains(number));
+			if (number >= 0 && item == null && changes != null && (missing == null || missing.slot != number))
+			{
+				slot.setToolTipText("Empty");
+				Look.click(slot, () ->
+				{
+					piece = -1 - number;
+					rebuild();
+				});
+			}
 			if (missing != null && missing.slot == number)
 			{
 				itemManager.getImage(missing.icon).addTo(slot);
@@ -1746,12 +1812,288 @@ class CoachPanel extends PluginPanel
 		}
 		final JPanel body = body();
 		body.add(both);
-		final JLabel name = text(open.name, Color.WHITE, BODY_TEXT);
+		final JLabel name = text(open == null ? "Empty" : open.name, Color.WHITE, BODY_TEXT);
 		name.setFont(FontManager.getRunescapeFont());
 		body.add(name);
-		lines.get(open).forEach(body::add);
+		if (open != null)
+		{
+			lines.get(open).forEach(body::add);
+		}
+		if (changes != null)
+		{
+			changes.add(body, open == null ? empty : Arrays.asList(setup.worn).contains(open) ? open.slot : Pins.SPECIAL, open);
+		}
 		addKept(body, all);
 		return body;
+	}
+
+	/** Under an item: what the player chose himself, and what he can have instead. The item is null for an empty slot. */
+	private interface Changes
+	{
+		void add(JPanel body, int slot, Equip item);
+	}
+
+	private void change(Consumer<Pins> change)
+	{
+		folds.remove(INSTEAD);
+		folds.remove(SPECIALS);
+		folds.remove(EVERYTHING);
+		actions.change(change);
+	}
+
+	private void favourite()
+	{
+		final String id = place.source.id;
+		actions.change(pins -> pins.favourite(id));
+	}
+
+	private void addChanges(JPanel body, int slot, CoachData.Source source, GearAdvisor.Choice style, GearAdvisor gear, GearAdvisor.Setup setup, SpecialAdvisor.Plan specials)
+	{
+		if (slot != Pins.SPECIAL)
+		{
+			final String wanted = state.pins.gear(source.id, style.name()).get(slot);
+			if (wanted != null)
+			{
+				final GearAdvisor.Setup free = gear.with(slot, null).best(state.gear);
+				body.add(signed(Look.PIN, setup.pinned.contains(slot) ? price(free, setup, slot) : "You chose your " + wanted + " here, but that does not work now.", Look.ORANGE, BODY_TEXT));
+				body.add(Look.button("Let the plugin choose", "Goes back to what the plugin would take", () ->
+				{
+					chosen = style;
+					piece = free == null || free.worn[slot] == null ? -1 - slot : free.worn[slot].id;
+					change(pins -> pins.setGear(source.id, style.name(), slot, null));
+				}));
+			}
+			body.add(fold("Use something else", INSTEAD, ""));
+			if (open(INSTEAD))
+			{
+				final List<Object> reasons = reasons(source.id + style + slot, Collections.emptySet());
+				if (!reasons.equals(lastInsteadFor))
+				{
+					lastInstead = gear.instead(slot, setup, state.gear);
+					lastInsteadFor = reasons;
+				}
+				final Equip now = setup.worn[slot];
+				addList(body, lastInstead.stream().filter(other -> now == null || !Pins.name(other.worn[slot]).equals(Pins.name(now)))
+					.map(other -> choice(other.worn[slot], other.dps / setup.dps - 1, () ->
+					{
+						chosen = style;
+						piece = other.worn[slot].id;
+						change(pins -> pins.wear(source.id, style.name(), slot, other));
+					})).collect(Collectors.toList()));
+			}
+		}
+		if (slot == Equip.WEAPON || slot == Pins.SPECIAL)
+		{
+			if (state.pins.specials(source.id, style.name()) != null)
+			{
+				body.add(signed(Look.PIN, "You chose the special attack here yourself.", Look.ORANGE, BODY_TEXT));
+				body.add(Look.button("Let the plugin choose the special", "Goes back to what the plugin would take", () -> change(pins -> pins.setGear(source.id, style.name(), Pins.SPECIAL, null))));
+			}
+			body.add(fold("Use another special attack", SPECIALS, ""));
+			if (open(SPECIALS))
+			{
+				final List<Equip> items = gear.wearable(state.gear);
+				final List<String> now = specials == null ? Collections.emptyList() : specials.weapons.stream().map(Pins::name).collect(Collectors.toList());
+				addList(body, new SpecialAdvisor(gear, effects, source.target, setup).each(items).stream().filter(plan -> now.size() != 1 || !now.contains(Pins.name(plan.weapons.get(0))))
+					.map(plan -> row(plan.weapons.get(0), String.format(Locale.ENGLISH, "+%.0f", plan.gain), GOOD, () ->
+					{
+						chosen = style;
+						piece = plan.weapons.get(0).id;
+						change(pins -> pins.setSpecials(source.id, style.name(), plan.weapons));
+					})).collect(Collectors.toList()));
+			}
+		}
+	}
+
+	/** What the choice of the player costs, next to what the plugin would take. */
+	private static String price(GearAdvisor.Setup free, GearAdvisor.Setup now, int slot)
+	{
+		final Equip best = free == null ? null : free.worn[slot];
+		final double less = free == null ? 0 : (1 - now.dps / free.dps) * 100;
+		return "Your own choice. " + (best == now.worn[slot] ? "The plugin takes this as well." : less < SAME ? "It does as much damage as " + (best == null ? "nothing" : best.name) + "."
+			: String.format(Locale.ENGLISH, "It does %.1f%% less damage than %s.", less, best == null ? "an empty slot" : best.name));
+	}
+
+	/** One thing to choose, with how much more or less damage it does as a share. */
+	private JPanel choice(Equip item, double more, Runnable pick)
+	{
+		final double percent = more * 100;
+		return row(item, Math.abs(percent) < SAME ? "same" : String.format(Locale.ENGLISH, "%+.1f%%", percent), Math.abs(percent) < SAME ? SOFT : percent > 0 ? GOOD : WARN, pick);
+	}
+
+	private static JPanel row(Equip item, String right, Color color, Runnable pick)
+	{
+		return Look.sides(Look.link(item.name, "Use " + item.name + " here from now on", pick), Look.small(right, color));
+	}
+
+	private void addList(JPanel body, List<JPanel> rows)
+	{
+		if (rows.isEmpty())
+		{
+			body.add(text("You have nothing else for this.", SOFT, BODY_TEXT));
+			return;
+		}
+		body.add(text("Click on one to use that here from now on.", SOFT, BODY_TEXT));
+		final JPanel list = Look.column(0);
+		rows.stream().limit(open(EVERYTHING) ? rows.size() : FEW_ROWS).forEach(list::add);
+		body.add(list);
+		if (rows.size() > FEW_ROWS)
+		{
+			body.add(fold(open(EVERYTHING) ? "Show less" : "Show all " + rows.size(), EVERYTHING, ""));
+		}
+	}
+
+	/** The same for a raid, where an item is for all fights that it is worn in. */
+	private void addRunChanges(JPanel body, CoachData.Source source, RunAdvisor run, Equip item)
+	{
+		final List<RunAdvisor.Part> fights = item == null ? Collections.emptyList() : run.fightsWith(item);
+		if (fights.isEmpty())
+		{
+			return;
+		}
+		final List<RunAdvisor.Part> own = fights.stream().filter(part -> part.full.pinned.contains(item.slot) && part.full.worn[item.slot] == item).collect(Collectors.toList());
+		if (!own.isEmpty())
+		{
+			body.add(signed(Look.PIN, "Your own choice.", Look.ORANGE, BODY_TEXT));
+			body.add(Look.button("Let the plugin choose", "Goes back to what the plugin would take", () -> change(pins -> own.forEach(part -> pins.setGear(part.place.id, part.choice.name(), item.slot, null)))));
+		}
+		body.add(fold("Use something else", INSTEAD, ""));
+		if (!open(INSTEAD))
+		{
+			return;
+		}
+		final List<Object> reasons = reasons(source.id + item.id, Collections.emptySet());
+		if (!reasons.equals(lastInsteadFor))
+		{
+			lastChanges = run.instead(item, run.parts.get(0).gear.wearable(state.gear));
+			lastInsteadFor = reasons;
+		}
+		addList(body, lastChanges.stream().map(other -> choice(other.item, other.more, () ->
+		{
+			piece = other.item.id;
+			change(pins -> other.setups.forEach((part, setup) -> pins.wear(part.place.id, part.choice.name(), item.slot, setup)));
+		})).collect(Collectors.toList()));
+		body.add(text("About how much more or less damage in the whole run. It replaces this in every fight where you wear it and where it works.", SOFT, BODY_TEXT));
+	}
+
+	private void addRunSpecials(JPanel body, CoachData.Source source, RunAdvisor run, Equip item)
+	{
+		if (state.pins.specials(source.id, Pins.RUN) != null)
+		{
+			body.add(signed(Look.PIN, "You chose the special attacks here yourself.", Look.ORANGE, BODY_TEXT));
+			body.add(Look.button("Let the plugin choose", "Goes back to what the plugin would take", () -> change(pins -> pins.setGear(source.id, Pins.RUN, Pins.SPECIAL, null))));
+		}
+		body.add(fold("Use something else", INSTEAD, ""));
+		if (!open(INSTEAD))
+		{
+			return;
+		}
+		final Set<String> now = run.specials.keySet().stream().map(Pins::name).collect(Collectors.toSet());
+		addList(body, run.insteadSpecials(state, effects).stream().filter(other -> !now.contains(Pins.name(other.item)))
+			.map(other -> row(other.item, String.format(Locale.ENGLISH, "+%.1f%%", other.more * 100), GOOD, () ->
+			{
+				piece = other.item.id;
+				final List<Equip> all = run.specials.keySet().stream().map(weapon -> weapon == item ? other.item : weapon).collect(Collectors.toList());
+				change(pins -> pins.setSpecials(source.id, Pins.RUN, all));
+			})).collect(Collectors.toList()));
+	}
+
+	/** An item of a raid that opens with a click. */
+	private JPanel openRow(Equip item, String line)
+	{
+		final JPanel row = itemRow(item.id, item.name, "", line, state.kept.get(item.id));
+		Look.click(row, () ->
+		{
+			piece = item.id == piece ? 0 : item.id;
+			rebuild();
+		});
+		return row;
+	}
+
+	/** What the player can do with what he clicked on in the inventory, what he left at home, and the way to add something. */
+	private void addBringing(JPanel body, CoachData.Source source, InventoryAdvisor.Plan plan)
+	{
+		final Map<String, Integer> own = state.pins.bring(source.id);
+		final List<InventoryAdvisor.Slot> same = plan.slots.stream().filter(slot -> slot.name.equals(bringing)).collect(Collectors.toList());
+		if (!same.isEmpty())
+		{
+			final InventoryAdvisor.Slot slot = same.get(0);
+			final String name = slot.food ? InventoryAdvisor.FOOD : slot.name;
+			final int count = slot.food ? (int) plan.slots.stream().filter(other -> other.food).count() : same.size();
+			final JLabel title = text(slot.name, Color.WHITE, BODY_TEXT);
+			title.setFont(FontManager.getRunescapeFont());
+			body.add(title);
+			if (own.containsKey(name))
+			{
+				body.add(signed(Look.PIN, "You changed this yourself.", Look.ORANGE, BODY_TEXT));
+				body.add(Look.button("Let the plugin choose", "Goes back to what the plugin would take", () -> change(pins -> pins.setCount(source.id, name, null))));
+			}
+			if (slot.gear && source.run != null)
+			{
+				body.add(text("Click on it at Switch to for something else.", SOFT, BODY_TEXT));
+			}
+			else
+			{
+				final JPanel row = new JPanel(new GridLayout(1, 0, 4, 0));
+				row.setOpaque(false);
+				if (!slot.gear && !slot.pile)
+				{
+					if (slot.more && (plan.slots.size() < InventoryAdvisor.SIZE || !slot.food && plan.slots.stream().anyMatch(other -> other.food)))
+					{
+						row.add(Look.button("+1", "Bring one more", () -> change(pins -> pins.setCount(source.id, name, count + 1))));
+					}
+					row.add(Look.button("-1", "Bring one less", () -> change(pins -> pins.setCount(source.id, name, count - 1))));
+				}
+				row.add(Look.button("None", "Leave this at home", () -> change(pins -> pins.setCount(source.id, name, 0))));
+				body.add(row);
+			}
+		}
+		final List<String> home = own.entrySet().stream().filter(e -> e.getValue() == 0).map(Map.Entry::getKey).collect(Collectors.toList());
+		for (String name : home)
+		{
+			body.add(Look.sides(text("You leave at home: " + name, SOFT, BODY_TEXT - 40), Look.link("Undo", "Bring it again", () -> change(pins -> pins.setCount(source.id, name, null)))));
+		}
+		body.add(fold("Bring something else", ADD, ""));
+		if (open(ADD))
+		{
+			body.add(bringField);
+			body.add(bringFound);
+			findToBring();
+		}
+	}
+
+	/** What the player owns and can bring, for what he typed. */
+	private void findToBring()
+	{
+		bringFound.removeAll();
+		final String words = letters(bringField.getText().trim());
+		if (words.length() < 2)
+		{
+			bringFound.add(text("Type the name of a potion, food, rune or weapon that you have.", SOFT, BODY_TEXT));
+		}
+		else if (state != null)
+		{
+			final String id = place.source.id;
+			// The same item can be in more than one list, with or without its doses in the name.
+			final Map<Integer, String> names = new LinkedHashMap<>();
+			data.supplies.values().stream().flatMap(List::stream).filter(item -> state.owns(item.ids)).forEach(item -> names.putIfAbsent(item.ids.get(0), item.name));
+			state.gear.forEach(item -> names.putIfAbsent(item.id, item.name));
+			names.values().stream().distinct()
+				.filter(name -> letters(name).contains(words)).sorted(Comparator.comparing((String name) -> !letters(name).startsWith(words)).thenComparing(name -> name)).limit(FEW_ROWS)
+				.forEach(name -> bringFound.add(Look.link(name, "Always bring this here", () ->
+				{
+					bringField.setText("");
+					bringing = name;
+					folds.remove(ADD);
+					change(pins -> pins.setCount(id, name, 1));
+				})));
+			if (bringFound.getComponentCount() == 0)
+			{
+				bringFound.add(text("You have nothing with that name.", SOFT, BODY_TEXT));
+			}
+		}
+		bringFound.revalidate();
+		bringFound.repaint();
 	}
 
 	/** Where items are that are not in the bank. */
@@ -1769,6 +2111,12 @@ class CoachPanel extends PluginPanel
 		row.setBorder(BorderFactory.createEmptyBorder(0, 7, 7, 7));
 		if (plan != null && source.label().equals(going))
 		{
+			if (!state.pins.equals(goingWith) && workingOn == null)
+			{
+				// The bank follows what the player changes in the meantime.
+				goingWith = state.pins;
+				actions.prepare(new Trip(source.label(), setup, plan, data.runes));
+			}
 			final JButton stop = Look.button("Stop showing", "Shows your whole bank again", () -> go(null));
 			stop.setForeground(Look.ORANGE);
 			row.add(stop);
@@ -1921,7 +2269,7 @@ class CoachPanel extends PluginPanel
 	private List<Object> reasons(String place, Set<String> candidates)
 	{
 		return List.of(place, state.gear.stream().map(item -> item.id).collect(Collectors.toSet()), new HashMap<>(state.levels),
-			new HashSet<>(candidates), new HashSet<>(state.finishedQuests), new HashSet<>(state.varbits), String.valueOf(state.slayerTask));
+			new HashSet<>(candidates), new HashSet<>(state.finishedQuests), new HashSet<>(state.varbits), String.valueOf(state.slayerTask), state.pins);
 	}
 
 	/** One set of gear and switches for a whole raid or all waves. */
@@ -1934,6 +2282,10 @@ class CoachPanel extends PluginPanel
 			addRoute(source);
 			return;
 		}
+		if (workingOn != null)
+		{
+			content.add(text("Working out what changed...", SOFT, FULL_TEXT));
+		}
 		final RunAdvisor run = result.run;
 		if (run.start == null)
 		{
@@ -1942,32 +2294,52 @@ class CoachPanel extends PluginPanel
 			addTips(source, null, new ArrayList<>());
 			return;
 		}
-		addOwned(true);
+		final Set<String> rooms = run.parts.stream().map(part -> part.place.id).collect(Collectors.toSet());
+		rooms.add(source.id);
+		addOwned(true, rooms);
 		final InventoryAdvisor.Plan plan = new InventoryAdvisor(data, state, source, run.parts.get(0).choice, run.start).plan(run);
 		final JPanel side = Look.column(5);
 		side.add(Look.small("Does", SOFT));
 		side.add(strong(String.format(Locale.ENGLISH, "%.0f%%", run.quality() * 100)));
 		side.add(text("of the damage all your gear could do with unlimited space.", SOFT, SIDE_TEXT));
 		final JPanel card = Look.card();
-		card.add(wearing(run.start, null, Collections.emptyList(), side, item -> new ArrayList<>()));
+		card.add(wearing(run.start, null, Collections.emptyList(), side, item -> new ArrayList<>(), (body, slot, item) -> addRunChanges(body, source, run, item)));
 		card.add(placeButtons(source, run.start, plan));
 		content.add(card);
 
 		if (!run.switches.isEmpty())
 		{
-			content.add(Look.section("Switch to", run.switches.size() + (run.switches.size() == 1 ? " item" : " items")));
+			content.add(Look.section("Switch to", "click to change"));
 			final JPanel list = Look.column(2);
-			run.switches.forEach(item -> list.add(itemRow(item.id, item.name, "", "For " + run.uses(item) + ".", state.kept.get(item.id))));
+			run.switches.forEach(item ->
+			{
+				list.add(openRow(item, "For " + run.uses(item) + "."));
+				if (item.id == piece)
+				{
+					final JPanel body = body();
+					addRunChanges(body, source, run, item);
+					list.add(body);
+				}
+			});
 			content.add(list);
 		}
 		if (!run.specials.isEmpty())
 		{
-			content.add(Look.section("Special attacks", ""));
+			content.add(Look.section("Special attacks", "click to change"));
 			final JPanel list = Look.column(2);
-			run.specials.forEach((item, where) -> list.add(itemRow(item.id, item.name, "", "At " + where + ".", state.kept.get(item.id))));
+			run.specials.forEach((item, where) ->
+			{
+				list.add(openRow(item, "At " + where + "."));
+				if (item.id == piece)
+				{
+					final JPanel body = body();
+					addRunSpecials(body, source, run, item);
+					list.add(body);
+				}
+			});
 			content.add(list);
 		}
-		addBring(plan);
+		addBring(source, plan);
 		final List<JLabel> tips = new ArrayList<>();
 		if (!run.without.isEmpty())
 		{
@@ -2039,18 +2411,19 @@ class CoachPanel extends PluginPanel
 	private void go(Trip trip)
 	{
 		going = trip == null ? null : trip.place;
+		goingWith = state.pins;
 		actions.prepare(trip);
 		rebuild();
 	}
 
 	/** What goes in the inventory, with the same things together, and what is missing under it. */
-	private void addBring(InventoryAdvisor.Plan plan)
+	private void addBring(CoachData.Source source, InventoryAdvisor.Plan plan)
 	{
 		if (plan == null)
 		{
 			return;
 		}
-		content.add(Look.section("Bring", plan.slots.size() + " of " + InventoryAdvisor.SIZE));
+		content.add(Look.section("Bring: " + plan.slots.size() + " of " + InventoryAdvisor.SIZE, "click to change"));
 		final Map<String, List<InventoryAdvisor.Slot>> kinds = new LinkedHashMap<>();
 		plan.slots.forEach(slot -> kinds.computeIfAbsent(slot.icon + " " + slot.owned, k -> new ArrayList<>()).add(slot));
 		final JPanel grid = new JPanel(new GridLayout(0, 5, 2, 2));
@@ -2060,7 +2433,12 @@ class CoachPanel extends PluginPanel
 		{
 			final InventoryAdvisor.Slot slot = kind.get(0);
 			final int count = kind.stream().mapToInt(same -> same.quantity).sum();
-			final JLabel cell = Look.slot(false, false);
+			final JLabel cell = Look.slot(slot.name.equals(bringing), false, state.pins.bring(source.id).containsKey(slot.food ? InventoryAdvisor.FOOD : slot.name));
+			Look.click(cell, () ->
+			{
+				bringing = slot.name.equals(bringing) ? null : slot.name;
+				rebuild();
+			});
 			itemManager.getImage(slot.icon, count, count > 1).addTo(cell);
 			final String place = state.kept.get(slot.bankId);
 			cell.setToolTipText("<html>" + (count > 1 ? Advisor.number(count) + " x " : "") + slot.name + "<br>" + slot.why
@@ -2090,7 +2468,7 @@ class CoachPanel extends PluginPanel
 		}
 		stored.forEach((place, names) -> body.add(text("Now " + place + ": " + String.join(", ", names) + ".", WARN, BODY_TEXT)));
 		addTrips(body, plan, BODY_TEXT);
-		if (body.getComponentCount() > 0)
+		addBringing(body, source, plan);
 		{
 			final JPanel card = Look.card();
 			card.add(body);
@@ -2567,9 +2945,14 @@ class CoachPanel extends PluginPanel
 		}
 	}
 
+	private SpecialAdvisor.Plan specials(GearAdvisor gear, CoachData.Source source, GearAdvisor.Choice choice, GearAdvisor.Setup setup)
+	{
+		return new SpecialAdvisor(gear, effects, source.target, setup).plan(gear.wearable(state.gear), state.pins.specials(source.id, choice.name()));
+	}
+
 	private InventoryAdvisor.Plan inventory(GearAdvisor gear, CoachData.Source source, GearAdvisor.Choice choice, GearAdvisor.Setup setup)
 	{
-		final SpecialAdvisor.Plan specials = new SpecialAdvisor(gear, effects, source.target, setup).plan(gear.wearable(state.gear));
+		final SpecialAdvisor.Plan specials = specials(gear, source, choice, setup);
 		return new InventoryAdvisor(data, state, source, choice, setup).plan(specials == null ? Collections.emptyList() : specials.weapons);
 	}
 

@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import javax.inject.Inject;
 import javax.swing.SwingUtilities;
@@ -94,6 +95,7 @@ public class IronmanCoachPlugin extends Plugin
 	private static final String KEY_BANK = "bank";
 	private static final String KEY_HIDDEN = "hidden";
 	private static final String KEY_PINNED = "pinned";
+	private static final String KEY_PINS = "gearPins";
 	private static final String KEY_PACE = "pace.";
 	private static final String KEY_GEAR = "gear";
 	private static final String KEY_WEEK = "week";
@@ -245,6 +247,7 @@ public class IronmanCoachPlugin extends Plugin
 	private WorldMapPoint mapPoint;
 	private BufferedImage icon;
 	private Hidden hidden = new Hidden();
+	private Pins pins = new Pins();
 	private final Set<String> finishedQuests = new HashSet<>();
 	private final Set<String> startedQuests = new HashSet<>();
 	/** Runs that were still growing at the last check, so a notification comes only once. */
@@ -308,6 +311,12 @@ public class IronmanCoachPlugin extends Plugin
 			public void first(String key)
 			{
 				clientThread.invoke(() -> IronmanCoachPlugin.this.putFirst(key));
+			}
+
+			@Override
+			public void change(Consumer<Pins> change)
+			{
+				clientThread.invoke(() -> IronmanCoachPlugin.this.change(change));
 			}
 
 			@Override
@@ -538,6 +547,7 @@ public class IronmanCoachPlugin extends Plugin
 		week = null;
 		bankOpened = false;
 		hidden = new Hidden();
+		pins = new Pins();
 		finishedQuests.clear();
 		startedQuests.clear();
 		growing.clear();
@@ -693,6 +703,7 @@ public class IronmanCoachPlugin extends Plugin
 	{
 		profileLoaded = true;
 		hidden = Hidden.parse(load(KEY_HIDDEN));
+		pins = Pins.parse(configManager.getRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINS));
 		if (bankItems != null)
 		{
 			saveBank();
@@ -1074,6 +1085,8 @@ public class IronmanCoachPlugin extends Plugin
 		final PlayerState state = new PlayerState();
 		state.account = account();
 		state.food = config.food();
+		// The panel looks at it from another thread.
+		state.pins = pins.copy();
 		for (Skill skill : Skill.values())
 		{
 			state.levels.put(skill.name(), client.getRealSkillLevel(skill));
@@ -1489,6 +1502,26 @@ public class IronmanCoachPlugin extends Plugin
 			goals.add(key);
 		}
 		saveGoals();
+	}
+
+	/** Changes what the player wants to be different in the Gear tab. */
+	private void change(Consumer<Pins> change)
+	{
+		if (!profileLoaded)
+		{
+			return;
+		}
+		change.accept(pins);
+		final String saved = pins.save();
+		if (saved.isEmpty())
+		{
+			configManager.unsetRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINS);
+		}
+		else
+		{
+			configManager.setRSProfileConfiguration(IronmanCoachConfig.GROUP, KEY_PINS, saved);
+		}
+		refresh();
 	}
 
 	/** Puts a goal before the others. */

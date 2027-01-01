@@ -2,7 +2,12 @@ package com.ironmancoach;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Picks which special attacks to open a fight with. Every option is worked out against this boss: what the special
@@ -46,6 +51,22 @@ class SpecialAdvisor
 		this.target = target;
 		this.main = main;
 		this.damagePerSecond = gear.dps(main, target.defence, target.magicBonus);
+	}
+
+	/** The same with only the weapons that the player chose, by name, as long as he has one of those and it does something here. */
+	Plan plan(Collection<Equip> owned, List<String> chosen)
+	{
+		final Plan own = chosen == null ? null : plan(owned.stream().filter(item -> item.slot != Equip.WEAPON || chosen.contains(Pins.name(item))).collect(Collectors.toList()));
+		return own != null ? own : plan(owned);
+	}
+
+	/** What every weapon does by itself, best first. Each plan is for one weapon. */
+	List<Plan> each(Collection<Equip> owned)
+	{
+		final Set<String> seen = new HashSet<>();
+		return owned.stream().filter(item -> item.slot == Equip.WEAPON && seen.add(Pins.name(item)))
+			.map(item -> plan(owned.stream().filter(other -> other == item || other.slot != Equip.WEAPON).collect(Collectors.toList())))
+			.filter(Objects::nonNull).sorted(Comparator.comparingDouble((Plan plan) -> plan.gain).reversed()).collect(Collectors.toList());
 	}
 
 	/** The best use of one full bar of special attack energy, or null when there is nothing worth it. */
