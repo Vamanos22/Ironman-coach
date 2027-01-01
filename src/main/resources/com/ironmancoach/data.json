@@ -24639,7 +24639,7 @@
   {
    "match": "soulreaper axe.*",
    "passive": "Every attack adds a soul stack, up to five, each for 6% more Strength.",
-   "special": "Behead: uses all stacks, for 12% accuracy and 6% minimum damage each."
+   "special": "Behead: uses all stacks. Each gives 12% more accuracy, 6% more damage and 6% of your max hit as the least it does."
   },
   {
    "match": "dual macuahuitl.*",
@@ -24658,7 +24658,7 @@
   },
   {
    "match": "abyssal (whip|tentacle).*",
-   "special": "Costs 50%. Drains run energy or binds, so not useful at bosses."
+   "special": "Costs 50%. A bit more accurate, and drains run energy or binds, so not useful at bosses."
   },
   {
    "match": "keris partisan of the sun.*",
@@ -24748,7 +24748,7 @@
   },
   {
    "match": "dragon crossbow.*",
-   "special": "Annihilate (60%): hits everything in a 3x3 area. Not useful against one boss."
+   "special": "Annihilate (60%): hits everything in a 3x3 area, 20% harder on your target, but without the effect of your bolts. Not useful against one boss."
   },
   {
    "match": "scorching bow.*",
@@ -24803,8 +24803,24 @@
    }
   },
   {
+   "match": "magic shortbow ?\\(i\\).*",
+   "special": "Snapshot (50%): two quick arrows. Only your Ranged level and the arrows count for the damage.",
+   "use": {
+    "energy": 50,
+    "accuracy": 1.4285714285714286,
+    "hits": 2,
+    "kind": "SNAPSHOT"
+   }
+  },
+  {
    "match": "magic shortbow.*",
-   "special": "Snapshot (55%, or 50% imbued): two quick arrows that ignore your other bonuses."
+   "special": "Snapshot (55%): two quick arrows. Only your Ranged level and the arrows count for the damage. Imbued it costs 50%.",
+   "use": {
+    "energy": 55,
+    "accuracy": 1.4285714285714286,
+    "hits": 2,
+    "kind": "SNAPSHOT"
+   }
   },
   {
    "match": "dragon knife.*",
@@ -24812,6 +24828,27 @@
    "use": {
     "energy": 25,
     "hits": 2
+   }
+  },
+  {
+   "match": "ursine chainmace.*",
+   "passive": "50% more accuracy and damage, but only against monsters in the Wilderness.",
+   "special": "Bear Down (50%): double accuracy, and 20 extra damage over 6 seconds.",
+   "use": {
+    "energy": 50,
+    "accuracy": 2,
+    "extra": 20
+   }
+  },
+  {
+   "match": "webweaver bow.*",
+   "passive": "50% more accuracy and damage, but only against monsters in the Wilderness.",
+   "special": "Swarm (50%): four hits with double accuracy, each for 40% of the damage.",
+   "use": {
+    "energy": 50,
+    "accuracy": 2,
+    "damage": 0.4,
+    "hits": 4
    }
   },
   {
@@ -24876,7 +24913,8 @@
   },
   {
    "match": "purging staff.*",
-   "passive": "Makes demonbane spells much stronger."
+   "passive": "Makes demonbane spells much stronger.",
+   "special": "Scatter Ashes (25%): casts your best demonbane spell. When it kills a demon you get the energy back."
   },
   {
    "match": "(smoke battlestaff|mystic smoke staff).*",
@@ -25088,7 +25126,7 @@
   },
   {
    "match": "dragonstone (dragon )?bolts \\(e\\)",
-   "passive": "6% chance of extra dragonfire damage. Not against dragons."
+   "passive": "6% chance of extra dragonfire damage. Not against dragons or fiery monsters."
   },
   {
    "match": "onyx (dragon )?bolts \\(e\\)",
@@ -25178,6 +25216,82 @@
   {
    "match": "barronite mace.*",
    "passive": "15% more damage against golems."
+  },
+  {
+   "match": "dragon mace.*",
+   "special": "Shatter (25%): 25% more accuracy and 50% more damage.",
+   "use": {
+    "energy": 25,
+    "accuracy": 1.25,
+    "damage": 1.5,
+    "against": "CRUSH"
+   }
+  },
+  {
+   "match": "dragon sword.*",
+   "special": "Wild Stab (40%): 25% more accuracy and damage.",
+   "use": {
+    "energy": 40,
+    "accuracy": 1.25,
+    "damage": 1.25,
+    "against": "STAB"
+   }
+  },
+  {
+   "match": "arkan blade.*",
+   "special": "Flames of Ralos (30%): 50% more accuracy and damage, and burns for 10.",
+   "use": {
+    "energy": 30,
+    "accuracy": 1.5,
+    "damage": 1.5,
+    "extra": 10,
+    "against": "SLASH"
+   }
+  },
+  {
+   "match": "barrelchest anchor.*",
+   "special": "Sunder (50%): double accuracy and 10% more damage.",
+   "use": {
+    "energy": 50,
+    "accuracy": 2,
+    "damage": 1.1
+   }
+  },
+  {
+   "match": "saradomin's blessed sword.*",
+   "special": "Saradomin's Blessed Lightning (65%): 25% more damage, against the magic defence.",
+   "use": {
+    "energy": 65,
+    "damage": 1.25,
+    "against": "MAGIC"
+   }
+  },
+  {
+   "match": "rosewood blowpipe.*",
+   "special": "Rapid Burst (25%): two darts at once, a bit less accurate.",
+   "use": {
+    "energy": 25,
+    "hits": 2,
+    "accuracy": 0.8
+   }
+  },
+  {
+   "match": "dragon hasta.*",
+   "special": "Unleash (all your energy): up to double accuracy and 50% more damage.",
+   "use": {
+    "energy": 100,
+    "accuracy": 2,
+    "damage": 1.5,
+    "against": "STAB"
+   }
+  },
+  {
+   "match": "abyssal bludgeon.*",
+   "special": "Penance (50%): 0.5% more damage for every Prayer point that you miss."
+  },
+  {
+   "match": "dragon scimitar.*",
+   "special": "Sever (55%): a bit more accurate. Made for fights with players."
   }
  ],
  "combos": [

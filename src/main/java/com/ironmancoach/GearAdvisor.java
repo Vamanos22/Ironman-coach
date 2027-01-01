@@ -252,10 +252,11 @@ class GearAdvisor
 	private final CoachData.Target target;
 	private final boolean onTask;
 	/** Weapons tried for the best setup, with the best setup for each. */
-	private final Map<Equip, Setup> strongest = new HashMap<>();
+	private final Map<Equip, Setup> strongest = new LinkedHashMap<>();
 	/** The style the player wants to use, or null for the best one. */
 	private final Choice choice;
 	private boolean bare;
+	private static final Spell IBAN_BLAST = new Spell("Iban Blast", 25, "iban");
 	private final List<Spell> spells;
 	/** The Defence to choose gear for: lowered by special attacks at a boss where that is what everyone does. */
 	private final int defence;
@@ -292,6 +293,13 @@ class GearAdvisor
 		this.onTask = other.onTask;
 		this.spells = other.spells;
 		this.defence = other.defence;
+	}
+
+	/** What the best prayer adds in percent, of the three for a stat that come with these levels. */
+	private int prayer(int first, int second, int third)
+	{
+		final int level = state.level("PRAYER");
+		return level >= third ? 15 : level >= second ? 10 : level >= first ? 5 : 0;
 	}
 
 	/** Attack or Strength with the best potion that the player has or can make. */
@@ -360,7 +368,7 @@ class GearAdvisor
 		}
 		if (level >= 50)
 		{
-			list.add(new Spell("Iban Blast", 25, "iban"));
+			list.add(IBAN_BLAST);
 		}
 		if (state.finishedQuests.contains("DESERT_TREASURE_I") && level >= 82)
 		{
@@ -780,8 +788,18 @@ class GearAdvisor
 				// The shop with this weapon sells something to shoot as well.
 				candidates.values().stream().filter(other -> other.slot == Equip.AMMO && fits(item, other, Style.RANGED)).forEach(with::add);
 			}
+			// The spell of this staff comes at the same level as the staff itself, and is the reason to get it.
+			final boolean blast = item.key.startsWith("iban's staff") && !target.is("leafy") && choice != Choice.BARRAGE && !spells.contains(IBAN_BLAST);
+			if (blast)
+			{
+				spells.add(IBAN_BLAST);
+			}
 			// Another weapon only competes with itself, and armour only with the weapons that were close.
 			final Setup setup = heavy(atRisk(pick(with, item.slot == Equip.WEAPON ? Collections.singleton(item) : close), with), with);
+			if (blast)
+			{
+				spells.remove(IBAN_BLAST);
+			}
 			final double normal = setup == null ? 0 : (setup.dps / now.dps - 1) * 100;
 			final double extra = item.slot != Equip.WEAPON ? 0 : (gain(specials.plan(with)) - special) / target.hp * 100 * energyPerKill();
 			final Setup armour = item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.slot == Equip.SHIELD && now.worn[Equip.WEAPON].twoHanded
@@ -1071,7 +1089,8 @@ class GearAdvisor
 	/** A staff or wand for spells from the spellbook. */
 	private static boolean casts(Equip weapon)
 	{
-		return weapon.magic >= 10 && poweredBase(weapon, 99) == 0
+		// The plainest staff and wand have less magic, but are all that a new player has.
+		return (weapon.magic >= 10 || weapon.key.equals("staff") || weapon.key.equals("beginner wand")) && poweredBase(weapon, 99) == 0
 			&& weapon.matches(".*(staff|wand|sceptre).*|blue moon spear.*") && !weapon.matches(".*(pharaoh|hiking|bob the cat|crystal|corrupted|bone staff).*");
 	}
 
@@ -1365,10 +1384,10 @@ class GearAdvisor
 			final int times = weapon.key.contains("tumeken's shadow") ? target.tombs ? 4 : 3 : 1;
 			final boolean powered = poweredBase(weapon, 99) > 0;
 			final int prayer = state.varbits.contains(target.auguryVarbit) && state.level("PRAYER") >= 77 ? 25
-				: state.varbits.contains(VIGOUR_UNLOCKED) && state.level("PRAYER") >= 63 ? 18 : 15;
+				: state.varbits.contains(VIGOUR_UNLOCKED) && state.level("PRAYER") >= 63 ? 18 : prayer(9, 27, 45);
 			final double base = (Math.floor(level * (1 + prayer / 100.0)) + (powered ? 11 : 9)) * (empty > 0 ? 1.45 : 1) * (attack * times + 64);
 			// The prayer adds to the damage as well.
-			magicDamage = Math.min(100, magicDamage * times) + moreMagic + (empty > 1 ? 5 : 0) + (prayer == 25 ? 4 : prayer == 18 ? 3 : 2);
+			magicDamage = Math.min(100, magicDamage * times) + moreMagic + (empty > 1 ? 5 : 0) + (prayer == 25 ? 4 : prayer == 18 ? 3 : Math.max(0, prayer / 5 - 1));
 			if (!powered)
 			{
 				return cast(setup, base, magicDamage, accuracyFactor, damageFactor, magicBonus, share);
@@ -1382,13 +1401,21 @@ class GearAdvisor
 			final int level = state.level("RANGED") + (state.level("HERBLORE") >= RANGING_POTION || state.owns(RANGING_POTIONS) ? 4 + state.level("RANGED") / 10 : 0);
 			final int power = atlatl ? meleeLevel("STRENGTH") : level;
 			final boolean rigour = state.varbits.contains(target.rigourVarbit) && state.level("PRAYER") >= 74;
-			final double lower = state.varbits.contains(DEADEYE_UNLOCKED) && state.level("PRAYER") >= 62 ? 1.18 : 1.15;
+			final double lower = state.varbits.contains(DEADEYE_UNLOCKED) && state.level("PRAYER") >= 62 ? 1.18 : 1 + prayer(8, 26, 44) / 100.0;
 			if (weapon.key.contains("blowpipe"))
 			{
 				strength += DART_STRENGTH;
 			}
 			roll = (Math.floor(level * (rigour ? 1.2 : lower)) + 8) * (empty > 0 ? 1.1 : 1) * (attack + 64);
 			max = (Math.floor(power * (rigour ? 1.23 : lower)) + 8) * (empty > 1 ? 1.125 : empty > 0 ? 1.1 : 1) * (strength + 64) / 640;
+			if (use != null && "SNAPSHOT".equals(use.kind))
+			{
+				// Only the level and the arrows count here.
+				final Equip arrows = setup.worn[Equip.AMMO];
+				max = (level + 10) * ((arrows == null ? 0 : arrows.rangedStrength) + 64) / 640.0;
+				damageFactor = 1;
+				lost = 0;
+			}
 			if (weapon.key.equals("bone shortbow"))
 			{
 				max += 10;
@@ -1406,8 +1433,8 @@ class GearAdvisor
 			// Five soul stacks.
 			final double stacks = weapon.key.startsWith("soulreaper axe") ? 0.3 : 0;
 			final boolean aggressive = isAggressive(weapon, style);
-			roll = (Math.floor(attackLevel * (zeal ? 1.25 : piety ? 1.2 : 1.15)) + (aggressive ? 8 : 9)) * (empty > 0 ? 1.1 : 1) * (attack + 64);
-			max = (Math.floor(strengthLevel * ((zeal ? 1.28 : piety ? 1.23 : 1.15) + stacks)) + (aggressive ? 11 : 9)) * (empty > 0 ? 1.1 : 1) * (strength + 64) / 640;
+			roll = (Math.floor(attackLevel * (zeal ? 1.25 : piety ? 1.2 : 1 + prayer(7, 16, 34) / 100.0)) + (aggressive ? 8 : 9)) * (empty > 0 ? 1.1 : 1) * (attack + 64);
+			max = (Math.floor(strengthLevel * ((zeal ? 1.28 : piety ? 1.23 : 1 + prayer(4, 13, 31) / 100.0) + stacks)) + (aggressive ? 11 : 9)) * (empty > 0 ? 1.1 : 1) * (strength + 64) / 640;
 			if (weapon.key.equals("bone mace"))
 			{
 				max += 10;
@@ -1601,7 +1628,8 @@ class GearAdvisor
 			{
 				attack.hit = afterMiss(attack.hit, twoRolls(base * accurate, defence));
 			}
-			attack.average = attack.hit * limited(max) * useful(max);
+			// Every hit that lands does at least 1. That counts most for the weakest spells.
+			attack.average = attack.hit * (limited(max) + 1 / (max + 1)) * useful(max);
 			final int ticks = twinflame ? SPELL_SPEED + 1 : standard && weapon.key.startsWith("harmonised") ? SPELL_SPEED - 1 : SPELL_SPEED;
 			if (target.shifting)
 			{

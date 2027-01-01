@@ -700,7 +700,7 @@ class CoachData
 	static class Use
 	{
 		int energy;
-		/** One of BOLT, BURNING, CLAWS, DARKBOW, FANG, INSTANT, RALOS, SURE, SWEEP or AYAK, or null for a plain hit. */
+		/** One of BOLT, BURNING, CLAWS, DARKBOW, FANG, INSTANT, RALOS, SNAPSHOT, SURE, SWEEP or AYAK, or null for a plain hit. */
 		String kind;
 		/** Multipliers, 0 when unchanged. */
 		double accuracy;

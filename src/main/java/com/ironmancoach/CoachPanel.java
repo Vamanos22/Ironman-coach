@@ -119,6 +119,9 @@ class CoachPanel extends PluginPanel
 	private static final String BOSSES = "Bosses";
 	/** Above everything to wear. */
 	private static final String OWNED = "Best gear you own";
+	/** An upgrade that takes this many hours is a long one, and is only worth it soon when it needs no more than this many for every percent. */
+	private static final double LONG = 20;
+	private static final double HOURS_A_PERCENT = 4;
 	private static final Color SOFT = ColorScheme.LIGHT_GRAY_COLOR;
 
 	/** What the buttons do. Called on the Swing thread. */
@@ -2421,7 +2424,9 @@ class CoachPanel extends PluginPanel
 			&& gain.applyAsDouble(other) >= gain.applyAsDouble(upgrade) && hours.applyAsDouble(other) <= hours.applyAsDouble(upgrade)
 			&& (gain.applyAsDouble(other) > gain.applyAsDouble(upgrade) || hours.applyAsDouble(other) < hours.applyAsDouble(upgrade)))).collect(Collectors.toList());
 		final Map<Integer, Integer> slots = new HashMap<>();
-		final Comparator<GearAdvisor.Upgrade> strongest = Comparator.comparingDouble(gain).reversed();
+		// What takes very long for a small gain is for later, so that comes last.
+		final Comparator<GearAdvisor.Upgrade> strongest = Comparator.comparing((GearAdvisor.Upgrade upgrade) -> hours.applyAsDouble(upgrade) >= LONG && hours.applyAsDouble(upgrade) > gain.applyAsDouble(upgrade) * HOURS_A_PERCENT)
+			.thenComparing(Comparator.comparingDouble(gain).reversed());
 		final List<GearAdvisor.Upgrade> first = best.stream().sorted(upgradeTab == UpgradeTab.QUICKEST ? Comparator.comparingDouble(hours).thenComparing(strongest) : strongest)
 			.filter(upgrade -> slots.merge(upgrade.slot, 1, Integer::sum) <= MOST_IN_A_SLOT).limit(MOST_UPGRADES).collect(Collectors.toList());
 
