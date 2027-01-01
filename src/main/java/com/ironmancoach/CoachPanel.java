@@ -1720,7 +1720,7 @@ class CoachPanel extends PluginPanel
 	private JPanel special(Equip weapon, String times)
 	{
 		final JPanel line = Look.sides(Look.small(times, Look.PLAIN), null);
-		line.add(slot(weapon, weapon.id == piece, false, false), BorderLayout.WEST);
+		line.add(slot(weapon, weapon.id == piece, true, false), BorderLayout.WEST);
 		return line;
 	}
 
@@ -1812,6 +1812,10 @@ class CoachPanel extends PluginPanel
 		}
 		final JPanel body = body();
 		body.add(both);
+		if (lines.values().stream().anyMatch(text -> !text.isEmpty()))
+		{
+			body.add(signed(Look.dot(Look.ORANGE), "An orange dot means there is more to read: click on it.", SOFT, BODY_TEXT));
+		}
 		final JLabel name = text(open == null ? "Empty" : open.name, Color.WHITE, BODY_TEXT);
 		name.setFont(FontManager.getRunescapeFont());
 		body.add(name);
