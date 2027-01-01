@@ -6643,7 +6643,7 @@
     },
     "element": "fire",
     "severity": 100,
-    "note": "Throw your knives or darts at the flowers: one hit kills each of them, and you keep your distance.",
+    "note": "Throw your knives or darts at the flowers: one hit kills each of them.",
     "attacks": {
      "ranged": 34026,
      "magic": 28890
