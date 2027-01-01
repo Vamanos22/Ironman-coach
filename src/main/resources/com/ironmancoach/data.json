@@ -6822,13 +6822,12 @@
     },
     "element": "fire",
     "severity": 100,
-    "note": "Throw your knives or darts at the flowers: one hit kills each of them.",
+    "note": "Blisterwood stakes, knives or darts are for the flowers: one hit kills each of them.",
     "attacks": {
      "ranged": 34026,
      "magic": 28890
     },
-    "noDrain": true,
-    "avoid": "blisterwood stake.*"
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -6859,7 +6858,7 @@
      },
      {
       "supply": "flowers",
-      "count": 20,
+      "count": 12,
       "optional": false
      }
     ],
@@ -41991,6 +41990,16 @@
    }
   ],
   "flowers": [
+   {
+    "name": "Blisterwood stake",
+    "ids": [
+     33716
+    ],
+    "stacks": true,
+    "needs": {
+     "RANGED": 50
+    }
+   },
    {
     "name": "Bronze knife",
     "ids": [

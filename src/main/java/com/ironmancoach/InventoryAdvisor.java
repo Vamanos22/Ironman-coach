@@ -22,7 +22,7 @@ class InventoryAdvisor
 	/** Weapons that can fire enchanted sapphire bolts. */
 	private static final String FIRES_SAPPHIRE = ".*(mithril|adamant|rune|dragon|hunter|armadyl|zaryte) crossbow.*";
 	/** Weapons that kill the flowers of Hespori quickly enough by themselves. */
-	private static final String THROWS = ".*(blowpipe|knife|dart|thrownaxe).*";
+	private static final String THROWS = ".*(blowpipe|knife|dart|thrownaxe|blisterwood stake).*";
 	/** Another piece for a switch has to add at least this share of damage. */
 	private static final double WORTH_A_SLOT = 1.015;
 	/** Potions that a player goes without when he has none and cannot make them yet. */
