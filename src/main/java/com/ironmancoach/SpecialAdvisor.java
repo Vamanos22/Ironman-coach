@@ -53,7 +53,7 @@ class SpecialAdvisor
 		for (Equip item : owned)
 		{
 			final CoachData.Effect effect = item.slot == Equip.WEAPON && item.usable() ? effects.of(item.key) : null;
-			if (effect != null && effect.use != null && (!effect.use.demonOnly || target.is("demon")))
+			if (effect != null && effect.use != null && (!effect.use.demonOnly || target.is("demon")) && (target.noSpecials == null || !item.matches(target.noSpecials)))
 			{
 				final Option option = option(item, effect.use, owned);
 				if (option != null)
@@ -124,9 +124,11 @@ class SpecialAdvisor
 		{
 			use(second, b, fight);
 		}
-		// The lower Defence helps for the whole kill.
+		// The lower Defence helps for the whole kill, unless it comes back quickly. Then it is half as low on average until it is back.
 		final double faster = gear.dps(main, fight[0], fight[1]) - damagePerSecond;
-		final double gain = fight[2] + faster * target.hp / damagePerSecond;
+		final double kill = target.hp / damagePerSecond;
+		final double lasts = target.recovers > 0 ? Math.min(kill, (target.defence - fight[0]) * target.recovers / 2) : kill;
+		final double gain = fight[2] + faster * lasts;
 		if (best != null && best.gain >= gain)
 		{
 			return best;

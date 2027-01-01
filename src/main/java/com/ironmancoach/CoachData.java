@@ -411,6 +411,10 @@ class CoachData
 		int flat;
 		/** Defence cannot be lowered past this. */
 		int floor;
+		/** Weapons whose special attack is not worth it here, as an expression, or null. */
+		String noSpecials;
+		/** Seconds in which one level of Defence comes back, where that is a lot quicker than the usual minute, or 0. */
+		double recovers;
 		/** The Defence that the guides choose gear for, after the usual special attacks, or 0 when they do not say. */
 		int lowered;
 		/** Weapons that cannot be used well here, for example because of their range, as an expression, or null. */

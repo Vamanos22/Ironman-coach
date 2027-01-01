@@ -167,7 +167,7 @@
     "boost": 3,
     "prayer": 10,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [],
     "swaps": [],
@@ -316,7 +316,7 @@
     "boost": 1,
     "prayer": 6,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -857,7 +857,7 @@
     "boost": 1,
     "prayer": 4,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -1042,7 +1042,7 @@
     "boost": 1,
     "prayer": 7,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -1138,7 +1138,7 @@
     "boost": 1,
     "prayer": 7,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -1802,7 +1802,7 @@
     "boost": 1,
     "prayer": 3,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -1984,7 +1984,7 @@
     "boost": 3,
     "prayer": 7,
     "brew": 6,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -2133,7 +2133,7 @@
     "boost": 3,
     "prayer": 7,
     "brew": 3,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -2315,7 +2315,7 @@
     "boost": 3,
     "prayer": 9,
     "brew": 4,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -2504,7 +2504,7 @@
     "boost": 3,
     "prayer": 6,
     "brew": 12,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -2723,7 +2723,7 @@
     "boost": 1,
     "prayer": 4,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -3119,7 +3119,7 @@
     "boost": 1,
     "prayer": 5,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -3294,7 +3294,7 @@
     "boost": 1,
     "prayer": 6,
     "brew": 1,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -3309,6 +3309,11 @@
      },
      {
       "supply": "axe",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "sanfew",
       "count": 1,
       "optional": true
      }
@@ -3494,8 +3499,8 @@
     "boost": 1,
     "prayer": 3,
     "brew": 4,
-    "karambwan": 0,
-    "food": 2,
+    "karambwan": 3,
+    "food": 8,
     "items": [
      {
       "supply": "minepick",
@@ -3509,6 +3514,11 @@
      },
      {
       "supply": "freeze",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "sanfew",
       "count": 1,
       "optional": true
      }
@@ -3787,8 +3797,8 @@
     "boost": 1,
     "prayer": 4,
     "brew": 4,
-    "karambwan": 0,
-    "food": 2,
+    "karambwan": 3,
+    "food": 8,
     "items": [
      {
       "supply": "stamina",
@@ -4038,8 +4048,8 @@
     "boost": 1,
     "prayer": 4,
     "brew": 4,
-    "karambwan": 0,
-    "food": 2,
+    "karambwan": 3,
+    "food": 8,
     "items": [
      {
       "supply": "keris",
@@ -4048,6 +4058,11 @@
      },
      {
       "supply": "corespec",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "sanfew",
       "count": 1,
       "optional": true
      }
@@ -4251,8 +4266,8 @@
     "boost": 1,
     "prayer": 4,
     "brew": 4,
-    "karambwan": 0,
-    "food": 2,
+    "karambwan": 3,
+    "food": 8,
     "items": [
      {
       "supply": "antipoison",
@@ -4583,7 +4598,7 @@
     "boost": 2,
     "prayer": 4,
     "brew": 1,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -4684,7 +4699,7 @@
     "boost": 2,
     "prayer": 4,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -4808,7 +4823,7 @@
     "boost": 1,
     "prayer": 13,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -4903,7 +4918,7 @@
     "boost": 1,
     "prayer": 5,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 5,
     "food": 28,
     "items": [
      {
@@ -5028,7 +5043,7 @@
     "boost": 3,
     "prayer": 5,
     "brew": 7,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -7578,7 +7593,7 @@
     "boost": 1,
     "prayer": 8,
     "brew": 2,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -25260,7 +25275,7 @@
     "boost": 2,
     "prayer": 9,
     "brew": 6,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -25343,7 +25358,7 @@
     "boost": 1,
     "prayer": 6,
     "brew": 1,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -25358,6 +25373,11 @@
      },
      {
       "supply": "axe",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "sanfew",
       "count": 1,
       "optional": true
      }
@@ -25441,7 +25461,7 @@
     "boost": 1,
     "prayer": 6,
     "brew": 1,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -25456,6 +25476,11 @@
      },
      {
       "supply": "axe",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "sanfew",
       "count": 1,
       "optional": true
      }
@@ -25545,7 +25570,7 @@
     "boost": 1,
     "prayer": 2,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -25635,7 +25660,7 @@
     "boost": 1,
     "prayer": 2,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -26097,7 +26122,7 @@
     "boost": 1,
     "prayer": 2,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -26182,20 +26207,27 @@
       "avoid": true
      }
     },
-    "note": "Bring magic for the totems. Fire spells work best on them.",
+    "note": "Bring magic for the totems. Fire spells work best on them. Drink some Sanfew serum before a parasite bursts, to make it weaker.",
     "attacks": {
      "slash": 32436,
      "ranged": 32436,
      "magic": 32436
-    }
+    },
+    "recovers": 3
    },
    "kit": {
     "boost": 3,
     "prayer": 8,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
-    "items": [],
+    "items": [
+     {
+      "supply": "parasite",
+      "count": 1,
+      "optional": false
+     }
+    ],
     "swaps": [
      {
       "place": "nightmare",
@@ -26266,24 +26298,36 @@
       "avoid": true
      }
     },
-    "note": "Bring magic for the totems. Fire spells work best on them.",
+    "note": "Bring magic for the totems. Fire spells work best on them. A Hallowfell is the best against the husks and parasites. Drink some Sanfew serum before a parasite bursts, to make it weaker.",
     "attacks": {
      "slash": 45156,
      "ranged": 45156,
      "magic": 45156
-    }
+    },
+    "recovers": 3,
+    "noSpecials": "(dragon warhammer|elder maul|bandos godsword).*"
    },
    "kit": {
     "boost": 1,
     "prayer": 4,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "parasite",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "husks",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [
@@ -26564,7 +26608,7 @@
     "boost": 1,
     "prayer": 8,
     "brew": 2,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -27179,7 +27223,7 @@
     "boost": 1,
     "prayer": 4,
     "brew": 1,
-    "karambwan": 0,
+    "karambwan": 6,
     "food": 28,
     "items": [
      {
@@ -28494,7 +28538,7 @@
     "boost": 1,
     "prayer": 3,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -29892,7 +29936,7 @@
     "boost": 1,
     "prayer": 4,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 4,
     "food": 8,
     "items": [
      {
@@ -31009,7 +31053,7 @@
     "boost": 1,
     "prayer": 4,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 2,
     "food": 8,
     "items": [
      {
@@ -34263,7 +34307,7 @@
     "boost": 1,
     "prayer": 9,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -34363,7 +34407,7 @@
     "boost": 1,
     "prayer": 4,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -34448,7 +34492,7 @@
     "boost": 1,
     "prayer": 5,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 3,
     "food": 28,
     "items": [
      {
@@ -34538,7 +34582,7 @@
     "boost": 1,
     "prayer": 2,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 4,
     "food": 28,
     "items": [
      {
@@ -35762,7 +35806,7 @@
     "boost": 1,
     "prayer": 4,
     "brew": 0,
-    "karambwan": 0,
+    "karambwan": 5,
     "food": 8,
     "items": [
      {
@@ -39216,11 +39260,17 @@
     "ids": [
      3144
     ],
-    "make": "Catch them near Tai Bwo Wannai.",
+    "make": "Catch them near Tai Bwo Wannai, after Tai Bwo Wannai Trio.",
     "making": {
      "FISHING": 65,
      "COOKING": 30
     }
+   },
+   {
+    "name": "Halibut",
+    "ids": [
+     32336
+    ]
    }
   ],
   "food": [
@@ -39301,6 +39351,17 @@
     "ids": [
      2301
     ]
+   },
+   {
+    "name": "Cooked karambwan",
+    "ids": [
+     3144
+    ],
+    "make": "Catch them near Tai Bwo Wannai, after Tai Bwo Wannai Trio.",
+    "making": {
+     "FISHING": 65,
+     "COOKING": 30
+    }
    },
    {
     "name": "Monkfish",
@@ -39946,11 +40007,17 @@
      3144
     ],
     "usual": true,
-    "make": "Catch them near Tai Bwo Wannai.",
+    "make": "Catch them near Tai Bwo Wannai, after Tai Bwo Wannai Trio.",
     "making": {
      "FISHING": 65,
      "COOKING": 30
     }
+   },
+   {
+    "name": "Halibut",
+    "ids": [
+     32336
+    ]
    }
   ],
   "food-wild": [
@@ -40043,6 +40110,17 @@
     "ids": [
      2301
     ]
+   },
+   {
+    "name": "Cooked karambwan",
+    "ids": [
+     3144
+    ],
+    "make": "Catch them near Tai Bwo Wannai, after Tai Bwo Wannai Trio.",
+    "making": {
+     "FISHING": 65,
+     "COOKING": 30
+    }
    },
    {
     "name": "Monkfish",
@@ -41164,6 +41242,106 @@
      11230
     ],
     "stacks": true
+   }
+  ],
+  "husks": [
+   {
+    "name": "Hallowfell",
+    "ids": [
+     34027
+    ],
+    "needs": {
+     "ATTACK": 75
+    }
+   },
+   {
+    "name": "Dinh's bulwark",
+    "ids": [
+     21015,
+     28682
+    ],
+    "needs": {
+     "ATTACK": 75,
+     "DEFENCE": 75
+    }
+   },
+   {
+    "name": "Ham joint",
+    "ids": [
+     23360
+    ]
+   },
+   {
+    "name": "Goblin paint cannon",
+    "ids": [
+     12727
+    ]
+   },
+   {
+    "name": "Saradomin godsword",
+    "ids": [
+     11806,
+     20372
+    ],
+    "needs": {
+     "ATTACK": 75
+    }
+   },
+   {
+    "name": "Dragon 2h sword",
+    "ids": [
+     7158
+    ],
+    "needs": {
+     "ATTACK": 60
+    }
+   }
+  ],
+  "parasite": [
+   {
+    "name": "Sanfew serum",
+    "ids": [
+     10925,
+     10927,
+     10929,
+     10931
+    ],
+    "doses": true,
+    "usual": true,
+    "make": "Make it with 65 Herblore, after Zogre Flesh Eaters.",
+    "making": {
+     "HERBLORE": 65
+    }
+   },
+   {
+    "name": "Relicym's balm",
+    "ids": [
+     4842,
+     4844,
+     4846,
+     4848
+    ],
+    "doses": true,
+    "making": {
+     "HERBLORE": 8
+    }
+   }
+  ],
+  "sanfew": [
+   {
+    "name": "Sanfew serum",
+    "ids": [
+     10925,
+     10927,
+     10929,
+     10931
+    ],
+    "doses": true,
+    "usual": true,
+    "make": "Make it with 65 Herblore, after Zogre Flesh Eaters.",
+    "making": {
+     "HERBLORE": 65
+    }
    }
   ]
  },

@@ -24,11 +24,15 @@ class Equip
 	/** Fewer arrows, bolts, knives or darts than this are left out of the gear. */
 	static final int HANDFUL = 25;
 
+	/** Words in front of a name that only say what it looks like. */
+	private static final String OTHER_COLOUR = "^(radiant (?=oathplate)|sanguine (?=torva|scythe)|holy (?=ghrazi|sanguinesti|scythe)|echo (?=ahrim|virtus|venator)"
+		+ "|twisted (?=ancestral)|(volcanic|frozen) (?=abyssal whip)|blessed (?=dizana))";
+
 	private final transient Map<String, Boolean> matched = new ConcurrentHashMap<>();
 
 	int id;
 	String name;
-	/** The name in lower case, which is what the rules look at. */
+	/** The name in lower case and without the word for another colour, which is what the rules look at. */
 	String key;
 	int slot;
 	boolean twoHanded;
@@ -96,6 +100,12 @@ class Equip
 	boolean usable()
 	{
 		return !matches(".*(\\(uncharged\\)|\\(inactive\\)|\\(broken\\)|\\(empty\\)|\\(damaged\\)| 0$).*|silvthrill (ballista|javelin).*");
+	}
+
+	/** The name that the rules know an item by: a radiant oathplate helm does the same as any oathplate helm. */
+	static String plain(String name)
+	{
+		return name.toLowerCase().replaceFirst(OTHER_COLOUR, "").replace("blazing blowpipe", "toxic blowpipe").replaceFirst("^(magma|tanzanite) helm", "serpentine helm");
 	}
 
 	/** Whether the whole key fits this pattern. The answers are kept, because the same questions come back all the time. */

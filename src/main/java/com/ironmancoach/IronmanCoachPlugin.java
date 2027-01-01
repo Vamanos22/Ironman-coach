@@ -932,7 +932,7 @@ public class IronmanCoachPlugin extends Plugin
 		final Equip equip = new Equip();
 		equip.id = id;
 		equip.name = itemManager.getItemComposition(id).getName();
-		equip.key = equip.name.toLowerCase();
+		equip.key = Equip.plain(equip.name);
 		equip.slot = bonuses.getSlot();
 		equip.needs = wearLevels.getOrDefault(id, Collections.emptyMap());
 		equip.diary = data.wearDiaries.stream().filter(diary -> equip.key.matches(diary.match)).findFirst().orElse(null);

@@ -48,6 +48,7 @@ class GearAdvisor
 	static final int KEPT = 3;
 	/** Two ways to fight that differ less than this are as good. */
 	private static final double AS_GOOD = 0.98;
+	private static final int[] OATHPLATE_SLOTS = {Equip.HEAD, Equip.BODY, Equip.LEGS};
 	private static final int WEAPONS_TRIED = 14;
 	private static final int CLOSE_WEAPONS = 3;
 	private static final double TICK = 0.6;
@@ -607,23 +608,40 @@ class GearAdvisor
 				}
 			}
 		}
-		return best == null ? null : slashWithOathplate(best);
+		return best == null ? null : slashWithOathplate(best, bySlot);
 	}
 
 	/**
 	 * The guides use slash with oathplate, although stab can be a fraction better on paper: its bonus is for slash, and that
 	 * counts for more as soon as a special attack has lowered the defence.
 	 */
-	private Setup slashWithOathplate(Setup best)
+	private Setup slashWithOathplate(Setup best, List<List<Equip>> bySlot)
 	{
-		if (best.style != Style.STAB || !works(best.worn[Equip.WEAPON], Style.SLASH) || worn(best).stream().filter(item -> item.key.startsWith("oathplate")).count() < 2)
+		if (best.style != Style.STAB || !works(best.worn[Equip.WEAPON], Style.SLASH))
 		{
 			return best;
 		}
 		final Setup slash = with(best, best.worn[Equip.WEAPON]);
 		slash.style = Style.SLASH;
+		// With a stab weapon other armour can be just as good, so that is not always what is on already.
+		for (int slot : OATHPLATE_SLOTS)
+		{
+			if (!isTaskHelmet(best.worn[slot]))
+			{
+				bySlot.get(slot).stream().filter(item -> isOathplate(item) && allowed(slot, item, bySlot)).findFirst().ifPresent(item -> slash.worn[slot] = item);
+			}
+		}
+		if (worn(slash).stream().filter(GearAdvisor::isOathplate).count() < 2)
+		{
+			return best;
+		}
 		slash.dps = dps(slash);
 		return slash.dps >= best.dps * AS_GOOD ? slash : best;
+	}
+
+	private static boolean isOathplate(Equip item)
+	{
+		return item.key.startsWith("oathplate ");
 	}
 
 	/** Leaves out armour that is not better in anything than something else for its slot, because a big bank takes long to go through. */
@@ -966,8 +984,10 @@ class GearAdvisor
 			if (item != null)
 			{
 				// With the same damage, a robe goes before a platebody for magic.
-				// A Lightbearer has no bonuses, but it is better than an empty finger.
-				extra += item.key.equals("lightbearer") ? 0.00001 : (item.defence * 0.00001 + item.prayer * 0.0004) * (suits(item, setup.style) ? 1 : 0.01);
+				// A Lightbearer has no bonuses, but it is better than an empty finger. Accuracy for another melee style counts a little:
+				// that is for the next fight, or for when the weapon changes.
+				extra += item.key.equals("lightbearer") ? 0.00001 : (item.defence * 0.00001 + item.prayer * 0.0004
+					+ (setup.style.melee() ? Math.max(0, Math.max(item.stab, Math.max(item.slash, item.crush))) * 0.00006 : 0)) * (suits(item, setup.style) ? 1 : 0.01);
 			}
 		}
 		return dps(setup) * (1 + extra) + extra * 0.001;
@@ -1123,7 +1143,7 @@ class GearAdvisor
 	 * False for armour that belongs to another style, such as a platebody for magic or a mage's book for melee. Armour that does nothing
 	 * for any style, such as void or a shield, suits them all.
 	 */
-	private static boolean suits(Equip item, Style style)
+	static boolean suits(Equip item, Style style)
 	{
 		if (item.slot == Equip.WEAPON)
 		{
@@ -1139,6 +1159,12 @@ class GearAdvisor
 		final int own = bonus(item, style);
 		// A helm of Neitiznot is worn with every style, for its prayer bonus.
 		return own > 0 || own == 0 && (style == Style.RANGED ? item.magic : ranged) <= 0 && (melee <= 0 || item.prayer > 0);
+	}
+
+	/** True when this adds accuracy or damage to attacks with this style. */
+	static boolean helps(Equip item, Style style)
+	{
+		return bonus(item, style) > 0 || (style.melee() ? item.strength : style == Style.RANGED ? item.rangedStrength : item.magicDamage) > 0;
 	}
 
 	private static int bonus(Equip item, Style style)

@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -34,6 +35,16 @@ class RunAdvisor
 	/** Another style has to be at least this much better before a fight changes to it. */
 	private static final double BETTER_STYLE = 1.03;
 
+	/** A second piece for the same slot and style has to save this share of the run, because nobody changes a helmet for next to nothing. */
+	private static final double WORTH_A_SECOND = 0.01;
+	/** The same for a second weapon, and when it is only for one fight: nobody brings a whip next to a fang for just that. */
+	private static final double WORTH_A_SECOND_WEAPON = 0.015;
+	private static final double WORTH_ONE_FIGHT = 0.025;
+	private static final List<Integer> ONE_IS_ENOUGH = List.of(Equip.HEAD, Equip.BODY, Equip.LEGS, Equip.HANDS, Equip.FEET);
+	/** These also save arrows and darts, so they stay whatever they do for the damage. */
+	private static final String SAVES_AMMO = ".*(ava's|assembler|accumulator|dizana's).*";
+	/** From this share of the run a fight is long enough to put on the whole set: no robes for melee when the platelegs are there. */
+	private static final int LONG = 8;
 	/** Changing gear for a fight has to add more than this share of the damage there. */
 	private static final double WORTH_A_CHANGE = 0.01;
 
@@ -93,6 +104,8 @@ class RunAdvisor
 	final Map<Equip, String> specials = new LinkedHashMap<>();
 
 	private final Set<Equip> bag = new LinkedHashSet<>();
+	/** What is not worth it next to another piece for the same slot. */
+	private final Set<Equip> spare = new HashSet<>();
 	private final double total;
 
 	/**
@@ -207,7 +220,8 @@ class RunAdvisor
 			return;
 		}
 		final int room = room(data, state, source.kit) - (source.run.stream().allMatch(fight -> fight.noSpecial) ? 0 : SPECIALS);
-		bag.addAll(GearAdvisor.worn(Collections.max(parts, Comparator.comparingDouble(part -> part.fight.share)).full));
+		final Part longest = Collections.max(parts, Comparator.comparingDouble(part -> part.fight.share));
+		bag.addAll(helpful(longest));
 		update();
 		addWeapons();
 		// What turns out not to be used makes room for something else.
@@ -228,19 +242,45 @@ class RunAdvisor
 		prune();
 		for (int round = 0; round < 2; round++)
 		{
+			oneForEveryFight();
 			wearOnlyOne();
 			keepOn();
 			prune();
-			if (round == 0)
+			// Something that nobody has to bring any more makes room for another item.
+			fill(room);
+		}
+		keepOn();
+		prune();
+		start = atTheStart();
+		// What only protects costs nothing in a slot where nothing else is worn.
+		for (Equip item : GearAdvisor.worn(longest.full))
+		{
+			if (start.worn[item.slot] == null && item.slot != Equip.WEAPON && item.slot != Equip.AMMO && !(item.slot == Equip.SHIELD && start.worn[Equip.WEAPON].twoHanded))
 			{
-				// Something that nobody has to bring any more makes room for another item.
-				fill(room);
+				start.worn[item.slot] = item;
 			}
 		}
-		start = atTheStart();
 		final List<Equip> worn = GearAdvisor.worn(start);
 		bag.stream().filter(item -> !worn.contains(item)).forEach(switches::add);
 		switches.sort(Comparator.comparingInt(this::firstUse).thenComparing(item -> item.slot != Equip.WEAPON));
+	}
+
+	/** The best setup for a fight without what only protects, such as a faceguard with a bow: that slot is for something that helps in another fight. */
+	private static List<Equip> helpful(Part part)
+	{
+		return GearAdvisor.worn(part.full).stream().filter(item ->
+		{
+			if (item.slot == Equip.WEAPON || item.slot == Equip.AMMO || part.place.target.mustWear != null && part.place.target.mustWear.items.contains(item.id))
+			{
+				return true;
+			}
+			final GearAdvisor.Setup without = new GearAdvisor.Setup();
+			System.arraycopy(part.full.worn, 0, without.worn, 0, without.worn.length);
+			without.style = part.full.style;
+			without.spell = part.full.spell;
+			without.worn[item.slot] = null;
+			return part.gear.dps(without) < part.full.dps * 0.9999;
+		}).collect(Collectors.toList());
 	}
 
 	/** Styles that have to come along because some fight has no other. */
@@ -278,7 +318,7 @@ class RunAdvisor
 			.filter(item -> !item.optional || data.supplies.get(item.supply).stream().anyMatch(kind -> state.owns(kind.ids)))
 			.mapToInt(item -> item.count).sum();
 		// Other styles get one potion of their own, and thralls or spells need a book and runes.
-		return Math.max(4, InventoryAdvisor.SIZE - items - (kit.boost > 0 ? kit.boost + 1 : 0) - kit.prayer - kit.brew - kit.karambwan
+		return Math.max(4, InventoryAdvisor.SIZE - items - (kit.boost > 0 ? kit.boost + 1 : 0) - kit.prayer - kit.brew
 			- Math.min(FOOD, kit.food) - (kit.thralls ? 2 : 0));
 	}
 
@@ -380,6 +420,56 @@ class RunAdvisor
 	}
 
 	/**
+	 * Leaves one helmet, one body, one pair of gloves and so on for every style, unless the second one saves enough in the
+	 * whole run. The piece that matters least goes first.
+	 */
+	private void oneForEveryFight()
+	{
+		Equip least;
+		do
+		{
+			least = null;
+			double most = 0;
+			for (Equip item : bag)
+			{
+				if (!hasOther(item))
+				{
+					continue;
+				}
+				final Set<Equip> without = new LinkedHashSet<>(bag);
+				without.remove(item);
+				final long fights = parts.stream().filter(part -> part.now != null && part.now.worn[item.slot] == item).count();
+				final double enough = score() - (item.slot != Equip.WEAPON ? WORTH_A_SECOND : fights > 1 ? WORTH_A_SECOND_WEAPON : WORTH_ONE_FIGHT) * total;
+				final double value = scoreWith(parts, without, item, Collections.emptyList(), Math.max(most, enough));
+				if (value > most)
+				{
+					most = value;
+					least = item;
+				}
+			}
+			if (least != null)
+			{
+				bag.remove(least);
+				spare.add(least);
+				update();
+			}
+		}
+		while (least != null);
+	}
+
+	/** True when something else in the bag can do the same job in a fight where this is used. */
+	private boolean hasOther(Equip item)
+	{
+		if (item.slot == Equip.WEAPON)
+		{
+			return parts.stream().anyMatch(part -> part.now != null && part.now.worn[Equip.WEAPON] == item && parts.stream()
+				.anyMatch(other -> other.now != null && other.choice == part.choice && other.now.worn[Equip.WEAPON] != item));
+		}
+		return ONE_IS_ENOUGH.contains(item.slot) && parts.stream().anyMatch(part -> part.now != null && part.now.worn[item.slot] == item
+			&& bag.stream().anyMatch(other -> other != item && other.slot == item.slot && GearAdvisor.helps(other, part.now.style)));
+	}
+
+	/**
 	 * Drops armour when a piece that comes along anyway is as good in all of its fights. Bandos and oathplate are the same
 	 * with a stab weapon, but only oathplate helps with slash, so there is no reason to bring both.
 	 */
@@ -387,7 +477,7 @@ class RunAdvisor
 	{
 		for (Equip item : new ArrayList<>(bag))
 		{
-			if (item.slot == Equip.WEAPON || item.slot == Equip.AMMO)
+			if (item.slot == Equip.WEAPON || item.slot == Equip.AMMO || item.matches(SAVES_AMMO))
 			{
 				continue;
 			}
@@ -439,7 +529,7 @@ class RunAdvisor
 					final Equip keep = start.worn[slot];
 					final Equip old = part.now.worn[slot];
 					if (keep == null || old == null || keep == old || slot == Equip.WEAPON || slot == Equip.AMMO
-						|| slot == Equip.SHIELD && part.now.worn[Equip.WEAPON].twoHanded)
+						|| part.fight.share >= LONG && !GearAdvisor.suits(keep, part.now.style) && GearAdvisor.helps(old, part.now.style) || slot == Equip.SHIELD && part.now.worn[Equip.WEAPON].twoHanded)
 					{
 						continue;
 					}
@@ -575,10 +665,13 @@ class RunAdvisor
 		{
 			final Set<Equip> missing = new LinkedHashSet<>(GearAdvisor.worn(part.full));
 			missing.removeAll(bag);
+			// What was left out stays out, as long as the other piece is still there.
+			missing.removeIf(item -> spare.contains(item) && bag.stream().anyMatch(other -> other.slot == item.slot
+				&& (item.slot == Equip.WEAPON ? part.now != null : GearAdvisor.helps(other, part.full.style))));
 			missing.stream().filter(item -> item.slot != Equip.WEAPON && item.slot != Equip.AMMO).forEach(item -> all.add(Collections.singleton(item)));
 			final Set<Equip> weapon = new LinkedHashSet<>(weapon(part.full));
 			weapon.removeAll(bag);
-			if (!weapon.isEmpty())
+			if (!weapon.isEmpty() && (part.now == null || Collections.disjoint(weapon, spare)))
 			{
 				all.add(weapon);
 			}

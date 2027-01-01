@@ -139,7 +139,8 @@ class InventoryAdvisor
 		supply("brew", kit.brew, false, "Heals above your maximum");
 		if (kit.karambwan > 0 && has("kara" + wild))
 		{
-			supply("kara" + wild, kit.karambwan, false, "Eat it together with other food");
+			// There has to be other food to eat it with.
+			supply("kara" + wild, Math.min(kit.karambwan, (SIZE - plan.slots.size()) / 2), true, "Eat it right after other food: then both heal you at once");
 		}
 		fillWithFood("food" + wild, Math.min(kit.food, SIZE - plan.slots.size()));
 		return plan;
@@ -331,7 +332,7 @@ class InventoryAdvisor
 		final CoachData.Supply item = found == null ? usual(kinds) : found;
 		final int have = Math.min(count, found == null ? 0 : amount(item));
 		plan.nothingFound &= have == 0;
-		if (item.doses || key.startsWith("kara"))
+		if (item.doses)
 		{
 			countTrips(key, kinds, count);
 		}
@@ -399,7 +400,7 @@ class InventoryAdvisor
 		used.merge(item.name, Math.min(slots, have), Integer::sum);
 	}
 
-	/** One kind when there is enough of it, or else the best food first. */
+	/** The best food first, and the next best for what is left. */
 	private void fillWithFood(String key, int count)
 	{
 		if (count > 0)
@@ -412,18 +413,16 @@ class InventoryAdvisor
 			.sorted(Comparator.comparing((CoachData.Supply item) -> !item.name.equals(state.food.toString()))).collect(Collectors.toList());
 		while (left > 0)
 		{
-			final int needed = left;
-			final CoachData.Supply enough = kinds.stream().filter(item -> amount(item) >= needed).findFirst()
-				.orElse(kinds.stream().filter(item -> amount(item) > 0).findFirst().orElse(null));
-			if (enough == null)
+			final CoachData.Supply best = kinds.stream().filter(item -> amount(item) > 0).findFirst().orElse(null);
+			if (best == null)
 			{
 				plan.missing.add("Food: " + left + " more");
 				add(usual(kinds), left, 0, 1, "Food");
 				return;
 			}
-			final int slots = Math.min(left, amount(enough));
+			final int slots = Math.min(left, amount(best));
 			plan.nothingFound = false;
-			add(enough, slots, slots, 1, "Food");
+			add(best, slots, slots, 1, "Food");
 			left -= slots;
 		}
 	}
