@@ -62,6 +62,7 @@ import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.events.NpcLootReceived;
+import net.runelite.client.events.PluginChanged;
 import net.runelite.client.events.PluginMessage;
 import net.runelite.client.game.ItemEquipmentStats;
 import net.runelite.client.game.ItemManager;
@@ -70,6 +71,7 @@ import net.runelite.client.game.SkillIconManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDependency;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.plugins.PluginManager;
 import net.runelite.client.plugins.banktags.BankTagsPlugin;
 import net.runelite.client.plugins.banktags.BankTagsService;
 import net.runelite.client.plugins.banktags.TagManager;
@@ -145,6 +147,7 @@ public class IronmanCoachPlugin extends Plugin
 	/** Where the Chat Commands plugin keeps kill counts. */
 	private static final String KILL_COUNT = "killcount";
 	private static final String SHORTEST_PATH = "shortestpath";
+	private static final String SHORTEST_PATH_NAME = "Shortest Path";
 	/** Ticks between checks; quests and run times are read every tenth check. */
 	/** Ticks between two times that the advice is worked out, and the same after something that changes a lot, such as a quest or a level. */
 	private static final int REFRESH_TICKS = 10;
@@ -188,6 +191,9 @@ public class IronmanCoachPlugin extends Plugin
 
 	@Inject
 	private EventBus eventBus;
+
+	@Inject
+	private PluginManager pluginManager;
 
 	@Inject
 	private WorldMapPointManager worldMapPointManager;
@@ -342,6 +348,7 @@ public class IronmanCoachPlugin extends Plugin
 			.build();
 		clientToolbar.addNavigation(navButton);
 		tagManager.registerTag(BANK_TAG, this::isForTrip);
+		showMarked();
 		resetSession();
 	}
 
@@ -1562,9 +1569,47 @@ public class IronmanCoachPlugin extends Plugin
 			mapPoint.setSnapToEdge(true);
 			mapPoint.setJumpOnClick(true);
 			worldMapPointManager.add(mapPoint);
-			// Draws a route when the Shortest Path plugin is installed; nothing happens without it.
-			eventBus.post(new PluginMessage(SHORTEST_PATH, "path", Map.of("target", place)));
+			askRoute();
 		}
+		showMarked();
+	}
+
+	/** Draws a route when the Shortest Path plugin is on; nothing happens without it. */
+	private void askRoute()
+	{
+		eventBus.post(new PluginMessage(SHORTEST_PATH, "path", Map.of("target", mapPoint.getWorldPoint())));
+	}
+
+	/** Tells the panel what is marked on the world map, and whether the player can get a route to it. */
+	private void showMarked()
+	{
+		final CoachPanel target = panel;
+		if (target == null)
+		{
+			return;
+		}
+		final WorldPoint place = mapPoint == null ? null : mapPoint.getWorldPoint();
+		final boolean routes = pluginManager.getPlugins().stream()
+			.anyMatch(plugin -> SHORTEST_PATH_NAME.equals(plugin.getName()) && pluginManager.isPluginActive(plugin));
+		SwingUtilities.invokeLater(() -> target.showMarked(place == null ? null : List.of(place.getX(), place.getY()), routes));
+	}
+
+	/** Who turns Shortest Path on after asking for a route gets it right away. */
+	@Subscribe
+	public void onPluginChanged(PluginChanged event)
+	{
+		if (!SHORTEST_PATH_NAME.equals(event.getPlugin().getName()))
+		{
+			return;
+		}
+		clientThread.invoke(() ->
+		{
+			if (event.isLoaded() && mapPoint != null)
+			{
+				askRoute();
+			}
+			showMarked();
+		});
 	}
 
 	private void clearMap()

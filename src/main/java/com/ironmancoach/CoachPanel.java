@@ -316,6 +316,9 @@ class CoachPanel extends PluginPanel
 	/** The place the player is going to, or null, and what he had changed in the gear view when that was put in the bank. */
 	private String going;
 	private Pins goingWith;
+	/** The place that is marked on the world map, or null, and whether there can be a route to it. */
+	private List<Integer> marked;
+	private boolean routes = true;
 	private boolean active;
 	private boolean showHidden;
 	/** The last upgrades, and everything they depend on. */
@@ -545,6 +548,13 @@ class CoachPanel extends PluginPanel
 			.filter(place -> place.source.isFor(task))
 			.sorted(Comparator.comparing((Place place) -> !"Slayer".equals(place.source.group)))
 			.collect(Collectors.toList());
+	}
+
+	void showMarked(List<Integer> map, boolean withRoutes)
+	{
+		marked = map;
+		routes = withRoutes;
+		rebuild();
 	}
 
 	private void rebuild()
@@ -941,13 +951,14 @@ class CoachPanel extends PluginPanel
 				final Suggestion place = new Suggestion();
 				place.title = step.name;
 				place.map = step.map;
-				buttons.add(Look.button("Map", "Show or hide it on the world map", () -> actions.showOnMap(place)));
+				buttons.add(mapButton("Map", place));
 			}
 			if (step.wiki != null)
 			{
 				buttons.add(Look.button("Wiki", "Open on the OSRS Wiki", () -> openWiki(step.wiki)));
 			}
 			lines.add(buttons);
+			addMarked(lines, step.map, STEP_TEXT);
 		}
 		final JPanel all = new JPanel(new BorderLayout(7, 0));
 		all.setOpaque(false);
@@ -1334,12 +1345,13 @@ class CoachPanel extends PluginPanel
 		row.setOpaque(false);
 		if (s.map != null)
 		{
-			row.add(Look.button("Map", "Show or hide it on the world map", () -> actions.showOnMap(s)));
+			row.add(mapButton("Map", s));
 		}
 		row.add(Look.button("Wiki", "Open on the OSRS Wiki", () -> openWiki(s.wiki)));
 		row.add(goalButton(s.key, "Goal"));
 		row.add(Look.button("Hide", hideTip(s), () -> actions.hide(s)));
 		all.add(row);
+		addMarked(all, s.map, BODY_TEXT);
 		return all;
 	}
 
@@ -1424,7 +1436,13 @@ class CoachPanel extends PluginPanel
 		}
 		if (s.map != null)
 		{
-			addItem(menu, "Show on world map", () -> actions.showOnMap(s));
+			final boolean shown = s.map.equals(marked);
+			addItem(menu, shown ? "Take off the world map" : "Show on world map", () ->
+			{
+				// What it did is in the card.
+				opened = shown ? opened : s.key;
+				actions.showOnMap(s);
+			});
 		}
 		addItem(menu, "Open on the OSRS Wiki", () -> openWiki(s.wiki));
 		addItem(menu, "Hide", () -> actions.hide(s));
@@ -2141,7 +2159,17 @@ class CoachPanel extends PluginPanel
 		{
 			row.add(routeButton("Route on map", source.name, source.map));
 		}
-		return row;
+		if (source.map == null || !source.map.equals(marked))
+		{
+			return row;
+		}
+		final JPanel all = Look.column(0);
+		all.add(row);
+		final JPanel line = Look.column(0);
+		line.setBorder(BorderFactory.createEmptyBorder(0, 7, 7, 7));
+		addMarked(line, source.map, BODY_TEXT);
+		all.add(line);
+		return all;
 	}
 
 	/** Only the way there, for when there is no gear to show. */
@@ -2150,6 +2178,7 @@ class CoachPanel extends PluginPanel
 		if (source.map != null)
 		{
 			content.add(routeButton("Route on map", source.name, source.map));
+			addMarked(content, source.map, FULL_TEXT);
 		}
 	}
 
@@ -2158,7 +2187,32 @@ class CoachPanel extends PluginPanel
 		final Suggestion to = new Suggestion();
 		to.title = title;
 		to.map = map;
-		return Look.button(name, "Show or hide it on the world map, with a route when you have the Shortest Path plugin", () -> actions.showOnMap(to));
+		return mapButton(name, to);
+	}
+
+	/** Marks a place on the world map, or takes it off again. It only promises a route to who can get one. */
+	private JButton mapButton(String name, Suggestion to)
+	{
+		final boolean shown = to.map.equals(marked);
+		final boolean wide = name.endsWith(" map");
+		final JButton button = Look.button(wide && shown ? "Hide on map" : routes || !name.startsWith("Route") ? name : wide ? "Show on map" : "Map",
+			shown ? "Take it off the world map again" : routes ? "Mark it on the world map, with a route" : "Mark it on the world map. For a route you also need the Shortest Path plugin",
+			() -> actions.showOnMap(to));
+		if (shown)
+		{
+			button.setForeground(Look.ORANGE);
+		}
+		return button;
+	}
+
+	/** Says what the button did, because the mark itself is only on the world map. */
+	private void addMarked(JPanel lines, List<Integer> map, int width)
+	{
+		if (map != null && map.equals(marked))
+		{
+			lines.add(text(routes ? "Shortest Path shows you the way now, and it is marked on your world map. Click again to remove it."
+				: "It is marked on your world map now. For a route, install or turn on the Shortest Path plugin. It is free on the Plugin Hub.", routes ? GOOD : WARN, width));
+		}
 	}
 
 	/**
@@ -3024,6 +3078,7 @@ class CoachPanel extends PluginPanel
 			all.stream().filter(place -> place.source.map != null).findFirst().ifPresent(place -> row.add(routeButton("Map", place.source.name, place.source.map)));
 			row.add(Look.button("Wiki", "Open on the OSRS Wiki", () -> openWiki(state.slayerTask)));
 			body.add(row);
+			all.stream().filter(place -> place.source.map != null).findFirst().ifPresent(place -> addMarked(body, place.source.map, BODY_TEXT));
 			card.add(body);
 		}
 		content.add(card);
@@ -3048,6 +3103,13 @@ class CoachPanel extends PluginPanel
 		final JPanel top = Look.sides(names, right);
 		top.setBorder(BorderFactory.createEmptyBorder(6, 7, 6, 7));
 		card.add(top);
+		if (next.map.equals(marked))
+		{
+			final JPanel line = Look.column(0);
+			line.setBorder(BorderFactory.createEmptyBorder(0, 7, 7, 7));
+			addMarked(line, next.map, BODY_TEXT);
+			card.add(line);
+		}
 		card.add(fold("All masters and their points", "masters", ""));
 		if (open("masters"))
 		{
