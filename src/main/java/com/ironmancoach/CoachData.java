@@ -729,6 +729,8 @@ class CoachData
 		String text;
 		/** MELEE, RANGED or MAGIC, or null when it does not matter. */
 		String style;
+		/** True when it is only of use with a special attack. */
+		boolean special;
 	}
 
 	static class SkillPlan

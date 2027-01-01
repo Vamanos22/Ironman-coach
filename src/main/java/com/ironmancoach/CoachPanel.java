@@ -1498,6 +1498,10 @@ class CoachPanel extends PluginPanel
 	{
 		content.add(Look.section(OWNED, "click to change"));
 		content.add(text((start ? "Wear this at the start. It is only" : "Only") + " from what you have now. Better items to aim for are at Upgrades.", Look.PLAIN, FULL_TEXT));
+		if (state.bankKnown && !state.bankOpened)
+		{
+			content.add(text("This is your bank from last time. Open it once to refresh it.", WARN, FULL_TEXT));
+		}
 		final int count = state.pins.count(changed);
 		if (count > 0)
 		{
@@ -1580,7 +1584,7 @@ class CoachPanel extends PluginPanel
 			}
 			if (Arrays.asList(setup.worn).contains(item))
 			{
-				final String passive = effects.passive(item, setup);
+				final String passive = effects.passive(item, setup, source.target);
 				final String here = GearAdvisor.noteFor(source.target, item);
 				if (passive != null)
 				{
@@ -1635,7 +1639,7 @@ class CoachPanel extends PluginPanel
 				tips.add(tip("Option: " + item.name + ". " + here, Look.PLAIN));
 			}
 		}
-		for (ItemEffects.Match combo : effects.combos(setup, gear.wearable(state.gear)))
+		for (ItemEffects.Match combo : effects.combos(setup, gear.wearable(state.gear), specials != null))
 		{
 			tips.add(tip(combo.text + (combo.missing == null ? "" : " Still needed: " + combo.missing + "."), combo.missing != null ? WARN : combo.worn ? GOOD : Look.PLAIN));
 		}
@@ -2108,7 +2112,7 @@ class CoachPanel extends PluginPanel
 	{
 		final Map<String, Set<String>> kept = new LinkedHashMap<>();
 		items.stream().filter(item -> state.kept.get(item.id) != null).forEach(item -> kept.computeIfAbsent(state.kept.get(item.id), k -> new LinkedHashSet<>()).add(item.name));
-		kept.forEach((where, names) -> lines.add(text("Now " + where + ": " + String.join(", ", names) + ".", WARN, BODY_TEXT)));
+		kept.forEach((where, names) -> lines.add(text("Last seen " + where + ": " + String.join(", ", names) + ".", WARN, BODY_TEXT)));
 	}
 
 	private JPanel placeButtons(CoachData.Source source, GearAdvisor.Setup setup, InventoryAdvisor.Plan plan)
@@ -2400,7 +2404,7 @@ class CoachPanel extends PluginPanel
 		names.add(text(line, SOFT, ITEM_TEXT));
 		if (more != null)
 		{
-			names.add(text(more.startsWith("with: ") ? capital(more) + "." : "Now " + more + ".", more.startsWith("with: ") ? Look.PLAIN : WARN, ITEM_TEXT));
+			names.add(text(more.startsWith("with: ") ? capital(more) + "." : "Last seen " + more + ".", more.startsWith("with: ") ? Look.PLAIN : WARN, ITEM_TEXT));
 		}
 		return itemRow(id, names);
 	}
@@ -2449,7 +2453,7 @@ class CoachPanel extends PluginPanel
 			itemManager.getImage(slot.icon, count, count > 1).addTo(cell);
 			final String place = state.kept.get(slot.bankId);
 			cell.setToolTipText("<html>" + (count > 1 ? Advisor.number(count) + " x " : "") + slot.name + "<br>" + slot.why
-				+ (!slot.owned ? "<br>You do not have this" : place == null ? "" : "<br>Now " + place) + "</html>");
+				+ (!slot.owned ? "<br>You do not have this" : place == null ? "" : "<br>Last seen " + place) + "</html>");
 			if (slot.owned && place != null)
 			{
 				stored.computeIfAbsent(place, k -> new LinkedHashSet<>()).add(slot.name);
@@ -2473,7 +2477,7 @@ class CoachPanel extends PluginPanel
 		{
 			body.add(text("Missing: " + String.join(", ", plan.missing) + ".", WARN, BODY_TEXT));
 		}
-		stored.forEach((place, names) -> body.add(text("Now " + place + ": " + String.join(", ", names) + ".", WARN, BODY_TEXT)));
+		stored.forEach((place, names) -> body.add(text("Last seen " + place + ": " + String.join(", ", names) + ".", WARN, BODY_TEXT)));
 		addTrips(body, plan, BODY_TEXT);
 		addBringing(body, source, plan);
 		{

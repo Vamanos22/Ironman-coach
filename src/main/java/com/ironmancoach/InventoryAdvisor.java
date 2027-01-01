@@ -21,6 +21,8 @@ class InventoryAdvisor
 	private static final int PILE = 1000;
 	/** Weapons that can fire enchanted sapphire bolts. */
 	private static final String FIRES_SAPPHIRE = ".*(mithril|adamant|rune|dragon|hunter|armadyl|zaryte) crossbow.*";
+	/** Weapons that kill the flowers of Hespori quickly enough by themselves. */
+	private static final String THROWS = ".*(blowpipe|knife|dart|thrownaxe).*";
 	/** Another piece for a switch has to add at least this share of damage. */
 	private static final double WORTH_A_SLOT = 1.015;
 	/** Potions that a player goes without when he has none and cannot make them yet. */
@@ -210,6 +212,11 @@ class InventoryAdvisor
 	{
 		// Bolts that take prayer away are no use without a crossbow to fire them.
 		if (item.supply.equals("sapphirebolts") && packed.stream().noneMatch(name -> name.toLowerCase().matches(FIRES_SAPPHIRE)))
+		{
+			return;
+		}
+		// Who throws things at the boss can do that at its flowers as well.
+		if (item.supply.equals("flowers") && main.worn[Equip.WEAPON].matches(THROWS))
 		{
 			return;
 		}

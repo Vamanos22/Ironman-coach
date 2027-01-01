@@ -6827,7 +6827,8 @@
      "ranged": 34026,
      "magic": 28890
     },
-    "noDrain": true
+    "noDrain": true,
+    "avoid": "blisterwood stake.*"
    },
    "kit": {
     "boost": 1,
@@ -25457,7 +25458,7 @@
     "Lightbearer",
     "a special attack weapon"
    ],
-   "long": true
+   "special": true
   }
  ],
  "places": [
@@ -41895,13 +41896,6 @@
    }
   ],
   "flowers": [
-   {
-    "name": "Blisterwood stake",
-    "ids": [
-     33716
-    ],
-    "stacks": true
-   },
    {
     "name": "Bronze knife",
     "ids": [

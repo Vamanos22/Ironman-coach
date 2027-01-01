@@ -104,6 +104,7 @@ public class IronmanCoachPlugin extends Plugin
 	private static final String FEAST = "RECIPE_FOR_DISASTER";
 	private static final String KEY_GROUP_GEAR = "groupGear";
 	private static final String KEY_STORE = "store";
+	private static final String GROUP_STORAGE = "in your group storage";
 	private static final String BANK_TAG = "_ironmancoach_";
 	/** The game's lists of Combat Achievements, from easy to grandmaster, and the names of the monsters. */
 	private static final int[] ACHIEVEMENTS = {3981, 3982, 3983, 3984, 3985, 3986};
@@ -979,7 +980,6 @@ public class IronmanCoachPlugin extends Plugin
 		state.worn.addAll(wearableIn(client.getItemContainer(InventoryID.WORN)));
 		final Set<Integer> ids = new LinkedHashSet<>(state.worn);
 		ids.addAll(bankGear);
-		ids.addAll(groupGear);
 		ids.addAll(wearableIn(client.getItemContainer(InventoryID.INV)));
 		if (quiverAmount() > 0)
 		{
@@ -988,6 +988,7 @@ public class IronmanCoachPlugin extends Plugin
 		ids.addAll(boltPouch());
 		// What is in the bank as well is easier to get there.
 		state.kept.keySet().removeAll(ids);
+		groupGear.stream().filter(ids::add).forEach(id -> state.kept.put(id, GROUP_STORAGE));
 		stores.values().forEach(items -> ids.addAll(items.keySet()));
 		ids.forEach(id -> equip(id).ifPresent(state.gear::add));
 		for (CoachData.Goal goal : data.goals)
@@ -1111,16 +1112,15 @@ public class IronmanCoachPlugin extends Plugin
 		state.questPoints = client.getVarpValue(VarPlayerID.QP);
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.INV)));
 		addItems(state, relevantIn(client.getItemContainer(InventoryID.WORN)));
-		addItems(state, groupItems);
-		state.stored.addAll(groupItems.keySet());
-		state.stored.addAll(seenInGroup);
-		seenInGroup.clear();
 		if (bankItems != null)
 		{
 			addItems(state, bankItems);
 			addItems(state, storedPotions);
 			state.bankKnown = true;
 		}
+		addStored(state, groupItems, GROUP_STORAGE);
+		state.stored.addAll(seenInGroup);
+		seenInGroup.clear();
 		PLANK_SACK.forEach((varbit, plank) ->
 		{
 			final int amount = client.getVarbitValue(varbit);
