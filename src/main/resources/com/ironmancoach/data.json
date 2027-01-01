@@ -169,7 +169,19 @@
     "brew": 0,
     "karambwan": 3,
     "food": 28,
-    "items": [],
+    "items": [
+     {
+      "supply": "sanfew",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
+     }
+    ],
     "swaps": [],
     "restore": false,
     "wild": false,
@@ -395,7 +407,8 @@
      }
     },
     "element": "earth",
-    "severity": 50
+    "severity": 50,
+    "noDrain": true
    },
    "group": "Bosses",
    "kit": {
@@ -544,7 +557,8 @@
      ],
      "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet.",
      "icon": 4164
-    }
+    },
+    "noDrain": true
    },
    "group": "Bosses",
    "kit": {
@@ -621,7 +635,8 @@
      "unlessVarbit": 7928,
      "text": "You still need boots of stone for the hot floor. Slayer masters sell them.",
      "icon": 23037
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "wyrm"
@@ -749,7 +764,8 @@
      ],
      "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet.",
      "icon": 4164
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "=smoke devils"
@@ -772,6 +788,31 @@
      {
       "supply": "goading",
       "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
       "optional": true
      }
     ],
@@ -942,7 +983,8 @@
     "barrage": "In the Catacombs of Kourend. Use a goading potion and stack them. Smoke Barrage or Burst is better than Ice here, because they teleport.",
     "attacks": {
      "stab": 6784
-    }
+    },
+    "noDrain": true
    },
    "group": "Slayer",
    "assumeTask": true,
@@ -1035,7 +1077,8 @@
      "crush": 22898,
      "ranged": 21828,
      "magic": 21216
-    }
+    },
+    "noDrain": true
    },
    "group": "Slayer",
    "kit": {
@@ -1049,6 +1092,11 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "pod",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [
@@ -1131,7 +1179,9 @@
     },
     "element": "water",
     "severity": 30,
-    "shifting": true
+    "shifting": true,
+    "noDrain": true,
+    "noSpecials": "(dragon warhammer|elder maul|bandos godsword).*"
    },
    "group": "Slayer",
    "kit": {
@@ -1251,7 +1301,8 @@
     "attacks": {
      "crush": 14061,
      "ranged": 14061
-    }
+    },
+    "noDrain": true
    },
    "group": "Slayer",
    "kit": {
@@ -1265,6 +1316,22 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "sanfew",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
+     },
+     {
+      "supply": "wrench",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -1485,7 +1552,8 @@
     "attacks": {
      "ranged": 35226,
      "magic": 35226
-    }
+    },
+    "noSpecials": "(dragon warhammer|elder maul|bandos godsword).*"
    },
    "group": "Bosses",
    "kit": {
@@ -1772,7 +1840,7 @@
     "size": 5,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "note": "Bring magic for its melee form, and something that drains prayer for the shield.",
+    "note": "Bring magic for its melee form, and a crossbow with sapphire bolts (e) to drain its prayer shield.",
     "hp": 850,
     "floor": 0,
     "demonbane": 100,
@@ -1823,6 +1891,11 @@
      {
       "supply": "shadows",
       "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "sapphirebolts",
+      "count": 50,
       "optional": true
      }
     ],
@@ -1977,7 +2050,8 @@
       26720,
       34611
      ]
-    }
+    },
+    "note": "You need 40 kills of followers of Bandos to get in, or an ecumenical key from the Wilderness God Wars Dungeon. From the hard Combat Achievements on it takes fewer. The door needs 70 Strength and a hammer."
    },
    "group": "Bosses",
    "kit": {
@@ -1991,6 +2065,21 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "hammer",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "ecumenical",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "peaches",
+      "count": 5,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -2127,7 +2216,9 @@
       26496,
       29617
      ]
-    }
+    },
+    "note": "You need 40 kills of followers of Saradomin to get in, or an ecumenical key from the Wilderness God Wars Dungeon. From the hard Combat Achievements on it takes fewer. The first time you also need two ropes.",
+    "noSpecials": "(dragon warhammer|elder maul|bandos godsword).*"
    },
    "kit": {
     "boost": 3,
@@ -2145,6 +2236,16 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "ecumenical",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "peaches",
+      "count": 5,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -2305,7 +2406,8 @@
       27788,
       29613
      ]
-    }
+    },
+    "note": "You need 40 kills of followers of Zamorak to get in, or an ecumenical key from the Wilderness God Wars Dungeon. From the hard Combat Achievements on it takes fewer."
    },
    "tasks": [
     "greater demon",
@@ -2327,6 +2429,11 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "ecumenical",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -2497,7 +2604,8 @@
       30304,
       34617
      ]
-    }
+    },
+    "noDrain": true
    },
    "group": "Bosses",
    "kit": {
@@ -2511,6 +2619,17 @@
       "supply": "surge",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "sanfew",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
      }
     ],
     "swaps": [],
@@ -2560,7 +2679,7 @@
     "auguryVarbit": 5452,
     "note": "This setup is for the Blood Moon (slash). Use crush for the Blue Moon and stab for the Eclipse Moon.",
     "hp": 500,
-    "floor": 0,
+    "floor": 60,
     "demonbane": 100,
     "magicAttack": 0,
     "flat": -2,
@@ -2582,7 +2701,8 @@
     "itemNotes": {
      "dragonfire shield": "Does 0 to 3% less damage than a dragon defender. Fully charged it can still be better, if its extra defence saves you from having to eat outside the special attack phases."
     },
-    "neverBurns": true
+    "neverBurns": true,
+    "noDrain": true
    },
    "group": "Bosses",
    "gearName": "Moons of Peril: Blood Moon",
@@ -2717,7 +2837,8 @@
     "attacks": {
      "magic": 15576,
      "ranged": 18526
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -2730,6 +2851,11 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "wrench",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -2876,7 +3002,8 @@
     "note": "You can fight him from the quest The Ides of Milk on, so also on a new account. His special attacks hit up to 19.",
     "attacks": {
      "crush": 1344
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 0,
@@ -2948,7 +3075,8 @@
     "attacks": {
      "magic": 12626,
      "ranged": 12626
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 2,
@@ -3029,7 +3157,8 @@
     "attacks": {
      "slash": 12480,
      "magic": 12480
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "basilisk"
@@ -3113,7 +3242,8 @@
     "note": "You need more than one style here. Kill the elementals with the opposite spell: water for fire, fire for ice.",
     "attacks": {
      "crush": 66126
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -3285,7 +3415,8 @@
     "severity": 35,
     "attacks": {
      "slash": 16896
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "dagannoth"
@@ -3316,6 +3447,12 @@
       "supply": "sanfew",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
      }
     ],
     "swaps": [
@@ -3521,6 +3658,12 @@
       "supply": "sanfew",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
      }
     ],
     "swaps": [
@@ -4065,6 +4208,12 @@
       "supply": "sanfew",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
      }
     ],
     "swaps": [
@@ -4498,7 +4647,8 @@
     "severity": 35,
     "attacks": {
      "slash": 73406
-    }
+    },
+    "noDrain": true
    },
    "group": "Bosses",
    "kit": {
@@ -4591,7 +4741,8 @@
     "attacks": {
      "magic": 68266,
      "crush": 81576
-    }
+    },
+    "noSpecials": "(dragon warhammer|elder maul|emberlight|arclight).*"
    },
    "group": "Bosses",
    "kit": {
@@ -4692,7 +4843,8 @@
     "attacks": {
      "ranged": 61516,
      "magic": 37856
-    }
+    },
+    "noSpecials": "(dragon warhammer|elder maul|bandos godsword).*"
    },
    "group": "Bosses",
    "kit": {
@@ -4816,7 +4968,8 @@
      }
     },
     "element": "earth",
-    "severity": 60
+    "severity": 60,
+    "noDrain": true
    },
    "group": "Bosses",
    "kit": {
@@ -4925,6 +5078,17 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "sanfew",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
      }
     ],
     "swaps": [
@@ -6662,7 +6826,8 @@
     "attacks": {
      "ranged": 34026,
      "magic": 28890
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -7583,7 +7748,8 @@
     "attacks": {
      "slash": 19776,
      "ranged": 16576
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "gargoyle",
@@ -25265,7 +25431,9 @@
       27655,
       29605
      ]
-    }
+    },
+    "note": "You need 40 kills of followers of Armadyl to get in, or an ecumenical key from the Wilderness God Wars Dungeon. From the hard Combat Achievements on it takes fewer.",
+    "noDrain": true
    },
    "tasks": [
     "aviansie",
@@ -25287,6 +25455,16 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "ecumenical",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "peaches",
+      "count": 5,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -25349,7 +25527,8 @@
     "severity": 35,
     "attacks": {
      "magic": 16896
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "dagannoth"
@@ -25380,6 +25559,12 @@
       "supply": "sanfew",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
      }
     ],
     "swaps": [
@@ -25452,7 +25637,8 @@
     "severity": 35,
     "attacks": {
      "ranged": 16896
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "dagannoth"
@@ -25483,6 +25669,12 @@
       "supply": "sanfew",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
      }
     ],
     "swaps": [
@@ -25847,7 +26039,8 @@
      "text": "You still need an anti-dragon shield here, together with an antifire, or a super antifire. Duke Horacio in Lumbridge gives you that shield."
     },
     "throughWilderness": true,
-    "note": "The way there goes through level 42 Wilderness, where other players can attack you. In his lair they cannot. His special breaths hit up to 50 with only a potion, and up to 10 with an anti-dragon shield on."
+    "note": "The way there goes through level 42 Wilderness, where other players can attack you. In his lair they cannot. His special breaths hit up to 50 with only a potion, and up to 10 with an anti-dragon shield on.",
+    "noDrain": true
    },
    "tasks": [
     "black dragon"
@@ -26305,7 +26498,7 @@
      "magic": 45156
     },
     "recovers": 3,
-    "noSpecials": "(dragon warhammer|elder maul|bandos godsword).*"
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -26598,7 +26791,8 @@
     "attacks": {
      "slash": 9536,
      "ranged": 9536
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "gargoyle",
@@ -26713,7 +26907,8 @@
      "crush": 16576,
      "magic": 6336,
      "ranged": 15996
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -26728,7 +26923,7 @@
       "optional": false
      },
      {
-      "supply": "antivenom",
+      "supply": "antipoison",
       "count": 1,
       "optional": false
      },
@@ -26739,6 +26934,11 @@
      },
      {
       "supply": "loot",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "phoenix",
       "count": 1,
       "optional": true
      }
@@ -26816,7 +27016,8 @@
      "crush": 22976,
      "magic": 9536,
      "ranged": 34276
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -26831,7 +27032,7 @@
       "optional": false
      },
      {
-      "supply": "antivenom",
+      "supply": "antipoison",
       "count": 1,
       "optional": false
      },
@@ -26842,6 +27043,11 @@
      },
      {
       "supply": "loot",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "phoenix",
       "count": 1,
       "optional": true
      }
@@ -26932,7 +27138,7 @@
       "optional": false
      },
      {
-      "supply": "antivenom",
+      "supply": "antipoison",
       "count": 1,
       "optional": false
      },
@@ -27034,7 +27240,7 @@
       "optional": false
      },
      {
-      "supply": "antivenom",
+      "supply": "antipoison",
       "count": 1,
       "optional": false
      },
@@ -27309,7 +27515,8 @@
     "attacks": {
      "magic": 17856,
      "ranged": 17856
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -27319,7 +27526,7 @@
     "food": 28,
     "items": [
      {
-      "supply": "antivenom",
+      "supply": "antipoison",
       "count": 1,
       "optional": false
      },
@@ -27410,7 +27617,7 @@
       "optional": false
      },
      {
-      "supply": "antivenom",
+      "supply": "antipoison",
       "count": 1,
       "optional": false
      },
@@ -27577,6 +27784,11 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "wrench",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -27640,7 +27852,8 @@
     "attacks": {
      "slash": 6976
     },
-    "meleeSpecials": true
+    "meleeSpecials": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -27749,7 +27962,8 @@
     "attacks": {
      "crush": 6976
     },
-    "meleeSpecials": true
+    "meleeSpecials": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -27858,7 +28072,8 @@
     "attacks": {
      "crush": 6976
     },
-    "meleeSpecials": true
+    "meleeSpecials": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -27967,7 +28182,8 @@
     "attacks": {
      "stab": 6976
     },
-    "meleeSpecials": true
+    "meleeSpecials": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -28079,7 +28295,8 @@
     "attacks": {
      "ranged": 21582
     },
-    "meleeSpecials": true
+    "meleeSpecials": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -28188,7 +28405,8 @@
     "attacks": {
      "magic": 14933
     },
-    "meleeSpecials": true
+    "meleeSpecials": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -28273,7 +28491,7 @@
     "magicAttack": 0,
     "hp": 500,
     "flat": -5,
-    "floor": 0,
+    "floor": 60,
     "demonbane": 100,
     "stab": 100,
     "slash": 100,
@@ -28303,7 +28521,8 @@
     "itemNotes": {
      "dragonfire shield": "Does 0 to 3% less damage than a dragon defender. Fully charged it can still be better, if its extra defence saves you from having to eat outside the special attack phases."
     },
-    "neverBurns": true
+    "neverBurns": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 0,
@@ -28392,7 +28611,7 @@
     "magicAttack": 0,
     "hp": 500,
     "flat": 6,
-    "floor": 0,
+    "floor": 60,
     "demonbane": 100,
     "stab": 0,
     "slash": 100,
@@ -28423,7 +28642,8 @@
     "itemNotes": {
      "dragonfire shield": "Does 0 to 3% less damage than a dragon defender. Fully charged it can still be better, if its extra defence saves you from having to eat outside the special attack phases."
     },
-    "neverBurns": true
+    "neverBurns": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 0,
@@ -28532,7 +28752,8 @@
      }
     },
     "element": "air",
-    "severity": 65
+    "severity": 65,
+    "note": "A crossbow with sapphire bolts (e) drains its prayer shield the quickest."
    },
    "kit": {
     "boost": 1,
@@ -28559,6 +28780,11 @@
      {
       "supply": "shadows",
       "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "sapphirebolts",
+      "count": 50,
       "optional": true
      }
     ],
@@ -29713,7 +29939,8 @@
     "barrage": "In the Catacombs of Kourend. Lure them together first.",
     "attacks": {
      "crush": 5376
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "ankou"
@@ -29845,7 +30072,8 @@
      ],
      "text": "You still need a facemask here. Slayer masters sell it, and it is part of a slayer helmet.",
      "icon": 4164
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "dust devil"
@@ -29924,7 +30152,8 @@
     "barrage": "In the Catacombs of Kourend. They do not come to you: use a goading potion or tag them. Blood Barrage heals you.",
     "attacks": {
      "crush": 13184
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "nechryael"
@@ -29994,7 +30223,8 @@
     },
     "element": "earth",
     "severity": 30,
-    "barrage": "In the Catacombs of Kourend. Lure them together first."
+    "barrage": "In the Catacombs of Kourend. Lure them together first.",
+    "noDrain": true
    },
    "tasks": [
     "jell"
@@ -30060,7 +30290,8 @@
     "barrage": "In inner Mor Ul Rek: you need a fire cape to get in. About 4 or 5 Ket come at once.",
     "attacks": {
      "crush": 8256
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "tzhaar"
@@ -30123,7 +30354,8 @@
     "note": "Quickest with a cannon in the Lighthouse or Jormungand's Prison.",
     "attacks": {
      "stab": 4928
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "=dagannoth"
@@ -30139,6 +30371,31 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -30178,7 +30435,8 @@
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
     "choices": {},
-    "note": "They hit against your magic defence, so dragonhide helps. Quickest with a cannon in the Meiyerditch Laboratories."
+    "note": "They hit against your magic defence, so dragonhide helps. Quickest with a cannon in the Meiyerditch Laboratories.",
+    "noDrain": true
    },
    "tasks": [
     "bloodveld"
@@ -30197,6 +30455,31 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -30245,7 +30528,8 @@
     "note": "You can use a safespot.",
     "attacks": {
      "stab": 7296
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "hellhound"
@@ -30313,7 +30597,8 @@
     "note": "Bring a rock hammer, or wield a granite hammer, to finish them.",
     "attacks": {
      "slash": 5376
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "gargoyle"
@@ -30453,7 +30738,8 @@
      ],
      "text": "You still need a nose peg here. Slayer masters sell it, and it is part of a slayer helmet.",
      "icon": 4168
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "aberrant"
@@ -30588,7 +30874,8 @@
      ],
      "text": "You still need a nose peg here. Slayer masters sell it, and it is part of a slayer helmet.",
      "icon": 4168
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "aberrant"
@@ -30662,7 +30949,8 @@
     "note": "Only leaf-bladed weapons, broad arrows or bolts, and Magic Dart hurt them.",
     "attacks": {
      "crush": 4864
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "kurask"
@@ -30734,7 +31022,8 @@
     "note": "Only leaf-bladed weapons, broad arrows or bolts, and Magic Dart hurt them.",
     "attacks": {
      "stab": 4288
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "turoth"
@@ -30800,7 +31089,8 @@
     "attacks": {
      "crush": 9536,
      "magic": 10816
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "dark beast"
@@ -30880,7 +31170,8 @@
     "note": "Use a fishing explosive to start quickly.",
     "attacks": {
      "magic": 8256
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "=cave kraken"
@@ -30960,7 +31251,8 @@
      "unlessVarbit": 7928,
      "text": "You still need boots of stone for the hot floor. Slayer masters sell them.",
      "icon": 23037
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "=hydras"
@@ -30979,6 +31271,11 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -31041,7 +31338,8 @@
      "unlessVarbit": 7928,
      "text": "You still need boots of stone for the hot floor. Slayer masters sell them.",
      "icon": 23037
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "drake"
@@ -31065,6 +31363,11 @@
       "supply": "antifire",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "wrench",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -31109,7 +31412,8 @@
     "barrageTargets": 2,
     "attacks": {
      "crush": 10816
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "araxyte"
@@ -31133,6 +31437,11 @@
       "supply": "goading",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "antivenom",
+      "count": 1,
+      "optional": false
      }
     ],
     "swaps": [],
@@ -31184,7 +31493,8 @@
     "note": "For a quick task use a cannon on workers. Soldiers give more XP.",
     "attacks": {
      "crush": 5056
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "=kalphites"
@@ -31200,6 +31510,36 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -31250,7 +31590,8 @@
     "severity": 40,
     "attacks": {
      "slash": 9856
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "black demon"
@@ -31316,7 +31657,8 @@
     "severity": 40,
     "attacks": {
      "slash": 5440
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "greater demon"
@@ -31401,7 +31743,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "=black dragons"
@@ -31498,7 +31841,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "blue dragon"
@@ -31593,7 +31937,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "red dragon"
@@ -31696,7 +32041,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "metal dragon"
@@ -31800,7 +32146,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "metal dragon"
@@ -31905,7 +32252,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "metal dragon"
@@ -32012,7 +32360,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "metal dragon"
@@ -32102,7 +32451,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "frost dragon"
@@ -32191,7 +32541,8 @@
     "attacks": {
      "ranged": 8256,
      "slash": 8576
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "skeletal wyvern"
@@ -32269,7 +32620,8 @@
      ],
      "text": "You still need a shield against their icy breath. The elemental shield of Elemental Workshop I is the easiest.",
      "icon": 2890
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "fossil island wyvern"
@@ -32334,7 +32686,8 @@
     "severity": 100,
     "attacks": {
      "slash": 6882
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "fire giant"
@@ -32396,7 +32749,8 @@
     "severity": 100,
     "attacks": {
      "crush": 13516
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "troll"
@@ -32412,6 +32766,31 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -32451,7 +32830,8 @@
     "choices": {},
     "attacks": {
      "stab": 6656
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "elves"
@@ -32513,7 +32893,8 @@
     "attacks": {
      "stab": 6656,
      "magic": 640
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "suqah"
@@ -32529,6 +32910,31 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -32585,7 +32991,8 @@
     "severity": 100,
     "attacks": {
      "magic": 7296
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "waterfiend"
@@ -32652,7 +33059,8 @@
      ],
      "text": "You still need a witchwood icon here. Slayer masters sell it.",
      "icon": 8923
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "cave horror"
@@ -32669,6 +33077,11 @@
     "items": [
      {
       "supply": "house",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "light",
       "count": 1,
       "optional": false
      }
@@ -32713,7 +33126,8 @@
     "choices": {},
     "element": "fire",
     "severity": 40,
-    "note": "Bring fungicide spray to finish them."
+    "note": "Bring fungicide spray to finish them.",
+    "noDrain": true
    },
    "tasks": [
     "zygomite"
@@ -32780,7 +33194,8 @@
     "note": "Cannons do not work here.",
     "attacks": {
      "magic": 20406
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "aquanite"
@@ -32800,6 +33215,11 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "wrench",
+      "count": 1,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -32850,7 +33270,8 @@
     "attacks": {
      "crush": 4736
     },
-    "minWeight": 30
+    "minWeight": 30,
+    "noDrain": true
    },
    "tasks": [
     "=gryphons"
@@ -32866,6 +33287,31 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -32914,7 +33360,8 @@
     "attacks": {
      "crush": 7252,
      "ranged": 980
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "lizardmen"
@@ -32930,6 +33377,36 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -33017,7 +33494,8 @@
       27655,
       29605
      ]
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "aviansie"
@@ -33079,7 +33557,8 @@
     "severity": 30,
     "attacks": {
      "magic": 10816
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "spiritual"
@@ -34397,7 +34876,7 @@
     },
     "element": "fire",
     "severity": 80,
-    "note": "Bring a normal bow for the larvae, and an anti-venom.",
+    "note": "Bring a normal bow for the larvae, and something against poison.",
     "attacks": {
      "ranged": 81576,
      "magic": 55176
@@ -34414,6 +34893,17 @@
       "supply": "surge",
       "count": 1,
       "optional": true
+     },
+     {
+      "supply": "sanfew",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": false,
+      "unless": "sanfew"
      }
     ],
     "swaps": [
@@ -34486,7 +34976,8 @@
     "note": "You need more than one style here. Kill the elementals with the opposite spell: water for fire, fire for ice.",
     "attacks": {
      "crush": 66126
-    }
+    },
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -34576,7 +35067,8 @@
      "crush": 38606,
      "magic": 16836
     },
-    "meleeSpecials": true
+    "meleeSpecials": true,
+    "noDrain": true
    },
    "kit": {
     "boost": 1,
@@ -34743,6 +35235,16 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "antipoison",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "secateurs",
+      "count": 1,
+      "optional": false
      }
     ],
     "swaps": [],
@@ -34886,7 +35388,8 @@
     "barrage": "Works in the Wilderness camp. You can hit up to 7 or 8 of the strongest ones together.",
     "attacks": {
      "stab": 7986
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "bandit"
@@ -35016,7 +35519,8 @@
      ],
      "text": "You still need earmuffs here. Slayer masters sell them, and they are part of a slayer helmet.",
      "icon": 4166
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "banshee"
@@ -35089,7 +35593,8 @@
      ],
      "text": "You still need a mirror shield here. Slayer masters sell it.",
      "icon": 4156
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "basilisk"
@@ -35149,7 +35654,8 @@
     "choices": {},
     "attacks": {
      "stab": 5056
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "brine rat"
@@ -35239,7 +35745,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "metal dragon"
@@ -35334,7 +35841,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "metal dragon"
@@ -35401,7 +35909,8 @@
     "note": "Bring an antipoison.",
     "attacks": {
      "stab": 1984
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "cave crawler"
@@ -35467,7 +35976,8 @@
     "attacks": {
      "stab": 1408
     },
-    "note": "Bring a light, and an antipoison."
+    "note": "Bring a light, and an antipoison.",
+    "noDrain": true
    },
    "tasks": [
     "cave slime"
@@ -35486,6 +35996,11 @@
      },
      {
       "supply": "antipoison",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "light",
       "count": 1,
       "optional": false
      }
@@ -35540,7 +36055,8 @@
      ],
      "text": "You still need a mirror shield here. Slayer masters sell it.",
      "icon": 4156
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "cockatrice"
@@ -35600,7 +36116,8 @@
     "severity": 40,
     "attacks": {
      "slash": 3968
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "crocodile"
@@ -35655,7 +36172,8 @@
     "choices": {},
     "attacks": {
      "crush": 3264
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "earth warrior"
@@ -35710,7 +36228,8 @@
     "choices": {},
     "attacks": {
      "crush": 2496
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "ghoul"
@@ -35797,7 +36316,8 @@
       21987
      ],
      "text": "You still need an anti-dragon shield here, or a super antifire. With a normal antifire alone they still hit up to 35. Duke Horacio in Lumbridge gives you that shield."
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "green dragon"
@@ -35865,7 +36385,8 @@
     "severity": 25,
     "attacks": {
      "crush": 2214
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "hill giant"
@@ -35922,7 +36443,8 @@
     "severity": 100,
     "attacks": {
      "slash": 4557
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "ice giant"
@@ -35979,7 +36501,8 @@
     "severity": 50,
     "attacks": {
      "crush": 3783
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "moss giant"
@@ -36034,7 +36557,8 @@
     "choices": {},
     "attacks": {
      "magic": 5376
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "infernal mage"
@@ -36099,7 +36623,8 @@
     "severity": 40,
     "attacks": {
      "slash": 5696
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "lesser demon"
@@ -36158,7 +36683,8 @@
     "severity": 15,
     "attacks": {
      "slash": 15246
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "nagua"
@@ -36221,7 +36747,8 @@
     "severity": 20,
     "attacks": {
      "crush": 5762
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "mogre"
@@ -36289,7 +36816,8 @@
     "severity": 20,
     "attacks": {
      "crush": 4536
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "=ogres"
@@ -36346,7 +36874,8 @@
     "auguryVarbit": 5452,
     "choices": {},
     "element": "water",
-    "severity": 100
+    "severity": 100,
+    "noDrain": true
    },
    "tasks": [
     "pyrefiend"
@@ -36407,7 +36936,8 @@
     "note": "Bring salt to finish them.",
     "attacks": {
      "crush": 1984
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "rockslug"
@@ -36475,7 +37005,8 @@
     "barrage": "Works where many come together. The salve amulet only counts for the first one.",
     "attacks": {
      "crush": 1664
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "skeleton"
@@ -36532,7 +37063,8 @@
     "size": 2,
     "rigourVarbit": 5451,
     "auguryVarbit": 5452,
-    "choices": {}
+    "choices": {},
+    "noDrain": true
    },
    "tasks": [
     "warped"
@@ -36597,7 +37129,8 @@
     "severity": 50,
     "attacks": {
      "crush": 1088
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "zombie"
@@ -36655,7 +37188,8 @@
     "note": "This is for the mature ones, from 67 Slayer. The juvenile ones start at 54 and the elder ones at 76.",
     "attacks": {
      "crush": 7296
-    }
+    },
+    "noDrain": true
    },
    "tasks": [
     "custodian"
@@ -36671,6 +37205,36 @@
       "supply": "house",
       "count": 1,
       "optional": false
+     },
+     {
+      "supply": "wrench",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-base",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-stand",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-barrels",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannon-furnace",
+      "count": 1,
+      "optional": true
+     },
+     {
+      "supply": "cannonballs",
+      "count": 100,
+      "optional": true
      }
     ],
     "swaps": [],
@@ -39576,6 +40140,70 @@
     "ids": [
      4550,
      4548
+    ],
+    "usual": true,
+    "make": "Any covered lantern works: a candle lantern from 4 Firemaking, an oil lantern from 26."
+   },
+   {
+    "name": "Mining helmet",
+    "ids": [
+     5013,
+     5014
+    ]
+   },
+   {
+    "name": "Sapphire lantern",
+    "ids": [
+     4700,
+     4701,
+     4702
+    ]
+   },
+   {
+    "name": "Emerald lantern",
+    "ids": [
+     9064,
+     9065
+    ]
+   },
+   {
+    "name": "Oil lantern",
+    "ids": [
+     4537,
+     4539
+    ]
+   },
+   {
+    "name": "Candle lantern",
+    "ids": [
+     4529,
+     4531,
+     4532,
+     4534
+    ]
+   },
+   {
+    "name": "Kandarin headgear 4",
+    "ids": [
+     13140
+    ]
+   },
+   {
+    "name": "Kandarin headgear 3",
+    "ids": [
+     13139
+    ]
+   },
+   {
+    "name": "Kandarin headgear 2",
+    "ids": [
+     13138
+    ]
+   },
+   {
+    "name": "Kandarin headgear 1",
+    "ids": [
+     13137
     ]
    }
   ],
@@ -39889,6 +40517,13 @@
      5958
     ],
     "doses": true
+   },
+   {
+    "name": "Araxyte venom sac",
+    "ids": [
+     29784
+    ],
+    "stacks": true
    }
   ],
   "antipoison": [
@@ -39941,6 +40576,33 @@
     "making": {
      "HERBLORE": 94
     }
+   },
+   {
+    "name": "Extended anti-venom+(4)",
+    "ids": [
+     29824,
+     29827,
+     29830,
+     29833
+    ],
+    "doses": true
+   },
+   {
+    "name": "Anti-venom(4)",
+    "ids": [
+     12905,
+     12907,
+     12909,
+     12911
+    ],
+    "doses": true
+   },
+   {
+    "name": "Araxyte venom sac",
+    "ids": [
+     29784
+    ],
+    "stacks": true
    }
   ],
   "restore-wild": [
@@ -41342,6 +42004,190 @@
     "making": {
      "HERBLORE": 65
     }
+   }
+  ],
+  "ecumenical": [
+   {
+    "name": "Ecumenical key",
+    "ids": [
+     11942
+    ],
+    "stacks": true
+   }
+  ],
+  "peaches": [
+   {
+    "name": "Bones to peaches",
+    "ids": [
+     8015
+    ],
+    "stacks": true
+   }
+  ],
+  "secateurs": [
+   {
+    "name": "Magic secateurs",
+    "ids": [
+     7409
+    ]
+   },
+   {
+    "name": "Secateurs",
+    "ids": [
+     5329
+    ],
+    "usual": true,
+    "make": "Buy them in a farming shop. An axe works as well."
+   },
+   {
+    "name": "Crystal axe",
+    "ids": [
+     23673
+    ],
+    "needs": {
+     "WOODCUTTING": 71
+    }
+   },
+   {
+    "name": "Infernal axe",
+    "ids": [
+     13241,
+     25066,
+     30347,
+     13242,
+     25371,
+     30348
+    ],
+    "needs": {
+     "WOODCUTTING": 61
+    }
+   },
+   {
+    "name": "Dragon axe",
+    "ids": [
+     6739,
+     25378,
+     30352
+    ],
+    "needs": {
+     "WOODCUTTING": 61
+    }
+   },
+   {
+    "name": "Adamant axe",
+    "ids": [
+     1357
+    ],
+    "needs": {
+     "WOODCUTTING": 31
+    }
+   },
+   {
+    "name": "Mithril axe",
+    "ids": [
+     1355
+    ],
+    "needs": {
+     "WOODCUTTING": 21
+    }
+   },
+   {
+    "name": "Steel axe",
+    "ids": [
+     1353
+    ],
+    "needs": {
+     "WOODCUTTING": 6
+    }
+   },
+   {
+    "name": "Rune axe",
+    "ids": [
+     1359
+    ],
+    "needs": {
+     "WOODCUTTING": 41
+    }
+   }
+  ],
+  "wrench": [
+   {
+    "name": "Holy wrench",
+    "ids": [
+     6714
+    ]
+   }
+  ],
+  "phoenix": [
+   {
+    "name": "Phoenix necklace",
+    "ids": [
+     11090
+    ]
+   }
+  ],
+  "cannon-base": [
+   {
+    "name": "Cannon base",
+    "ids": [
+     6
+    ]
+   }
+  ],
+  "cannon-stand": [
+   {
+    "name": "Cannon stand",
+    "ids": [
+     8
+    ]
+   }
+  ],
+  "cannon-barrels": [
+   {
+    "name": "Cannon barrels",
+    "ids": [
+     10
+    ]
+   }
+  ],
+  "cannon-furnace": [
+   {
+    "name": "Cannon furnace",
+    "ids": [
+     12
+    ]
+   }
+  ],
+  "cannonballs": [
+   {
+    "name": "Granite cannonball",
+    "ids": [
+     21728
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Steel cannonball",
+    "ids": [
+     2
+    ],
+    "stacks": true
+   }
+  ],
+  "sapphirebolts": [
+   {
+    "name": "Sapphire bolts (e)",
+    "ids": [
+     9240
+    ],
+    "stacks": true
+   },
+   {
+    "name": "Sapphire dragon bolts (e)",
+    "ids": [
+     21940
+    ],
+    "stacks": true
    }
   ]
  },

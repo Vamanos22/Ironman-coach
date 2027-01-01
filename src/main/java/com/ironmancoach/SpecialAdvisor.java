@@ -13,6 +13,8 @@ class SpecialAdvisor
 	private static final int FULL = 100;
 	/** Below this share of the boss's health it is not worth the switch. */
 	private static final double WORTH_IT = 0.01;
+	/** Hitpoints from which it is worth it to take a warhammer out for one hit with a bow or staff. */
+	private static final int LONG_FIGHT = 200;
 
 	static class Plan
 	{
@@ -89,7 +91,7 @@ class SpecialAdvisor
 		double bestDamage = 0;
 		for (GearAdvisor.Style style : gear.specialStyles())
 		{
-			if (!gear.works(weapon, style) || !gear.isLoaded(weapon, style, owned) || !worthSwitching(style, use))
+			if (!gear.works(weapon, style) || !gear.isLoaded(weapon, style, owned) || !worthSwitching(style, use) || target.noDrain && drains(use) && weapon != main.worn[Equip.WEAPON])
 			{
 				continue;
 			}
@@ -109,11 +111,17 @@ class SpecialAdvisor
 
 	/**
 	 * With the gear of another style on, only a special that lowers the Defence is worth it, such as that of a Dragon warhammer, or that of
-	 * a Voidwaker, which never misses. Nobody takes claws to a fight with a bow, except in a few short fights such as those at Barrows.
+	 * a Voidwaker, which never misses. A lower Defence has to last for more than a few hits. Nobody takes claws to a fight with a bow, except in a few short fights such as those at Barrows.
 	 */
 	private boolean worthSwitching(GearAdvisor.Style style, CoachData.Use use)
 	{
-		return target.meleeSpecials && style.melee() || GearAdvisor.Choice.of(style) == GearAdvisor.Choice.of(main.style) || use.drain > 0 || use.drainBase > 0 || use.drainByDamage || "SURE".equals(use.kind);
+		return target.meleeSpecials && style.melee() || GearAdvisor.Choice.of(style) == GearAdvisor.Choice.of(main.style) || "SURE".equals(use.kind)
+			|| target.hp >= LONG_FIGHT && target.floor < target.defence && drains(use);
+	}
+
+	private static boolean drains(CoachData.Use use)
+	{
+		return use.drain > 0 || use.drainBase > 0 || use.drainByDamage;
 	}
 
 	private Plan better(Plan best, Option first, int a, Option second, int b)

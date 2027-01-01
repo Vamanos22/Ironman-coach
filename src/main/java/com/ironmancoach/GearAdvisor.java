@@ -48,6 +48,10 @@ class GearAdvisor
 	static final int KEPT = 3;
 	/** Two ways to fight that differ less than this are as good. */
 	private static final double AS_GOOD = 0.98;
+	/** Share of the damage that has to be left with something on that only protects, and the defence that it needs for that. */
+	private static final double WORTH_PROTECTION = 0.99;
+	private static final int PROTECTS = 10;
+	private static final int[] PROTECTION_SLOTS = {Equip.BODY, Equip.LEGS, Equip.HEAD, Equip.SHIELD, Equip.HANDS, Equip.FEET};
 	private static final int[] OATHPLATE_SLOTS = {Equip.HEAD, Equip.BODY, Equip.LEGS};
 	private static final int WEAPONS_TRIED = 14;
 	private static final int CLOSE_WEAPONS = 3;
@@ -229,7 +233,7 @@ class GearAdvisor
 	private static final String DAMNED = "amulet of the damned.*";
 	/** Armour that can do more than its bonuses say. */
 	private static final String SPECIAL_ARMOUR = ".*(slayer helmet|black mask|void |crystal (helm|body|legs)|inquisitor's|obsidian|blood moon|eclipse moon|verac's|karil's|ahrim's|virtus"
-		+ "|(chaos|confliction) gauntlets|salve amulet|berserker necklace|elemental amulet|amulet of (the damned|air|water|earth|fire)|brimstone ring|lightbearer|dizana's|tome of).*";
+		+ "|(chaos|confliction) gauntlets|salve amulet|berserker necklace|elemental amulet|amulet of (the damned|air|water|earth|fire)|brimstone ring|lightbearer|bracelet of slaughter|dizana's|tome of).*";
 	private static final List<Outfit> OUTFITS = Arrays.asList(
 		new Outfit(CRYSTAL_BOW, null, "crystal helm.*", "crystal body.*", "crystal legs.*", null, null),
 		new Outfit(OBSIDIAN, null, "obsidian helmet.*", "obsidian platebody.*", "obsidian platelegs.*", null, null),
@@ -251,6 +255,7 @@ class GearAdvisor
 	private final Map<Equip, Setup> strongest = new HashMap<>();
 	/** The style the player wants to use, or null for the best one. */
 	private final Choice choice;
+	private boolean bare;
 	private final List<Spell> spells;
 	/** The Defence to choose gear for: lowered by special attacks at a boss where that is what everyone does. */
 	private final int defence;
@@ -608,7 +613,39 @@ class GearAdvisor
 				}
 			}
 		}
-		return best == null ? null : slashWithOathplate(best, bySlot);
+		return best == null ? null : fill(slashWithOathplate(best, bySlot), bySlot);
+	}
+
+	/**
+	 * Nobody leaves a slot empty when something there protects and hardly makes a difference for the damage: a rune platebody with magic at
+	 * Barrows, for example. Only for who has nothing that fits the style, and not for a raid, where every slot has to do something.
+	 */
+	private Setup fill(Setup setup, List<List<Equip>> bySlot)
+	{
+		if (bare)
+		{
+			return setup;
+		}
+		final double enough = setup.dps * WORTH_PROTECTION;
+		for (int slot : PROTECTION_SLOTS)
+		{
+			if (setup.worn[slot] != null || isRule(slot) || slot == Equip.SHIELD && setup.worn[Equip.WEAPON].twoHanded)
+			{
+				continue;
+			}
+			bySlot.get(slot).stream().filter(item -> item.defence >= PROTECTS && allowed(slot, item, bySlot))
+				.sorted(Comparator.comparingInt((Equip item) -> item.defence).reversed())
+				.filter(item -> dps(with(setup, item)) >= enough).findFirst().ifPresent(item -> setup.worn[slot] = item);
+		}
+		setup.dps = dps(setup);
+		return setup;
+	}
+
+	/** For raids: leaves slots empty where nothing helps. */
+	GearAdvisor bare()
+	{
+		bare = true;
+		return this;
 	}
 
 	/**
@@ -984,9 +1021,9 @@ class GearAdvisor
 			if (item != null)
 			{
 				// With the same damage, a robe goes before a platebody for magic.
-				// A Lightbearer has no bonuses, but it is better than an empty finger. Accuracy for another melee style counts a little:
+				// A Lightbearer and a bracelet of slaughter have no bonuses, but they are better than nothing. Accuracy for another melee style counts a little:
 				// that is for the next fight, or for when the weapon changes.
-				extra += item.key.equals("lightbearer") ? 0.00001 : (item.defence * 0.00001 + item.prayer * 0.0004
+				extra += item.key.equals("lightbearer") || onTask && item.key.startsWith("bracelet of slaughter") ? 0.00001 : (item.defence * 0.00001 + item.prayer * 0.0004
 					+ (setup.style.melee() ? Math.max(0, Math.max(item.stab, Math.max(item.slash, item.crush))) * 0.00006 : 0)) * (suits(item, setup.style) ? 1 : 0.01);
 			}
 		}

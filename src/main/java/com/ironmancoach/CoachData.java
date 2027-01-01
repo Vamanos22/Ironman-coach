@@ -411,6 +411,8 @@ class CoachData
 		int flat;
 		/** Defence cannot be lowered past this. */
 		int floor;
+		/** True where no guide takes a weapon along just to lower the Defence. */
+		boolean noDrain;
 		/** Weapons whose special attack is not worth it here, as an expression, or null. */
 		String noSpecials;
 		/** Seconds in which one level of Defence comes back, where that is a lot quicker than the usual minute, or 0. */

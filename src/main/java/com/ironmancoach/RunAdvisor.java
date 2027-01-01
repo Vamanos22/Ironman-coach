@@ -164,7 +164,7 @@ class RunAdvisor
 			final Part part = old.copy();
 			if (part.choice == GearAdvisor.Choice.MAGIC || part.choice == GearAdvisor.Choice.BARRAGE)
 			{
-				part.gear = new GearAdvisor(state, part.place, part.choice, book);
+				part.gear = new GearAdvisor(state, part.place, part.choice, book).bare();
 				part.full = null;
 				part.full = part.best(state.gear);
 			}
@@ -198,7 +198,7 @@ class RunAdvisor
 			part.strict = strict;
 			part.place = data.place(fight.place);
 			part.choice = GearAdvisor.Choice.valueOf(style);
-			part.gear = new GearAdvisor(state, part.place, part.choice);
+			part.gear = new GearAdvisor(state, part.place, part.choice).bare();
 			part.full = part.best(state.gear);
 			if (part.full != null)
 			{

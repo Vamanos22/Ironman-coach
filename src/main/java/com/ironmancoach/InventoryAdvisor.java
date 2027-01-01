@@ -15,6 +15,8 @@ import java.util.stream.Collectors;
 class InventoryAdvisor
 {
 	static final int SIZE = 28;
+	/** Weapons that can fire enchanted sapphire bolts. */
+	private static final String FIRES_SAPPHIRE = ".*(mithril|adamant|rune|dragon|hunter|armadyl|zaryte) crossbow.*";
 	/** Another piece for a switch has to add at least this share of damage. */
 	private static final double WORTH_A_SLOT = 1.015;
 	/** Potions that a player goes without when he has none and cannot make them yet. */
@@ -165,6 +167,11 @@ class InventoryAdvisor
 
 	private void bring(CoachData.KitItem item)
 	{
+		// Bolts that take prayer away are no use without a crossbow to fire them.
+		if (item.supply.equals("sapphirebolts") && packed.stream().noneMatch(name -> name.toLowerCase().matches(FIRES_SAPPHIRE)))
+		{
+			return;
+		}
 		// Something that replaces it may be packed already, and then it does not count as left any more.
 		if (item.unless == null || !has(item.unless) && data.supplies.get(item.unless).stream().noneMatch(kind -> packed.contains(kind.name)))
 		{
