@@ -109,11 +109,11 @@ class SpecialAdvisor
 
 	/**
 	 * With the gear of another style on, only a special that lowers the Defence is worth it, such as that of a Dragon warhammer, or that of
-	 * a Voidwaker, which never misses. Nobody takes claws to a fight with a bow.
+	 * a Voidwaker, which never misses. Nobody takes claws to a fight with a bow, except in a few short fights such as those at Barrows.
 	 */
 	private boolean worthSwitching(GearAdvisor.Style style, CoachData.Use use)
 	{
-		return GearAdvisor.Choice.of(style) == GearAdvisor.Choice.of(main.style) || use.drain > 0 || use.drainBase > 0 || use.drainByDamage || "SURE".equals(use.kind);
+		return target.meleeSpecials && style.melee() || GearAdvisor.Choice.of(style) == GearAdvisor.Choice.of(main.style) || use.drain > 0 || use.drainBase > 0 || use.drainByDamage || "SURE".equals(use.kind);
 	}
 
 	private Plan better(Plan best, Option first, int a, Option second, int b)

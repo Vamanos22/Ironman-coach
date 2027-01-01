@@ -228,7 +228,7 @@ class GearAdvisor
 	private static final String DAMNED = "amulet of the damned.*";
 	/** Armour that can do more than its bonuses say. */
 	private static final String SPECIAL_ARMOUR = ".*(slayer helmet|black mask|void |crystal (helm|body|legs)|inquisitor's|obsidian|blood moon|eclipse moon|verac's|karil's|ahrim's|virtus"
-		+ "|(chaos|confliction) gauntlets|salve amulet|berserker necklace|elemental amulet|amulet of (the damned|air|water|earth|fire)|brimstone ring|dizana's|tome of).*";
+		+ "|(chaos|confliction) gauntlets|salve amulet|berserker necklace|elemental amulet|amulet of (the damned|air|water|earth|fire)|brimstone ring|lightbearer|dizana's|tome of).*";
 	private static final List<Outfit> OUTFITS = Arrays.asList(
 		new Outfit(CRYSTAL_BOW, null, "crystal helm.*", "crystal body.*", "crystal legs.*", null, null),
 		new Outfit(OBSIDIAN, null, "obsidian helmet.*", "obsidian platebody.*", "obsidian platelegs.*", null, null),
@@ -676,11 +676,11 @@ class GearAdvisor
 			return weapons;
 		}
 		final Map<Equip, Double> bare = weapons.stream().collect(Collectors.toMap(weapon -> weapon, weapon -> bare(weapon, style, bySlot)));
-		// The same weapon in another colour is only looked at once.
+		// The same weapon in another colour is only looked at once. A hasta is no spear in another colour: it leaves a hand for a shield.
 		final Set<String> seen = new HashSet<>();
 		final List<Equip> sorted = weapons.stream()
 			.sorted(Comparator.comparingDouble((Equip weapon) -> bare.get(weapon)).reversed().thenComparing(weapon -> !state.worn.contains(weapon.id)).thenComparingInt(weapon -> weapon.id))
-			.filter(weapon -> seen.add(weapon.key.split(" ")[0] + bare.get(weapon)))
+			.filter(weapon -> seen.add(weapon.key.split(" ")[0] + weapon.twoHanded + bare.get(weapon)))
 			.collect(Collectors.toList());
 		if (sorted.size() <= WEAPONS_TRIED)
 		{
@@ -966,7 +966,8 @@ class GearAdvisor
 			if (item != null)
 			{
 				// With the same damage, a robe goes before a platebody for magic.
-				extra += (item.defence * 0.00001 + item.prayer * 0.0004) * (suits(item, setup.style) ? 1 : 0.01);
+				// A Lightbearer has no bonuses, but it is better than an empty finger.
+				extra += item.key.equals("lightbearer") ? 0.00001 : (item.defence * 0.00001 + item.prayer * 0.0004) * (suits(item, setup.style) ? 1 : 0.01);
 			}
 		}
 		return dps(setup) * (1 + extra) + extra * 0.001;

@@ -26090,7 +26090,8 @@
     "attacks": {
      "stab": 55776,
      "magic": 18496
-    }
+    },
+    "meleeSpecials": true
    },
    "kit": {
     "boost": 1,
@@ -27594,7 +27595,8 @@
     "severity": 50,
     "attacks": {
      "slash": 6976
-    }
+    },
+    "meleeSpecials": true
    },
    "kit": {
     "boost": 1,
@@ -27702,7 +27704,8 @@
     "severity": 50,
     "attacks": {
      "crush": 6976
-    }
+    },
+    "meleeSpecials": true
    },
    "kit": {
     "boost": 1,
@@ -27810,7 +27813,8 @@
     "severity": 50,
     "attacks": {
      "crush": 6976
-    }
+    },
+    "meleeSpecials": true
    },
    "kit": {
     "boost": 1,
@@ -27918,7 +27922,8 @@
     "severity": 50,
     "attacks": {
      "stab": 6976
-    }
+    },
+    "meleeSpecials": true
    },
    "kit": {
     "boost": 1,
@@ -28029,7 +28034,8 @@
     "severity": 50,
     "attacks": {
      "ranged": 21582
-    }
+    },
+    "meleeSpecials": true
    },
    "kit": {
     "boost": 1,
@@ -28137,7 +28143,8 @@
     "severity": 50,
     "attacks": {
      "magic": 14933
-    }
+    },
+    "meleeSpecials": true
    },
    "kit": {
     "boost": 1,
@@ -31825,7 +31832,7 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "For a quick task, kill bronze dragons in Brimhaven instead.",
+    "note": "An antipoison makes their poison attack a lot weaker. For a quick task, kill bronze dragons in Brimhaven instead.",
     "attacks": {
      "slash": 18496,
      "ranged": 12480,
@@ -31873,6 +31880,11 @@
      },
      {
       "supply": "antifire",
+      "count": 1,
+      "optional": false
+     },
+     {
+      "supply": "antipoison",
       "count": 1,
       "optional": false
      }
@@ -31927,7 +31939,7 @@
     },
     "element": "earth",
     "severity": 50,
-    "note": "For a quick task, kill bronze dragons in Brimhaven instead.",
+    "note": "Insulated boots make their electric attack a lot weaker. Every Slayer master sells them for 200 coins, and you need 37 Slayer. For a quick task, kill bronze dragons in Brimhaven instead.",
     "attacks": {
      "slash": 18752,
      "ranged": 16320,
@@ -34519,7 +34531,8 @@
     "attacks": {
      "crush": 38606,
      "magic": 16836
-    }
+    },
+    "meleeSpecials": true
    },
    "kit": {
     "boost": 1,
@@ -43894,7 +43907,7 @@
    "hours": 4.8,
    "value": 10,
    "skills": {
-    "CRAFTING": 78
+    "CRAFTING": 77
    },
    "quests": [
     "CHILDREN_OF_THE_SUN"
@@ -43923,7 +43936,7 @@
    "hours": 4.8,
    "value": 10,
    "skills": {
-    "CRAFTING": 78
+    "CRAFTING": 76
    },
    "quests": [
     "CHILDREN_OF_THE_SUN"
@@ -43948,11 +43961,11 @@
      "rate": 0
     }
    ],
-   "where": "1 hides from the Hueycoatl, that you sew yourself",
+   "where": "a hide from the Hueycoatl, that you sew yourself",
    "hours": 4.8,
    "value": 10,
    "skills": {
-    "CRAFTING": 78
+    "CRAFTING": 76
    },
    "quests": [
     "CHILDREN_OF_THE_SUN"
@@ -44389,7 +44402,13 @@
     "RANGED": 80,
     "PRAYER": 70
    },
-   "tip": "The way to the King Black Dragon goes through level 42 Wilderness: only bring what you can afford to lose."
+   "tip": "The way to the King Black Dragon goes through level 42 Wilderness: only bring what you can afford to lose.",
+   "quests": [
+    "DRAGON_SLAYER_I"
+   ],
+   "started": [
+    "DRAGON_SLAYER_I"
+   ]
   },
   {
    "id": "x-dragonfire-ward",
@@ -44536,8 +44555,8 @@
      "rate": 0
     }
    ],
-   "where": "the Phantom Muspah, 1 in 28",
-   "hours": 1.1,
+   "where": "the Phantom Muspah, 1 in 30",
+   "hours": 1.2,
    "value": 10,
    "quests": [
     "SECRETS_OF_THE_NORTH"
