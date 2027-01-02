@@ -439,6 +439,7 @@
   "xp": {
    "ATTACK": 3000
   },
+  "tip": "A premade blurb' sp. from the Blurberry Bar in the Grand Tree makes Harold easy to beat at dice. Bring some spare coins for it.",
   "make": [
    {
     "items": [
@@ -454,15 +455,14 @@
     "items": [
      2351
     ],
-    "text": "Get an iron bar: smelt it with 15 Smithing, or take the one that spawns at Thurid's shop on the Sunset Coast, after Children of the Sun."
+    "text": "Get an iron bar: smelt it with 15 Smithing, kill dwarves in the Dwarven Mine (1 in 43), or pick one up at Thurid's shop on the Sunset Coast, after Children of the Sun."
    },
    {
     "items": [
-     2028,
-     2064,
-     9520
+     2309
     ],
-    "text": "Buy a premade blurb' sp. at the Blurberry Bar in the Grand Tree."
+    "text": "Buy 10 bread at the Baker's Stall in East Ardougne.",
+    "count": 10
    }
   ]
  },
@@ -804,7 +804,7 @@
     "items": [
      2351
     ],
-    "text": "Get 2 iron bars: smelt them with 15 Smithing, or take those that spawn at Thurid's shop on the Sunset Coast, after Children of the Sun.",
+    "text": "Get 2 iron bars: smelt them with 15 Smithing, kill dwarves in the Dwarven Mine (1 in 43), or pick them up at Thurid's shop on the Sunset Coast, after Children of the Sun.",
     "count": 2
    }
   ]
@@ -1852,7 +1852,7 @@
     "items": [
      2351
     ],
-    "text": "Get an iron bar: smelt it with 15 Smithing, or take the one that spawns at Thurid's shop on the Sunset Coast, after Children of the Sun."
+    "text": "Get an iron bar: smelt it with 15 Smithing, kill dwarves in the Dwarven Mine (1 in 43), or pick one up at Thurid's shop on the Sunset Coast, after Children of the Sun."
    }
   ]
  },
