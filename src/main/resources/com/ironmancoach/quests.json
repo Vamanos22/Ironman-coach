@@ -463,6 +463,14 @@
     ],
     "text": "Buy 10 bread at the Baker's Stall in East Ardougne.",
     "count": 10
+   },
+   {
+    "items": [
+     2028,
+     2064,
+     9520
+    ],
+    "text": "Buy a premade blurb' sp. at the Blurberry Bar in the Grand Tree: Quest Helper uses it to win at dice."
    }
   ]
  },

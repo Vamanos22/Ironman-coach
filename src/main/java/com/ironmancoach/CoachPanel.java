@@ -631,6 +631,11 @@ class CoachPanel extends PluginPanel
 		final List<Suggestion> playable = advice.stream()
 			.filter(s -> s.type != Suggestion.Type.LOCKED)
 			.collect(Collectors.toList());
+		if (playable.size() < 2)
+		{
+			// The row to choose a kind is not there then.
+			kind = Kind.ALL;
+		}
 		if (playable.isEmpty())
 		{
 			content.add(text("Nothing found for this choice.", SOFT, FULL_TEXT));
@@ -1120,10 +1125,11 @@ class CoachPanel extends PluginPanel
 		return start.substring(0, Math.max(start.lastIndexOf(' '), most / 2)).replaceFirst("[ ,.:;(]+$", "") + "…";
 	}
 
-	/** What is not possible yet, closest first, with the first thing that is missing. A click shows the whole way there. */
+	/** What is not possible yet of the kind that was picked, closest first, with the first thing that is missing. A click shows the whole way there. */
 	private void addAlmost(List<Suggestion> all)
 	{
-		final List<Suggestion> picked = all.stream().filter(s -> s.type == Suggestion.Type.LOCKED && !state.isGoal(s.key)).limit(PER_LIST).collect(Collectors.toList());
+		final List<Suggestion> picked = all.stream().filter(s -> s.type == Suggestion.Type.LOCKED && !state.isGoal(s.key))
+			.filter(s -> kind.type == null || s.later == kind.type).limit(PER_LIST).collect(Collectors.toList());
 		if (picked.isEmpty())
 		{
 			return;

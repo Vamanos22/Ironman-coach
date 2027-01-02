@@ -460,6 +460,10 @@ public class IronmanCoachPlugin extends Plugin
 			{
 				relevantVarbits.add(goal.bought);
 			}
+			if (goal.proof > 0)
+			{
+				relevantVarbits.add(goal.proof);
+			}
 			if (goal.diary != null)
 			{
 				relevantVarbits.add(goal.diary.complete);
@@ -477,7 +481,14 @@ public class IronmanCoachPlugin extends Plugin
 		}
 		data.supplies.values().forEach(kinds -> kinds.forEach(item -> relevantItems.addAll(item.ids)));
 		data.stores.stream().filter(store -> store.items != null).forEach(store -> relevantItems.addAll(store.items));
-		data.quests.keySet().forEach(quest -> relevantQuests.add(Quest.valueOf(quest)));
+		data.quests.forEach((quest, info) ->
+		{
+			relevantQuests.add(Quest.valueOf(quest));
+			if (info.make != null)
+			{
+				info.make.forEach(item -> relevantItems.addAll(item.items));
+			}
+		});
 		for (CoachData.Master master : data.masters)
 		{
 			if (master.eliteVarbit > 0)

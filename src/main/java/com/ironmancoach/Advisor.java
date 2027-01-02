@@ -604,6 +604,7 @@ class Advisor
 		}
 		final Suggestion s = new Suggestion();
 		s.type = Suggestion.Type.LOCKED;
+		s.later = goal.diary == null ? Suggestion.Type.ITEM : Suggestion.Type.DIARY;
 		s.key = key(goal);
 		s.title = goal.name;
 		s.icon = goal.icon;
@@ -1504,6 +1505,7 @@ class Advisor
 	{
 		final Suggestion s = new Suggestion();
 		s.type = Suggestion.Type.LOCKED;
+		s.later = Suggestion.Type.QUEST;
 		s.key = "quest:" + quest;
 		s.title = work.log.name(quest);
 		s.wiki = work.log.wiki(quest);

@@ -11,6 +11,8 @@ class Suggestion
 	}
 
 	Type type;
+	/** What it is once it is possible, for something that is locked. */
+	Type later;
 	/** Key used to hide the suggestion or set it as goal. */
 	String key;
 	String title;
