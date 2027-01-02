@@ -69,6 +69,8 @@ class CoachPanel extends PluginPanel
 	private static final int SOON = 10;
 	/** Levels to go from which an upgrade says nothing any more to the player. */
 	private static final int TOO_FAR = 75;
+	/** Percent between two upgrades that are just as good. */
+	private static final double AS_GOOD = 0.1;
 	private static final int MOST_UPGRADES = 6;
 	private static final int MOST_IN_A_SLOT = 2;
 	private static final int MOST_LATER = 4;
@@ -1023,7 +1025,7 @@ class CoachPanel extends PluginPanel
 		content.add(tabs);
 		if (shown.isEmpty())
 		{
-			content.add(text("Nothing of this kind for now.", SOFT, FULL_TEXT));
+			content.add(text("No " + kind.label.toLowerCase() + " for you right now.", WARN, FULL_TEXT));
 			return;
 		}
 		final JPanel list = Look.column(2);
@@ -2877,7 +2879,25 @@ class CoachPanel extends PluginPanel
 			.filter(upgrade -> slots.merge(upgrade.slot, 1, Integer::sum) <= MOST_IN_A_SLOT).limit(MOST_UPGRADES).collect(Collectors.toList());
 
 		final ToIntFunction<GearAdvisor.Upgrade> away = upgrade -> upgrade.levels + (upgrade.owned || !goals.containsKey(upgrade.name) ? 0 : ways.get(goals.get(upgrade.name).id).away);
-		final List<GearAdvisor.Upgrade> next = later.stream().filter(upgrade -> away.applyAsInt(upgrade) <= TOO_FAR)
+		final ToDoubleFunction<GearAdvisor.Upgrade> work = upgrade -> upgrade.owned || !goals.containsKey(upgrade.name) ? 0 : hours.applyAsDouble(upgrade);
+		// A plateskirt of Saradomin is as good as rune platelegs: one of them is enough, and best the one that the player has.
+		final List<GearAdvisor.Upgrade> useful = new ArrayList<>();
+		final Map<GearAdvisor.Upgrade, String> asGood = new HashMap<>();
+		later.sort(Comparator.comparingInt(away).thenComparingDouble(work).thenComparing(Comparator.comparingDouble(gain).reversed()));
+		for (GearAdvisor.Upgrade upgrade : later)
+		{
+			final GearAdvisor.Upgrade other = useful.stream().filter(one -> one.slot == upgrade.slot && gain.applyAsDouble(one) > gain.applyAsDouble(upgrade) - AS_GOOD
+				&& work.applyAsDouble(one) <= work.applyAsDouble(upgrade)).findFirst().orElse(null);
+			if (other == null)
+			{
+				useful.add(upgrade);
+			}
+			else if (other.owned && !upgrade.owned && gain.applyAsDouble(other) < gain.applyAsDouble(upgrade) + AS_GOOD)
+			{
+				asGood.putIfAbsent(other, upgrade.name);
+			}
+		}
+		final List<GearAdvisor.Upgrade> next = useful.stream().filter(upgrade -> away.applyAsInt(upgrade) <= TOO_FAR)
 			.sorted(Comparator.comparingDouble((GearAdvisor.Upgrade upgrade) -> gain.applyAsDouble(upgrade) / (SOON + away.applyAsInt(upgrade))).reversed()).limit(MOST_LATER)
 			.sorted(Comparator.comparingInt(away)).collect(Collectors.toList());
 		final double most = Stream.concat(first.stream(), next.stream()).mapToDouble(gain).max().orElse(1);
@@ -2895,13 +2915,13 @@ class CoachPanel extends PluginPanel
 			part.forEach(upgrade ->
 			{
 				final CoachData.Goal goal = goals.get(upgrade.name);
-				list.add(upgradeRow(upgrade, goal, goal == null ? null : ways.get(goal.id), safe, most));
+				list.add(upgradeRow(upgrade, goal, goal == null ? null : ways.get(goal.id), safe, most, asGood.get(upgrade)));
 			});
 			content.add(list);
 		}
 	}
 
-	private JPanel upgradeRow(GearAdvisor.Upgrade upgrade, CoachData.Goal goal, Advisor.Reach way, boolean safe, double most)
+	private JPanel upgradeRow(GearAdvisor.Upgrade upgrade, CoachData.Goal goal, Advisor.Reach way, boolean safe, double most, String asGood)
 	{
 		final boolean now = upgrade.needs.isEmpty() && !upgrade.owned && way != null && way.missing.isEmpty();
 		final double gain = safe ? upgrade.safer : upgrade.percent;
@@ -2928,6 +2948,10 @@ class CoachPanel extends PluginPanel
 		if (!upgrade.needs.isEmpty())
 		{
 			names.add(text((upgrade.owned ? "You have it, but you" : "You") + " cannot use it yet: needs " + upgrade.needs + ".", BAD, ITEM_TEXT));
+		}
+		if (asGood != null)
+		{
+			names.add(text("Just as good as " + asGood + ".", SOFT, ITEM_TEXT));
 		}
 		if (way != null && !upgrade.owned)
 		{
